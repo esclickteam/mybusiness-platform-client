@@ -18,7 +18,7 @@ import {
   getManualLanguageChoice,
   resolvePreferredLanguage,
 } from "./localeUtils";
-import { splitMarketingLocale } from "../lib/localePathCore.mjs";
+import { isAdminRoutePath, splitMarketingLocale } from "../lib/localePathCore.mjs";
 import { isBizuplyTravelHost } from "../lib/travelHost.mjs";
 import { isBizuplyWhatsAppHost } from "../lib/whatsappHost.mjs";
 import { SUPPORTED_LANGUAGES } from "./languages";
@@ -37,6 +37,7 @@ function bootLanguage() {
   if (demoLocale) return demoLocale;
 
   if (isBizuplyTravelHost(window.location.hostname)) return "en";
+  if (isAdminRoutePath(window.location.pathname)) return "he";
 
   const fromUrl = applyLanguageFromUrl();
   if (fromUrl) return fromUrl;

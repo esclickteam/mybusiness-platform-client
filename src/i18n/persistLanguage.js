@@ -14,6 +14,7 @@ import {
   FALLBACK_LANGUAGE,
 } from "./localeUtils";
 import { readGuidedDemoLocaleLock } from "../guidedDemo/sessionStore";
+import { isAdminRoutePath } from "../lib/localePathCore.mjs";
 
 let persistInFlight = null;
 
@@ -86,6 +87,12 @@ export function syncLanguageOnLogin(user) {
   if (demoLocale) {
     applyUiLanguage(demoLocale);
     return demoLocale;
+  }
+
+  // Admin is always Hebrew on screen. Opening it must not replace the
+  // language saved for the business product.
+  if (typeof window !== "undefined" && isAdminRoutePath(window.location.pathname)) {
+    return getManualLanguageChoice() || normalizeLanguage(user?.language, { fallback: null });
   }
 
   const localLanguage = getManualLanguageChoice();

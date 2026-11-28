@@ -48,6 +48,13 @@ export function isAppRoutePath(pathname) {
   return APP_ROUTE_SEGMENTS.has(first.toLowerCase());
 }
 
+/** Admin stays Hebrew and RTL. Its URL is not a business-language choice. */
+export function isAdminRoutePath(pathname) {
+  const { path } = splitMarketingLocale(pathname);
+  const first = String(path || "/").split("/")[1] || "";
+  return first.toLowerCase() === "admin";
+}
+
 export function splitMarketingLocale(pathname) {
   const clean = String(pathname || "/").split(/[?#]/)[0] || "/";
   const path = clean.length > 1 && clean.endsWith("/") ? clean.slice(0, -1) : clean;

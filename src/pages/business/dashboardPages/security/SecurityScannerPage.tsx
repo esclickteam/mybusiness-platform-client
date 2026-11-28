@@ -1,6 +1,7 @@
 import { FormEvent, useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import API from "../../../../api";
+import { useLocaleDir } from "../../../../hooks/useLocaleDir";
 import "./securityScanner.css";
 
 type Progress = { phase: string; checksDone: number; checksTotal: number; pagesDone: number; pagesPlanned: number };
@@ -11,31 +12,14 @@ type Plan = { id: string; name: string; priceIls: number; unit: string; sellable
 type Alert = { id: string; title: string; body: string; severity: string };
 type Usage = { requests: number; durationMs: number; estimatedComputeNis: number; externalAiNis: number; billingActivated: boolean; entitlement?: { status: string; credits?: Record<string, number>; introUsed?: number }; orders?: { id: string; packageId: string; amountIls: number; status: string; billingActivated: boolean }[] };
 
-const PHASES: Record<string, string> = {
-  queued: "ממתינה בתור",
-  resolve: "מאמתת את הכתובת",
-  tls: "בודקת הצפנה ותעודה",
-  headers: "בודקת כותרות אבטחה",
-  cookies: "בודקת עוגיות",
-  cors: "בודקת CORS",
-  exposure: "בודקת מידע חשוף",
-  components: "משווה רכיבים לקטלוג",
-  forms: "בודקת טפסים",
-  api: "בודקת נתיבי API מאושרים",
-  dns: "בודקת DNS",
-  score: "מחשבת ציון",
-  done: "הושלמה",
-};
-
-const VIEWS = ["מרכז", "אתר", "סריקות", "ממצאים", "דוח", "השוואה", "התראות", "חבילות"] as const;
-
-function message(error: unknown) {
-  const row = error as { response?: { data?: { error?: string } } };
-  return row.response?.data?.error || "הפעולה לא הושלמה";
-}
+const VIEW_IDS = ["hub", "site", "scans", "findings", "report", "compare", "alerts", "plans"] as const;
+type ViewId = (typeof VIEW_IDS)[number];
+const PHASES = ["queued", "resolve", "tls", "headers", "cookies", "cors", "exposure", "components", "forms", "api", "dns", "score", "done"];
 
 export default function SecurityScannerPage() {
-  const [view, setView] = useState<(typeof VIEWS)[number]>("מרכז");
+  const { t, i18n } = useTranslation();
+  const dir = useLocaleDir();
+  const [view, setView] = useState<ViewId>("hub");
   const [sites, setSites] = useState<Site[]>([]);
   const [scans, setScans] = useState<Scan[]>([]);
   const [findings, setFindings] = useState<Finding[]>([]);
@@ -59,8 +43,16 @@ export default function SecurityScannerPage() {
   const [consentChecked, setConsentChecked] = useState(false);
   const [consentVersion, setConsentVersion] = useState("");
   const [activeEnabled, setActiveEnabled] = useState(false);
-  const { i18n } = useTranslation();
-  const he = !i18n.language || i18n.language.startsWith("he");
+  const [email, setEmail] = useState("");
+
+  function message(reason: unknown) {
+    const row = reason as { response?: { data?: { error?: string } } };
+    return row.response?.data?.error || t("securityScanner.actionFailed");
+  }
+
+  function phaseLabel(phase?: string) {
+    return phase && PHASES.includes(phase) ? t(`securityScanner.phase.${phase}`) : phase || "";
+  }
 
   async function load() {
     const [siteRes, scanRes, planRes, alertRes, usageRes] = await Promise.all([
@@ -105,7 +97,7 @@ export default function SecurityScannerPage() {
       setDomain("");
       setAttested(false);
       await load();
-      setNotice("האתר נשמר. פרסמו את אסימון האימות לפני סריקה אקטיבית.");
+      setNotice(t("securityScanner.siteSaved"));
     } catch (reason) {
       setError(message(reason));
     }
@@ -116,7 +108,7 @@ export default function SecurityScannerPage() {
     try {
       await API.post(`/security-scanner/sites/${site.id}/verify`, { method });
       await load();
-      setNotice("הבעלות אומתה וההיקף הבסיסי אושר.");
+      setNotice(t("securityScanner.ownershipVerified"));
     } catch (reason) {
       setError(message(reason));
     }
@@ -131,7 +123,7 @@ export default function SecurityScannerPage() {
   async function scan(site: Site, mode: "passive" | "active") {
     setError("");
     if (!consentChecked || !consentVersion) {
-      setError(he ? "הסריקה לא התחילה. נדרשת הסכמה לנוסח הנוכחי." : "The scan did not start. Consent to the current wording is required.");
+      setError(t("securityScanner.consentRequired"));
       return;
     }
     try {
@@ -144,7 +136,7 @@ export default function SecurityScannerPage() {
       setPendingScan(null);
       setConsentChecked(false);
       setSelected(response.data.scan);
-      setView("סריקות");
+      setView("scans");
       await load();
     } catch (reason) {
       setError(message(reason));
@@ -159,7 +151,7 @@ export default function SecurityScannerPage() {
   async function openReport(scanId: string) {
     const response = await API.get(`/security-scanner/scans/${scanId}`);
     setSelected(response.data);
-    setView("דוח");
+    setView("report");
   }
 
   async function download(scanId: string) {
@@ -178,7 +170,7 @@ export default function SecurityScannerPage() {
     setError("");
     try {
       const response = await API.post(`/security-scanner/scans/${selected.id}/send`, { to: email });
-      setNotice(response.data.sent ? "הדוח נשלח." : "השליחה נרשמה אבל שרת הדואר אינו מוגדר, ולכן ההודעה לא יצאה.");
+      setNotice(response.data.sent ? t("securityScanner.reportSent") : t("securityScanner.reportNotSent"));
     } catch (reason) {
       setError(message(reason));
     }
@@ -191,16 +183,16 @@ export default function SecurityScannerPage() {
     setComparison(response.data);
   }
 
-  async function order(planId: string) {
+  async function order(nextPlanId: string) {
     setError("");
     try {
-      const response = await API.post("/security-scanner/packages/checkout", { packageId: planId });
+      const response = await API.post("/security-scanner/packages/checkout", { packageId: nextPlanId });
       const row = response.data || {};
       if (row.checkoutUrl && row.liveCharges === true && row.status === "checkout_created") {
         window.location.assign(row.checkoutUrl);
         return;
       }
-      setNotice(`ההזמנה נשמרה על סך ${row.amountIls} ש״ח. לא נפתח תשלום ולא בוצע חיוב.`);
+      setNotice(t("securityScanner.orderSaved", { amount: row.amountIls }));
       await load();
     } catch (reason) {
       setError(message(reason));
@@ -211,54 +203,52 @@ export default function SecurityScannerPage() {
   const percent = progress?.checksTotal ? Math.round((progress.checksDone / progress.checksTotal) * 100) : 0;
 
   return (
-    <section className={`security-scanner${he ? "" : " security-scanner--ltr"}`} dir={he ? "rtl" : "ltr"} lang={he ? "he" : "en"}>
+    <section className={`security-scanner${dir === "ltr" ? " security-scanner--ltr" : ""}`} dir={dir} lang={i18n.language}>
       <header className="security-scanner__hero">
-        <p className="security-scanner__kicker">Bizuply Security Scanner</p>
-        <h1>{he ? "מרכז אבטחה" : "Security center"}</h1>
-        <p>{he
-          ? "בדיקת אבטחה אוטומטית המבוססת על כללים טכניים, המיועדת לאיתור ראשוני של סיכונים והמלצות לשיפור. אינה מחליפה בדיקת חדירה או ביקורת אבטחה של מומחה מוסמך. בסורק זה אין ניתוח של מודל בינה מלאכותית."
-          : "An automated website security assessment based on technical rules, designed to identify potential risks and provide recommendations for improvement. It does not replace penetration testing or a security audit conducted by a qualified professional. This scanner does not use an AI model."}</p>
+        <p className="security-scanner__kicker">{t("securityScanner.kicker")}</p>
+        <h1>{t("securityScanner.title")}</h1>
+        <p>{t("securityScanner.intro")}</p>
       </header>
-      <nav className="security-scanner__tabs" aria-label="מסכי הסורק">
-        {VIEWS.map((item) => (
-          <button key={item} className={view === item ? "is-active" : ""} type="button" onClick={() => { setView(item); if (item === "ממצאים") refreshFindings().catch((reason) => setError(message(reason))); }}>
-            {item}
+      <nav className="security-scanner__tabs" aria-label={t("securityScanner.tabs")}>
+        {VIEW_IDS.map((item) => (
+          <button key={item} className={view === item ? "is-active" : ""} type="button" onClick={() => { setView(item); if (item === "findings") refreshFindings().catch((reason) => setError(message(reason))); }}>
+            {t(`securityScanner.${item}`)}
           </button>
         ))}
       </nav>
       {error ? <p className="security-scanner__error">{error}</p> : null}
       {notice ? <p>{notice}</p> : null}
 
-      {view === "מרכז" ? (
+      {view === "hub" ? (
         <div className="security-scanner__grid">
-          <article className="security-scanner__card"><h2>אתרים</h2><p>{sites.length}</p></article>
-          <article className="security-scanner__card"><h2>סריקות</h2><p>{scans.length}</p></article>
-          <article className="security-scanner__card"><h2>התראות פתוחות</h2><p>{alerts.length}</p></article>
-          <article className="security-scanner__card"><h2>בקשות שנמדדו</h2><p>{usage?.requests || 0}</p><p className="security-scanner__muted">הערכת חישוב {usage?.estimatedComputeNis || 0} ש״ח. עלות AI חיצונית {usage?.externalAiNis || 0}.</p></article>
+          <article className="security-scanner__card"><h2>{t("securityScanner.sites")}</h2><p>{sites.length}</p></article>
+          <article className="security-scanner__card"><h2>{t("securityScanner.scans")}</h2><p>{scans.length}</p></article>
+          <article className="security-scanner__card"><h2>{t("securityScanner.openAlerts")}</h2><p>{alerts.length}</p></article>
+          <article className="security-scanner__card"><h2>{t("securityScanner.measuredRequests")}</h2><p>{usage?.requests || 0}</p><p className="security-scanner__muted">{t("securityScanner.computeEstimate", { compute: usage?.estimatedComputeNis || 0, ai: usage?.externalAiNis || 0 })}</p></article>
         </div>
       ) : null}
 
-      {view === "אתר" ? (
+      {view === "site" ? (
         <div className="security-scanner__list">
           <form className="security-scanner__card" onSubmit={addSite}>
-            <h2>הוספת אתר ואימות בעלות</h2>
-            <label>דומיין<input value={domain} onChange={(event) => setDomain(event.target.value)} placeholder="example.com" required /></label>
-            <label><span><input type="checkbox" checked={attested} onChange={(event) => setAttested(event.target.checked)} required /> אני הבעלים של הדומיין או שיש לי הרשאה מפורשת ומתועדת לבדוק אותו.</span></label>
-            <button className="security-scanner__primary" type="submit">שמירת אתר</button>
+            <h2>{t("securityScanner.addSite")}</h2>
+            <label>{t("securityScanner.domain")}<input value={domain} onChange={(event) => setDomain(event.target.value)} placeholder="example.com" required /></label>
+            <label><span><input type="checkbox" checked={attested} onChange={(event) => setAttested(event.target.checked)} required /> {t("securityScanner.attest")}</span></label>
+            <button className="security-scanner__primary" type="submit">{t("securityScanner.saveSite")}</button>
           </form>
           {sites.map((site) => (
             <article className="security-scanner__card" key={site.id}>
               <div className="security-scanner__row">
                 <strong>{site.domain}</strong>
-                <span className="security-scanner__badge">{site.ownership.status === "verified" ? "בעלות אומתה" : "ממתין לאימות"}</span>
+                <span className="security-scanner__badge">{site.ownership.status === "verified" ? t("securityScanner.verified") : t("securityScanner.pendingVerify")}</span>
               </div>
-              <p className="security-scanner__muted">הוסיפו רשומת TXT בשם _bizuply-security או קובץ בכתובת /.well-known/bizuply-security.txt</p>
+              <p className="security-scanner__muted">{t("securityScanner.txtHint")}</p>
               <code>{site.ownership.token}</code>
-              <label>חבילה לסריקה אקטיבית
+              <label>{t("securityScanner.planForActive")}
                 <select value={planId} onChange={(event) => setPlanId(event.target.value)}>
-                  <option value="basic">בסיסי</option>
-                  <option value="professional">מקצועי</option>
-                  <option value="monitoring">ניטור</option>
+                  <option value="basic">{t("securityScanner.basic")}</option>
+                  <option value="professional">{t("securityScanner.professional")}</option>
+                  <option value="monitoring">{t("securityScanner.monitoring")}</option>
                 </select>
               </label>
               <form className="security-scanner__list" onSubmit={async (event) => {
@@ -266,31 +256,31 @@ export default function SecurityScannerPage() {
                 setError("");
                 try {
                   await API.post(`/security-scanner/sites/${site.id}/authorization`, { ownerName, ownerEmail, statement, evidenceNote });
-                  setNotice("התיעוד נשמר וממתין לאישור אדמין. הסריקה האקטיבית עדיין חסומה.");
+                  setNotice(t("securityScanner.evidenceSaved"));
                   await load();
                 } catch (reason) {
                   setError(message(reason));
                 }
               }}>
-                <h3>הרשאה מבעל נכס שאינו שלכם</h3>
-                <label>שם בעל הנכס<input value={ownerName} onChange={(event) => setOwnerName(event.target.value)} /></label>
-                <label>דוא״ל<input type="email" value={ownerEmail} onChange={(event) => setOwnerEmail(event.target.value)} /></label>
-                <label>היקף ההרשאה<textarea value={statement} onChange={(event) => setStatement(event.target.value)} placeholder="בעל הנכס אישר בדיקה מוגבלת לדומיין הזה, בלי ניחוש סיסמאות ובלי שינוי נתונים." /></label>
-                <label>אסמכתה<textarea value={evidenceNote} onChange={(event) => setEvidenceNote(event.target.value)} placeholder="מספר פנייה, תאריך ומי אישר" /></label>
-                <button type="submit">שמירת תיעוד לאישור</button>
+                <h3>{t("securityScanner.thirdParty")}</h3>
+                <label>{t("securityScanner.ownerName")}<input value={ownerName} onChange={(event) => setOwnerName(event.target.value)} /></label>
+                <label>{t("securityScanner.email")}<input type="email" value={ownerEmail} onChange={(event) => setOwnerEmail(event.target.value)} /></label>
+                <label>{t("securityScanner.scope")}<textarea value={statement} onChange={(event) => setStatement(event.target.value)} placeholder={t("securityScanner.scopePlaceholder")} /></label>
+                <label>{t("securityScanner.evidence")}<textarea value={evidenceNote} onChange={(event) => setEvidenceNote(event.target.value)} placeholder={t("securityScanner.evidencePlaceholder")} /></label>
+                <button type="submit">{t("securityScanner.saveEvidence")}</button>
               </form>
               <div className="security-scanner__actions">
-                <button type="button" onClick={() => verify(site, "dns")}>אימות DNS</button>
-                <button type="button" onClick={() => verify(site, "file")}>אימות קובץ</button>
-                <button type="button" onClick={() => askScan(site, "passive")}>{he ? "סריקה פסיבית" : "Passive scan"}</button>
-                <button className="security-scanner__primary" type="button" onClick={() => askScan(site, "active")}>{he ? "סריקה אקטיבית" : "Active scan"}</button>
+                <button type="button" onClick={() => verify(site, "dns")}>{t("securityScanner.verifyDns")}</button>
+                <button type="button" onClick={() => verify(site, "file")}>{t("securityScanner.verifyFile")}</button>
+                <button type="button" onClick={() => askScan(site, "passive")}>{t("securityScanner.passive")}</button>
+                <button className="security-scanner__primary" type="button" onClick={() => askScan(site, "active")}>{t("securityScanner.active")}</button>
               </div>
             </article>
           ))}
         </div>
       ) : null}
 
-      {view === "סריקות" ? (
+      {view === "scans" ? (
         <div className="security-scanner__list">
           {scans.map((scan) => {
             const ratio = scan.progress?.checksTotal ? Math.round((scan.progress.checksDone / scan.progress.checksTotal) * 100) : 0;
@@ -298,13 +288,13 @@ export default function SecurityScannerPage() {
               <article className="security-scanner__card" key={scan.id}>
                 <div className="security-scanner__row">
                   <strong>{scan.domain}</strong>
-                  <span>{PHASES[scan.progress?.phase] || scan.status}</span>
+                  <span>{phaseLabel(scan.progress?.phase) || scan.status}</span>
                 </div>
                 <div className="security-scanner__meter" aria-valuenow={ratio} aria-valuemin={0} aria-valuemax={100}><span style={{ width: `${ratio}%` }} /></div>
-                <p className="security-scanner__muted">{scan.progress?.checksDone || 0} מתוך {scan.progress?.checksTotal || 0} בדיקות · {scan.progress?.pagesDone || 0} עמודים</p>
+                <p className="security-scanner__muted">{t("securityScanner.checksProgress", { done: scan.progress?.checksDone || 0, total: scan.progress?.checksTotal || 0, pages: scan.progress?.pagesDone || 0 })}</p>
                 <div className="security-scanner__actions">
-                  <button type="button" onClick={() => openReport(scan.id)}>דוח</button>
-                  {["queued", "running", "stopping"].includes(scan.status) ? <button className="security-scanner__danger" type="button" onClick={() => stop(scan.id)}>עצירה</button> : null}
+                  <button type="button" onClick={() => openReport(scan.id)}>{t("securityScanner.report")}</button>
+                  {["queued", "running", "stopping"].includes(scan.status) ? <button className="security-scanner__danger" type="button" onClick={() => stop(scan.id)}>{t("securityScanner.stop")}</button> : null}
                 </div>
               </article>
             );
@@ -312,12 +302,12 @@ export default function SecurityScannerPage() {
         </div>
       ) : null}
 
-      {view === "ממצאים" ? (
+      {view === "findings" ? (
         <div className="security-scanner__list">
           <div className="security-scanner__filters">
             {["", "critical", "high", "medium", "low", "info"].map((level) => (
               <button key={level || "all"} className={severity === level ? "is-active" : ""} type="button" onClick={() => { setSeverity(level); refreshFindings(level).catch((reason) => setError(message(reason))); }}>
-                {level || "הכול"}
+                {level || t("securityScanner.all")}
               </button>
             ))}
           </div>
@@ -325,7 +315,7 @@ export default function SecurityScannerPage() {
             <article className="security-scanner__card" key={`${finding.scanId}-${finding.id}`}>
               <div className="security-scanner__row">
                 <strong>{finding.title}</strong>
-                <span className={`security-scanner__badge is-${finding.severity}`}>{finding.confidence === "verified" ? "מאומת" : finding.confidence === "suspicion" ? "חשד" : "מידע"} · {finding.severity}</span>
+                <span className={`security-scanner__badge is-${finding.severity}`}>{finding.confidence === "verified" ? t("securityScanner.verifiedFinding") : finding.confidence === "suspicion" ? t("securityScanner.suspicion") : t("securityScanner.info")} · {finding.severity}</span>
               </div>
               <p>{finding.businessImpact}</p>
             </article>
@@ -333,73 +323,73 @@ export default function SecurityScannerPage() {
         </div>
       ) : null}
 
-      {view === "דוח" && selected?.report ? (
+      {view === "report" && selected?.report ? (
         <article className="security-scanner__card">
-          <h2>ציון {selected.report.score.value}</h2>
-          <div className="security-scanner__meter" aria-label="התקדמות הסריקה"><span style={{ width: `${percent}%` }} /></div>
+          <h2>{t("securityScanner.score", { value: selected.report.score.value })}</h2>
+          <div className="security-scanner__meter" aria-label={t("securityScanner.progress")}><span style={{ width: `${percent}%` }} /></div>
           <p>{selected.report.businessSummary}</p>
           <ul>{selected.report.score.methodology.map((line) => <li key={line}>{line}</li>)}</ul>
           {selected.report.findings.map((finding) => (
             <div key={finding.id}>
               <h3>{finding.title}</h3>
               <p>{finding.summary}</p>
-              <p>המלצה: {finding.recommendation}</p>
+              <p>{t("securityScanner.recommendation", { text: finding.recommendation })}</p>
               {finding.evidence ? <code>{finding.evidence}</code> : null}
             </div>
           ))}
           <p className="security-scanner__muted">{selected.report.disclaimer}</p>
           <div className="security-scanner__actions">
-            <button type="button" onClick={() => download(selected.id)}>הורדת PDF</button>
+            <button type="button" onClick={() => download(selected.id)}>{t("securityScanner.downloadPdf")}</button>
           </div>
           <form onSubmit={sendReport}>
-            <label>שליחה לדוא״ל<input type="email" value={email} onChange={(event) => setEmail(event.target.value)} required /></label>
-            <button type="submit">שליחת הדוח</button>
+            <label>{t("securityScanner.sendEmail")}<input type="email" value={email} onChange={(event) => setEmail(event.target.value)} required /></label>
+            <button type="submit">{t("securityScanner.sendReport")}</button>
           </form>
         </article>
       ) : null}
 
-      {view === "השוואה" ? (
+      {view === "compare" ? (
         <form className="security-scanner__card" onSubmit={compare}>
-          <h2>השוואה בין סריקות</h2>
-          <label>סריקה נוכחית
+          <h2>{t("securityScanner.compareTitle")}</h2>
+          <label>{t("securityScanner.currentScan")}
             <select value={selected?.id || ""} onChange={(event) => setSelected(scans.find((scan) => scan.id === event.target.value) || null)}>
-              <option value="">בחרו סריקה</option>
+              <option value="">{t("securityScanner.chooseScan")}</option>
               {scans.filter((scan) => scan.status === "completed").map((scan) => <option key={scan.id} value={scan.id}>{scan.domain}</option>)}
             </select>
           </label>
-          <label>סריקה קודמת<input value={compareWith} onChange={(event) => setCompareWith(event.target.value)} placeholder="מזהה סריקה" required /></label>
-          <button type="submit">השוואה</button>
-          {comparison ? <p>{comparison.added.length} חדשים, {comparison.resolved.length} שירדו, {comparison.remaining.length} שנשארו.</p> : null}
+          <label>{t("securityScanner.previousScan")}<input value={compareWith} onChange={(event) => setCompareWith(event.target.value)} placeholder={t("securityScanner.scanId")} required /></label>
+          <button type="submit">{t("securityScanner.compareAction")}</button>
+          {comparison ? <p>{t("securityScanner.compareResult", { added: comparison.added.length, resolved: comparison.resolved.length, remaining: comparison.remaining.length })}</p> : null}
         </form>
       ) : null}
 
-      {view === "התראות" ? (
+      {view === "alerts" ? (
         <div className="security-scanner__list">
-          {alerts.length === 0 ? <p>אין התראות פתוחות.</p> : null}
+          {alerts.length === 0 ? <p>{t("securityScanner.noAlerts")}</p> : null}
           {alerts.map((alert) => <article className="security-scanner__card" key={alert.id}><h2>{alert.title}</h2><p>{alert.body}</p></article>)}
         </div>
       ) : null}
 
-      {view === "חבילות" ? (
+      {view === "plans" ? (
         <div className="security-scanner__grid">
           {plans.filter((plan) => plan.sellable).map((plan) => (
             <article className="security-scanner__card" key={plan.id}>
               <h2>{plan.name}</h2>
-              <p>{plan.priceIls} ש״ח ל{plan.unit}</p>
-              <p className="security-scanner__muted">ההזמנה נשמרת בלי חיוב. הפעלה מסחרית דורשת אישור נפרד.</p>
-              <button type="button" onClick={() => order(plan.id)}>רישום הזמנה</button>
+              <p>{t("securityScanner.perUnit", { price: plan.priceIls, unit: plan.unit })}</p>
+              <p className="security-scanner__muted">{t("securityScanner.noCharge")}</p>
+              <button type="button" onClick={() => order(plan.id)}>{t("securityScanner.recordOrder")}</button>
             </article>
           ))}
           <article className="security-scanner__card">
-            <h2>שימוש</h2>
-            <p>סטטוס יתרה: {usage?.entitlement?.status}</p>
-            <p className="security-scanner__muted">חיוב פעיל: {usage?.billingActivated ? "כן" : "לא"}</p>
+            <h2>{t("securityScanner.usage")}</h2>
+            <p>{t("securityScanner.balanceStatus", { status: usage?.entitlement?.status || "" })}</p>
+            <p className="security-scanner__muted">{t("securityScanner.billingOn", { value: usage?.billingActivated ? t("securityScanner.yes") : t("securityScanner.no") })}</p>
           </article>
           <article className="security-scanner__card">
-            <h2>היסטוריית הזמנות</h2>
-            {(usage?.orders || []).length === 0 ? <p>אין הזמנות שמורות.</p> : null}
-            {(usage?.orders || []).map((order) => (
-              <p key={order.id}>{order.packageId} · {order.amountIls} ש״ח · {order.status} · חיוב {order.billingActivated ? "פעיל" : "כבוי"}</p>
+            <h2>{t("securityScanner.orderHistory")}</h2>
+            {(usage?.orders || []).length === 0 ? <p>{t("securityScanner.noOrders")}</p> : null}
+            {(usage?.orders || []).map((row) => (
+              <p key={row.id}>{t("securityScanner.orderLine", { packageId: row.packageId, amount: row.amountIls, status: row.status, billing: row.billingActivated ? t("securityScanner.billingActive") : t("securityScanner.billingOff") })}</p>
             ))}
           </article>
         </div>
@@ -407,26 +397,22 @@ export default function SecurityScannerPage() {
       {pendingScan ? (
         <div className="security-scanner__dialog" role="dialog" aria-modal="true" aria-labelledby="scan-consent-title">
           <form className="security-scanner__card" onSubmit={(event) => { event.preventDefault(); scan(pendingScan.site, pendingScan.mode).catch((reason) => setError(message(reason))); }}>
-            <h2 id="scan-consent-title">{he ? "אישור והסכמה לביצוע סריקת אבטחה" : "Approval and consent for a security scan"}</h2>
-            <p>{he
-              ? `אני מבקש/ת להפעיל סריקת אבטחה אוטומטית באתר ${pendingScan.site.domain}, ומאשר/ת שהבדיקה מתבצעת באמצעות מערכת אוטומטית המבוססת על כללים טכניים. אין בסורק זה ניתוח של מודל בינה מלאכותית, והבדיקה אינה מחליפה מומחה אנושי. היא מאתרת סימנים לסיכונים ואינה מבטיחה שהאתר מאובטח. ייתכנו תוצאות שגויות. אני מאשר/ת בדיקות קריאה מוגבלות בהיקף שהוצג, בלי ניסיונות חדירה, ניצול או שינוי מידע. ידוע לי שהבקשות עשויות להופיע ביומני האתר, ושממצאי הסריקה יישמרו בחשבון העסק לפי מדיניות הפרטיות.`
-              : `I ask to run an automated security scan of ${pendingScan.site.domain}. The check uses technical rules and does not use an AI model. It does not replace a human expert, it cannot find every weakness, and it does not mean the site is secure. Results can be wrong. I approve limited read requests in the scope shown to me, without intrusion, exploitation, or changes to the site. Those requests may appear in the site logs, and the findings will be stored in the business account under the privacy policy.`}</p>
+            <h2 id="scan-consent-title">{t("securityScanner.consentTitle")}</h2>
+            <p>{t("securityScanner.consentBody", { domain: pendingScan.site.domain })}</p>
             <p className="security-scanner__muted">{pendingScan.site.ownership.status === "verified"
-              ? (he ? "אימות הבעלות תקף." : "Ownership is verified.")
-              : (he ? "אימות הבעלות עדיין אינו תקף, ולכן אי אפשר להתחיל." : "Ownership is not verified, so the scan cannot start.")}
-              {pendingScan.mode === "active" && !activeEnabled ? (he ? " סריקה אקטיבית כבויה בשרת." : " Active scans are off on the server.") : ""}
+              ? t("securityScanner.ownershipOk")
+              : t("securityScanner.ownershipBlocked")}
+              {pendingScan.mode === "active" && !activeEnabled ? t("securityScanner.activeOff") : ""}
             </p>
             <label className="security-scanner__check">
               <input type="checkbox" checked={consentChecked} onChange={(event) => setConsentChecked(event.target.checked)} />
-              <span>{he
-                ? "קראתי והבנתי את תנאי הסריקה, אני מורשה לאשר את בדיקת האתר ואני מסכים/ה לביצועה."
-                : "I have read and understood the scan terms, I am authorized to approve this website check, and I agree to it."}</span>
+              <span>{t("securityScanner.consentCheck")}</span>
             </label>
             <div className="security-scanner__actions">
               <button className="security-scanner__primary" type="submit" disabled={!consentChecked || pendingScan.site.ownership.status !== "verified" || (pendingScan.mode === "active" && !activeEnabled)}>
-                {he ? "אני מאשר/ת — התחלת סריקה" : "I agree — start the scan"}
+                {t("securityScanner.startScan")}
               </button>
-              <button type="button" onClick={() => { setPendingScan(null); setConsentChecked(false); }}>{he ? "ביטול" : "Cancel"}</button>
+              <button type="button" onClick={() => { setPendingScan(null); setConsentChecked(false); }}>{t("securityScanner.cancel")}</button>
             </div>
           </form>
         </div>

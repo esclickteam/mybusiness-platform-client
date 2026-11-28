@@ -2,8 +2,6 @@ import React, { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import { AnimatePresence, motion } from "framer-motion";
 import { BellRing, Loader2, X } from "lucide-react";
-import { useTranslation } from "react-i18next";
-import { getTextDirection } from "../i18n/localeUtils";
 
 import {
   getPermission,
@@ -79,15 +77,6 @@ const PUSH_COPY = {
   },
 } as const;
 
-function pushCopy(language?: string) {
-  const code = String(language || "").toLowerCase();
-  if (code.startsWith("he")) return PUSH_COPY.he;
-  if (code.startsWith("es")) return PUSH_COPY.es;
-  if (code.startsWith("pt")) return PUSH_COPY.pt;
-  if (code.startsWith("ar")) return PUSH_COPY.ar;
-  return PUSH_COPY.en;
-}
-
 function shouldShowBanner() {
   if (!isPushSupported()) return false;
   if (typeof window === "undefined") return false;
@@ -106,9 +95,8 @@ function shouldShowBanner() {
  * Shown on /admin until push permission is granted and the device is subscribed.
  */
 export default function AdminPushPermissionBanner() {
-  const { i18n } = useTranslation();
-  const copy = pushCopy(i18n.resolvedLanguage || i18n.language);
-  const dir = getTextDirection(i18n.resolvedLanguage || i18n.language);
+  const copy = PUSH_COPY.he;
+  const dir = "rtl" as const;
   const [visible, setVisible] = useState(false);
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState("");

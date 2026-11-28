@@ -235,6 +235,8 @@ describe("explicit preference persistence", () => {
     expect(appLocalePath("/business/biz/dashboard", "pt-BR")).toBe("/pt-br/business/biz/dashboard");
     expect(appLocalePath("/he/business/biz/dashboard", "ar")).toBe("/ar/business/biz/dashboard");
     expect(appLocalePath("/he/pricing", "en")).toBeNull();
+    expect(appLocalePath("/es/admin/users", "es")).toBe("/admin/users");
+    expect(appLocalePath("/admin/dashboard", "pt-BR")).toBe("/admin/dashboard");
   });
 
   it("does not treat a marketing language cookie as a user choice", () => {

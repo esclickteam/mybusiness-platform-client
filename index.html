@@ -102,6 +102,15 @@
             api: 1, auth: 1, "partner-materials": 1, onboarding: 1,
           };
           var earlyApp = !!appRouteEarly[bareFirstEarly];
+          if (bareFirstEarly === "admin") {
+            if ((location.pathname || "/") !== bare) {
+              location.replace(bare + location.search + location.hash);
+              return;
+            }
+            document.documentElement.lang = "he";
+            document.documentElement.dir = "rtl";
+            return;
+          }
           // The marketing cookie is not a product choice. App pages wait for
           // the saved preference or the account language instead.
           if (!lang && !earlyApp) lang = normalize(readCookie("bizuply_lang"));

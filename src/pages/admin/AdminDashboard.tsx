@@ -1,11 +1,8 @@
 import React, { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { useTranslation } from "react-i18next";
-
 import API from "../../api";
 import { useAuth } from "../../context/AuthContext";
 import AdminPageHeader from "./shell/AdminPageHeader";
-import { adminLanguageCode } from "./shell/adminShellCopy";
 
 type AdminStats = {
   totalUsers: number;
@@ -268,9 +265,8 @@ function MetricCard({
 function AdminDashboard() {
   const { user } = useAuth();
   const navigate = useNavigate();
-  const { i18n } = useTranslation();
-  const copy = DASHBOARD_COPY[adminLanguageCode(i18n.resolvedLanguage || i18n.language)];
-  const numberLocale = NUMBER_LOCALE[adminLanguageCode(i18n.resolvedLanguage || i18n.language)];
+  const copy = DASHBOARD_COPY.he;
+  const numberLocale = NUMBER_LOCALE.he;
 
   const [stats, setStats] = useState<AdminStats>(initialStats);
   const [loadingStats, setLoadingStats] = useState(true);

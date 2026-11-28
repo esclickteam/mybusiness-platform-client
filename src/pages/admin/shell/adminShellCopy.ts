@@ -484,7 +484,8 @@ export function isEnglishAdminLanguage(language?: string) {
 }
 
 export function adminShellCopy(language?: string): AdminShellCopy {
-  return SHELL_BY_LANGUAGE[adminLanguageCode(language)];
+  void language;
+  return SHELL_BY_LANGUAGE.he;
 }
 
 export function adminNavPaths() {

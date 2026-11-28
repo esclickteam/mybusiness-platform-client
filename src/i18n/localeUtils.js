@@ -21,7 +21,7 @@ import {
   recognizedCountryCode,
 } from "./languages";
 import { readGuidedDemoLocaleLock } from "../guidedDemo/sessionStore";
-import { isAppRoutePath, splitMarketingLocale, withMarketingLocale } from "../lib/localePathCore.mjs";
+import { isAdminRoutePath, isAppRoutePath, splitMarketingLocale, withMarketingLocale } from "../lib/localePathCore.mjs";
 import { SOFT_LOCALE_EVENT, isSoftLocaleHandlerInstalled } from "../lib/softMarketingLocaleNavigate";
 
 export {
@@ -188,6 +188,7 @@ export function getManualLanguageChoice() {
 export function appLocalePath(pathname, language) {
   const { path } = splitMarketingLocale(pathname);
   if (!isAppRoutePath(path)) return null;
+  if (isAdminRoutePath(pathname)) return path;
   return withMarketingLocale(path, coerceSupportedLanguage(language));
 }
 
