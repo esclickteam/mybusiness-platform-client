@@ -136,7 +136,7 @@ export default function WebsiteTemplatePreviewPage() {
           type="button"
           onClick={handleEditTemplate}
           data-demo-target="website-template-edit"
-          className="inline-flex h-11 items-center justify-center gap-2 rounded-full bg-[#6D28D9] px-5 text-sm font-black text-white shadow-2xl transition hover:bg-[#5b21b6]"
+          className="inline-flex h-11 items-center justify-center gap-2 rounded-full bg-[#6D28D9] px-5 text-sm font-black text-white shadow-2xl transition hover:bg-[#2541F5]"
         >
           <Pencil className="h-4 w-4" />
           {t("studio.templatePreview.edit")}

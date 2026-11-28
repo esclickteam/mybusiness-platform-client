@@ -200,7 +200,7 @@ const DEFAULT_VISITOR_STATE: AccessibilityVisitorState = {
 export const DEFAULT_ACCESSIBILITY_SETTINGS: AccessibilitySettings = {
   isActive: true,
   widgetPosition: "bottom-left",
-  accentColor: "#7C3AED",
+  accentColor: "#2541F5",
   defaultFontScale: 100,
   features: { ...DEFAULT_FEATURES },
 };

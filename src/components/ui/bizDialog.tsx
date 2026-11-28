@@ -96,7 +96,7 @@ export function BizDialogHost() {
         {pending.mode === "prompt" ? (
           <input
             autoFocus
-            className="mt-3 w-full border border-violet-200 bg-white px-3 py-2 text-sm text-[#21172F] outline-none focus:border-[#5B21B6]"
+            className="mt-3 w-full border border-[#E0E6F0] bg-white px-3 py-2 text-sm text-[#21172F] outline-none focus:border-[#2541F5]"
             value={value}
             onChange={(event) => setValue(event.target.value)}
           />
@@ -114,7 +114,7 @@ export function BizDialogHost() {
           <button
             type="button"
             autoFocus={pending.mode !== "prompt"}
-            className="min-h-10 border border-[#5B21B6] bg-[#5B21B6] px-4 text-sm font-black text-white"
+            className="min-h-10 border border-[#2541F5] bg-[#2541F5] px-4 text-sm font-black text-white"
             onClick={accept}
           >
             {t("common.confirm")}

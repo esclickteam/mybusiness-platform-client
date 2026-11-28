@@ -133,7 +133,7 @@
   opacity: 1;
   transform: scale(1);
   border-color: #2541F5;
-  box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.28), 0 22px 36px -18px rgba(91, 33, 182, 0.55);
+  box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.28), 0 22px 36px -18px rgba(37, 65, 245, 0.55);
 }
 
 .dd-h-slide .dd-window img {
@@ -279,7 +279,7 @@
   0%, 10% {
     border-color: #2541F5;
     transform: translateY(-4px) scale(1.015);
-    box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.28), 0 22px 36px -18px rgba(91, 33, 182, 0.55);
+    box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.28), 0 22px 36px -18px rgba(37, 65, 245, 0.55);
   }
   22%, 100% {
     border-color: #ddd6fe;

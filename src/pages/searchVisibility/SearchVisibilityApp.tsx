@@ -133,7 +133,7 @@ export default function SearchVisibilityApp() {
   async function download(format: string) {
     if (!job?.id) return;
     const response = await API.get(`/search-visibility/scans/${job.id}/export.${format}`, {
-      params: { locale: t.dir === "rtl" ? "he" : "en", variant: format === "pdf" ? "technical" : undefined },
+      params: { locale: i18n.language, variant: format === "pdf" ? "technical" : undefined },
       responseType: format === "json" ? "json" : "blob",
     });
     if (format === "json") {
@@ -224,7 +224,7 @@ export default function SearchVisibilityApp() {
                 <div key={label} className={`sv-step${index === phaseIndex ? " on" : ""}${phase === "done" || index < phaseIndex ? " done" : ""}`}>{label}</div>
               ))}
             </div>
-            {running ? <button className="sv-button secondary" type="button" onClick={cancel}>{t.dir === "rtl" ? "ביטול" : "Cancel"}</button> : null}
+            {running ? <button className="sv-button secondary" type="button" onClick={cancel}>{t.cancel}</button> : null}
             <div className="sv-scores">
               <div className="sv-score"><span>SEO</span><strong>{scoreText(job.scores?.seo?.score, t.unavailable)}</strong><span>{t.coverage} {job.scores?.seo?.coverage ?? "—"}%</span></div>
               <div className="sv-score"><span>GEO</span><strong>{scoreText(job.scores?.geo?.score, t.unavailable)}</strong><span>{t.coverage} {job.scores?.geo?.coverage ?? "—"}%</span></div>
@@ -276,17 +276,17 @@ export default function SearchVisibilityApp() {
                   </select>
                   <select aria-label={t.filterSeverity} value={severity} onChange={(event) => setSeverity(event.target.value)}>
                     <option value="all">{t.all}</option>
-                    <option value="critical">critical</option>
-                    <option value="warning">warning</option>
-                    <option value="info">info</option>
+                    <option value="critical">{t.critical}</option>
+                    <option value="warning">{t.warning}</option>
+                    <option value="info">{t.info}</option>
                   </select>
                   <select aria-label={t.filterStatus} value={status} onChange={(event) => setStatus(event.target.value)}>
                     <option value="all">{t.all}</option>
-                    <option value="fail">fail</option>
-                    <option value="warning">warning</option>
-                    <option value="pass">pass</option>
-                    <option value="not_checked">not_checked</option>
-                    <option value="render_required">render_required</option>
+                    <option value="fail">{t.fail}</option>
+                    <option value="warning">{t.warning}</option>
+                    <option value="pass">{t.pass}</option>
+                    <option value="not_checked">{t.unavailable}</option>
+                    <option value="render_required">{t.renderRequired}</option>
                   </select>
                 </div>
                 <table className="sv-table">
@@ -300,9 +300,9 @@ export default function SearchVisibilityApp() {
                       <tr key={row.id || row.ruleId}>
                         <td><button type="button" onClick={() => setOpenId(openId === row.id ? "" : row.id)}>{pick(row, i18n.language, "titleHe", "titleEn")}</button></td>
                         <td>{row.category}</td>
-                        <td><span className={`sv-pill ${row.severity}`}>{row.severity}</span></td>
+                        <td><span className={`sv-pill ${row.severity}`}>{row.severity === "critical" ? t.critical : row.severity === "warning" ? t.warning : row.severity === "info" ? t.info : row.severity}</span></td>
                         <td>{(row.affectedUrls || []).length}</td>
-                        <td>{row.status === "not_checked" ? t.unavailable : row.status === "render_required" ? t.renderRequired : row.status}</td>
+                        <td>{row.status === "not_checked" ? t.unavailable : row.status === "render_required" ? t.renderRequired : row.status === "fail" ? t.fail : row.status === "pass" ? t.pass : row.status === "warning" ? t.warning : row.status}</td>
                       </tr>
                     ))}
                   </tbody>
@@ -341,8 +341,8 @@ export default function SearchVisibilityApp() {
             {tab === "visibility" ? (
               <section className="sv-panel">
                 <h2>{t.visibility}</h2>
-                <p>{visibility?.metrics?.note || (t.dir === "rtl" ? "אין מדידות. אחוז אזכור לא מחושב." : "No measurements. Mention rate is not calculated.")}</p>
-                <p>{t.dir === "rtl" ? "ספקי AI כבויים. השאלות נשמרות כטיוטה עד אישור, והמדידה לא שולחת בקשה בתשלום." : "AI providers are off. Questions stay as drafts until approved, and measurement sends no paid request."}</p>
+                <p>{visibility?.metrics?.note || t.noMeasurements}</p>
+                <p>{t.aiOff}</p>
                 <form onSubmit={async (event) => {
                   event.preventDefault();
                   await API.post("/search-visibility/visibility/questions", { text: question });
@@ -351,15 +351,15 @@ export default function SearchVisibilityApp() {
                   setQuestion("");
                 }}>
                   <label className="sv-field">
-                    <span>{t.dir === "rtl" ? "שאלת מדידה" : "Measurement question"}</span>
+                    <span>{t.measureQuestion}</span>
                     <input value={question} onChange={(event) => setQuestion(event.target.value)} />
                   </label>
-                  <button className="sv-button secondary" type="submit">{t.dir === "rtl" ? "שמירת טיוטה" : "Save draft"}</button>
+                  <button className="sv-button secondary" type="submit">{t.saveDraft}</button>
                 </form>
                 <button className="sv-button secondary" type="button" onClick={async () => {
                   const response = await API.get("/search-visibility/visibility");
                   setVisibility(response.data);
-                }}>{t.dir === "rtl" ? "רענון" : "Refresh"}</button>
+                }}>{t.refresh}</button>
                 <ul>
                   {(visibility?.questions || []).map((item: any) => <li key={item._id}>{item.status}: {item.text}</li>)}
                 </ul>
@@ -369,7 +369,7 @@ export default function SearchVisibilityApp() {
             {tab === "competitors" ? (
               <section className="sv-panel">
                 <h2>{t.competitors}</h2>
-                <p>{t.dir === "rtl" ? "מתחרה נוסף רק ידנית, או מתוך מדידה אמיתית. אין רשימה משוערת." : "A competitor is added manually, or from a real measurement. There is no guessed list."}</p>
+                <p>{t.competitorNote}</p>
                 <form onSubmit={async (event) => {
                   event.preventDefault();
                   await API.post("/search-visibility/visibility/competitors", { name: competitor });
@@ -378,10 +378,10 @@ export default function SearchVisibilityApp() {
                   setCompetitor("");
                 }}>
                   <label className="sv-field">
-                    <span>{t.dir === "rtl" ? "שם" : "Name"}</span>
+                    <span>{t.competitorName}</span>
                     <input value={competitor} onChange={(event) => setCompetitor(event.target.value)} />
                   </label>
-                  <button className="sv-button secondary" type="submit">{t.dir === "rtl" ? "הוספה" : "Add"}</button>
+                  <button className="sv-button secondary" type="submit">{t.addCompetitor}</button>
                 </form>
                 <ul>
                   {(visibility?.competitors || []).map((item: any) => <li key={item._id}>{item.name}{item.domain ? ` — ${item.domain}` : ""}</li>)}

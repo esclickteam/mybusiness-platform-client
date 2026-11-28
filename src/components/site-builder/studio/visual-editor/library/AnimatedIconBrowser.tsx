@@ -888,7 +888,7 @@ export default function AnimatedIconBrowser({
                       void addIconToCanvas(icon)
                     }
                     title={t("studio.icons.addTitle", { title: icon.title })}
-                    className="group overflow-hidden rounded-[22px] border border-slate-200 bg-white text-right shadow-sm transition duration-200 hover:-translate-y-1 hover:border-violet-300 hover:shadow-[0_18px_40px_rgba(91,33,182,0.12)] disabled:cursor-wait disabled:opacity-70"
+                    className="group overflow-hidden rounded-[22px] border border-slate-200 bg-white text-right shadow-sm transition duration-200 hover:-translate-y-1 hover:border-violet-300 hover:shadow-[0_18px_40px_rgba(37, 65, 245,0.12)] disabled:cursor-wait disabled:opacity-70"
                   >
                     <div className="flex h-[128px] items-center justify-center overflow-hidden border-b border-slate-100 bg-gradient-to-br from-white to-slate-50">
                       {isAdding ? (

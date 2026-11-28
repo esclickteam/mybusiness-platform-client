@@ -13,7 +13,7 @@
 .biz-inbox-empty,
 .biz-inbox-error {
   background: #fff;
-  border: 1px solid rgba(91, 33, 182, 0.16);
+  border: 1px solid rgba(37, 65, 245, 0.16);
 }
 
 .biz-inbox-head {
@@ -22,12 +22,12 @@
   gap: 16px;
   align-items: flex-end;
   padding: 16px 18px;
-  border-inline-start: 4px solid #5b21b6;
+  border-inline-start: 4px solid #2541F5;
 }
 
 .biz-inbox-kicker {
   margin: 0;
-  color: #5b21b6;
+  color: #2541F5;
   font-size: 12px;
   font-weight: 900;
 }
@@ -54,7 +54,7 @@
 .biz-inbox-demo {
   margin-top: 10px;
   min-height: 40px;
-  border: 1px solid #5b21b6;
+  border: 1px solid #2541F5;
   background: #fff;
   color: #21172f;
   font-weight: 800;
@@ -69,13 +69,13 @@
 }
 
 .biz-inbox-facts div {
-  border: 1px solid rgba(91, 33, 182, 0.16);
+  border: 1px solid rgba(37, 65, 245, 0.16);
   padding: 10px 12px;
   background: #f4f1fa;
 }
 
 .biz-inbox-facts dt {
-  color: #5b21b6;
+  color: #2541F5;
   font-size: 12px;
   font-weight: 800;
 }
@@ -98,7 +98,7 @@
   display: grid;
   grid-template-columns: minmax(260px, 340px) minmax(0, 1fr);
   min-height: 68vh;
-  border: 1px solid rgba(91, 33, 182, 0.16);
+  border: 1px solid rgba(37, 65, 245, 0.16);
   background: #fff;
 }
 
@@ -107,7 +107,7 @@
   flex-direction: column;
   min-width: 0;
   border: 0;
-  border-inline-end: 1px solid rgba(91, 33, 182, 0.16);
+  border-inline-end: 1px solid rgba(37, 65, 245, 0.16);
 }
 
 .biz-inbox-list-head,
@@ -136,8 +136,8 @@
 .biz-inbox-back,
 .biz-inbox button {
   min-height: 44px;
-  border: 1px solid #5b21b6;
-  background: #5b21b6;
+  border: 1px solid #2541F5;
+  background: #2541F5;
   color: #fff;
   font-weight: 800;
   padding: 8px 12px;
@@ -159,7 +159,7 @@
 
   .biz-inbox-list {
     border-inline-end: 0;
-    border-bottom: 1px solid rgba(91, 33, 182, 0.16);
+    border-bottom: 1px solid rgba(37, 65, 245, 0.16);
   }
 
   .biz-inbox-facts {

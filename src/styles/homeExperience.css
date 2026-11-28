@@ -373,7 +373,7 @@ html.hx-preview body {
 .ht-hero-side {
   min-width: 0;
   padding-inline-start: clamp(1.25rem, 2vw, 2rem);
-  border-inline-start: 1px solid rgba(91, 33, 182, 0.2);
+  border-inline-start: 1px solid rgba(37, 65, 245, 0.2);
 }
 .ht-eyebrow {
   margin: 0 0 0.9rem;
@@ -401,14 +401,14 @@ html.hx-preview body {
   margin: 1.25rem 0 0;
   padding: 0;
   list-style: none;
-  border-top: 1px solid rgba(91, 33, 182, 0.14);
+  border-top: 1px solid rgba(37, 65, 245, 0.14);
 }
 .ht-hero-steps li {
   display: flex;
   align-items: baseline;
   gap: 0.55rem;
   padding: 0.7rem 0;
-  border-bottom: 1px solid rgba(91, 33, 182, 0.14);
+  border-bottom: 1px solid rgba(37, 65, 245, 0.14);
   color: #111936;
   font-size: 0.95rem;
   font-weight: 700;
@@ -430,16 +430,16 @@ html.hx-preview body {
 }
 .ht-theater {
   position: relative;
-  border: 1px solid rgba(91, 33, 182, 0.18);
+  border: 1px solid rgba(37, 65, 245, 0.18);
   background: #fff;
   box-shadow:
-    0 2px 0 rgba(91, 33, 182, 0.06),
+    0 2px 0 rgba(37, 65, 245, 0.06),
     0 50px 110px -40px rgba(67, 56, 202, 0.42);
 }
 .ht-bar {
   display: flex;
   align-items: stretch;
-  border-bottom: 1px solid rgba(91, 33, 182, 0.14);
+  border-bottom: 1px solid rgba(37, 65, 245, 0.14);
   background: #fbf9ff;
 }
 .ht-tabs {
@@ -459,7 +459,7 @@ html.hx-preview body {
   margin: 0;
   padding: 0.8rem 1rem;
   border: 0;
-  border-inline-end: 1px solid rgba(91, 33, 182, 0.12);
+  border-inline-end: 1px solid rgba(37, 65, 245, 0.12);
   border-radius: 0;
   background: transparent;
   color: #4b4560;
@@ -513,7 +513,7 @@ html.hx-preview body {
   margin: 0;
   padding: 0;
   border: 0;
-  border-inline-start: 1px solid rgba(91, 33, 182, 0.12);
+  border-inline-start: 1px solid rgba(37, 65, 245, 0.12);
   border-radius: 0;
   background: #fff;
   color: #2541F5;
@@ -576,7 +576,7 @@ html.hx-preview body {
   grid-template-rows: auto auto;
   column-gap: 2rem;
   padding: 1.2rem 1.6rem 1.35rem;
-  border-top: 1px solid rgba(91, 33, 182, 0.14);
+  border-top: 1px solid rgba(37, 65, 245, 0.14);
 }
 .ht-caption-step {
   grid-row: span 2;
@@ -647,7 +647,7 @@ html.hx-preview body {
   .ht-hero-side {
     padding: 1.25rem 0 0;
     border-inline-start: 0;
-    border-top: 1px solid rgba(91, 33, 182, 0.2);
+    border-top: 1px solid rgba(37, 65, 245, 0.2);
   }
   .ht-hero-steps {
     grid-template-columns: 1fr 1fr;
@@ -681,7 +681,7 @@ html.hx-preview body {
     overflow: visible;
   }
   .ht-controls {
-    border-top: 1px solid rgba(91, 33, 182, 0.12);
+    border-top: 1px solid rgba(37, 65, 245, 0.12);
   }
   .ht-ctl {
     flex: 1 1 0;
@@ -731,7 +731,7 @@ html.hx-preview body {
 }
 .hx-mlead-card {
   padding: 1rem 0.95rem 0.75rem;
-  border: 1px solid rgba(91, 33, 182, 0.16);
+  border: 1px solid rgba(37, 65, 245, 0.16);
   background: #fff;
   box-shadow: 0 22px 50px -30px rgba(67, 56, 202, 0.55);
 }
@@ -827,11 +827,11 @@ html.hx-preview body {
 .hx-mlead-result {
   margin-top: 0.8rem;
   padding: 0.8rem 0.85rem;
-  border: 1px solid rgba(91, 33, 182, 0.12);
+  border: 1px solid rgba(37, 65, 245, 0.12);
   background: #f4f6ff;
 }
 .hx-mlead-result.is-set {
-  border-color: rgba(91, 33, 182, 0.22);
+  border-color: rgba(37, 65, 245, 0.22);
   background: linear-gradient(180deg, #f7f4ff 0%, #f3f7ff 100%);
 }
 .hx-mlead-kicker {
@@ -865,14 +865,14 @@ html.hx-preview body {
   min-height: 2.6rem;
   margin-top: 0.65rem;
   padding: 0 0.8rem;
-  border: 1px solid rgba(91, 33, 182, 0.28);
+  border: 1px solid rgba(37, 65, 245, 0.28);
   background: #fff;
   color: #1a2fd0;
   font-size: 0.95rem;
 }
 .hx-mlead-restart:disabled {
   color: #8b849c;
-  border-color: rgba(91, 33, 182, 0.12);
+  border-color: rgba(37, 65, 245, 0.12);
   cursor: default;
 }
 .hx-mlead-local {
@@ -915,7 +915,7 @@ html.hx-preview body {
   width: 48%;
   max-height: 250px;
   border: 2px solid #2541F5;
-  box-shadow: 0 18px 36px -22px rgba(91, 33, 182, 0.55);
+  box-shadow: 0 18px 36px -22px rgba(37, 65, 245, 0.55);
 }
 .hx-mrow-caption {
   margin: 0.4rem 0 0;
@@ -1155,7 +1155,7 @@ html.hx-preview body {
 /* How it works */
 .ht-how {
   background:
-    linear-gradient(rgba(91, 33, 182, 0.045) 1px, transparent 1px) 0 0 / 100% 4rem,
+    linear-gradient(rgba(37, 65, 245, 0.045) 1px, transparent 1px) 0 0 / 100% 4rem,
     #fff;
 }
 .ht-flow {
@@ -1165,7 +1165,7 @@ html.hx-preview body {
   margin: 0;
   padding: 0;
   list-style: none;
-  border-top: 1px solid rgba(91, 33, 182, 0.18);
+  border-top: 1px solid rgba(37, 65, 245, 0.18);
 }
 .ht-flow li {
   position: relative;
@@ -1173,7 +1173,7 @@ html.hx-preview body {
   flex-direction: column;
   gap: 0.75rem;
   padding: 1.8rem clamp(1rem, 1.8vw, 1.6rem) 0;
-  border-inline-end: 1px solid rgba(91, 33, 182, 0.12);
+  border-inline-end: 1px solid rgba(37, 65, 245, 0.12);
 }
 .ht-flow li:last-child {
   border-inline-end: 0;
@@ -1266,7 +1266,7 @@ html.hx-preview body {
 }
 .ht-shot {
   margin: 0;
-  border: 1px solid rgba(91, 33, 182, 0.16);
+  border: 1px solid rgba(37, 65, 245, 0.16);
   background: #fff;
   box-shadow: 0 40px 90px -42px rgba(49, 46, 129, 0.45);
 }
@@ -1277,14 +1277,14 @@ html.hx-preview body {
 }
 .ht-shot figcaption {
   padding: 0.75rem 1rem;
-  border-top: 1px solid rgba(91, 33, 182, 0.12);
+  border-top: 1px solid rgba(37, 65, 245, 0.12);
   color: #5b5470;
   font-size: 0.86rem;
   font-weight: 650;
 }
 .ht-shot-flat {
   border: 0;
-  border-bottom: 1px solid rgba(91, 33, 182, 0.12);
+  border-bottom: 1px solid rgba(37, 65, 245, 0.12);
   box-shadow: none;
 }
 
@@ -1292,7 +1292,7 @@ html.hx-preview body {
 .ht-card {
   display: flex;
   flex-direction: column;
-  border: 1px solid rgba(91, 33, 182, 0.16);
+  border: 1px solid rgba(37, 65, 245, 0.16);
   background: #fff;
   transition:
     border-color 0.25s ease,
@@ -1300,7 +1300,7 @@ html.hx-preview body {
     transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
 }
 .ht-card:hover {
-  border-color: rgba(91, 33, 182, 0.34);
+  border-color: rgba(37, 65, 245, 0.34);
   box-shadow: 0 30px 70px -40px rgba(67, 56, 202, 0.5);
 }
 .ht-card-body {
@@ -1337,7 +1337,7 @@ html.hx-preview body {
   gap: 0.6rem 1.25rem;
   margin: clamp(1.25rem, 2.5vw, 2rem) 0 0;
   padding: 1.15rem 1.4rem;
-  border: 1px solid rgba(91, 33, 182, 0.16);
+  border: 1px solid rgba(37, 65, 245, 0.16);
   background: #fbf9ff;
   color: #4b4560;
   line-height: 1.55;
@@ -1388,7 +1388,7 @@ html.hx-preview body {
   box-shadow: 0 36px 80px -40px rgba(49, 46, 129, 0.55);
 }
 .ht-device-desk {
-  border: 1px solid rgba(91, 33, 182, 0.18);
+  border: 1px solid rgba(37, 65, 245, 0.18);
 }
 .ht-device-bar {
   display: flex;
@@ -1396,7 +1396,7 @@ html.hx-preview body {
   gap: 0.4rem;
   height: 2.15rem;
   padding: 0 0.9rem;
-  border-bottom: 1px solid rgba(91, 33, 182, 0.12);
+  border-bottom: 1px solid rgba(37, 65, 245, 0.12);
   background: linear-gradient(90deg, #f4f6ff, #fff 55%, #eff6ff);
 }
 .ht-device-bar i {
@@ -1550,7 +1550,7 @@ html.hx-preview body {
 }
 .ht-benefit-grid li:hover {
   background: #f3eeff;
-  box-shadow: 0 18px 40px -30px rgba(91, 33, 182, 0.85);
+  box-shadow: 0 18px 40px -30px rgba(37, 65, 245, 0.85);
 }
 .ht-benefit-grid h3 { max-width: none; }
 .ht-benefit-grid li:nth-child(-n + 2) h3 { font-size: 1.28rem; }
@@ -1595,7 +1595,7 @@ html.hx-preview body {
   flex-direction: column;
   gap: 0.6rem;
   padding: clamp(1.5rem, 2.6vw, 2.2rem);
-  border: 1px solid rgba(91, 33, 182, 0.18);
+  border: 1px solid rgba(37, 65, 245, 0.18);
   background: #fff;
 }
 .ht-plans > li.is-featured {
@@ -1648,7 +1648,7 @@ html.hx-preview body {
   margin: 0.9rem 0 1.4rem;
   padding: 1.1rem 0 0;
   list-style: none;
-  border-top: 1px solid rgba(91, 33, 182, 0.12);
+  border-top: 1px solid rgba(37, 65, 245, 0.12);
 }
 .ht-plans > li > ul li {
   position: relative;
@@ -1684,10 +1684,10 @@ html.hx-preview body {
   top: calc(var(--hx-header, 5rem) + 2rem);
 }
 .ht-faq-list {
-  border-top: 1px solid rgba(91, 33, 182, 0.18);
+  border-top: 1px solid rgba(37, 65, 245, 0.18);
 }
 .ht-faq-list details {
-  border-bottom: 1px solid rgba(91, 33, 182, 0.18);
+  border-bottom: 1px solid rgba(37, 65, 245, 0.18);
 }
 .ht-faq-list summary {
   display: flex;
@@ -1868,7 +1868,7 @@ html.ht-motion .ht-benefit-grid li:nth-child(5) { transition-delay: 0.18s; }
   .ht-flow li {
     padding: 1.4rem 0;
     border-inline-end: 0;
-    border-bottom: 1px solid rgba(91, 33, 182, 0.12);
+    border-bottom: 1px solid rgba(37, 65, 245, 0.12);
   }
   .ht-flow-num {
     font-size: 1.9rem;
@@ -2453,7 +2453,7 @@ html.ht-motion .pm-ai.is-in .pm-ai__insight b {
   gap: 0.75rem;
   margin: -0.85rem 0.85rem 0;
   padding: 0.8rem 0.9rem;
-  border: 1px solid rgba(91, 33, 182, 0.16);
+  border: 1px solid rgba(37, 65, 245, 0.16);
   border-radius: 0.8rem;
   background: #fff;
 }
@@ -2531,7 +2531,7 @@ html.ht-motion .pm-ai.is-in .pm-ai__insight b {
   height: 1.05rem;
   margin-top: 0.6rem;
   background: #2541F5;
-  box-shadow: 0 0 0 6px rgba(91, 33, 182, 0.16);
+  box-shadow: 0 0 0 6px rgba(37, 65, 245, 0.16);
 }
 .pm-flow__rail li.is-result .pm-flow__node { background: #2541F5; }
 .pm-flow__rail small { color: #2541F5; font-size: 0.875rem; font-weight: 800; }
@@ -2608,7 +2608,7 @@ html.ht-motion .pm-ai.is-in .pm-ai__insight b {
   font-weight: 800;
 }
 .ht-ai-grid { gap: 0.7rem; }
-.ht-ai-card { border-color: rgba(91, 33, 182, 0.1); background: #fbfaff; }
+.ht-ai-card { border-color: rgba(37, 65, 245, 0.1); background: #fbfaff; }
 .ht-ai-card:hover { transform: none; box-shadow: none; }
 .ht-ai-card .ht-card-body {
   flex: 0 0 auto;
@@ -2651,7 +2651,7 @@ html.ht-motion .pm-ai.is-in .pm-ai__insight b {
   background: #2541F5;
   color: #fff;
   font-style: normal;
-  box-shadow: 0 8px 16px -10px rgba(91, 33, 182, 0.95);
+  box-shadow: 0 8px 16px -10px rgba(37, 65, 245, 0.95);
 }
 .pm-week__event b,
 .pm-week__event small {
@@ -2816,7 +2816,7 @@ html.ht-motion .pm-ai.is-in .pm-ai__insight b {
   min-width: 0;
 }
 .ht-stage-frame {
-  border: 1px solid rgba(91, 33, 182, 0.16);
+  border: 1px solid rgba(37, 65, 245, 0.16);
   border-radius: 0.15rem;
   background:
     linear-gradient(165deg, rgba(255, 255, 255, 0.4), transparent 28%),
@@ -2893,7 +2893,7 @@ html.ht-motion .pm-ai.is-in .pm-ai__insight b {
 .ps-crm-list {
   grid-row: 1 / span 2;
   padding: 0.7rem;
-  border-inline-end: 1px solid rgba(91, 33, 182, 0.1);
+  border-inline-end: 1px solid rgba(37, 65, 245, 0.1);
 }
 .ps-crm-list button,
 .ps-wa-list button,
@@ -2911,7 +2911,7 @@ html.ht-motion .pm-ai.is-in .pm-ai__insight b {
 .ps-meta-switch button.is-on,
 .ps-cal-week button.is-on {
   background: #f4f0ff;
-  box-shadow: inset 0 0 0 1px rgba(91, 33, 182, 0.28);
+  box-shadow: inset 0 0 0 1px rgba(37, 65, 245, 0.28);
 }
 .ps-crm-list strong,
 .ps-wa-list strong,
@@ -3023,7 +3023,7 @@ html.ht-motion .pm-ai.is-in .pm-ai__insight b {
   display: grid;
   grid-template-columns: minmax(0, 16rem) minmax(0, 1fr);
 }
-.ps-wa-list { grid-row: 1 / span 2; padding: 0.65rem; border-inline-end: 1px solid rgba(91, 33, 182, 0.1); }
+.ps-wa-list { grid-row: 1 / span 2; padding: 0.65rem; border-inline-end: 1px solid rgba(37, 65, 245, 0.1); }
 .ps-wa-list button { align-items: flex-start; }
 .ps-wa-list b {
   display: grid;
@@ -3051,7 +3051,7 @@ html.ht-motion .pm-ai.is-in .pm-ai__insight b {
   gap: 0.6rem;
   padding: 0.75rem 0.9rem;
 }
-.ps-wa-thread header { border-bottom: 1px solid rgba(91, 33, 182, 0.08); }
+.ps-wa-thread header { border-bottom: 1px solid rgba(37, 65, 245, 0.08); }
 .ps-wa-thread header span,
 .ps-wa-thread footer,
 .ps-wa-thread small {
@@ -3073,7 +3073,7 @@ html.ht-motion .pm-ai.is-in .pm-ai__insight b {
   padding: 0.65rem 0.75rem;
   border-radius: 0.15rem;
   background: #fff;
-  box-shadow: inset 0 0 0 1px rgba(91, 33, 182, 0.1);
+  box-shadow: inset 0 0 0 1px rgba(37, 65, 245, 0.1);
   line-height: 1.45;
 }
 .ps-wa-log p.is-out {
@@ -3085,7 +3085,7 @@ html.ht-motion .pm-ai.is-in .pm-ai__insight b {
 .ps-wa-log p.is-out small { color: rgba(255, 255, 255, 0.82); }
 .ps-wa-log small { display: block; margin-top: 0.35rem; }
 .ps-wa-thread footer {
-  border-top: 1px solid rgba(91, 33, 182, 0.08);
+  border-top: 1px solid rgba(37, 65, 245, 0.08);
   background: #fff;
 }
 .ps-wa-thread footer em {
@@ -3098,7 +3098,7 @@ html.ht-motion .pm-ai.is-in .pm-ai__insight b {
   flex-wrap: wrap;
   align-items: center;
   gap: 0.45rem 0.85rem;
-  border-top: 1px solid rgba(91, 33, 182, 0.1);
+  border-top: 1px solid rgba(37, 65, 245, 0.1);
   background: #fcfbff;
   color: #3f3a52;
   font-size: 0.84rem;
@@ -3121,7 +3121,7 @@ html.ht-motion .pm-ai.is-in .pm-ai__insight b {
   align-items: center;
   min-height: 12.5rem;
   padding: 1.3rem 1rem;
-  background-image: radial-gradient(rgba(91, 33, 182, 0.22) 0.7px, transparent 0.8px);
+  background-image: radial-gradient(rgba(37, 65, 245, 0.22) 0.7px, transparent 0.8px);
   background-size: 16px 16px;
 }
 .ps-flow-rail {
@@ -3129,7 +3129,7 @@ html.ht-motion .pm-ai.is-in .pm-ai__insight b {
   top: 50%;
   inset-inline: 8% 8%;
   height: 2px;
-  background: rgba(91, 33, 182, 0.2);
+  background: rgba(37, 65, 245, 0.2);
 }
 .ps-flow-rail b {
   position: absolute;
@@ -3152,10 +3152,10 @@ html.ht-motion .pm-ai.is-in .pm-ai__insight b {
   min-height: 6.4rem;
   padding: 0.8rem;
   background: #fff;
-  box-shadow: inset 0 0 0 1px rgba(91, 33, 182, 0.16), 0 10px 24px -18px rgba(76, 29, 149, 0.8);
+  box-shadow: inset 0 0 0 1px rgba(37, 65, 245, 0.16), 0 10px 24px -18px rgba(76, 29, 149, 0.8);
 }
 .ps-flow-side {
-  border-inline-start: 1px solid rgba(91, 33, 182, 0.1);
+  border-inline-start: 1px solid rgba(37, 65, 245, 0.1);
   background: #fcfbff;
 }
 .ps-flow-side h3 { margin-top: 0.3rem; font-size: 1.35rem; }
@@ -3164,7 +3164,7 @@ html.ht-motion .pm-ai.is-in .pm-ai__insight b {
 .ps-flow-test {
   margin-top: 1rem;
   padding-top: 0.8rem;
-  border-top: 1px solid rgba(91, 33, 182, 0.12);
+  border-top: 1px solid rgba(37, 65, 245, 0.12);
   color: #2541F5;
   font-weight: 800;
 }
@@ -3190,7 +3190,7 @@ html.ht-motion .pm-ai.is-in .pm-ai__insight b {
   margin-top: 1rem;
   padding: 0.4rem;
   background:
-    linear-gradient(180deg, transparent 0 24%, rgba(91, 33, 182, 0.06) 25% 25%, transparent 26% 49%, rgba(91, 33, 182, 0.06) 50% 50%, transparent 51% 74%, rgba(91, 33, 182, 0.06) 75% 75%, transparent 76%),
+    linear-gradient(180deg, transparent 0 24%, rgba(37, 65, 245, 0.06) 25% 25%, transparent 26% 49%, rgba(37, 65, 245, 0.06) 50% 50%, transparent 51% 74%, rgba(37, 65, 245, 0.06) 75% 75%, transparent 76%),
     #f8f7fb;
 }
 .ps-bars i {
@@ -3217,7 +3217,7 @@ html.ht-motion .pm-ai.is-in .pm-ai__insight b {
   margin-top: 0.7rem;
   padding: 0.85rem 0.8rem;
   background: linear-gradient(180deg, #f4f6ff, #eef4ff);
-  box-shadow: inset 0 0 0 1px rgba(91, 33, 182, 0.14);
+  box-shadow: inset 0 0 0 1px rgba(37, 65, 245, 0.14);
 }
 .ps-pass strong { font-size: 1.15rem; }
 .ps-ai-list {
@@ -3226,7 +3226,7 @@ html.ht-motion .pm-ai.is-in .pm-ai__insight b {
   justify-content: flex-start;
   gap: 0.35rem;
   padding: 0.7rem;
-  border-inline-end: 1px solid rgba(91, 33, 182, 0.1);
+  border-inline-end: 1px solid rgba(37, 65, 245, 0.1);
 }
 .ps-ai-list li,
 .ps-ai-list button { flex: 0 0 auto; height: auto; }
@@ -3284,7 +3284,7 @@ html.ht-motion .pm-ai.is-in .pm-ai__insight b {
 .ps-cal-week small { display: block; margin-top: 0.2rem; color: #5c5670; font-size: 0.72rem; }
 .ps-cal-week em { color: #9a93a8; font-weight: 700; }
 .ps-cal-detail {
-  border-inline-start: 1px solid rgba(91, 33, 182, 0.1);
+  border-inline-start: 1px solid rgba(37, 65, 245, 0.1);
   background:
     radial-gradient(ellipse 80% 50% at 100% 0%, rgba(96, 165, 250, 0.18), transparent 70%),
     #fff;
@@ -3318,11 +3318,11 @@ html.ht-motion .pm-ai.is-in .pm-ai__insight b {
 .ht-faq-list {
   display: block;
   margin-top: 1.6rem;
-  border-top: 1px solid rgba(91, 33, 182, 0.16);
+  border-top: 1px solid rgba(37, 65, 245, 0.16);
 }
 .ht-faq-item {
   border: 0;
-  border-bottom: 1px solid rgba(91, 33, 182, 0.16);
+  border-bottom: 1px solid rgba(37, 65, 245, 0.16);
   border-radius: 0;
   background: transparent;
   text-align: start;
@@ -3411,7 +3411,7 @@ html.ht-motion .pm-ai.is-in .pm-ai__insight b {
   .ps-cal-body,
   .ps-meta-body { grid-template-columns: 1fr; }
   .ps-flow-side,
-  .ps-cal-detail { border-inline-start: 0; border-top: 1px solid rgba(91, 33, 182, 0.1); }
+  .ps-cal-detail { border-inline-start: 0; border-top: 1px solid rgba(37, 65, 245, 0.1); }
   .ps-cal-week { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .ps-cal-week button { min-height: 4.6rem; }
   .ps-cal-week small { display: none; }

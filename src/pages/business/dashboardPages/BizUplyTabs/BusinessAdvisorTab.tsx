@@ -711,7 +711,7 @@ export default function BusinessAdvisorTab({
       className="advisor-studio h-[calc(100vh-88px)] max-h-[calc(100vh-88px)] overflow-hidden bg-[#F5F7FB] p-3 text-start text-[#111932] sm:p-4"
     >
       <div className="mx-auto flex h-full min-h-0 w-full max-w-[1700px] flex-col gap-4">
-        <header className="advisor-bar shrink-0 border border-[rgba(91,33,182,0.14)] bg-white px-4 py-3">
+        <header className="advisor-bar shrink-0 border border-[rgba(37, 65, 245,0.14)] bg-white px-4 py-3">
           <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
             <div className="flex min-w-0 items-center gap-3">
               <BrainCircuit className="h-5 w-5 shrink-0 text-[#2541F5]" />
@@ -778,7 +778,7 @@ export default function BusinessAdvisorTab({
         </header>
 
         <main className="advisor-layout min-h-0 min-w-0 flex-1">
-          <aside className="advisor-history min-h-0 min-w-0 overflow-hidden border border-[rgba(91,33,182,0.14)] bg-white p-3">
+          <aside className="advisor-history min-h-0 min-w-0 overflow-hidden border border-[rgba(37, 65, 245,0.14)] bg-white p-3">
             <div className="mb-4 flex items-center justify-between gap-3">
               <div>
                 <h2 className="text-sm font-black text-slate-800">
@@ -852,7 +852,7 @@ export default function BusinessAdvisorTab({
             </div>
           </aside>
 
-          <section className="advisor-chat flex min-h-0 min-w-0 flex-col overflow-hidden border border-[rgba(91,33,182,0.14)] bg-white">
+          <section className="advisor-chat flex min-h-0 min-w-0 flex-col overflow-hidden border border-[rgba(37, 65, 245,0.14)] bg-white">
             <div className="shrink-0 border-b border-slate-100 bg-gradient-to-l from-white via-violet-50/70 to-sky-50/70 px-5 py-4">
               <div className="flex items-center justify-between gap-4">
                 <div>
@@ -991,7 +991,7 @@ export default function BusinessAdvisorTab({
               </div>
             </div>
 
-            <div className="advisor-composer sticky bottom-0 z-30 shrink-0 border-t border-[rgba(91,33,182,0.14)] bg-white p-3">
+            <div className="advisor-composer sticky bottom-0 z-30 shrink-0 border-t border-[rgba(37, 65, 245,0.14)] bg-white p-3">
               {isLimitReached && (
                 <div className="mb-3 rounded-2xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm font-bold text-rose-700">
                   {t("advisor.limitReached")}
@@ -1051,7 +1051,7 @@ export default function BusinessAdvisorTab({
             </div>
           </section>
 
-          <aside className="advisor-quick min-h-0 min-w-0 overflow-y-auto border border-[rgba(91,33,182,0.14)] bg-white p-3">
+          <aside className="advisor-quick min-h-0 min-w-0 overflow-y-auto border border-[rgba(37, 65, 245,0.14)] bg-white p-3">
             <div className="mb-4">
               <h2 className="text-sm font-black text-slate-800">
                 {t("advisor.quickActionsTitle")}

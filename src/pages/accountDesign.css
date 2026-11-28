@@ -2,7 +2,7 @@
 
 .acct-app {
   --acct-ink: #21172f;
-  --acct-brand: #5b21b6;
+  --acct-brand: #2541F5;
   --acct-emph: #6334c5;
   --acct-blue: #3d63ff;
   --acct-canvas: #f4f1fa;
@@ -40,7 +40,7 @@
 }
 
 .acct-app .acct-hero {
-  background: linear-gradient(90deg, #6334c5 0%, #5b21b6 58%, #4c1d95 100%) !important;
+  background: linear-gradient(90deg, #6334c5 0%, #2541F5 58%, #4c1d95 100%) !important;
   border-color: transparent !important;
   color: #fff;
 }
@@ -109,7 +109,7 @@
 
 .acct-app td,
 .acct-app th {
-  border-bottom: 1px solid rgba(91, 33, 182, 0.12);
+  border-bottom: 1px solid rgba(37, 65, 245, 0.12);
   padding: 12px 10px;
 }
 

@@ -347,7 +347,7 @@
   width: 1px;
   height: 0.7rem;
   margin-inline-start: 1.4rem;
-  background: rgba(99, 102, 241, 0.4);
+  background: rgba(37, 65, 245, 0.4);
 }
 
 /* activity timeline */
@@ -388,7 +388,7 @@
   top: 0.95rem;
   bottom: -0.7rem;
   width: 1px;
-  background: rgba(99, 102, 241, 0.28);
+  background: rgba(37, 65, 245, 0.28);
 }
 
 .pmk-time li:last-child::after {

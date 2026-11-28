@@ -132,7 +132,7 @@ export default function BusinessMiniSiteClub() {
 
         <div className="relative mx-auto flex min-h-screen w-full max-w-7xl flex-col px-5 py-6 lg:px-8">
           {/* Header */}
-          <header className="mb-8 flex items-center justify-between rounded-3xl border border-white/70 bg-white/75 px-5 py-4 shadow-[0_18px_60px_rgba(91,33,182,0.08)] backdrop-blur-xl">
+          <header className="mb-8 flex items-center justify-between rounded-3xl border border-white/70 bg-white/75 px-5 py-4 shadow-[0_18px_60px_rgba(37, 65, 245,0.08)] backdrop-blur-xl">
             <div className="flex items-center gap-3">
               <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-violet-100 via-sky-100 to-cyan-100 border border-violet-200/80 text-lg font-black text-black shadow-lg shadow-violet-200">
                 B
@@ -230,7 +230,7 @@ export default function BusinessMiniSiteClub() {
               <div className="relative mx-auto max-w-xl">
                 <div className="absolute -inset-4 rounded-[2.5rem] bg-gradient-to-br from-violet-300/50 via-fuchsia-200/50 to-amber-100/60 blur-2xl" />
 
-                <div className="relative overflow-hidden rounded-[2rem] border border-white/80 bg-white/85 p-5 shadow-[0_30px_100px_rgba(91,33,182,0.18)] backdrop-blur-xl">
+                <div className="relative overflow-hidden rounded-[2rem] border border-white/80 bg-white/85 p-5 shadow-[0_30px_100px_rgba(37, 65, 245,0.18)] backdrop-blur-xl">
                   <div className="h-72 overflow-hidden rounded-[1.5rem] bg-gradient-to-br from-[#f4dfdf] via-[#fff7f2] to-[#efe7ff]">
                     <div className="flex h-full items-end justify-center">
                       <div className="mb-8 w-[78%] rounded-[2rem] border border-white/80 bg-white/80 p-5 shadow-2xl">
@@ -298,7 +298,7 @@ export default function BusinessMiniSiteClub() {
           {benefits.map((benefit) => (
             <article
               key={benefit.id}
-              className="group rounded-[2rem] border border-white/80 bg-white p-6 shadow-[0_20px_70px_rgba(15,23,42,0.06)] transition hover:-translate-y-1 hover:shadow-[0_30px_90px_rgba(91,33,182,0.13)]"
+              className="group rounded-[2rem] border border-white/80 bg-white p-6 shadow-[0_20px_70px_rgba(15,23,42,0.06)] transition hover:-translate-y-1 hover:shadow-[0_30px_90px_rgba(37, 65, 245,0.13)]"
             >
               <div className="mb-5 inline-flex rounded-full bg-violet-100 px-3 py-1 text-xs font-black text-violet-700">
                 {benefit.tag}
@@ -494,7 +494,7 @@ export default function BusinessMiniSiteClub() {
 
       {/* Owner dashboard preview */}
       <section className="mx-auto max-w-7xl px-5 py-16 lg:px-8">
-        <div className="rounded-[2.5rem] border border-white/80 bg-white p-6 shadow-[0_30px_100px_rgba(91,33,182,0.10)] md:p-8">
+        <div className="rounded-[2.5rem] border border-white/80 bg-white p-6 shadow-[0_30px_100px_rgba(37, 65, 245,0.10)] md:p-8">
           <div className="mb-8 flex flex-col justify-between gap-4 md:flex-row md:items-end">
             <div>
               <p className="text-sm font-black text-violet-700">{t("business.miniSite.ownerView", "איך זה נראה לבעל העסק?")}</p>

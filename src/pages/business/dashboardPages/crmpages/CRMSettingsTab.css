@@ -29,7 +29,7 @@
 
 .settings-form input:focus {
   border-color: #2541F5;
-  box-shadow: 0 0 8px rgba(124, 77, 255, 0.5);
+  box-shadow: 0 0 8px rgba(37, 65, 245, 0.28);
   outline: none;
 }
 

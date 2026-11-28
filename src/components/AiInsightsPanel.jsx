@@ -256,7 +256,7 @@ export default function AiInsightsPanel({ insights = [], loading, businessId }) 
                     {(insight.actionLabel || insight.cta?.label) && (
                       <button
                         type="button"
-                        className="mt-2 border border-[#5B21B6] bg-[#5B21B6] px-3 py-1.5 text-xs font-black text-white"
+                        className="mt-2 border border-[#2541F5] bg-[#2541F5] px-3 py-1.5 text-xs font-black text-white"
                         onClick={() => handleAction(rawInsight)}
                       >
                         {insight.actionLabel || insight.cta?.label}

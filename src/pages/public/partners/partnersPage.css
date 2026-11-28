@@ -252,7 +252,7 @@
   place-items: center;
   color: var(--violet-deep);
   background: #f4f6ff;
-  border: 1px solid rgba(91, 33, 182, 0.16);
+  border: 1px solid rgba(37, 65, 245, 0.16);
   margin-bottom: 16px;
 }
 .ip-icon svg { display: block; }
@@ -334,7 +334,7 @@
 }
 .ip-saas {
   background:
-    radial-gradient(280px 120px at 100% 0%, rgba(91, 33, 182, 0.08), transparent 70%),
+    radial-gradient(280px 120px at 100% 0%, rgba(37, 65, 245, 0.08), transparent 70%),
     #fff;
   border: 1px solid var(--line-strong);
   padding: 22px 20px 20px;
@@ -623,7 +623,7 @@
 }
 .ip-results span { display: block; color: var(--muted); font-size: 0.88rem; font-weight: 700; line-height: 1.4; }
 .ip-results strong { display: block; margin-top: 6px; font-size: 1.45rem; letter-spacing: -0.03em; }
-.ip-results-total { background: #f4f6ff !important; border-color: rgba(91, 33, 182, 0.28) !important; }
+.ip-results-total { background: #f4f6ff !important; border-color: rgba(37, 65, 245, 0.28) !important; }
 .ip-results-balance { background: var(--indigo) !important; border-color: var(--indigo) !important; color: #fff; }
 .ip-results-balance span { color: rgba(255, 255, 255, 0.75); }
 .ip-calc-note { margin: 0; color: var(--muted); font-size: 0.92rem; line-height: 1.55; }
@@ -1000,7 +1000,7 @@
 }
 .ip-offer.is-lead {
   background:
-    radial-gradient(420px 180px at 100% 0%, rgba(91, 33, 182, 0.12), transparent 70%),
+    radial-gradient(420px 180px at 100% 0%, rgba(37, 65, 245, 0.12), transparent 70%),
     #fff;
 }
 .ip-offer.is-side { background: var(--indigo); color: #fff; }
@@ -1057,7 +1057,7 @@
 
 .ip-calc-section {
   background:
-    radial-gradient(720px 320px at 100% 0%, rgba(91, 33, 182, 0.18), transparent 62%),
+    radial-gradient(720px 320px at 100% 0%, rgba(37, 65, 245, 0.18), transparent 62%),
     linear-gradient(180deg, #eef2ff 0%, #f7f5ff 55%, #ffffff 100%);
 }
 .ip-calc-section .ip-calc {

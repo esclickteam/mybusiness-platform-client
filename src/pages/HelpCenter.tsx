@@ -430,9 +430,9 @@ export default function HelpCenter() {
     >
       <div className="mx-auto max-w-[1440px]">
         {/* HERO */}
-        <section className="relative overflow-visible border border-[rgba(91,33,182,0.16)] border-s-4 border-s-[#5B21B6] bg-white px-5 py-6 sm:px-7">
+        <section className="relative overflow-visible border border-[rgba(37, 65, 245,0.16)] border-s-4 border-s-[#2541F5] bg-white px-5 py-6 sm:px-7">
             <div className="relative z-10 w-full text-start">
-              <div className="inline-flex items-center gap-2 border border-[rgba(91,33,182,0.16)] bg-[#f4f1fa] px-3 py-1.5 text-xs font-black text-[#5B21B6]">
+              <div className="inline-flex items-center gap-2 border border-[rgba(37, 65, 245,0.16)] bg-[#f4f1fa] px-3 py-1.5 text-xs font-black text-[#2541F5]">
                 <BookOpen size={15} />
                 {t("helpCenter.badge")}
               </div>
@@ -573,7 +573,7 @@ export default function HelpCenter() {
                         key={sq.query}
                         type="button"
                         onClick={() => handleSuggestionClick(sq.query)}
-                        className="inline-flex min-h-11 max-w-full items-center gap-2 border border-[rgba(91,33,182,0.22)] bg-[#f4f1fa] px-3 py-2 text-start text-sm font-bold text-[#21172f]"
+                        className="inline-flex min-h-11 max-w-full items-center gap-2 border border-[rgba(37, 65, 245,0.22)] bg-[#f4f1fa] px-3 py-2 text-start text-sm font-bold text-[#21172f]"
                       >
                         {Icon ? <Icon size={17} className="text-violet-600" /> : null}
                         {sq.label}
@@ -729,7 +729,7 @@ export default function HelpCenter() {
                     <Link
                       key={article.id}
                       to={article.url}
-                      className="group grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-4 border border-[rgba(91,33,182,0.16)] border-s-4 border-s-[#5B21B6] bg-white p-4"
+                      className="group grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-4 border border-[rgba(37, 65, 245,0.16)] border-s-4 border-s-[#2541F5] bg-white p-4"
                     >
                       <div
                         className={`flex h-13 w-13 items-center justify-center rounded-2xl ${popularCardStyles[index % popularCardStyles.length]}`}
@@ -744,14 +744,14 @@ export default function HelpCenter() {
                           {article.description}
                         </p>
                       </div>
-                      <ChevronLeft size={17} className="text-[#5B21B6]" />
+                      <ChevronLeft size={17} className="text-[#2541F5]" />
                     </Link>
                   );
                 })}
               </div>
             </section>
 
-            <section className="mt-10 border border-[rgba(91,33,182,0.16)] bg-white p-5 sm:p-6">
+            <section className="mt-10 border border-[rgba(37, 65, 245,0.16)] bg-white p-5 sm:p-6">
               <h2 className="text-2xl font-black text-slate-900">
                 {t("helpCenter.browseByTopic")}
               </h2>

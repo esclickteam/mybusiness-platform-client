@@ -853,7 +853,7 @@
   height: 3px;
   transform-origin: left center;
   background: linear-gradient(90deg, #2541F5, #2563eb 45%, #06b6d4);
-  box-shadow: 0 0 14px rgba(124, 58, 237, 0.5);
+  box-shadow: 0 0 14px rgba(37, 65, 245, 0.35);
 }
 
 [dir="rtl"] .pm-progress {

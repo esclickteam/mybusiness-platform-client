@@ -191,7 +191,7 @@ export default function CollabActiveTab({
 
   return (
     <div className="space-y-6">
-      <section className="border border-[rgba(91,33,182,0.16)] border-s-4 border-s-[#2541F5] bg-white p-5 sm:p-6">
+      <section className="border border-[rgba(37, 65, 245,0.16)] border-s-4 border-s-[#2541F5] bg-white p-5 sm:p-6">
         <div className="grid gap-4">
           <div>
             <div className="inline-flex items-center gap-2 rounded-full border border-violet-100 bg-white/80 px-4 py-2 text-xs font-black text-violet-700 shadow-sm">
@@ -211,7 +211,7 @@ export default function CollabActiveTab({
               <button
                 type="button"
                 onClick={() => navigate("../find-partner")}
-                className="inline-flex h-12 items-center justify-center gap-2 border border-[rgba(91,33,182,0.2)] bg-[#2541F5] px-5 text-sm font-black text-white"
+                className="inline-flex h-12 items-center justify-center gap-2 border border-[rgba(37, 65, 245,0.2)] bg-[#2541F5] px-5 text-sm font-black text-white"
               >
                 <Search className="h-4 w-4" />
                 {t("leftover.collab.activeTab.findPartners")}
@@ -220,7 +220,7 @@ export default function CollabActiveTab({
               <button
                 type="button"
                 onClick={() => navigate("../find-partner")}
-                className="inline-flex h-12 items-center justify-center gap-2 border border-[rgba(91,33,182,0.2)] bg-white px-5 text-sm font-black text-[#111932]"
+                className="inline-flex h-12 items-center justify-center gap-2 border border-[rgba(37, 65, 245,0.2)] bg-white px-5 text-sm font-black text-[#111932]"
               >
                 <Plus className="h-4 w-4" />
                 {t("leftover.collab.activeTab.createProposal")}
@@ -353,7 +353,7 @@ export default function CollabActiveTab({
           <div
             role="dialog"
             aria-modal="true"
-            className="biz-doc max-h-[90vh] w-full max-w-2xl overflow-y-auto border border-[rgba(91,33,182,0.16)] bg-white p-5"
+            className="biz-doc max-h-[90vh] w-full max-w-2xl overflow-y-auto border border-[rgba(37, 65, 245,0.16)] bg-white p-5"
             onMouseDown={(event) => event.stopPropagation()}
           >
             <h3 className="text-xl font-black text-[#111932]">
@@ -378,7 +378,7 @@ export default function CollabActiveTab({
               )}
               <button
                 type="button"
-                className="inline-flex h-11 items-center border border-[rgba(91,33,182,0.2)] bg-white px-4 text-sm font-black text-[#111932]"
+                className="inline-flex h-11 items-center border border-[rgba(37, 65, 245,0.2)] bg-white px-4 text-sm font-black text-[#111932]"
                 onClick={() => setOpened(null)}
               >
                 {t("crm.common.close")}

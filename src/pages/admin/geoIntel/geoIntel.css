@@ -4,8 +4,8 @@
   --geo-ink: #0f172a;
   --geo-muted: #64748b;
   --geo-line: #e8ecf4;
-  --geo-accent: #6366f1;
-  --geo-accent-soft: rgba(99, 102, 241, 0.1);
+  --geo-accent: #2541F5;
+  --geo-accent-soft: rgba(37, 65, 245, 0.1);
   --geo-warn: #c2410c;
   --geo-warn-bg: #fff7ed;
   --geo-ok: #047857;
@@ -14,7 +14,7 @@
   --geo-shadow: 0 10px 30px rgba(15, 23, 42, 0.04);
   min-height: calc(100vh - 2rem);
   background:
-    radial-gradient(1200px 400px at 100% -10%, rgba(99, 102, 241, 0.08), transparent 60%),
+    radial-gradient(1200px 400px at 100% -10%, rgba(37, 65, 245, 0.08), transparent 60%),
     radial-gradient(900px 360px at 0% 0%, rgba(34, 211, 238, 0.07), transparent 55%),
     var(--geo-bg);
   color: var(--geo-ink);
@@ -79,8 +79,8 @@
   width: 34px;
   height: 34px;
   border-radius: 10px;
-  background: linear-gradient(135deg, #6366f1, #22d3ee);
-  box-shadow: 0 8px 18px rgba(99, 102, 241, 0.28);
+  background: linear-gradient(135deg, #2541F5, #22d3ee);
+  box-shadow: 0 8px 18px rgba(37, 65, 245, 0.28);
 }
 
 .geo-intel-nav-btn {
@@ -217,7 +217,7 @@
 .geo-btn-primary {
   background: var(--geo-accent);
   color: #fff;
-  box-shadow: 0 8px 18px rgba(99, 102, 241, 0.25);
+  box-shadow: 0 8px 18px rgba(37, 65, 245, 0.25);
 }
 
 .geo-btn-ghost {
@@ -229,7 +229,7 @@
 .geo-btn-outline {
   background: #fff;
   color: var(--geo-accent);
-  border: 1.5px solid rgba(99, 102, 241, 0.45);
+  border: 1.5px solid rgba(37, 65, 245, 0.45);
 }
 
 .geo-error {
@@ -320,7 +320,7 @@
 .geo-kpi-clickable:hover,
 .geo-kpi-clickable:focus-visible {
   border-color: #c7d2fe;
-  box-shadow: 0 12px 28px rgba(99, 102, 241, 0.12);
+  box-shadow: 0 12px 28px rgba(37, 65, 245, 0.12);
   outline: none;
 }
 
@@ -418,7 +418,7 @@
   border-radius: 14px;
   border: 1px dashed #dbe3f0;
   background:
-    linear-gradient(180deg, rgba(99, 102, 241, 0.03), transparent),
+    linear-gradient(180deg, rgba(37, 65, 245, 0.03), transparent),
     repeating-linear-gradient(
       90deg,
       transparent,
@@ -437,7 +437,7 @@
   height: 54px;
   border-radius: 18px;
   margin: 0 auto 10px;
-  background: linear-gradient(135deg, rgba(99, 102, 241, 0.2), rgba(34, 211, 238, 0.25));
+  background: linear-gradient(135deg, rgba(37, 65, 245, 0.2), rgba(34, 211, 238, 0.25));
   display: grid;
   place-items: center;
   color: var(--geo-accent);
@@ -1014,7 +1014,7 @@
 }
 .geo-intel-banner.muted {
   opacity: 0.85;
-  background: rgba(99, 102, 241, 0.06);
+  background: rgba(37, 65, 245, 0.06);
 }
 .geo-tip {
   border: 1px solid rgba(15, 23, 42, 0.08);

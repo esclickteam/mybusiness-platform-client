@@ -20,7 +20,7 @@
 .affiliate-stats,
 .affiliate-bank-section {
   background: #fff;
-  border: 1px solid rgba(91, 33, 182, 0.16);
+  border: 1px solid rgba(37, 65, 245, 0.16);
   padding: 16px 18px;
 }
 
@@ -62,7 +62,7 @@
 .affiliate-page input,
 .affiliate-page button {
   min-height: 44px;
-  border: 1px solid rgba(91, 33, 182, 0.22);
+  border: 1px solid rgba(37, 65, 245, 0.22);
   background: #fff;
   color: #111932;
   font-weight: 800;
@@ -103,7 +103,7 @@
 .stats-table th,
 .stats-table td {
   padding: 10px 8px;
-  border-bottom: 1px solid rgba(91, 33, 182, 0.12);
+  border-bottom: 1px solid rgba(37, 65, 245, 0.12);
   text-align: start;
   font-weight: 700;
 }

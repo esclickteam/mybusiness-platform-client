@@ -805,7 +805,7 @@ export default function ComplianceScansAdminPage() {
         .compliance-admin input, .compliance-admin select, .compliance-admin button, .compliance-admin a {
           border: 1px solid #d7dce8; border-radius: 0; background: #fff; color: #1d2433; min-height: 40px;
         }
-        .compliance-admin button { background: #5b4bdb; color: #fff; padding: 0 14px; cursor: pointer; }
+        .compliance-admin button { background: #2541F5; color: #fff; padding: 0 14px; cursor: pointer; }
         .compliance-admin button:disabled { opacity: 0.45; }
         .compliance-admin__error { color: #9b2335; margin: 0; }
         .compliance-admin__dialog { position: fixed; inset: 0; background: rgba(15, 23, 42, 0.72); display: grid; place-items: center; z-index: 80; padding: 1rem; }
@@ -826,7 +826,7 @@ export default function ComplianceScansAdminPage() {
         .compliance-admin__counts p, .compliance-admin__stats p { display: grid; gap: 4px; }
         .compliance-admin__counts span, .compliance-admin__stats span { color: #5c6578; font-size: 0.78rem; }
         .compliance-admin__bar { height: 10px; background: #eceff6; }
-        .compliance-admin__bar > span { display: block; height: 100%; background: #5b4bdb; }
+        .compliance-admin__bar > span { display: block; height: 100%; background: #2541F5; }
         .compliance-admin__history table { min-width: 0; }
         .compliance-admin__alert { padding: 12px; font-weight: 800; }
         .compliance-admin__alert--warning { background: #fff6d8; color: #6a4b00; }
@@ -841,7 +841,7 @@ export default function ComplianceScansAdminPage() {
         .scan-wizard input, .scan-wizard select { width: 100%; padding: 0 12px; }
         .scan-check { display: flex !important; grid-template-columns: none; align-items: flex-start; gap: 8px; max-width: 520px; }
         .scan-check input { width: 18px; min-width: 18px; min-height: 18px; margin-top: 3px; }
-        .scan-primary { background: #5b4bdb; color: #fff; min-height: 44px; padding: 0 18px; }
+        .scan-primary { background: #2541F5; color: #fff; min-height: 44px; padding: 0 18px; }
         .scan-recommend { background: #eef2ff; padding: 12px; margin: 0; }
         .scan-pages { min-width: 0; }
         .scan-pages input { width: 18px; min-height: 18px; }

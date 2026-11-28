@@ -198,7 +198,7 @@ export default function Collab() {
                     "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2541F5]",
                     isActive
                       ? "bg-[#2541F5] text-white"
-                      : "border border-[rgba(91,33,182,0.18)] bg-white text-[#111932]",
+                      : "border border-[rgba(37, 65, 245,0.18)] bg-white text-[#111932]",
                   ].join(" ")
                 }
               >

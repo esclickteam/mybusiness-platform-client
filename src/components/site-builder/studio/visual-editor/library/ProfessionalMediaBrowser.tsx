@@ -313,7 +313,7 @@ export default function ProfessionalMediaBrowser({
                 <article
                   key={item.id}
                   className={[
-                    "group relative mb-4 break-inside-avoid overflow-hidden rounded-[22px] bg-white shadow-sm ring-1 transition duration-200 hover:-translate-y-0.5 hover:shadow-[0_18px_40px_rgba(91,33,182,0.12)]",
+                    "group relative mb-4 break-inside-avoid overflow-hidden rounded-[22px] bg-white shadow-sm ring-1 transition duration-200 hover:-translate-y-0.5 hover:shadow-[0_18px_40px_rgba(37, 65, 245,0.12)]",
                     isSelected
                       ? "ring-2 ring-violet-500"
                       : "ring-slate-200",

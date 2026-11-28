@@ -61,7 +61,7 @@
 .add-event-card textarea:focus {
   outline: none;
   border-color: #2541F5;
-  box-shadow: 0 0 0 2px rgba(124, 77, 255, 0.15);
+  box-shadow: 0 0 0 2px rgba(37, 65, 245, 0.16);
 }
 
 /* =====================================================
@@ -154,7 +154,7 @@
 .event-item textarea:focus {
   outline: none;
   border-color: #2541F5;
-  box-shadow: 0 0 0 2px rgba(124, 77, 255, 0.15);
+  box-shadow: 0 0 0 2px rgba(37, 65, 245, 0.16);
 }
 
 /* =====================================================

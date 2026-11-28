@@ -3,7 +3,7 @@
 .co-page {
   --co-ink: #111936;
   --co-muted: #4c3d66;
-  --co-deep: #321064;
+  --co-deep: #111932;
   --co-violet: #2541F5;
   --co-blue: #3d63ff;
   --co-paper: #f7f6fc;
@@ -27,11 +27,11 @@
   margin-top: -5rem;
   padding: clamp(5.5rem, 9vw, 8rem) clamp(1.25rem, 4vw, 4rem) clamp(3.5rem, 7vw, 6rem);
   text-align: start;
-  color: #fff;
+  color: #111932;
   background:
-    radial-gradient(720px 420px at 88% 8%, rgba(61, 99, 255, 0.45), transparent 62%),
-    radial-gradient(540px 360px at 8% 90%, rgba(116, 55, 245, 0.35), transparent 60%),
-    linear-gradient(145deg, #321064 0%, #2541F5 58%, #3d2a9a 100%);
+    radial-gradient(720px 420px at 88% 8%, rgba(37, 65, 245, 0.12), transparent 62%),
+    radial-gradient(540px 360px at 8% 90%, rgba(101, 229, 181, 0.32), transparent 60%),
+    linear-gradient(180deg, #ffffff 0%, #f5f7fb 100%);
 }
 
 .co-page .stage-hero::before {
@@ -48,7 +48,7 @@
 
 .co-page .stage-hero h1 {
   max-width: 16ch;
-  color: #fff;
+  color: #111932;
   font-size: clamp(2.7rem, 6vw, 5.4rem);
   line-height: 0.96;
   letter-spacing: -0.045em;
@@ -83,9 +83,9 @@
 .co-faq-hero {
   padding: clamp(4.5rem, 8vw, 7rem) clamp(1.25rem, 4vw, 3rem) 2.5rem;
   background:
-    radial-gradient(680px 320px at 90% 0%, rgba(61, 99, 255, 0.4), transparent 60%),
-    linear-gradient(145deg, #321064, #2541F5 70%);
-  color: #fff;
+    radial-gradient(680px 320px at 90% 0%, rgba(37, 65, 245, 0.12), transparent 60%),
+    linear-gradient(180deg, #ffffff, #f5f7fb 70%);
+  color: #111932;
 }
 
 .co-faq-hero h1 {
@@ -190,9 +190,9 @@
 .co-search-hero {
   padding: clamp(4rem, 8vw, 6.5rem) clamp(1.25rem, 4vw, 3rem) 2rem;
   background:
-    radial-gradient(640px 280px at 100% 0%, rgba(61, 99, 255, 0.42), transparent 62%),
-    linear-gradient(145deg, #321064, #2541F5);
-  color: #fff;
+    radial-gradient(640px 280px at 100% 0%, rgba(37, 65, 245, 0.12), transparent 62%),
+    linear-gradient(180deg, #ffffff, #f5f7fb);
+  color: #111932;
 }
 
 .co-search-hero h1 {
@@ -292,10 +292,10 @@
 .stage-industries a {
   display: block;
   padding: 1rem 1.1rem;
-  border: 1px solid rgba(255, 255, 255, 0.28);
-  color: #fff !important;
+  border: 1px solid #e0e6f0;
+  color: #111932 !important;
   text-decoration: none;
-  background: rgba(255, 255, 255, 0.06);
+  background: #fff;
 }
 
 .stage-industries a span,
@@ -343,8 +343,8 @@
 .pricing-stage .stage-hero .pricing-wow__title,
 .pricing-stage .stage-hero .pricing-wow__brand {
   background: none;
-  -webkit-text-fill-color: #fff;
-  color: #fff;
+  -webkit-text-fill-color: #111932;
+  color: #111932;
   animation: none;
 }
 

@@ -112,7 +112,7 @@
   they keep their own colors.
 */
 .bx-shell :is(button, a).bg-gradient-to-l:is(.from-violet-100, .from-violet-200, .from-violet-500, .from-violet-600),
-.bx-shell :is(button, a):is(.bg-violet-600, .bg-violet-500) {
+.bx-shell :is(.bg-violet-600, .bg-violet-500, .bg-violet-700):not([data-visual-template-canvas] *):not(.pub-profile):not(.pub-profile *) {
   background-image: none !important;
   background-color: var(--ws-blue) !important;
   color: #fff !important;
@@ -142,6 +142,35 @@
 
 .bx-shell :is(.border-violet-100, .border-violet-200, .border-violet-300):not([data-visual-template-canvas] *):not(.pub-profile):not(.pub-profile *) {
   border-color: var(--ws-line);
+}
+
+.bx-shell [class*="ring-violet"]:not([data-visual-template-canvas] *):not(.pub-profile):not(.pub-profile *),
+.biz-admin [class*="ring-violet"] {
+  --tw-ring-color: #e0e6f0 !important;
+}
+
+.bx-shell [class*="124,77,255"]:not([data-visual-template-canvas] *):not(.pub-profile):not(.pub-profile *),
+.bx-shell [class*="124,58,237"]:not([data-visual-template-canvas] *):not(.pub-profile):not(.pub-profile *),
+.bx-shell [class*="76,29,149"]:not([data-visual-template-canvas] *):not(.pub-profile):not(.pub-profile *),
+.bx-shell [class*="shadow-violet"]:not([data-visual-template-canvas] *):not(.pub-profile):not(.pub-profile *),
+.biz-admin [class*="124,77,255"],
+.biz-admin [class*="124,58,237"],
+.biz-admin [class*="76,29,149"],
+.biz-admin [class*="shadow-violet"] {
+  box-shadow: 0 10px 30px rgba(17, 25, 50, 0.06) !important;
+}
+
+.bx-shell [class*="bg-violet-200"]:not([data-visual-template-canvas] *):not(.pub-profile):not(.pub-profile *) {
+  background-color: var(--ws-blue-soft);
+}
+
+.co-page :is(.bg-violet-600, .bg-violet-500),
+.auth-stage :is(.bg-violet-600, .bg-violet-500),
+.biz-admin :is(.bg-violet-600, .bg-violet-500, .bg-violet-700),
+.search-visibility :is(.bg-violet-600, .bg-violet-500) {
+  background-color: #2541f5 !important;
+  background-image: none !important;
+  color: #fff !important;
 }
 
 .bx-shell [class*="from-violet"]:not(button):not(a):not([data-visual-template-canvas] *):not(.pub-profile):not(.pub-profile *) {
