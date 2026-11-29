@@ -86,7 +86,6 @@ function renderAuth(apiRef) {
   const queryClient = new QueryClient({
     defaultOptions: { queries: { retry: false } },
   });
-  queryClient.setQueryData(["business", "crm", "biz-1"], { secret: "tenant-a" });
 
   const view = render(
     <QueryClientProvider client={queryClient}>
@@ -144,6 +143,7 @@ describe("AuthContext logout resilience", () => {
     const { queryClient, getByTestId } = renderAuth(apiRef);
 
     await seedAuthenticatedSession(apiRef);
+    queryClient.setQueryData(["business", "crm", "biz-1"], { secret: "tenant-a" });
     expect(queryClient.getQueryData(["business", "crm", "biz-1"])).toEqual({
       secret: "tenant-a",
     });
@@ -267,6 +267,7 @@ describe("AuthContext logout resilience", () => {
     const { queryClient, getByTestId } = renderAuth(apiRef);
 
     await seedAuthenticatedSession(apiRef);
+    queryClient.setQueryData(["business", "crm", "biz-1"], { secret: "tenant-a" });
 
     await act(async () => {
       await apiRef.current.logout();
