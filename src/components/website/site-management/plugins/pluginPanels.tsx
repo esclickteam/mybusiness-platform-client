@@ -47,6 +47,7 @@ import {
   Toggle,
 } from "./SitePluginPanelFrame";
 import { btnSecondary, inputBase } from "../siteManagementUi";
+import { tString } from "../../../../i18n/stringTranslator";
 
 function makePanel(
   pluginKey: string,
@@ -58,13 +59,15 @@ function makePanel(
     props: PluginPanelProps & {
       settings: Record<string, unknown>;
       updateField: (k: string, v: unknown) => void;
-      t: (key: string) => string;
+      t: (key: string, fallback?: string) => string;
     }
   ) => React.ReactNode,
   extraActions?: (props: PluginPanelProps & { t: (key: string) => string }) => React.ReactNode
 ) {
   return function PluginPanel(props: PluginPanelProps) {
     const { t } = useTranslation();
+    const translate = (key: string, fallback?: string) =>
+      fallback === undefined ? tString(t, key) : tString(t, key, fallback);
     const { settings, loading, saving, message, save, updateField } =
       useSitePluginSettings(props.siteId, pluginKey);
     const Icon = icon;
@@ -80,14 +83,14 @@ function makePanel(
         saving={saving}
         message={message}
         onSave={() => save()}
-        extraActions={extraActions?.({ ...props, t })}
+        extraActions={extraActions?.({ ...props, t: translate })}
       >
         <Toggle
           label={t("sitePlugins.pluginActive")}
           checked={bool(settings.isActive, true)}
           onChange={(v) => updateField("isActive", v)}
         />
-        {renderFields({ ...props, settings, updateField, t })}
+        {renderFields({ ...props, settings, updateField, t: translate })}
       </SitePluginPanelFrame>
     );
   };
