@@ -23,6 +23,13 @@ type Copy = {
   draft: string;
   noMentor: string;
   noVideo: string;
+  quiz: string;
+  achievements: string;
+  prerequisites: string;
+  ask: string;
+  localVoice: string;
+  passed: string;
+  failed: string;
 };
 
 const he: Copy = {
@@ -45,8 +52,15 @@ const he: Copy = {
   next: "סימון השלמה",
   saved: "ההתקדמות נשמרה.",
   draft: "הטיוטה נשמרה ולא פורסמה.",
-  noMentor: "המורה עדיין לא פעיל. אין כאן שיחה מדומה.",
+  noMentor: "המורה רץ בשרת. בלי מפתח או בלי תקציב אין תשובה, ואין כאן שיחה מדומה.",
   noVideo: "לשיעור הזה אין עדיין קובץ וידאו.",
+  quiz: "בדיקת מבחן",
+  achievements: "הישגים",
+  prerequisites: "דרישות ידע",
+  ask: "שאלה למורה",
+  localVoice: "הקריינות מקומית. זה אינו קול מסחרי.",
+  passed: "עבר.",
+  failed: "לא עבר.",
 };
 
 export const academyCopy: Record<AcademyLocale, Copy> = {
@@ -71,8 +85,15 @@ export const academyCopy: Record<AcademyLocale, Copy> = {
     next: "Mark complete",
     saved: "Progress saved.",
     draft: "The draft was saved and was not published.",
-    noMentor: "The mentor is not active. There is no simulated chat.",
+    noMentor: "The mentor runs on the server. Without a key or budget there is no answer, and there is no simulated chat.",
     noVideo: "This lesson does not have a video file yet.",
+    quiz: "Check quiz",
+    achievements: "Achievements",
+    prerequisites: "Prerequisites",
+    ask: "Ask the mentor",
+    localVoice: "Narration is local. This is not a commercial voice.",
+    passed: "Passed.",
+    failed: "Not passed.",
   },
   es: {
     ...he,
@@ -94,8 +115,15 @@ export const academyCopy: Record<AcademyLocale, Copy> = {
     next: "Marcar como completo",
     saved: "El avance se guardó.",
     draft: "El borrador se guardó y no se publicó.",
-    noMentor: "El mentor todavía no está activo. No hay un chat simulado.",
+    noMentor: "El mentor corre en el servidor. Sin clave o sin presupuesto no hay respuesta, y no hay un chat simulado.",
     noVideo: "Esta lección todavía no tiene un archivo de video.",
+    quiz: "Revisar examen",
+    achievements: "Logros",
+    prerequisites: "Requisitos",
+    ask: "Preguntar al mentor",
+    localVoice: "La narración es local. No es una voz comercial.",
+    passed: "Aprobado.",
+    failed: "No aprobado.",
   },
   "pt-BR": {
     ...he,
@@ -117,8 +145,15 @@ export const academyCopy: Record<AcademyLocale, Copy> = {
     next: "Marcar como concluído",
     saved: "O progresso foi salvo.",
     draft: "O rascunho foi salvo e não foi publicado.",
-    noMentor: "O mentor ainda não está ativo. Não há um chat simulado.",
+    noMentor: "O mentor roda no servidor. Sem chave ou sem orçamento não há resposta, e não há um chat simulado.",
     noVideo: "Esta aula ainda não tem um arquivo de vídeo.",
+    quiz: "Conferir prova",
+    achievements: "Resultados",
+    prerequisites: "Pré-requisitos",
+    ask: "Perguntar ao mentor",
+    localVoice: "A narração é local. Não é uma voz comercial.",
+    passed: "Passou.",
+    failed: "Não passou.",
   },
   ar: {
     ...he,
@@ -140,7 +175,14 @@ export const academyCopy: Record<AcademyLocale, Copy> = {
     next: "تعليم الإكمال",
     saved: "تم حفظ التقدم.",
     draft: "حُفظت المسودة ولم تُنشر.",
-    noMentor: "المعلم غير مفعّل بعد. لا توجد محادثة وهمية.",
+    noMentor: "المعلم يعمل على الخادم. بلا مفتاح أو بلا ميزانية لا توجد إجابة، ولا توجد محادثة وهمية.",
     noVideo: "لا يوجد ملف فيديو لهذا الدرس بعد.",
+    quiz: "فحص الاختبار",
+    achievements: "النتائج",
+    prerequisites: "متطلبات سابقة",
+    ask: "سؤال للمعلم",
+    localVoice: "السرد محلي. هذا ليس صوتًا تجاريًا.",
+    passed: "ناجح.",
+    failed: "غير ناجح.",
   },
 };

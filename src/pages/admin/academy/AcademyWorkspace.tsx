@@ -3,6 +3,7 @@ import { Helmet } from "react-helmet-async";
 import { NavLink, useLocation, useNavigate } from "react-router-dom";
 import API from "../../../api";
 import { academyCopy, ACADEMY_LOCALES, type AcademyLocale } from "./academyCopy";
+import StudyRoom from "./StudyRoom";
 import "./academy.css";
 
 type Overview = {
@@ -59,7 +60,11 @@ export default function AcademyWorkspace({ fixture = false }: { fixture?: boolea
   if (section === "library") panel = <LibraryPanel copy={copy} locale={locale} fixture={fixture} />;
   if (section === "studio") panel = <StudioPanel copy={copy} locale={locale} fixture={fixture} />;
   if (section === "readiness") panel = <ReadinessPanel copy={copy} fixture={fixture} />;
-  if (section === "study") panel = <StudyPanel key={locale} copy={copy} locale={locale} fixture={fixture} />;
+  if (section === "study") {
+    panel = fixture
+      ? (import.meta.env.PROD ? null : <StudyPanel key={locale} copy={copy} locale={locale} fixture={fixture} />)
+      : <StudyRoom key={locale} copy={copy} locale={locale} />;
+  }
   return (
     <div className="academy-app" dir={copy.dir} lang={locale} data-robots="noindex">
       <Helmet>
@@ -219,7 +224,28 @@ function StudioPanel({ copy, locale, fixture }: { copy: (typeof academyCopy)["he
       <label className="academy-field">
         <textarea value={body} onChange={(event) => setBody(event.target.value)} required minLength={40} rows={6} />
       </label>
-      <button className="academy-primary" type="submit">{copy.studio}</button>
+      <div className="academy-actions">
+        <button className="academy-primary" type="submit">{copy.studio}</button>
+        <button type="button" onClick={async () => {
+          if (fixture) {
+            setMessage(copy.draft);
+            return;
+          }
+          try {
+            const response = await API.post("/academy/admin/studio/jobs", {
+              scope: "lesson",
+              courseSlug: "what-ai-is",
+              locale,
+              topic: title,
+              useModel: false,
+            });
+            setMessage(`${copy.draft} ${response.data.job.generator}`);
+          } catch (reason: unknown) {
+            const code = (reason as { response?: { data?: { code?: string } } })?.response?.data?.code;
+            setError(code || "academy_request_failed");
+          }
+        }}>{copy.studio}</button>
+      </div>
       {message ? <p>{message}</p> : null}
       {error ? <p className="academy-error" role="alert">{error}</p> : null}
     </form>
@@ -229,6 +255,7 @@ function StudioPanel({ copy, locale, fixture }: { copy: (typeof academyCopy)["he
 function ReadinessPanel({ copy, fixture }: { copy: (typeof academyCopy)["he"]; fixture: boolean }) {
   const [percent, setPercent] = useState<number | null>(fixture ? 3 : null);
   const [note, setNote] = useState(fixture ? "a syllabus row without a published lesson counts as missing" : "");
+  const [summary, setSummary] = useState<Record<string, unknown> | null>(null);
   const [error, setError] = useState("");
   useEffect(() => {
     if (fixture) return;
@@ -236,6 +263,7 @@ function ReadinessPanel({ copy, fixture }: { copy: (typeof academyCopy)["he"]; f
       .then((response) => {
         setPercent(response.data.percent);
         setNote(response.data.note || "");
+        setSummary(response.data.summary || null);
       })
       .catch((reason) => setError(reason?.response?.data?.code || "academy_request_failed"));
   }, [fixture]);
@@ -244,6 +272,13 @@ function ReadinessPanel({ copy, fixture }: { copy: (typeof academyCopy)["he"]; f
       <h2>{copy.readiness}</h2>
       <p>{percent == null ? "…" : `${percent}%`}</p>
       <p>{note}</p>
+      {summary ? (
+        <ul className="academy-summary">
+          {Object.entries(summary).map(([key, value]) => (
+            <li key={key}><strong>{key}</strong> {typeof value === "object" ? JSON.stringify(value) : String(value)}</li>
+          ))}
+        </ul>
+      ) : null}
       {error ? <p className="academy-error" role="alert">{error}</p> : null}
     </section>
   );
