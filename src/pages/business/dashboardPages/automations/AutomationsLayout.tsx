@@ -259,7 +259,10 @@ export default function AutomationsLayout({
           role="status"
           data-testid="automations-preview-banner"
         >
-          {t("automations.layout.previewBanner")}
+          {t(
+            "automations.layout.previewBanner",
+            "סביבת תצוגה מקדימה — פעולות עריכה והפעלה חסומות"
+          )}
         </div>
       ) : null}
 
