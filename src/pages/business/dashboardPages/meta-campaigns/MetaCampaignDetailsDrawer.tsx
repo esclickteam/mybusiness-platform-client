@@ -46,6 +46,11 @@ type Props = {
   onChanged: () => void;
 };
 
+function deliveryClass(status: string) {
+  const tone = statusTone(status);
+  return `inline-flex rounded-full border px-2 py-0.5 text-xs font-black ${tone.bg} ${tone.text} ${tone.border}`;
+}
+
 function Field({ label, value }: { label: string; value: React.ReactNode }) {
   return (
     <div className="rounded-xl border border-slate-100 bg-slate-50/70 px-3 py-2">
@@ -269,7 +274,7 @@ export default function MetaCampaignDetailsDrawer({
             ) : null}
             <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
               <Field label={t("metaCampaigns.table.status")} value={
-                <span className={statusTone(detail?.effectiveStatus || detail?.status || "")}>
+                <span className={deliveryClass(detail?.effectiveStatus || detail?.status || "")}>
                   {t(`metaCampaigns.status.${metaDeliveryStatusKey(detail?.deliveryStatus || detail?.effectiveStatus || detail?.status)}`)}
                 </span>
               } />

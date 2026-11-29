@@ -152,6 +152,7 @@ export function buildPublishPayloadFromAdsManager(
 
   const audience = audienceTargetingFromAdsManager(state);
   const pageId = ad.facebookPageId || adSet.facebookPageId || "";
+  const resumePublishId: string | undefined = undefined;
 
   return {
     full: true,
@@ -264,6 +265,7 @@ export function buildPublishPayloadFromAdsManager(
             : ad.creativeFormat === "existing_post"
               ? "existing_post"
               : "single",
+    resumePublishId,
   };
 }
 
