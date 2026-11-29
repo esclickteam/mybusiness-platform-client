@@ -147,7 +147,7 @@ export default function CRMReportsPage() {
               <div key={String(key)} className="crm-kpi">
                 <h3>{t(`crm.workspace.metrics.${key}`)}</h3>
                 <p>
-                  {value ?? 0}
+                  {String(value ?? 0)}
                   {suffix || ""}
                 </p>
                 {delta ? (
