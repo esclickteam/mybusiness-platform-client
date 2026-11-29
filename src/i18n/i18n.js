@@ -118,7 +118,13 @@ export function routeUsesMarketingCopy(pathname) {
   if (typeof window === "undefined") return false;
   const host = window.location.hostname;
   if (isBizuplyTravelHost(host) || isBizuplyWhatsAppHost(host)) return false;
-  return !isAppRoutePath(pathname || window.location.pathname);
+  const current = pathname || window.location.pathname;
+  if (isAppRoutePath(current)) return false;
+  // The slim marketing pack covers the homepage. Privacy, terms, about,
+  // contact, pricing, and solutions still live in the full dictionary.
+  // Loading that pack only when one of those pages opens keeps the homepage
+  // small without showing raw translation keys.
+  return splitMarketingLocale(current).path === "/";
 }
 
 export async function ensureRouteLocale(code, pathname) {
