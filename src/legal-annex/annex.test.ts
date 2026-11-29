@@ -5,6 +5,7 @@ import es from "./es.json";
 import pt from "./pt-BR.json";
 import ar from "./ar.json";
 import registry from "./subprocessors.registry.json";
+import { registryDisplay } from "./registryDisplay";
 
 const packs = [en, he, es, pt, ar];
 const ids = ["partner", "dpa", "subprocessors", "transfers", "use", "ai", "subscriptions"];
@@ -19,6 +20,18 @@ describe("legal annex", () => {
       }
       expect(text).toContain("Lemon Squeezy");
       expect(text).toContain("Bizuply LLC");
+    }
+  });
+
+  it("shows the subprocessors table in the page language", () => {
+    for (const row of registry.rows) {
+      expect(registryDisplay("en", row).service).toBe(row.service);
+      for (const language of ["he", "es", "pt-BR", "ar"]) {
+        const shown = registryDisplay(language, row);
+        expect(shown.service).not.toBe(row.service);
+        expect(shown.status).not.toBe(row.status);
+        expect(shown.region).not.toBe(row.region);
+      }
     }
   });
 

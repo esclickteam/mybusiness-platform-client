@@ -14169,6 +14169,7 @@
       "Para apoyar el servicio al cliente y resolver problemas técnicos",
       "Analizar el comportamiento del usuario con fines estadísticos y de seguridad"
     ],
+    "workspaceAi": "Para mayor claridad, los datos recibidos a través de las API de Google Workspace quedan excluidos de cualquier uso para entrenar, desarrollar o mejorar modelos generalizados de inteligencia artificial o de aprendizaje automático.",
     "p2": "La revisión del producto no estableció un protocolo de seguridad escrito ni el cumplimiento de una ley de privacidad. No se afirma ese cumplimiento."
   },
   "s6": {
@@ -14188,6 +14189,16 @@
     "p4": "Podemos divulgar información a las fuerzas del orden, agencias gubernamentales o asesores legales si se requiere para cumplir con las leyes aplicables, órdenes judiciales o para proteger nuestros derechos, seguridad o propiedad, incluida la prevención de fraude y resolución de disputas.",
     "h3": "6.3. Transferencias de Negocios",
     "p5": "En caso de fusión, adquisición, reorganización o venta de activos, los datos personales pueden transferirse a la entidad adquirente, siempre que sigan aplicándose las mismas obligaciones de protección de datos."
+  },
+  "google": {
+    "h": "7. Datos de las API de Google Workspace",
+    "p1": "Esta sección establece la regla sobre los datos de usuario recibidos a través de las API de Google Workspace.",
+    "p2": "Para mayor claridad, los datos recibidos a través de las API de Google Workspace quedan excluidos de cualquier uso para entrenar, desarrollar o mejorar modelos generalizados de inteligencia artificial o de aprendizaje automático.",
+    "p3": "La sección 5 remite a esta regla. El uso de otra información para mejorar el rendimiento del producto, la experiencia de uso y la precisión de la inteligencia artificial no incluye los datos de usuario recibidos a través de las API de Google Workspace."
+  },
+    "securityScanner": {
+    "h": "Escáner de seguridad de sitios web",
+    "p1": "Cuando se inicia un escaneo de seguridad, Bizuply guarda los identificadores del negocio y del usuario, la dirección del sitio, el tipo de escaneo, el texto del consentimiento, la hora de la aprobación, los hallazgos y el informe. El escaneo usa reglas técnicas y no envía el contenido del sitio a un modelo de inteligencia artificial. Los datos permanecen en la cuenta del negocio y se eliminan cuando se solicita la eliminación o se elimina la cuenta."
   },
   "s8": {
     "h": "8. Cookies y tecnologías de seguimiento",
@@ -14507,6 +14518,12 @@
     "p2": "Estos términos constituyen el acuerdo completo entre el Usuario y BizUply con respecto al uso de la plataforma, y reemplazan cualquier entendimiento previo, oral o escrito. Si alguna disposición se considera inaplicable, las disposiciones restantes permanecerán en pleno vigor y efecto.",
     "lastUpdatedLabel": "Última actualización",
     "lastUpdatedValue": "Octubre 2025"
+  },
+    "securityScanner": {
+    "h": "Escáner de seguridad de sitios web",
+    "p1": "El escáner de seguridad de sitios web es una comprobación automática basada en reglas técnicas. Actualmente no usa un modelo de inteligencia artificial. Sirve para identificar riesgos posibles y sugerir mejoras. No es una prueba de intrusión, una auditoría de seguridad ni la opinión de un profesional cualificado.",
+    "p2": "Un escaneo solo puede iniciarlo un usuario que ha iniciado sesión y puede actuar por el negocio, después de verificar la titularidad del sitio y de un consentimiento explícito nuevo para ese escaneo. Un escaneo pasivo envía solicitudes de lectura limitadas. No intenta una intrusión, una explotación ni cambios en el sitio. La ausencia de un hallazgo no significa que no exista una debilidad.",
+    "p3": "Los datos del sitio, el consentimiento del escaneo, los hallazgos y el informe se guardan en la cuenta del negocio. Se eliminan cuando se solicita la eliminación o se elimina la cuenta, como se describe en la Política de privacidad. El escaneo contacta el sitio comprobado y DNS públicos. Este escáner no tiene un proveedor de inteligencia artificial. La compra y los cargos permanecen desactivados hasta una aprobación separada, y no hay promesa de encontrar todas las debilidades."
   }
 },
   "websitePage": {

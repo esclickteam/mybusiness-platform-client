@@ -14130,6 +14130,7 @@
       "To support customer service and resolve technical issues",
       "To analyze user behavior for statistical and security purposes"
     ],
+    "workspaceAi": "For clarity, data received through Google Workspace APIs is excluded from any use for training, developing, or improving generalized AI or machine learning models.",
     "p2": "The product review did not establish a written security protocol or compliance with a privacy statute. No such compliance is claimed."
   },
   "s6": {
@@ -14149,6 +14150,16 @@
     "p4": "We may disclose information to law enforcement, government agencies, or legal advisors if required to comply with applicable laws, court orders, or to protect our rights, security, or property, including fraud prevention and dispute resolution.",
     "h3": "6.3. Business Transfers",
     "p5": "In the event of a merger, acquisition, reorganization, or asset sale, personal data may be transferred to the acquiring entity, provided that the same data protection obligations continue to apply."
+  },
+  "google": {
+    "h": "7. Google Workspace API Data",
+    "p1": "This section states the rule for user data received through Google Workspace APIs.",
+    "p2": "For clarity, data received through Google Workspace APIs is excluded from any use for training, developing, or improving generalized AI or machine learning models.",
+    "p3": "Section 5 refers to this rule. Use of other information to improve product performance, user experience, and AI accuracy does not include user data received through Google Workspace APIs."
+  },
+    "securityScanner": {
+    "h": "Website Security Scanner",
+    "p1": "When a security scan is started, Bizuply stores the business and user identifiers, the site address, the scan type, the consent wording, the approval time, the findings and the report. The scan uses technical rules and does not send the site content to an AI model. The data stays in the business account and is deleted when deletion is requested or the account is deleted."
   },
   "s8": {
     "h": "8. Cookies and Tracking Technologies",
@@ -14468,6 +14479,12 @@
     "p2": "These terms constitute the entire agreement between the User and BizUply regarding the use of the platform, and supersede any prior oral or written understanding. If any provision is found unenforceable, the remaining provisions shall remain in full force and effect.",
     "lastUpdatedLabel": "Last updated",
     "lastUpdatedValue": "October 2025"
+  },
+    "securityScanner": {
+    "h": "Website Security Scanner",
+    "p1": "The Website Security Scanner is an automated check based on technical rules. It does not currently use an AI model. It is meant to identify potential risks and suggest improvements. It is not a penetration test, a security audit, or an opinion from a qualified professional.",
+    "p2": "A scan can start only for a signed-in user who may act for the business, after ownership of the site is verified and after a fresh explicit consent for that scan. A passive scan sends limited read requests. It does not attempt intrusion, exploitation, or changes to the site. The absence of a finding does not mean that no weakness exists.",
+    "p3": "The site details, the scan consent, the findings and the report are stored in the business account. They are deleted when deletion is requested or the account is deleted, as described in the Privacy Policy. The scan contacts the checked site and public DNS. This scanner has no AI provider. Purchase and charges stay off until a separate approval, and there is no promise to find every weakness."
   }
 },
   "websitePage": {
