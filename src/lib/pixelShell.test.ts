@@ -33,7 +33,16 @@ function runPixel(script: string, initialCookie: string, publicSite = false) {
       return [{ parentNode: { insertBefore(node: { src?: string }) { if (node.src) inserted.push(node.src); } } }];
     },
   };
-  const window = {
+  const sandbox: {
+    __BIZUPLY_PUBLIC_SITE__: boolean;
+    requestIdleCallback: (fn: () => void) => void;
+    addEventListener: (_type: string, fn: (event: { detail?: string }) => void) => void;
+    location: { hostname: string };
+    document: typeof document;
+    window: Record<string, unknown>;
+    decodeURIComponent: typeof decodeURIComponent;
+    fbq?: (...args: unknown[]) => unknown;
+  } = {
     __BIZUPLY_PUBLIC_SITE__: publicSite,
     requestIdleCallback(fn: () => void) {
       fn();
@@ -42,18 +51,11 @@ function runPixel(script: string, initialCookie: string, publicSite = false) {
       listeners.push(fn);
     },
     location: { hostname: "bizuply.com" },
+    document,
+    window: {},
+    decodeURIComponent,
   };
-  const sandbox = window as typeof window & {
-    document: typeof document;
-    location: { hostname: string };
-    decodeURIComponent: typeof decodeURIComponent;
-    requestIdleCallback: (fn: () => void) => void;
-  };
-  sandbox.window = window;
-  sandbox.document = document;
-  sandbox.location = window.location;
-  sandbox.decodeURIComponent = decodeURIComponent;
-  sandbox.requestIdleCallback = (fn) => fn();
+  sandbox.window = sandbox;
   vm.runInNewContext(script, sandbox);
   return {
     inserted,

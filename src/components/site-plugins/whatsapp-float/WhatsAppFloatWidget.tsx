@@ -60,12 +60,6 @@ export default function WhatsAppFloatWidget({
     : "";
   const hideOnMobile = cfg.showOnMobile === false;
   const hideOnDesktop = cfg.showOnDesktop === false;
-  if (mode === "live" && !matchesPageTarget(cfg.pageTargeting, pageId)) return null;
-  if (mode === "live" && !matchesDeviceTarget({
-    mobile: cfg.showOnMobile !== false,
-    desktop: cfg.showOnDesktop !== false,
-    tablet: true,
-  })) return null;
   const missingPhone = !href;
   const isEditor = mode === "editor";
   const position = cfg.triggerPosition || { x: 8, y: 88 };
@@ -92,6 +86,13 @@ export default function WhatsAppFloatWidget({
   useEffect(() => {
     dragPosRef.current = dragPos;
   }, [dragPos]);
+
+  if (mode === "live" && !matchesPageTarget(cfg.pageTargeting, pageId)) return null;
+  if (mode === "live" && !matchesDeviceTarget({
+    mobile: cfg.showOnMobile !== false,
+    desktop: cfg.showOnDesktop !== false,
+    tablet: true,
+  })) return null;
 
   function onPointerDown(e: React.PointerEvent) {
     if (!isEditor) return;

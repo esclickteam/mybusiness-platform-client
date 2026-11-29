@@ -74,7 +74,7 @@ describe("admin support chat display", () => {
     ).toBe("Bizuply IL (+972 51-557-3699)");
     expect(
       supportSentViaLabel(
-        { metadata: { managedConnectionId: "US_MANAGED", businessDisplayPhone: "+1 210 944 4809" } },
+        { _id: "msg-us", metadata: { managedConnectionId: "US_MANAGED", businessDisplayPhone: "+1 210 944 4809" } },
         { managedConnectionId: "IL_MANAGED", businessDisplayPhone: "+972 51-557-3699" }
       )
     ).toBe("Sent via US_MANAGED · +1 210 944 4809");

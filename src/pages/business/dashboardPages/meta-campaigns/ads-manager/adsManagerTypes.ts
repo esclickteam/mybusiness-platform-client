@@ -1,3 +1,5 @@
+import type { MetaLeadFormQuestion } from "../../../../../api/metaCampaignsApi";
+
 export type AdsManagerLevel = "campaign" | "adset" | "ad";
 export type AdsManagerMode = "edit" | "review";
 export type AdsManagerSessionMode = "create" | "edit";
@@ -23,13 +25,7 @@ export type InstantFormItem = {
   updatedAt: string;
   locale?: string;
   privacyPolicyUrl?: string;
-  questions?: Array<{
-    id?: string;
-    key?: string;
-    label?: string;
-    type: string;
-    options?: Array<string | { key?: string; value?: string }>;
-  }>;
+  questions?: MetaLeadFormQuestion[];
   contextCard?: {
     title?: string;
     content?: string;

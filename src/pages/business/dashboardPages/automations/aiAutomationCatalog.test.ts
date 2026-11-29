@@ -52,7 +52,15 @@ describe("AI automation catalog", () => {
     expect(graph.nodes[0].id).toBe("trigger_1");
     expect(graph.nodes[0].data.triggerKey).toBe("scheduled");
     expect(graph.nodes[0].data.label).toBeTruthy();
-    expect(graph.nodes[0].data.scheduleDefaults?.hour).toBe(8);
+    const scheduleDefaults = graph.nodes[0].data.scheduleDefaults;
+    const hour =
+      scheduleDefaults &&
+      typeof scheduleDefaults === "object" &&
+      "hour" in scheduleDefaults &&
+      typeof scheduleDefaults.hour === "number"
+        ? scheduleDefaults.hour
+        : undefined;
+    expect(hour).toBe(8);
     expect(graph.edges[0].sourceHandle).toBe("route_1");
     expect(graph.nodes.some((n) => n.data.actionKey === "notify")).toBe(true);
 

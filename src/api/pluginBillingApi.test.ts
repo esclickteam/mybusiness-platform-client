@@ -22,7 +22,6 @@ describe("pluginBillingApi", () => {
         livemode: true,
       },
     });
-    // @ts-expect-error test stub
     delete window.location;
     // @ts-expect-error test stub
     window.location = { assign: vi.fn() };

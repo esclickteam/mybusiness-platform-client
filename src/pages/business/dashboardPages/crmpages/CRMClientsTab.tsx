@@ -534,7 +534,7 @@ export default function CRMClientsTab({ businessId }: CRMClientsTabProps) {
   const openedClientRef = useRef("");
   const clientIsCurrent = (
     client: { _id?: string } | null | undefined,
-  ): client is CRMClient =>
+  ): boolean =>
     Boolean(
       client &&
         requestedClientId &&
@@ -564,7 +564,7 @@ export default function CRMClientsTab({ businessId }: CRMClientsTabProps) {
   const PAGE_SIZE = 20;
 
   const {
-    data: clients = [],
+    data: clientRows,
     isLoading,
     error,
   } = useQuery<CRMClient[]>({
@@ -572,6 +572,7 @@ export default function CRMClientsTab({ businessId }: CRMClientsTabProps) {
     queryFn: () => fetchClients(businessId, t),
     enabled: Boolean(businessId),
   });
+  const clients: CRMClient[] = clientRows ?? [];
 
   useEffect(() => {
     let cancelled = false;

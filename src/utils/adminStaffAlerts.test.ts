@@ -3,7 +3,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 const showLocalNotification = vi.fn(async () => undefined);
 
 vi.mock("./push", () => ({
-  showLocalNotification: (...args: unknown[]) => showLocalNotification(...args),
+  showLocalNotification,
 }));
 
 describe("notifyAdminStaffEvent WhatsApp OS dedupe", () => {

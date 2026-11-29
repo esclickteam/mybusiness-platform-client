@@ -41,7 +41,7 @@ import { canOpenPartnerCenter } from "../../lib/partnerInternationalPlan";
 import PartnerOnboardingPanel from "./PartnerOnboardingPanel";
 import { partnerProductDemoUrl } from "../../lib/partnerOnboardingDemo";
 
-const HUB = [
+const HUB: Array<{ id: string; key: string; categories: string[] }> = [
   { id: "training", key: "hubTraining", categories: ["learn_bizuply"] },
   { id: "sales", key: "hubSales", categories: ["sales_training", "scripts_templates", "demo_presentation"] },
   { id: "marketing", key: "hubMarketing", categories: ["marketing_materials"] },
@@ -522,21 +522,23 @@ export default function PartnerCenterHub({
         </label>
         <div className="flex flex-wrap gap-2">
           {[
-            ["category", category, setCategory, meta.CATEGORIES],
-            ["industry", industry, setIndustry, meta.INDUSTRIES],
-            ["assetType", assetType, setAssetType, meta.ASSET_TYPES],
-            ["audience", audience, setAudience, meta.AUDIENCES],
-            ...(admin ? [["status", status, setStatus, meta.STATUSES] as const] : []),
-          ].map(([key, value, setter, options]) => (
+            { key: "category", value: category, set: setCategory, options: meta.CATEGORIES },
+            { key: "industry", value: industry, set: setIndustry, options: meta.INDUSTRIES },
+            { key: "assetType", value: assetType, set: setAssetType, options: meta.ASSET_TYPES },
+            { key: "audience", value: audience, set: setAudience, options: meta.AUDIENCES },
+            ...(admin
+              ? [{ key: "status", value: status, set: setStatus, options: meta.STATUSES }]
+              : []),
+          ].map((filter) => (
             <select
-              key={String(key)}
-              value={String(value || "")}
-              onChange={(e) => (setter as (v: string) => void)(e.target.value)}
+              key={filter.key}
+              value={filter.value}
+              onChange={(e) => filter.set(e.target.value)}
               className="h-10 min-w-[140px] rounded-2xl border border-slate-200 bg-white px-3 text-xs font-black"
-              aria-label={t(`partnerCenter.${key}`)}
+              aria-label={t(`partnerCenter.${filter.key}`)}
             >
-              <option value="">{t(`partnerCenter.${key}`)} — {t("partnerCenter.all")}</option>
-              {(options || []).map((opt) => (
+              <option value="">{t(`partnerCenter.${filter.key}`)} — {t("partnerCenter.all")}</option>
+              {(filter.options || []).map((opt) => (
                 <option key={opt} value={opt}>
                   {t(`partnerCenter.meta.${opt}`, { defaultValue: opt })}
                 </option>

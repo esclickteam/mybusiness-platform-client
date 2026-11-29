@@ -2,8 +2,10 @@
 
 import React, { useMemo } from "react";
 import { useTranslation } from "react-i18next";
+import type { TFunction } from "i18next";
 import ReviewsModule from "../ReviewsModule";
 import { getTextDirection } from "../../../../../i18n/localeUtils";
+import { tString } from "../../../../../i18n/stringTranslator";
 
 type ReviewValue = string | number | undefined | null;
 
@@ -96,12 +98,12 @@ function getReviewAverage(review: Review) {
   return rating ?? 0;
 }
 
-function getRatingLabel(rating: number, t: (key: string, fallback: string) => string) {
-  if (!rating) return t("business.profileBuild.noRating");
-  if (rating >= 4.5) return t("business.profileBuild.excellent");
-  if (rating >= 4) return t("business.profileBuild.veryGood");
-  if (rating >= 3) return t("business.profileBuild.good");
-  return t("business.profileBuild.needsWork");
+function getRatingLabel(rating: number, t: TFunction) {
+  if (!rating) return tString(t, "business.profileBuild.noRating");
+  if (rating >= 4.5) return tString(t, "business.profileBuild.excellent");
+  if (rating >= 4) return tString(t, "business.profileBuild.veryGood");
+  if (rating >= 3) return tString(t, "business.profileBuild.good");
+  return tString(t, "business.profileBuild.needsWork");
 }
 
 export default function ReviewsSection({

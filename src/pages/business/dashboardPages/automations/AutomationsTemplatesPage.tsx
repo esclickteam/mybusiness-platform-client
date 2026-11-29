@@ -218,6 +218,7 @@ export default function AutomationsTemplatesPage() {
             needsReconnect: false,
             showConnect: false,
             message: "",
+            customerUnavailableMessage: null,
             senderMode: "business_connected" as const,
           })),
           getGoogleCalendarStatus(businessId).catch(() => null),

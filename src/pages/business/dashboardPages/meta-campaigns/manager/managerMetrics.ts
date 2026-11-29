@@ -21,17 +21,49 @@ export const METRIC_UNITS: Record<string, MetricUnit> = {
   purchases: "count",
 };
 
-const KEY_ALIASES: Record<string, keyof MetaCampaignMetrics> = {
-  cpl: "costPerLead",
-};
+function metricField(key: string): keyof MetaCampaignMetrics | null {
+  switch (key) {
+    case "cpl":
+      return "costPerLead";
+    case "spend":
+    case "leads":
+    case "results":
+    case "clicks":
+    case "linkClicks":
+    case "impressions":
+    case "ctr":
+    case "cpc":
+    case "cpm":
+    case "costPerLead":
+    case "costPerResult":
+    case "roas":
+    case "reach":
+    case "landingPageViews":
+    case "purchases":
+    case "frequency":
+      return key;
+    default:
+      return null;
+  }
+}
 
 export function readManagerMetric(
-  metrics: MetaCampaignMetrics | null | undefined,
+  metrics: Partial<MetaCampaignMetrics> | null | undefined,
   key: string
 ): number | null {
   if (!metrics || metrics.insightsAvailable === false) return null;
-  const field = (KEY_ALIASES[key] || key) as keyof MetaCampaignMetrics;
+  const field = metricField(key);
+  if (!field) return null;
   const value = metrics[field];
+  if (typeof value !== "number" || Number.isNaN(value)) return null;
+  return value;
+}
+
+function readRecordMetric(point: Record<string, unknown>, key: string): number | null {
+  if (point.insightsAvailable === false) return null;
+  const field = metricField(key);
+  if (!field) return null;
+  const value = point[field];
   if (typeof value !== "number" || Number.isNaN(value)) return null;
   return value;
 }
@@ -73,7 +105,7 @@ export function mergeChartSeries(
       const date = String(point.date || "");
       const current = merged.get(date) || { date };
       metricKeys.forEach((key) => {
-        const value = readManagerMetric(point as MetaCampaignMetrics, key);
+        const value = readRecordMetric(point, key);
         if (key === "reach" || key === "frequency") {
           current[single ? key : `${row.id}:${key}`] = value;
           return;
@@ -88,7 +120,7 @@ export function mergeChartSeries(
         }
         current[key] = Number(current[key] || 0) + value;
       });
-      const clicks = readManagerMetric(point as MetaCampaignMetrics, "clicks");
+      const clicks = readRecordMetric(point, "clicks");
       if (clicks != null) current._clicks = Number(current._clicks || 0) + clicks;
       merged.set(date, current);
     });
@@ -126,12 +158,12 @@ export function weeklyBucket(isoDate: string): string {
   return date.toISOString().slice(0, 10);
 }
 
-export function bucketPoints<T extends { date?: string }>(
-  points: T[],
+export function bucketPoints(
+  points: Array<Partial<MetaCampaignMetrics> & { date?: string }>,
   grain: "day" | "week" | "month",
   keys: string[]
 ): Array<Record<string, number | string | null>> {
-  const groups = new Map<string, T[]>();
+  const groups = new Map<string, Array<Partial<MetaCampaignMetrics> & { date?: string }>>();
   points.forEach((point) => {
     const raw = String(point.date || "");
     const bucket = grain === "month" ? raw.slice(0, 7) : grain === "week" ? weeklyBucket(raw) : raw;
@@ -143,11 +175,11 @@ export function bucketPoints<T extends { date?: string }>(
     const out: Record<string, number | string | null> = { date };
     keys.forEach((key) => {
       if (key === "reach" || key === "frequency") {
-        out[key] = rows.length === 1 ? readManagerMetric(rows[0] as MetaCampaignMetrics, key) : null;
+        out[key] = rows.length === 1 ? readManagerMetric(rows[0], key) : null;
         return;
       }
       const values = rows
-        .map((row) => readManagerMetric(row as MetaCampaignMetrics, key))
+        .map((row) => readManagerMetric(row, key))
         .filter((value): value is number => value != null);
       out[key] = values.length ? values.reduce((sum, value) => sum + value, 0) : null;
     });

@@ -1463,7 +1463,9 @@ function localizeHtmlDocument(html: string, locale: string): string {
 }
 
 /** Rewrite baked-in RTL library styles so new inserts follow the dashboard language. */
-export function localizeLibraryInsertStyle<T extends Record<string, any>>(
+export function localizeLibraryInsertStyle<
+  T extends { direction?: string; textAlign?: string },
+>(
   style: T | undefined,
   language?: string,
 ): T | undefined {

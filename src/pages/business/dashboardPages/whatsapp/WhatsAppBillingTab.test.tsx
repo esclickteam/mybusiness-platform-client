@@ -15,7 +15,7 @@ const state = vi.hoisted(() => ({
   serverAccess: null as WhatsAppApiSubscriptionAccess | null,
   liveHook: false,
   reload: vi.fn(),
-  refreshUser: vi.fn(async () => ({})),
+  refreshUser: vi.fn(async (_force?: boolean) => ({})),
 }));
 
 vi.mock("../../../dev/useWhatsAppHubContext", () => ({

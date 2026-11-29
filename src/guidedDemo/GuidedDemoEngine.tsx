@@ -234,8 +234,12 @@ export default function GuidedDemoEngine() {
   const pageDir = getTextDirection(i18n.language);
   const { user, loginWithToken, logout } = useAuth() as {
     user: { businessId?: string; isGuidedDemo?: boolean } | null;
-    loginWithToken: Function;
-    logout: Function;
+    loginWithToken: (
+      userFromServer: unknown,
+      accessToken: string,
+      options?: { skipRedirect?: boolean; rememberMe?: boolean }
+    ) => void;
+    logout: (options?: { callServer?: boolean; redirect?: boolean }) => Promise<void>;
   };
   const navigate = useNavigate();
   const location = useLocation();

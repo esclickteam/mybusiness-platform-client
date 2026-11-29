@@ -44,6 +44,6 @@ export async function storePrivacyConsent(body: {
   } catch (err) {
     if (routeMissing(err)) return { status: "unavailable" };
     const code = (err as { response?: { data?: { code?: string } } }).response?.data?.code;
-    throw new Error(code || (err instanceof Error ? err.message : "consent_not_stored"));
+    throw new Error(code || (err instanceof Error ? err.message : "consent_not_stored"), { cause: err });
   }
 }

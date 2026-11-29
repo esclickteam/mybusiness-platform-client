@@ -248,14 +248,14 @@ function buildAppointmentDuoGraph(opts: {
   triggerKey: string;
   waTemplateId?: string;
 }): { nodes: AutomationFlowNode[]; edges: AutomationFlowEdge[] } {
-  const waBase = {
+  const waBase: Record<string, unknown> = {
     actionKey: "whatsapp_template",
     senderMode: "business_connected",
     recipientType: "appointment_customer_phone",
     language: "he",
     blueprintKey: "wf_appointment_duo",
   };
-  const graph = {
+  const graph: { nodes: AutomationFlowNode[]; edges: AutomationFlowEdge[] } = {
     nodes: [
       {
         id: "trigger_1",
@@ -1353,10 +1353,10 @@ WORKING_TEMPLATES.push(
       comingSoon: false,
       requiresAiEntitlement: false,
       requiredTriggerKeys: aiRequiredTriggerKeys(template.recommendedTrigger),
-      buildGraph: ({ triggerKey }) => {
+      buildGraph: ({ triggerKey }): { nodes: AutomationFlowNode[]; edges: AutomationFlowEdge[] } => {
         const graph = buildAiTemplateGraph(template);
         return {
-          nodes: graph.nodes.map((node) =>
+          nodes: graph.nodes.map((node): AutomationFlowNode =>
             node.type === "trigger"
               ? { ...node, data: { ...node.data, triggerKey } }
               : node
