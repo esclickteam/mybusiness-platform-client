@@ -1,9 +1,12 @@
 /** Shared WhatsApp Hub helpers — status badges & Meta field formatting. */
 
-type Translate = (key: string, defaultValue?: string) => string;
+import type { TFunction } from "i18next";
+import { tString } from "../../../../i18n/stringTranslator";
+
+type Translate = TFunction;
 
 function tr(t: Translate | undefined, key: string, fallback: string) {
-  return t ? t(key, fallback) : fallback;
+  return t ? tString(t, key, fallback) : fallback;
 }
 
 export function formatQualityRating(raw?: string | null, t?: Translate): string {

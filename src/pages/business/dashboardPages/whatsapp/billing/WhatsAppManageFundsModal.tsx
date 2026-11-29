@@ -225,7 +225,7 @@ export default function WhatsAppManageFundsModal({
     setTopupError(null);
     setFormError(null);
     const parsed = validateAmountInput(topupInput, { minMinor: minTopup });
-    if (!parsed.ok) {
+    if (parsed.ok === false) {
       setTopupError(amountErrorMessage(parsed.code, minTopup));
       return;
     }
@@ -249,7 +249,7 @@ export default function WhatsAppManageFundsModal({
     setThresholdError(null);
     setFormError(null);
     const parsed = validateAmountInput(thresholdInput, { minMinor: 1 });
-    if (!parsed.ok) {
+    if (parsed.ok === false) {
       setThresholdError(amountErrorMessage(parsed.code, 1));
       return;
     }
@@ -277,16 +277,13 @@ export default function WhatsAppManageFundsModal({
 
     const threshold = validateAmountInput(thresholdInput, { minMinor: 1 });
     const recharge = validateAmountInput(rechargeInput, { minMinor: minAuto });
-    let valid = true;
-    if (!threshold.ok) {
-      setThresholdError(amountErrorMessage(threshold.code, 1));
-      valid = false;
-    }
-    if (!recharge.ok) {
-      setRechargeError(amountErrorMessage(recharge.code, minAuto));
-      valid = false;
-    }
-    if (!valid) {
+    if (threshold.ok === false || recharge.ok === false) {
+      if (threshold.ok === false) {
+        setThresholdError(amountErrorMessage(threshold.code, 1));
+      }
+      if (recharge.ok === false) {
+        setRechargeError(amountErrorMessage(recharge.code, minAuto));
+      }
       setFormError(t("whatsapp.funds.validation.autoRequiresBoth"));
       return;
     }

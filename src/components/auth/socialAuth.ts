@@ -9,8 +9,9 @@ export const DEFAULT_BIZUPLY_AUTH_PROVIDERS: SocialProvider[] = [...KNOWN];
 let pending: Promise<SocialProvider[]> | null = null;
 
 function advertisedProviders(data: { providers?: unknown } | undefined): SocialProvider[] | null {
-  if (!Array.isArray(data?.providers)) return null;
-  return KNOWN.filter((p) => data.providers.includes(p));
+  const providers = data?.providers;
+  if (!Array.isArray(providers)) return null;
+  return KNOWN.filter((provider) => providers.includes(provider));
 }
 
 export function fetchBizuplyAuthProviders(): Promise<SocialProvider[]> {

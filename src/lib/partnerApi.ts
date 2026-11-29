@@ -35,7 +35,7 @@ export async function registerPartner(payload: {
     requested: payload.planKey,
     lockedToInternational: locked,
   });
-  if (!resolved.ok) {
+  if (resolved.ok === false) {
     const error = new Error(resolved.error) as Error & { response?: { data?: { error?: string } } };
     error.response = { data: { error: resolved.error } };
     throw error;
