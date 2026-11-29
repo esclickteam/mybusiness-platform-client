@@ -311,6 +311,7 @@ export default function ProductTheater({
           decoding="async"
         />
         <video
+          key={film.src}
           ref={videoRef}
           className="ht-video"
           muted
