@@ -94,7 +94,7 @@ export default function InstantFormFlowPreview({
   const { t } = useTranslation();
   const cc = React.useCallback(
     (key: string, opts?: Record<string, unknown>) =>
-      t(`metaCampaigns.adsManager.chrome.${key}`, opts as never),
+      t(`metaCampaigns.adsManager.chrome.${key}`, opts),
     [t]
   );
   const screens = useMemo(() => buildScreens(form, cc), [form, cc]);
