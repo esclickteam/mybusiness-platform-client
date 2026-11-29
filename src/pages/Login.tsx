@@ -725,7 +725,7 @@ function BusinessLogin() {
                     checked={rememberMe}
                     onChange={(e) => setRememberMe(e.target.checked)}
                   />
-                  {t("login.rememberMe")}
+                  {t("login.rememberShort")}
                 </label>
                 <Link to="/forgot-password">{t("login.forgotShort")}</Link>
               </div>

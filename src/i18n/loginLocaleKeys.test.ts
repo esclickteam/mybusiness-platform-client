@@ -58,7 +58,7 @@ describe("auth locale coverage", () => {
 
   it("finds the translation keys used by auth screens", () => {
     expect(keys.length).toBeGreaterThan(20);
-    expect(keys).toContain("login.rememberMe");
+    expect(keys).toContain("login.rememberShort");
     expect(keys).toContain("login.forgotTitle");
     expect(keys).toContain("register.submit");
     expect(keys).toContain("login.continueGoogle");
