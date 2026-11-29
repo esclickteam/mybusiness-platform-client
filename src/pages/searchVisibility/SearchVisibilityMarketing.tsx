@@ -1,7 +1,8 @@
 import { useState, type FormEvent } from "react";
 import { Helmet } from "react-helmet-async";
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import { useTranslation } from "react-i18next";
+import { MARKETING_LOCALE_PREFIXES, marketingPublicUrl, splitMarketingLocale } from "../../lib/localePathCore.mjs";
 import { runPublicPreview } from "./publicPreview";
 import { pick, svCopy } from "./copy";
 import "./searchVisibility.css";
@@ -16,7 +17,10 @@ type Preview = {
 
 export default function SearchVisibilityMarketing() {
   const { i18n } = useTranslation();
-  const t = svCopy(i18n.language);
+  const { pathname } = useLocation();
+  const locale = splitMarketingLocale(pathname).locale;
+  const t = svCopy(locale);
+  const canonical = marketingPublicUrl("/seo-scanner", locale);
   const [url, setUrl] = useState("");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
@@ -42,6 +46,13 @@ export default function SearchVisibilityMarketing() {
       <Helmet>
         <title>{`${t.product} | Bizuply`}</title>
         <meta name="description" content={t.marketLead} />
+        <link rel="canonical" href={canonical} />
+        <meta name="robots" content="index, follow" />
+        <link rel="alternate" hrefLang="en" href={marketingPublicUrl("/seo-scanner", "en")} />
+        <link rel="alternate" hrefLang="x-default" href={marketingPublicUrl("/seo-scanner", "en")} />
+        {MARKETING_LOCALE_PREFIXES.map((language) => (
+          <link key={language.locale} rel="alternate" hrefLang={language.htmlLang} href={marketingPublicUrl("/seo-scanner", language.locale)} />
+        ))}
       </Helmet>
       <div className="sv-wrap">
         <p className="sv-kicker">{t.kicker}</p>

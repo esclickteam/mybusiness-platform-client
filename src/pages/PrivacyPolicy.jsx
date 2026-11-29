@@ -8,6 +8,7 @@ import PrivacyRequestForm from "../components/privacy/PrivacyRequestForm";
 import PrivacyFacts from "../components/privacy/PrivacyFacts";
 import { openCookieSettings } from "../lib/trackingConsent";
 import { marketingPublicUrl, normalizeMarketingLocale } from "../lib/localePath.mjs";
+import { MARKETING_LOCALE_PREFIXES } from "../lib/localePathCore.mjs";
 import { SCOPE, TERMS_CHAPTER } from "../lib/complianceConsentCopy";
 
 function PrivacyPolicy() {
@@ -40,6 +41,11 @@ function PrivacyPolicy() {
         <meta name="description" content={t("privacyPage.metaDescription")} />
         <link rel="canonical" href={marketingPublicUrl("/privacy", locale)} />
         <meta name="robots" content="index, follow" />
+        <link rel="alternate" hrefLang="en" href={marketingPublicUrl("/privacy", "en")} />
+        <link rel="alternate" hrefLang="x-default" href={marketingPublicUrl("/privacy", "en")} />
+        {MARKETING_LOCALE_PREFIXES.map((language) => (
+          <link key={language.locale} rel="alternate" hrefLang={language.htmlLang} href={marketingPublicUrl("/privacy", language.locale)} />
+        ))}
       </Helmet>
 
       {/* Background */}

@@ -5,6 +5,7 @@ import { useTranslation } from "react-i18next";
 import { getTextDirection } from "../i18n/localeUtils";
 import LegalDocumentLinks from "../components/legal/LegalDocumentLinks";
 import { marketingPublicUrl, normalizeMarketingLocale } from "../lib/localePath.mjs";
+import { MARKETING_LOCALE_PREFIXES } from "../lib/localePathCore.mjs";
 
 export default function Accessibility() {
   const { t, i18n } = useTranslation();
@@ -38,6 +39,11 @@ export default function Accessibility() {
         <meta name="description" content={t("accessibilityPage.seoDesc")} />
         <link rel="canonical" href={marketingPublicUrl("/accessibility", locale)} />
         <meta name="robots" content="index, follow" />
+        <link rel="alternate" hrefLang="en" href={marketingPublicUrl("/accessibility", "en")} />
+        <link rel="alternate" hrefLang="x-default" href={marketingPublicUrl("/accessibility", "en")} />
+        {MARKETING_LOCALE_PREFIXES.map((language) => (
+          <link key={language.locale} rel="alternate" hrefLang={language.htmlLang} href={marketingPublicUrl("/accessibility", language.locale)} />
+        ))}
       </Helmet>
 
       <div className="pointer-events-none absolute left-[-12%] top-[-10%] h-[520px] w-[520px] rounded-full bg-amber-200/55 blur-3xl" />
