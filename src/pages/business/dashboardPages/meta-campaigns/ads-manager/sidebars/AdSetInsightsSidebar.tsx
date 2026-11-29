@@ -38,7 +38,7 @@ export default function AdSetInsightsSidebar({
 }: Props) {
   const { t } = useTranslation();
   const cc = (key: string, opts?: Record<string, unknown>) =>
-    t(`metaCampaigns.adsManager.chrome.${key}`, opts as never);
+    t(`metaCampaigns.adsManager.chrome.${key}`, opts);
   const genderLabel =
     gender === "male"
       ? cc("genderMen")
