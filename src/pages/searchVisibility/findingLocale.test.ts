@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { FINDING_PHRASES, FINDING_TITLES } from "./findingLocale";
+import { FINDING_PHRASES, FINDING_TITLES, phraseFor } from "./findingLocale";
 import { pick } from "./copy";
 
 const stored = {
@@ -33,11 +33,25 @@ describe("search visibility finding languages", () => {
       expect(row["pt-BR"]).toBeTruthy();
       expect(row.ar).toBeTruthy();
     }
-    expect(Object.keys(FINDING_PHRASES).length).toBeGreaterThan(100);
+    expect(Object.keys(FINDING_PHRASES).length).toBeGreaterThan(170);
     for (const row of Object.values(FINDING_PHRASES)) {
       expect(row.es).toBeTruthy();
       expect(row["pt-BR"]).toBeTruthy();
       expect(row.ar).toBeTruthy();
     }
+  });
+
+  it("translates counted sentences and older system wording", () => {
+    expect(phraseFor("Found 12 URLs in sitemaps.", "es")).toBe("Se encontraron 12 URLs en los sitemaps.");
+    expect(phraseFor("HTML weight was measured. Largest seen: 2400 bytes.", "ar")).toBe(
+      "قِيس حجم HTML. الأكبر الذي ظهر: 2400 بايت.",
+    );
+    expect(pick(
+      { explanationEn: "A title is missing, or there is more than one title." },
+      "pt-BR",
+      "explanationHe",
+      "explanationEn",
+    )).toBe("Falta um título, ou há mais de um título.");
+    expect(phraseFor("Evidence quoted from the customer site.", "es")).toBe("");
   });
 });

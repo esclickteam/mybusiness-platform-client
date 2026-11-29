@@ -41,6 +41,10 @@ function apiError(err: unknown, fallback: string) {
   return fallback;
 }
 
+function isRecord(value: unknown): value is Record<string, unknown> {
+  return Boolean(value) && typeof value === "object" && !Array.isArray(value);
+}
+
 function asRecord(value: unknown) {
   return value && typeof value === "object" && !Array.isArray(value) ? (value as Record<string, string>) : {};
 }
@@ -150,7 +154,11 @@ export default function SaasOwnerConsole() {
     setError("");
     try {
       const { data } = await API.post(`/saas-owner/${tenantId}/domain/verify`);
-      setMeta((prev) => (prev?.tenant ? { ...prev, tenant: { ...prev.tenant, domain: data.domain } } : prev));
+      setMeta((prev) => {
+        const tenant = prev?.tenant;
+        if (!prev || !isRecord(tenant)) return prev;
+        return { ...prev, tenant: { ...tenant, domain: data.domain } };
+      });
       setMessage(data.domain?.verified ? "ה-DNS אומת. תעודת SSL עדיין ממתינה." : "הרשומה עדיין לא מצביעה על המערכת. הדומיין לא סומן כפעיל.");
     } catch (err) {
       setError(apiError(err, "בדיקת ה-DNS נכשלה"));

@@ -23,6 +23,7 @@ type Finding = {
   checkId?: string;
   source?: { name?: string; url?: string } | null;
   obligationLevel?: string;
+  confidence?: string;
 };
 
 const COPY: Record<Locale, Record<string, string>> = {
