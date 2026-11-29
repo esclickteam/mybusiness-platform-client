@@ -2,6 +2,7 @@ import React from "react";
 import { useLocation } from "react-router-dom";
 
 import { useAuth } from "../../context/AuthContext";
+import { staffSoftphoneAllowed } from "../../utils/softphoneAccess";
 import AdminSoftphone from "../AdminSoftphone";
 import StaffHeader from "./StaffHeader";
 
@@ -10,9 +11,12 @@ import StaffHeader from "./StaffHeader";
  * top header launcher + floating softphone panel, survives /staff navigation.
  */
 export default function StaffSoftphoneHost() {
-  const { user } = useAuth() as { user: { role?: string } | null };
+  const { user, initialized } = useAuth() as {
+    user: { role?: string } | null;
+    initialized?: boolean;
+  };
   const location = useLocation();
-  const isStaff = user?.role === "worker" || user?.role === "manager";
+  const isStaff = staffSoftphoneAllowed(user, Boolean(initialized));
   const onStaffRoute = location.pathname.startsWith("/staff");
 
   if (!isStaff || !onStaffRoute) return null;
