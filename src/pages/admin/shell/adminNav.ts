@@ -148,6 +148,11 @@ export const NAV_GROUPS: NavGroup[] = [
     ],
   },
   {
+    id: "academy",
+    label: "Bizuply Academy",
+    items: [{ path: "/admin/academy", label: "אקדמיה סגורה" }],
+  },
+  {
     id: "settings",
     label: "הגדרות",
     items: [

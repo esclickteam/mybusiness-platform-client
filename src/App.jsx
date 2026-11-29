@@ -154,6 +154,7 @@ const PublishedArticlePage = lazy(() =>
   import("./pages/public/KnowledgeCenter").then((mod) => ({ default: mod.PublishedArticlePage }))
 );
 const AdminKnowledgePage = lazy(() => import("./pages/admin/AdminKnowledge"));
+const AcademyWorkspace = lazy(() => import("./pages/admin/academy/AcademyWorkspace"));
 const ContentAnalyticsPage = lazy(() => import("./pages/admin/contentAnalytics/ContentAnalyticsPage"));
 const AgentsProductPage = lazy(() =>
   import("./pages/product/AgentsProductPage")
@@ -1307,6 +1308,12 @@ export default function App() {
                       }}
                     >
                       <Routes location={location}>
+                        {import.meta.env.DEV ? (
+                          <Route
+                            path="/dev/academy-preview/*"
+                            element={<Suspense fallback={null}><AcademyWorkspace fixture /></Suspense>}
+                          />
+                        ) : null}
                         {import.meta.env.DEV && KeywordResearchDevPreview ? (
                           <Route
                             path="/dev/keyword-research"
@@ -1885,6 +1892,7 @@ export default function App() {
                         <Route path="guided-demos/:id" element={<AdminGuidedDemoDetail />} />
                         <Route path="site-edit" element={<EditSiteContent />} />
                         <Route path="knowledge" element={<AdminKnowledgePage />} />
+                        <Route path="academy/*" element={<AcademyWorkspace />} />
                         <Route path="content-analytics" element={<ContentAnalyticsPage />} />
                         <Route path="roles" element={<ManageRoles />} />
                         <Route path="affiliates" element={<AdminAffiliates />} />

@@ -17,6 +17,7 @@ const HEBREW_GROUPS: Record<string, string> = {
   billing: "חיוב",
   partners: "שותפים",
   users: "משתמשים",
+  academy: "Bizuply Academy",
   settings: "הגדרות",
 };
 
@@ -37,6 +38,7 @@ const ENGLISH_GROUPS: Record<string, string> = {
   billing: "Billing",
   partners: "Partners",
   users: "Users",
+  academy: "Bizuply Academy",
   settings: "Settings",
 };
 
@@ -90,6 +92,7 @@ const HEBREW_ITEMS: Record<string, string> = {
   "/admin/users": "כל המשתמשים",
   "/admin/create-user": "יצירת משתמש",
   "/admin/roles": "תפקידים",
+  "/admin/academy": "אקדמיה סגורה",
   "/admin/settings": "הגדרות כלליות",
   "/admin/settings/legal": "פרופיל משפטי",
 };
@@ -199,6 +202,7 @@ const SPANISH_GROUPS: Record<string, string> = {
   billing: "Facturación",
   partners: "Socios",
   users: "Usuarios",
+  academy: "Bizuply Academy",
   settings: "Ajustes",
 };
 
@@ -290,6 +294,7 @@ const PORTUGUESE_GROUPS: Record<string, string> = {
   billing: "Cobrança",
   partners: "Parceiros",
   users: "Usuários",
+  academy: "Bizuply Academy",
   settings: "Configurações",
 };
 
@@ -380,6 +385,7 @@ const ARABIC_GROUPS: Record<string, string> = {
   websites: "المواقع",
   billing: "الفوترة",
   partners: "الشركاء",
+  academy: "Bizuply Academy",
   users: "المستخدمون",
   settings: "الإعدادات",
 };
