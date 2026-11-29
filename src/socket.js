@@ -1,6 +1,10 @@
 // src/socket.js — Singleton WebSocket helper (v4 stable)
 import { io } from "socket.io-client";
 import { getUserRole } from "./utils/authHelpers";
+import {
+  isCredentialSessionOpen,
+  trackSessionSocket,
+} from "./utils/sessionGate";
 
 const SOCKET_URL = import.meta.env.VITE_SOCKET_URL || "https://api.bizuply.com";
 
@@ -23,7 +27,7 @@ function bindSocketListeners(socket, getValidAccessToken, businessId) {
   });
 
   const refreshAndReconnect = async () => {
-    if (refreshInFlight) return;
+    if (refreshInFlight || !isCredentialSessionOpen()) return;
     refreshInFlight = true;
 
     try {
@@ -78,6 +82,8 @@ function bindSocketListeners(socket, getValidAccessToken, businessId) {
  * @param {string|null}                businessId
  */
 export async function createSocket(getValidAccessToken, onLogout, businessId = null) {
+  if (!isCredentialSessionOpen()) return null;
+
   // Reuse existing singleton (connected or still connecting)
   if (socketInstance) {
     if (!socketInstance.connected) {
@@ -121,6 +127,7 @@ export async function createSocket(getValidAccessToken, onLogout, businessId = n
   });
 
   bindSocketListeners(socketInstance, getValidAccessToken, businessId);
+  trackSessionSocket(socketInstance);
 
   return socketInstance;
 }

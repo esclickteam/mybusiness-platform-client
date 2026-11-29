@@ -1,4 +1,5 @@
 import React, { useEffect, useState, useRef } from "react";
+import { SESSION_END_EVENT, isCredentialSessionOpen, trackEventSource } from "../utils/sessionGate";
 
 export default function DashboardViewsSSE({ businessId }) {
   const [viewsCount, setViewsCount] = useState(0);
@@ -10,6 +11,7 @@ export default function DashboardViewsSSE({ businessId }) {
     if (!businessId) return;
 
     const connect = () => {
+      if (!isCredentialSessionOpen()) return;
       const token = localStorage.getItem("token");
       if (!token) {
         setError("No authentication token found");
@@ -20,6 +22,7 @@ export default function DashboardViewsSSE({ businessId }) {
 
       const evtSource = new EventSource(url);
       evtSourceRef.current = evtSource;
+      trackEventSource(evtSource);
       setError(null);
 
       evtSource.onmessage = (event) => {
@@ -34,6 +37,10 @@ export default function DashboardViewsSSE({ businessId }) {
       };
 
       evtSource.onerror = (err) => {
+        if (!isCredentialSessionOpen()) {
+          evtSource.close();
+          return;
+        }
         console.error("SSE connection error:", err);
         evtSource.close();
         setError("Connection issue — attempting to reconnect...");
@@ -44,9 +51,18 @@ export default function DashboardViewsSSE({ businessId }) {
       };
     };
 
+    const onSessionEnd = () => {
+      if (reconnectTimeoutRef.current) {
+        clearTimeout(reconnectTimeoutRef.current);
+        reconnectTimeoutRef.current = null;
+      }
+      evtSourceRef.current?.close();
+    };
+    window.addEventListener(SESSION_END_EVENT, onSessionEnd);
     connect();
 
     return () => {
+      window.removeEventListener(SESSION_END_EVENT, onSessionEnd);
       if (evtSourceRef.current) {
         evtSourceRef.current.close();
       }

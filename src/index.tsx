@@ -1,6 +1,7 @@
 import React, { Suspense } from "react";
 import ReactDOM from "react-dom/client";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { registerSessionQueryClient } from "./utils/sessionGate";
 import { HelmetProvider } from "react-helmet-async";
 import { Buffer } from "buffer";
 
@@ -126,6 +127,8 @@ const queryClient = new QueryClient({
     },
   },
 });
+
+registerSessionQueryClient(queryClient);
 
 /* ==========================================================
    Fallback (nested lazy routes inside App)

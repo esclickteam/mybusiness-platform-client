@@ -19,6 +19,11 @@ import { shouldAttachManagedBusinessHeader } from "./lib/partnerManagedContext";
 
 import { browserHostname, resolveApiBaseUrl } from "./apiBaseUrl";
 import { previewProductionBlockReason } from "./previewProductionGuard";
+import {
+  isCredentialSessionOpen,
+  requestBlockedBySession,
+  sessionAbortSignal,
+} from "./utils/sessionGate";
 
 const allowProductionOnThisPreview =
   import.meta.env.VITE_THIS_PREVIEW_USES_PRODUCTION_API === "1";
@@ -127,6 +132,12 @@ function rejectWithApiMessage(response, { silent = false } = {}) {
 // Request interceptor
 API.interceptors.request.use(
   (config) => {
+    if (requestBlockedBySession(config.url)) {
+      const err = new Error("SESSION_CLOSED");
+      err.code = "SESSION_CLOSED";
+      return Promise.reject(err);
+    }
+
     const token = localStorage.getItem("token");
     if (token) {
       config.headers["Authorization"] = `Bearer ${token}`;
@@ -189,6 +200,8 @@ API.interceptors.request.use(
       delete config.headers["Content-Type"];
     }
 
+    if (!config.signal) config.signal = sessionAbortSignal();
+
     return config;
   },
   (error) => Promise.reject(error)
@@ -202,6 +215,13 @@ API.interceptors.response.use(
     const { response, config } = error;
 
     if (!response) {
+      if (
+        error?.code === "SESSION_CLOSED" ||
+        error?.code === "ERR_CANCELED" ||
+        error?.name === "CanceledError"
+      ) {
+        return Promise.reject(error);
+      }
       const message = String(error?.message || "");
       const timedOut =
         error?.code === "ECONNABORTED" ||
@@ -243,6 +263,7 @@ API.interceptors.response.use(
       !config._retry &&
       !isRefreshDead() &&
       !isSessionInvalidated() &&
+      isCredentialSessionOpen() &&
       shouldAttemptRefresh()
     ) {
       config._retry = true;

@@ -13,6 +13,7 @@ import {
   clearRefreshDead,
   isRefreshDead,
   markRefreshDead,
+  abortAuthRefreshPipeline,
 } from "../utils/tokenRefresh";
 import { writeSessionHint } from "../utils/sessionHint";
 import { getApiErrorMessage } from "../utils/apiErrorMessage";
@@ -23,6 +24,12 @@ import {
   isSessionInvalidated,
   resetSessionInvalidationGuard,
 } from "../utils/sessionInvalidation";
+import {
+  beginCredentialShutdown,
+  bindCredentialShutdown,
+  finishCredentialShutdown,
+  openCredentialSession,
+} from "../utils/sessionGate";
 import { clearAdminActiveBusinessId } from "../utils/adminTenant";
 import {
   applyManagedSessionToUser,
@@ -345,6 +352,12 @@ export function AuthProvider({ children }) {
     accessToken,
     { skipRedirect = false, rememberMe = true } = {}
   ) => {
+    openCredentialSession();
+    try {
+      queryClient.clear();
+    } catch {
+      /* cache clear must not block a new session */
+    }
     resetSessionInvalidationGuard();
     clearRefreshDead();
     writeSessionHint(rememberMe !== false);
@@ -459,6 +472,12 @@ export function AuthProvider({ children }) {
   const login = async (email, password, { skipRedirect = false, rememberMe = true } = {}) => {
     // Do not flip the global `loading` boot flag here — App.jsx treats that as
     // "unmount the whole tree", which drops /login mid-submit and hides errors.
+    openCredentialSession();
+    try {
+      queryClient.clear();
+    } catch {
+      /* cache clear must not block a new session */
+    }
     setError(null);
 
     try {
@@ -594,6 +613,12 @@ export function AuthProvider({ children }) {
      🧑‍💼 Staff login
   =========================== */
   const staffLogin = async (username, password) => {
+    openCredentialSession();
+    try {
+      queryClient.clear();
+    } catch {
+      /* cache clear must not block a new session */
+    }
     setLoading(true);
     setError(null);
 
@@ -651,7 +676,7 @@ export function AuthProvider({ children }) {
     setSuccessMessage(null);
 
     try {
-      // Tear down Telnyx/Twilio softphone before/while server revoke runs.
+      // Tear down Telnyx/Twilio softphone while the credential is still valid.
       try {
         const { disconnectSoftphoneVoip } = await import(
           "../components/AdminSoftphone"
@@ -659,6 +684,18 @@ export function AuthProvider({ children }) {
         disconnectSoftphoneVoip();
       } catch {
         /* softphone module optional */
+      }
+
+      beginCredentialShutdown();
+      try {
+        abortAuthRefreshPipeline();
+      } catch (err) {
+        console.warn("abortAuthRefreshPipeline failed:", err?.message || err);
+      }
+      try {
+        markRefreshDead();
+      } catch (err) {
+        console.warn("markRefreshDead failed:", err?.message || err);
       }
 
       if (callServer) {
@@ -694,16 +731,13 @@ export function AuthProvider({ children }) {
       }
 
       try {
-        markRefreshDead();
-      } catch (err) {
-        console.warn("markRefreshDead failed:", err?.message || err);
-      }
-
-      try {
+        await queryClient.cancelQueries();
         queryClient.clear();
       } catch (err) {
         console.warn("queryClient.clear failed:", err?.message || err);
       }
+
+      finishCredentialShutdown();
 
       setToken(null);
       setUser(null);
@@ -741,6 +775,26 @@ export function AuthProvider({ children }) {
       }
     });
   }, [socket]);
+
+  useEffect(() => {
+    return bindCredentialShutdown(() => {
+      setToken(null);
+      setUser(null);
+      setAuthToken(null);
+      setError(null);
+      if (socket) {
+        try {
+          socket.disconnect();
+        } catch {
+          /* ignore */
+        }
+        setSocket(null);
+      }
+      if (shouldSendToLogin(location.pathname)) {
+        navigate(loginPath(), { replace: true });
+      }
+    });
+  }, [socket, location.pathname]);
 
   /* ===========================
      🔥 Initialize
