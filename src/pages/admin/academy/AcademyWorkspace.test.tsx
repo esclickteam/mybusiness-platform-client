@@ -20,7 +20,7 @@ describe("closed academy workspace", () => {
     expect(screen.getByRole("heading", { name: "Bizuply Academy" })).toBeTruthy();
     expect(screen.getByText(/אין חשיפה ציבורית/)).toBeTruthy();
     expect(screen.getByText(/לא נקבעו/)).toBeTruthy();
-    expect(screen.getByText(/אין כאן שיחה מדומה/)).toBeTruthy();
+    expect(screen.getByText(/אינו מודל בתשלום/)).toBeTruthy();
     expect(document.querySelector(".academy-app")?.getAttribute("dir")).toBe("rtl");
     expect(document.querySelector(".academy-app")?.getAttribute("data-robots")).toBe("noindex");
   });

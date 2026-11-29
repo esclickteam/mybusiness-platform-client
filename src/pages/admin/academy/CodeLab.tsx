@@ -21,8 +21,19 @@ try { ${js}\n } catch (error) { send(error && error.message ? error.message : er
 </script></body></html>`;
 }
 
-export default function CodeLab({ onCode }: { onCode: (code: string) => void }) {
-  const [files, setFiles] = useState<LabFile[]>(starter);
+function languageFor(name: string) {
+  if (name.endsWith(".css")) return "css";
+  if (name.endsWith(".html")) return "html";
+  return "javascript";
+}
+
+function filesFrom(seed?: Array<{ name: string; value: string }> | null): LabFile[] {
+  if (!seed?.length) return starter;
+  return seed.map((file) => ({ name: file.name, language: languageFor(file.name), value: file.value }));
+}
+
+export default function CodeLab({ onCode, onFiles, seed }: { onCode: (code: string) => void; onFiles?: (files: Array<{ name: string; value: string }>) => void; seed?: Array<{ name: string; value: string }> | null }) {
+  const [files, setFiles] = useState<LabFile[]>(() => filesFrom(seed));
   const [active, setActive] = useState("main.js");
   const [name, setName] = useState("");
   const [logs, setLogs] = useState<string[]>([]);
@@ -31,7 +42,8 @@ export default function CodeLab({ onCode }: { onCode: (code: string) => void }) 
 
   useEffect(() => {
     onCode(files.find((file) => file.name === "main.js")?.value || "");
-  }, [files, onCode]);
+    onFiles?.(files.map((file) => ({ name: file.name, value: file.value })));
+  }, [files, onCode, onFiles]);
 
   useEffect(() => {
     const onMessage = (event: MessageEvent) => {

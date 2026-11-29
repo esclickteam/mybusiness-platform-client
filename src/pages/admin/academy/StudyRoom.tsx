@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import API from "../../../api";
 import CodeLab from "./CodeLab";
 import { academyCopy, type AcademyLocale } from "./academyCopy";
@@ -45,6 +45,7 @@ export default function StudyRoom({ copy, locale }: { copy: (typeof academyCopy)
   const [lessonSlug, setLessonSlug] = useState("");
   const [lesson, setLesson] = useState<LessonPayload | null>(null);
   const [code, setCode] = useState("");
+  const [files, setFiles] = useState<Array<{ name: string; value: string }>>([]);
   const [answers, setAnswers] = useState<string[]>([]);
   const [feedback, setFeedback] = useState("");
   const [term, setTerm] = useState("");
@@ -55,9 +56,12 @@ export default function StudyRoom({ copy, locale }: { copy: (typeof academyCopy)
   const [error, setError] = useState("");
   const [videoUrl, setVideoUrl] = useState("");
   const [captionUrl, setCaptionUrl] = useState("");
+  const [plan, setPlan] = useState<Array<{ courseSlug: string; slug: string; title: string }>>([]);
+  const [level, setLevel] = useState("beginner");
+  const [seed, setSeed] = useState<Array<{ name: string; value: string }> | null>(null);
+  const videoRef = useRef<HTMLVideoElement>(null);
 
   useEffect(() => {
-    if (locale !== "he" && locale !== "en") return undefined;
     let cancelled = false;
     API.get("/academy/learn/courses", { params: { locale } })
       .then((response) => { if (!cancelled) setCourses(response.data.courses || []); })
@@ -75,11 +79,18 @@ export default function StudyRoom({ copy, locale }: { copy: (typeof academyCopy)
         }
       })
       .catch(() => undefined);
+    API.get("/academy/learn/plan", { params: { locale } })
+      .then((response) => {
+        if (cancelled) return;
+        setPlan(response.data.items || []);
+        setLevel(response.data.level || "beginner");
+      })
+      .catch(() => undefined);
     return () => { cancelled = true; };
   }, [locale]);
 
   useEffect(() => {
-    if (!courseSlug || (locale !== "he" && locale !== "en")) return undefined;
+    if (!courseSlug) return undefined;
     let cancelled = false;
     API.get(`/academy/learn/courses/${courseSlug}`, { params: { locale } })
       .then((response) => { if (!cancelled) setDetail(response.data.course); })
@@ -88,7 +99,7 @@ export default function StudyRoom({ copy, locale }: { copy: (typeof academyCopy)
   }, [courseSlug, locale]);
 
   useEffect(() => {
-    if (!courseSlug || !lessonSlug || (locale !== "he" && locale !== "en")) return undefined;
+    if (!courseSlug || !lessonSlug) return undefined;
     let cancelled = false;
     API.get(`/academy/learn/lessons/${courseSlug}/${lessonSlug}`, { params: { locale } })
       .then((response) => {
@@ -97,6 +108,12 @@ export default function StudyRoom({ copy, locale }: { copy: (typeof academyCopy)
         setAnswers((response.data.assessment?.questions || []).map(() => ""));
         setFeedback("");
         setMentor("");
+        setSeed(null);
+        if (response.data.lesson?.kind === "lab") {
+          API.get(`/academy/learn/code/${courseSlug}/${lessonSlug}`, { params: { locale } })
+            .then((saved) => { if (!cancelled) setSeed(saved.data.versions?.[0]?.files || null); })
+            .catch(() => undefined);
+        }
       })
       .catch((reason) => { if (!cancelled) setError(reason?.response?.data?.code || "academy_request_failed"); });
     return () => { cancelled = true; };
@@ -139,6 +156,11 @@ export default function StudyRoom({ copy, locale }: { copy: (typeof academyCopy)
     setFeedback(`${response.data.score}. ${response.data.passed ? copy.passed : copy.failed}`);
   }
 
+  async function saveCode() {
+    const response = await API.post(`/academy/learn/code/${courseSlug}/${lessonSlug}`, { locale, files });
+    setFeedback(`${response.data.version}`);
+  }
+
   async function complete() {
     try {
       await API.post(`/academy/learn/lessons/${courseSlug}/${lessonSlug}/complete`, { locale });
@@ -175,10 +197,6 @@ export default function StudyRoom({ copy, locale }: { copy: (typeof academyCopy)
     setAchievements({ completedLessons: 0, passedExercises: 0, passedQuizzes: 0 });
   }
 
-  if (locale !== "he" && locale !== "en") {
-    return <section className="academy-panel"><p>{copy.missingLanguage}</p></section>;
-  }
-
   const video = lesson?.lesson.video?.storageKey ? videoUrl : "";
   const captions = lesson?.lesson.video?.captionsKey ? captionUrl : "";
 
@@ -187,6 +205,21 @@ export default function StudyRoom({ copy, locale }: { copy: (typeof academyCopy)
       {error ? <p className="academy-error" role="alert">{error}</p> : null}
       <aside className="academy-panel">
         <p>{copy.achievements}: {achievements.completedLessons} / {achievements.passedQuizzes} / {achievements.passedExercises}</p>
+        <p>{copy.plan}</p>
+        <label className="academy-field">{copy.level}
+          <select value={level} onChange={(event) => {
+            const next = event.target.value;
+            setLevel(next);
+            API.post("/academy/learn/level", { level: next }).then(() => API.get("/academy/learn/plan", { params: { locale } })).then((response) => setPlan(response.data.items || [])).catch(() => undefined);
+          }}>
+            <option value="beginner">beginner</option>
+            <option value="practice">practice</option>
+            <option value="advanced">advanced</option>
+          </select>
+        </label>
+        {plan.map((item) => (
+          <button key={`${item.courseSlug}:${item.slug}`} type="button" onClick={() => { setCourseSlug(item.courseSlug); setLessonSlug(item.slug); }}>{item.title}</button>
+        ))}
         {courses.map((course) => (
           <button key={course.slug} type="button" className={`academy-course academy-style-${course.style}`} onClick={() => { setCourseSlug(course.slug); setLesson(null); setLessonSlug(""); }}>
             {course.title}
@@ -215,7 +248,7 @@ export default function StudyRoom({ copy, locale }: { copy: (typeof academyCopy)
             <h3>{lesson.lesson.title}</h3>
             {video ? (
               <>
-                <video className="academy-video" controls src={video}>
+                <video ref={videoRef} className="academy-video" controls src={video}>
                   {captions ? <track kind="captions" srcLang={locale} src={captions} default /> : null}
                 </video>
                 <p>{copy.localVoice}</p>
@@ -232,7 +265,16 @@ export default function StudyRoom({ copy, locale }: { copy: (typeof academyCopy)
               ))}
             </div>
             {term ? <p>{term}</p> : null}
-            {lesson.lesson.kind === "lab" ? <CodeLab onCode={setCode} /> : null}
+            {lesson.lesson.video?.chapters?.length ? (
+              <ol>
+                {lesson.lesson.video.chapters.map((chapter) => (
+                  <li key={`${chapter.title}-${chapter.start}`}>
+                    <button type="button" onClick={() => { if (videoRef.current) videoRef.current.currentTime = chapter.start; }}>{copy.follow}: {chapter.title}</button>
+                  </li>
+                ))}
+              </ol>
+            ) : null}
+            {lesson.lesson.kind === "lab" ? <CodeLab key={seed ? seed.map((file) => file.name).join("|") : "starter"} onCode={setCode} onFiles={setFiles} seed={seed} /> : null}
             {lesson.exercise ? (
               <label className="academy-field">{lesson.exercise.prompt}
                 <textarea dir="ltr" value={code} onChange={(event) => setCode(event.target.value)} rows={3} />
@@ -250,6 +292,7 @@ export default function StudyRoom({ copy, locale }: { copy: (typeof academyCopy)
               </fieldset>
             ))}
             <div className="academy-actions">
+              {lesson.lesson.kind === "lab" ? <button type="button" onClick={saveCode}>{copy.saved}</button> : null}
               {lesson.exercise ? <button className="academy-primary" type="button" onClick={grade}>{copy.check}</button> : null}
               {lesson.assessment ? <button className="academy-primary" type="button" onClick={quiz}>{copy.quiz}</button> : null}
               <button type="button" onClick={complete}>{copy.next}</button>

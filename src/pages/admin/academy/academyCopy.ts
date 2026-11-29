@@ -30,6 +30,9 @@ type Copy = {
   localVoice: string;
   passed: string;
   failed: string;
+  follow: string;
+  plan: string;
+  level: string;
 };
 
 const he: Copy = {
@@ -52,7 +55,10 @@ const he: Copy = {
   next: "סימון השלמה",
   saved: "ההתקדמות נשמרה.",
   draft: "הטיוטה נשמרה ולא פורסמה.",
-  noMentor: "המורה רץ בשרת. בלי מפתח או בלי תקציב אין תשובה, ואין כאן שיחה מדומה.",
+  noMentor: "המורה המקומי מצטט את השיעור המאושר. הוא אינו מודל בתשלום.",
+  follow: "מעבר לזמן בפרק",
+  plan: "התוכנית נלקחת מהסילבוס. היא אינה תשובת מודל.",
+  level: "רמה שמורה",
   noVideo: "לשיעור הזה אין עדיין קובץ וידאו.",
   quiz: "בדיקת מבחן",
   achievements: "הישגים",
@@ -85,7 +91,10 @@ export const academyCopy: Record<AcademyLocale, Copy> = {
     next: "Mark complete",
     saved: "Progress saved.",
     draft: "The draft was saved and was not published.",
-    noMentor: "The mentor runs on the server. Without a key or budget there is no answer, and there is no simulated chat.",
+    noMentor: "The local tutor quotes the approved lesson. It is not a paid model.",
+    follow: "Jump to this chapter",
+    plan: "The plan comes from the syllabus. It is not a model answer.",
+    level: "Saved level",
     noVideo: "This lesson does not have a video file yet.",
     quiz: "Check quiz",
     achievements: "Achievements",
@@ -115,7 +124,10 @@ export const academyCopy: Record<AcademyLocale, Copy> = {
     next: "Marcar como completo",
     saved: "El avance se guardó.",
     draft: "El borrador se guardó y no se publicó.",
-    noMentor: "El mentor corre en el servidor. Sin clave o sin presupuesto no hay respuesta, y no hay un chat simulado.",
+    noMentor: "El tutor local cita la lección aprobada. No es un modelo de pago.",
+    follow: "Saltar a este capítulo",
+    plan: "El plan sale del temario. No es una respuesta de un modelo.",
+    level: "Nivel guardado",
     noVideo: "Esta lección todavía no tiene un archivo de video.",
     quiz: "Revisar examen",
     achievements: "Logros",
@@ -145,7 +157,10 @@ export const academyCopy: Record<AcademyLocale, Copy> = {
     next: "Marcar como concluído",
     saved: "O progresso foi salvo.",
     draft: "O rascunho foi salvo e não foi publicado.",
-    noMentor: "O mentor roda no servidor. Sem chave ou sem orçamento não há resposta, e não há um chat simulado.",
+    noMentor: "O tutor local cita a aula aprovada. Não é um modelo pago.",
+    follow: "Ir para este capítulo",
+    plan: "O plano vem da ementa. Não é uma resposta de modelo.",
+    level: "Nível salvo",
     noVideo: "Esta aula ainda não tem um arquivo de vídeo.",
     quiz: "Conferir prova",
     achievements: "Resultados",
@@ -175,7 +190,10 @@ export const academyCopy: Record<AcademyLocale, Copy> = {
     next: "تعليم الإكمال",
     saved: "تم حفظ التقدم.",
     draft: "حُفظت المسودة ولم تُنشر.",
-    noMentor: "المعلم يعمل على الخادم. بلا مفتاح أو بلا ميزانية لا توجد إجابة، ولا توجد محادثة وهمية.",
+    noMentor: "المعلم المحلي يقتبس الدرس المعتمد. ليس نموذجًا مدفوعًا.",
+    follow: "الانتقال إلى هذا الفصل",
+    plan: "الخطة من المنهج. ليست إجابة نموذج.",
+    level: "مستوى محفوظ",
     noVideo: "لا يوجد ملف فيديو لهذا الدرس بعد.",
     quiz: "فحص الاختبار",
     achievements: "النتائج",
