@@ -54,7 +54,7 @@ body:has(.lcm) .bizuply-a11y-trigger {
 
 .lcm-col figcaption {
   margin-bottom: 0.4rem;
-  color: #5b21b6;
+  color: #2541F5;
   font-size: 0.82rem;
   font-weight: 800;
 }
@@ -184,7 +184,7 @@ body:has(.lcm) .bizuply-a11y-trigger {
   cursor: pointer;
 }
 
-.lcm-code:hover { color: #5b21b6; }
+.lcm-code:hover { color: #2541F5; }
 
 .lcm-row {
   display: flex;

@@ -70,11 +70,38 @@
           }
 
           var parts = String(location.pathname || "/").split("/");
-          if (parts[1] === "en") {
-            document.documentElement.lang = "en";
-            document.documentElement.dir = "ltr";
-            return;
+          function pathHere() {
+            var value = String(location.pathname || "/");
+            if (value.length > 1 && value.charAt(value.length - 1) === "/") value = value.slice(0, -1);
+            return value || "/";
           }
+          if (parts[1] === "en") {
+            var kept = [];
+            for (var seg = 2; seg < parts.length; seg++) {
+              if (parts[seg] && parts[seg] !== "en") kept.push(parts[seg]);
+            }
+            var dest = "/" + kept.join("/");
+            if (dest.length > 1 && dest.charAt(dest.length - 1) === "/") dest = dest.slice(0, -1);
+            if (!dest || dest === "/") dest = "/";
+            try { sessionStorage.setItem("bizuply_explicit_en", dest); } catch (eEn) {}
+            if (pathHere() !== dest) {
+              location.replace(dest + location.search + location.hash);
+              return;
+            }
+          }
+          try {
+            if (readCookie("bizuply_en_alias")) {
+              document.cookie = "bizuply_en_alias=; Path=/; Max-Age=0; SameSite=Lax";
+              sessionStorage.setItem("bizuply_explicit_en", pathHere());
+            }
+            var explicitEn = sessionStorage.getItem("bizuply_explicit_en");
+            if (explicitEn && explicitEn === pathHere()) {
+              document.documentElement.lang = "en";
+              document.documentElement.dir = "ltr";
+              return;
+            }
+            if (explicitEn) sessionStorage.removeItem("bizuply_explicit_en");
+          } catch (eExplicit) {}
           var pathLocale = normalize(parts[1] || "");
           var current = pathLocale && pathLocale !== "en" ? pathLocale : "en";
           var bare = current === "en" ? (location.pathname || "/") : "/" + parts.slice(2).join("/");

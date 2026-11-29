@@ -2117,7 +2117,7 @@ export default function VisualAddLayersPanel({
                                 "group overflow-hidden text-start transition duration-200 hover:-translate-y-1",
                                 item.barePreview
                                   ? "rounded-2xl border border-transparent bg-transparent shadow-none hover:border-slate-200 hover:bg-white/70"
-                                  : "rounded-[22px] border border-slate-200 bg-white shadow-sm hover:border-violet-300 hover:shadow-[0_18px_40px_rgba(91,33,182,0.12)]",
+                                  : "rounded-[22px] border border-slate-200 bg-white shadow-sm hover:border-violet-300 hover:shadow-[0_18px_40px_rgba(37, 65, 245,0.12)]",
                               ].join(" ")}
                             >
                               <div

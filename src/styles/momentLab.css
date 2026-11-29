@@ -2,7 +2,7 @@
 .lab-label {
   width: min(1240px, calc(100% - 3rem));
   margin: 2.5rem auto 0;
-  color: #5b21b6;
+  color: #2541F5;
   font-size: 0.82rem;
   font-weight: 800;
 }
@@ -28,7 +28,7 @@
 }
 
 .ma-board {
-  border: 1px solid rgba(91, 33, 182, 0.16);
+  border: 1px solid rgba(37, 65, 245, 0.16);
   background: #fff;
 }
 .ma-board__bar,
@@ -88,8 +88,8 @@
 .ma-split__record em,
 .ma-over__facts em {
   padding: 0.24rem 0.48rem;
-  background: rgba(91, 33, 182, 0.1);
-  color: #5b21b6;
+  background: rgba(37, 65, 245, 0.1);
+  color: #2541F5;
   font-size: 0.72rem;
   font-style: normal;
   font-weight: 800;
@@ -98,14 +98,14 @@
 .ma-window__body li.is-on em,
 .ma-split__record > em,
 .ma-over__facts em {
-  background: #5b21b6;
+  background: #2541F5;
   color: #fff;
 }
 .ma-row.is-on {
   background: #fff;
-  box-shadow: inset -3px 0 0 #5b21b6;
+  box-shadow: inset -3px 0 0 #2541F5;
 }
-[dir="rtl"] .ma-row.is-on { box-shadow: inset 3px 0 0 #5b21b6; }
+[dir="rtl"] .ma-row.is-on { box-shadow: inset 3px 0 0 #2541F5; }
 .ma-board__detail {
   display: flex;
   flex-direction: column;

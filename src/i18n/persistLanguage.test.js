@@ -49,6 +49,19 @@ describe("persistLanguage", () => {
     document.documentElement.dir = "ltr";
   });
 
+  it("does not replace a saved language when the page came from an /en alias", () => {
+    localStorage.setItem("token", "test-token");
+    localStorage.setItem(MANUAL_LANG_FLAG, "he");
+    window.history.replaceState({}, "", "/pricing");
+    sessionStorage.setItem("bizuply_explicit_en", "/pricing");
+    document.documentElement.lang = "en";
+    const result = syncLanguageOnLogin({ language: "he", billingCountry: "IL", role: "business" });
+    expect(result).toBe("he");
+    expect(document.documentElement.lang).toBe("en");
+    expect(getManualLanguageChoice()).toBe("he");
+    expect(API.patch).not.toHaveBeenCalled();
+  });
+
   it("keeps an explicit local language over a different account language on login", () => {
     localStorage.setItem("token", "test-token");
     localStorage.setItem(MANUAL_LANG_FLAG, "he");
@@ -66,6 +79,16 @@ describe("persistLanguage", () => {
     const result = syncLanguageOnLogin({ language: null });
     expect(result).toBe("es");
     expect(API.patch).toHaveBeenCalledWith("/auth/language", { language: "es" });
+  });
+
+  it("applies an English account language over a Hebrew document", () => {
+    document.documentElement.lang = "he";
+    document.documentElement.dir = "rtl";
+    const result = syncLanguageOnLogin({ language: "en", billingCountry: "IL", role: "business" });
+    expect(result).toBe("en");
+    expect(document.documentElement.lang).toBe("en");
+    expect(document.documentElement.dir).toBe("ltr");
+    expect(getManualLanguageChoice()).toBeNull();
   });
 
   it("applies account language without locking it as a manual choice", () => {
@@ -97,6 +120,17 @@ describe("persistLanguage", () => {
       syncLanguageOnLogin({ billingCountry: "US", language: "en", role: "business" })
     ).toBe("he");
     expect(API.patch).toHaveBeenCalledWith("/auth/language", { language: "he" });
+  });
+
+  it("uses the account language in a fresh browser even when a Hebrew cookie exists", () => {
+    document.cookie = `${LANGUAGE_COOKIE}=he; Path=/`;
+    document.documentElement.lang = "he";
+    const result = syncLanguageOnLogin({ language: "pt-BR", billingCountry: "IL", role: "business" });
+    expect(result).toBe("pt-BR");
+    expect(getManualLanguageChoice()).toBeNull();
+    expect(document.documentElement.lang).toBe("pt-BR");
+    expect(document.documentElement.dir).toBe("ltr");
+    expect(API.patch).not.toHaveBeenCalled();
   });
 
   it("does not invent an account language from geo when nothing was chosen", () => {

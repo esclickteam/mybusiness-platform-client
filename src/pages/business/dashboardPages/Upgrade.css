@@ -10,7 +10,7 @@
 .upgrade-head,
 .upgrade-card {
   background: #fff;
-  border: 1px solid rgba(91, 33, 182, 0.16);
+  border: 1px solid rgba(37, 65, 245, 0.16);
   padding: 18px;
 }
 
@@ -43,7 +43,7 @@
 }
 
 .upgrade-facts div {
-  border: 1px solid rgba(91, 33, 182, 0.16);
+  border: 1px solid rgba(37, 65, 245, 0.16);
   background: #F5F7FB;
   padding: 12px;
 }

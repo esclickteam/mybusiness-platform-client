@@ -23,9 +23,9 @@ import {
 import logo from "../../../images/logo_final.svg";
 import API from "../../../api";
 import AdminNotifications from "../../../components/AdminNotifications";
-import LanguageSwitcher from "../../../components/LanguageSwitcher";
+import { applyUiLanguage } from "../../../i18n/persistLanguage";
+import { getManualLanguageChoice } from "../../../i18n/localeUtils";
 import { useAuth } from "../../../context/AuthContext";
-import { useLocaleDir } from "../../../hooks/useLocaleDir";
 import {
   getAdminSoftphoneState,
   subscribeAdminSoftphone,
@@ -80,8 +80,18 @@ function openSoftphone() {
 
 export default function AdminShell() {
   const { i18n } = useTranslation();
-  const shell = adminShellCopy(i18n.resolvedLanguage || i18n.language);
-  const dir = useLocaleDir();
+  const shell = adminShellCopy("he");
+  const languageOnEntry = useRef<string | null>(null);
+  if (languageOnEntry.current == null) languageOnEntry.current = i18n.language;
+
+  useEffect(() => {
+    const previous = languageOnEntry.current;
+    applyUiLanguage("he");
+    return () => {
+      const restore = getManualLanguageChoice() || previous;
+      if (restore && restore !== "he") applyUiLanguage(restore);
+    };
+  }, []);
   const navigate = useNavigate();
   const location = useLocation();
   const { user, logout, socket } = useAuth() as {
@@ -239,7 +249,7 @@ export default function AdminShell() {
   }
 
   return (
-    <div className="biz-admin" dir={dir}>
+    <div className="biz-admin" dir="rtl">
       <header className="biz-admin-topbar">
         <button
           type="button"
@@ -307,7 +317,6 @@ export default function AdminShell() {
             </button>
           ) : null}
           <AdminNotifications />
-          <LanguageSwitcher />
           <div className="biz-admin-profile" ref={profileRef}>
             <button
               type="button"

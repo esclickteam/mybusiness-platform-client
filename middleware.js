@@ -43,7 +43,7 @@ import {
 } from "./src/lib/marketingSeo.mjs";
 import { renderStoredArticleInner, storedArticleSlug } from "./src/lib/knowledgeHub.mjs";
 import { renderCookieBannerPaint, trackingChoiceFromCookie } from "./src/lib/cookieBannerPaint.mjs";
-import { lastLanguageCookie, localeFromLanguageTag, marketingLanguageRedirectPath, splitMarketingLocale } from "./src/lib/localePath.mjs";
+import { englishAliasPath, lastLanguageCookie, localeFromLanguageTag, marketingLanguageRedirectPath, splitMarketingLocale } from "./src/lib/localePath.mjs";
 import { buildCrmHeaderPaint } from "./src/lib/crmMarketingCopy.mjs";
 import { buildPartnersPaint } from "./src/lib/partnersPaint.mjs";
 import {
@@ -821,13 +821,18 @@ function marketingLegacyRedirect(request, host, pathname) {
     : host === "localhost" || host === "127.0.0.1" || host.endsWith(".vercel.app")
       ? new URL(dest, request.url).toString()
       : `https://bizuply.com${dest}`;
+  const alias = Boolean(englishAliasPath(pathname));
+  const headers = {
+    location,
+    "cache-control": alias ? "private, no-store" : "public, max-age=3600",
+    "x-bizuply-seo-edge": alias ? "english-alias" : "marketing-redirect",
+  };
+  if (alias) {
+    headers["set-cookie"] = "bizuply_en_alias=1; Path=/; Max-Age=30; SameSite=Lax";
+  }
   return new Response(null, {
-    status: 301,
-    headers: {
-      location,
-      "cache-control": "public, max-age=3600",
-      "x-bizuply-seo-edge": "marketing-redirect",
-    },
+    status: alias ? 302 : 301,
+    headers,
   });
 }
 
@@ -962,8 +967,10 @@ async function handleMarketingDocument(request) {
     );
   }
   if (headHtml) {
-    const savedValue = lastLanguageCookie(request.headers.get("cookie") || "");
-    const target = marketingLanguageRedirectPath(pathname, {
+    const requestCookie = request.headers.get("cookie") || "";
+    const savedValue = lastLanguageCookie(requestCookie);
+    const explicitEnglish = /(?:^|;\s*)bizuply_en_alias=1(?:;|$)/.test(requestCookie);
+    const target = explicitEnglish ? null : marketingLanguageRedirectPath(pathname, {
       cookie: savedValue,
       acceptLanguage: request.headers.get("accept-language") || "",
     });

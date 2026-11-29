@@ -37,6 +37,7 @@ import {
   hreflangTags,
   marketingLocaleMeta,
   marketingPublicUrl,
+  englishAliasPath,
   splitMarketingLocale,
   withMarketingLocale,
 } from "./localePath.mjs";
@@ -387,6 +388,8 @@ export function normalizeMarketingPath(pathname) {
 
 export function marketingLegacyRedirectPath(pathname) {
   const path = normalizeMarketingPath(pathname);
+  const english = englishAliasPath(path);
+  if (english) return english;
   if (path === "/join") return "/business";
   if (path === "/Pricing") return "/pricing";
   if (path === "/en/security-scanner") return "/security-scanner";

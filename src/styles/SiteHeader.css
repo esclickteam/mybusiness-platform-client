@@ -430,7 +430,7 @@
   max-height: min(70vh, 28rem);
   overflow: auto;
   translate: -50% 0;
-  border: 1px solid rgba(91, 33, 182, 0.14);
+  border: 1px solid rgba(37, 65, 245, 0.14);
   border-top: 2px solid #2541F5;
   border-radius: 0;
   background: #fff;
@@ -463,14 +463,14 @@
 }
 
 .site-nav__col + .site-nav__col {
-  border-inline-start: 1px solid rgba(91, 33, 182, 0.12);
+  border-inline-start: 1px solid rgba(37, 65, 245, 0.12);
 }
 
 .site-nav__kicker {
   grid-column: 1 / -1;
   margin: 0 0 0.35rem;
   padding-bottom: 0.4rem;
-  border-bottom: 1px solid rgba(91, 33, 182, 0.1);
+  border-bottom: 1px solid rgba(37, 65, 245, 0.1);
   color: #2541F5;
   font-size: 0.75rem;
   font-weight: 700;

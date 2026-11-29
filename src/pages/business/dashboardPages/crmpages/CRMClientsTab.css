@@ -48,7 +48,7 @@
 .search-input:focus {
   outline: none;
   border-color: #2541F5;
-  box-shadow: 0 0 0 2px rgba(124, 77, 255, 0.15);
+  box-shadow: 0 0 0 2px rgba(37, 65, 245, 0.16);
 }
 
 .add-client-btn {
@@ -104,7 +104,7 @@
 }
 
 .client-row:hover {
-  background: rgba(124, 77, 255, 0.06);
+  background: rgba(37, 65, 245, 0.06);
 }
 
 .client-name {
@@ -235,7 +235,7 @@ button {
 .crm-card input:focus {
   outline: none;
   border-color: #2541F5;
-  box-shadow: 0 0 0 2px rgba(124, 77, 255, 0.15);
+  box-shadow: 0 0 0 2px rgba(37, 65, 245, 0.16);
 }
 
 .form-row {
@@ -356,7 +356,7 @@ button {
 
 .crm-phone-input:focus {
   border-color: #2541F5 !important;
-  box-shadow: 0 0 0 2px rgba(124, 77, 255, 0.15);
+  box-shadow: 0 0 0 2px rgba(37, 65, 245, 0.16);
 }
 
 .crm-phone-flag {

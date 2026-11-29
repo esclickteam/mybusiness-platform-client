@@ -79,7 +79,7 @@
   width: 100%;
   min-height: 4.4rem;
   padding: 0.45rem 0.4rem;
-  border: 1px solid rgba(91, 33, 182, 0.16);
+  border: 1px solid rgba(37, 65, 245, 0.16);
   background: #fff;
   color: #3f3a52;
   font: inherit;
@@ -110,7 +110,7 @@
   border-color: #2541F5;
   background: #2541F5;
   color: #fff;
-  box-shadow: 0 10px 24px rgba(91, 33, 182, 0.18);
+  box-shadow: 0 10px 24px rgba(37, 65, 245, 0.18);
 }
 
 .pv-steps button.is-on i {
@@ -259,14 +259,14 @@
 
 .pv-scene {
   padding: 0.85rem;
-  border: 1px solid rgba(91, 33, 182, 0.12);
+  border: 1px solid rgba(37, 65, 245, 0.12);
   background: #fff;
   box-shadow: 0 18px 40px rgba(76, 29, 149, 0.08);
   animation: pv-in 0.45s ease;
 }
 
 .pv-app {
-  border: 1px solid rgba(91, 33, 182, 0.12);
+  border: 1px solid rgba(37, 65, 245, 0.12);
   background: #fff;
   box-shadow: 0 24px 60px rgba(76, 29, 149, 0.08);
 }
@@ -420,7 +420,7 @@
   gap: 0.35rem;
   margin: 0.8rem;
   padding: 1rem;
-  border: 1px solid rgba(91, 33, 182, 0.16);
+  border: 1px solid rgba(37, 65, 245, 0.16);
   background: #fff;
   box-shadow: 0 16px 40px rgba(76, 29, 149, 0.08);
 }
@@ -469,7 +469,7 @@
 
 .pv-board button {
   min-height: 4.8rem;
-  border: 1px solid rgba(91, 33, 182, 0.1);
+  border: 1px solid rgba(37, 65, 245, 0.1);
   background: #fff;
   box-shadow: 0 8px 18px rgba(76, 29, 149, 0.06);
 }
@@ -481,7 +481,7 @@
 .pv-board button.is-on {
   border-color: #2541F5;
   background: #fff;
-  box-shadow: 0 8px 18px rgba(91, 33, 182, 0.16);
+  box-shadow: 0 8px 18px rgba(37, 65, 245, 0.16);
 }
 
 .pv-board header {
@@ -854,7 +854,7 @@
 }
 
 .pv-pass {
-  border: 1px solid rgba(91, 33, 182, 0.2);
+  border: 1px solid rgba(37, 65, 245, 0.2);
 }
 
 .pv-pass strong {
@@ -942,7 +942,7 @@
 
 .pv-ai-shell .pv-rec {
   background: #fff;
-  border: 1px solid rgba(91, 33, 182, 0.16);
+  border: 1px solid rgba(37, 65, 245, 0.16);
 }
 
 .pv-spark {
@@ -971,7 +971,7 @@
 .pv-cal-nav button {
   width: 2.4rem;
   height: 2.4rem;
-  border: 1px solid rgba(91, 33, 182, 0.2);
+  border: 1px solid rgba(37, 65, 245, 0.2);
   background: #fff;
   color: #1a2fd0;
   font-size: 1.3rem;
@@ -991,7 +991,7 @@
   gap: 0.35rem;
   min-height: 11rem;
   padding: 0.45rem;
-  border: 1px solid rgba(91, 33, 182, 0.12);
+  border: 1px solid rgba(37, 65, 245, 0.12);
   background: #fff;
   font: inherit;
   text-align: start;
@@ -1084,7 +1084,7 @@
 .pv-mini-ai button {
   min-height: 2.6rem;
   padding: 0.4rem 0.7rem;
-  border: 1px solid rgba(91, 33, 182, 0.2);
+  border: 1px solid rgba(37, 65, 245, 0.2);
   background: #fff;
   font: inherit;
   font-weight: 800;
@@ -1216,7 +1216,7 @@
 .pv-crm .pv-board button {
   min-height: 4.4rem;
   padding: 0.7rem 0.6rem;
-  border: 1px solid rgba(91, 33, 182, 0.14);
+  border: 1px solid rgba(37, 65, 245, 0.14);
   box-shadow: 0 8px 16px rgba(76, 29, 149, 0.06);
 }
 
@@ -1227,7 +1227,7 @@
 .pv-crm .pv-board button.is-on {
   border: 2px solid #2541F5;
   background: #f6f1ff;
-  box-shadow: 0 10px 22px rgba(91, 33, 182, 0.18);
+  box-shadow: 0 10px 22px rgba(37, 65, 245, 0.18);
 }
 
 .pv-crm .pv-person {
@@ -1293,7 +1293,7 @@
 }
 
 .pv-log .is-draft {
-  box-shadow: 0 6px 16px rgba(91, 33, 182, 0.1);
+  box-shadow: 0 6px 16px rgba(37, 65, 245, 0.1);
 }
 
 .pv-flow .pv-flow-row {
@@ -1338,7 +1338,7 @@
   border-color: #2541F5;
   background: #f4efff;
   transform: none;
-  box-shadow: 0 0 0 3px rgba(91, 33, 182, 0.28);
+  box-shadow: 0 0 0 3px rgba(37, 65, 245, 0.28);
 }
 
 .pv-flow.is-ran .pv-flow-cards button.is-reached {

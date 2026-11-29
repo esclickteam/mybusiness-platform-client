@@ -55,7 +55,7 @@ export default function AdminCrmLayout() {
                 [
                   "shrink-0 border-b-2 px-3 py-2 text-sm font-semibold transition",
                   isActive
-                    ? "border-[#6d4aff] text-[#5b3de6]"
+                    ? "border-[#2541F5] text-[#2541F5]"
                     : "border-transparent text-[#667085] hover:text-[#1c1f27]",
                 ].join(" ")
               }

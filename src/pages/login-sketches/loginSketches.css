@@ -27,7 +27,7 @@ body:has(.lsk) .bizuply-a11y-trigger {
   top: 1.15rem;
   inset-inline-start: 1rem;
   z-index: 2;
-  color: #5b21b6;
+  color: #2541F5;
   font-size: 0.875rem;
   font-weight: 800;
   text-decoration: none;
@@ -38,7 +38,7 @@ body:has(.lsk) .bizuply-a11y-trigger {
 .lsk button:focus-visible,
 .lsk input:focus-visible,
 .lsk a:focus-visible {
-  outline: 2px solid #5b21b6;
+  outline: 2px solid #2541F5;
   outline-offset: 3px;
 }
 
@@ -96,9 +96,9 @@ body:has(.lsk) .bizuply-a11y-trigger {
 
 .lsk-field input:focus,
 .lsk-code input:focus {
-  border-color: #5b21b6;
+  border-color: #2541F5;
   outline: none;
-  box-shadow: 0 0 0 3px rgba(91, 33, 182, 0.16);
+  box-shadow: 0 0 0 3px rgba(37, 65, 245, 0.16);
 }
 
 .lsk-field input[aria-invalid="true"],
@@ -114,7 +114,7 @@ body:has(.lsk) .bizuply-a11y-trigger {
   height: 2.4rem;
   border: 0;
   background: transparent;
-  color: #5b21b6;
+  color: #2541F5;
   transform: translateY(-50%);
   cursor: pointer;
 }
@@ -131,7 +131,7 @@ body:has(.lsk) .bizuply-a11y-trigger {
 .lsk-row a,
 .lsk-alt,
 .lsk-foot a {
-  color: #5b21b6;
+  color: #2541F5;
   font-weight: 800;
   text-decoration: none;
 }
@@ -150,14 +150,14 @@ body:has(.lsk) .bizuply-a11y-trigger {
 .lsk-check input {
   width: 1.05rem;
   height: 1.05rem;
-  accent-color: #5b21b6;
+  accent-color: #2541F5;
 }
 
 .lsk-submit {
   height: 3.35rem;
   border: 0;
   border-radius: 0;
-  background: #5b21b6;
+  background: #2541F5;
   color: #fff;
   font: inherit;
   font-size: 1.05rem;
@@ -207,7 +207,7 @@ body:has(.lsk) .bizuply-a11y-trigger {
   cursor: pointer;
 }
 
-.lsk-social button:hover { border-color: #5b21b6; background: #faf8ff; }
+.lsk-social button:hover { border-color: #2541F5; background: #faf8ff; }
 .lsk-social button:disabled { cursor: wait; opacity: 0.7; }
 
 .lsk-or {
@@ -243,7 +243,7 @@ body:has(.lsk) .bizuply-a11y-trigger {
   display: grid;
   place-items: center;
   background:
-    radial-gradient(ellipse 42% 28% at 50% 0%, rgba(91, 33, 182, 0.08), transparent 70%),
+    radial-gradient(ellipse 42% 28% at 50% 0%, rgba(37, 65, 245, 0.08), transparent 70%),
     #f7f6fb;
 }
 
@@ -283,7 +283,7 @@ body:has(.lsk) .bizuply-a11y-trigger {
   gap: 1rem;
   min-height: 4.25rem;
   padding: 0.75rem 1.5rem;
-  border-bottom: 1px solid rgba(91, 33, 182, 0.14);
+  border-bottom: 1px solid rgba(37, 65, 245, 0.14);
   background: rgba(255, 255, 255, 0.78);
   backdrop-filter: blur(10px);
 }
@@ -348,13 +348,13 @@ body:has(.lsk) .bizuply-a11y-trigger {
 }
 
 .lsk-modes button + button { border-inline-start: 1px solid #d9d3ea; }
-.lsk-modes button[aria-selected="true"] { background: #5b21b6; color: #fff; }
+.lsk-modes button[aria-selected="true"] { background: #2541F5; color: #fff; }
 .lsk-modes button:hover:not([aria-selected="true"]) { background: #fff; color: #1a0b33; }
 
 .lsk-b .lsk-social { grid-template-columns: 1fr 1fr; }
 
 .lsk-b .lsk-submit { background: #141b3b; }
-.lsk-b .lsk-submit:hover { background: #5b21b6; }
+.lsk-b .lsk-submit:hover { background: #2541F5; }
 
 .lsk-hint {
   margin: 0;
@@ -369,7 +369,7 @@ body:has(.lsk) .bizuply-a11y-trigger {
   border: 0;
   background: none;
   padding: 0;
-  color: #5b21b6;
+  color: #2541F5;
   font: inherit;
   font-size: 0.95rem;
   font-weight: 800;

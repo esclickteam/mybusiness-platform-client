@@ -20,6 +20,41 @@ export function marketingLocaleMeta(locale) {
   };
 }
 
+/** First path segment of the signed-in product. A /he prefix on these is routing, not a new language choice. */
+const APP_ROUTE_SEGMENTS = new Set([
+  "business",
+  "admin",
+  "staff",
+  "client",
+  "partner",
+  "login",
+  "register",
+  "dashboard",
+  "embed",
+  "marketer",
+  "checkout",
+  "guided-demo",
+  "change-password",
+  "offer",
+  "api",
+  "auth",
+  "partner-materials",
+  "onboarding",
+]);
+
+export function isAppRoutePath(pathname) {
+  const { path } = splitMarketingLocale(pathname);
+  const first = String(path || "/").split("/")[1] || "";
+  return APP_ROUTE_SEGMENTS.has(first.toLowerCase());
+}
+
+/** Admin stays Hebrew and RTL. Its URL is not a business-language choice. */
+export function isAdminRoutePath(pathname) {
+  const { path } = splitMarketingLocale(pathname);
+  const first = String(path || "/").split("/")[1] || "";
+  return first.toLowerCase() === "admin";
+}
+
 export function splitMarketingLocale(pathname) {
   const clean = String(pathname || "/").split(/[?#]/)[0] || "/";
   const path = clean.length > 1 && clean.endsWith("/") ? clean.slice(0, -1) : clean;
@@ -132,9 +167,22 @@ export function lastLanguageCookie(cookieHeader = "") {
   }
 }
 
+/** English has no prefix. /en and /en/... are aliases of the unprefixed URL. */
+export function englishAliasPath(pathname) {
+  let path = String(pathname || "/").split(/[?#]/)[0] || "/";
+  if (path.length > 1 && path.endsWith("/")) path = path.slice(0, -1);
+  if (path !== "/en" && !path.startsWith("/en/")) return "";
+  let rest = path;
+  while (rest === "/en" || rest.startsWith("/en/")) {
+    rest = rest === "/en" ? "/" : rest.slice(3) || "/";
+    if (!rest.startsWith("/")) rest = `/${rest}`;
+  }
+  return rest || "/";
+}
+
 export function marketingLanguageRedirectPath(pathname, { cookie = "", acceptLanguage = "" } = {}) {
   const path = String(pathname || "/");
-  if (path === "/en" || path.startsWith("/en/")) return null;
+  if (englishAliasPath(path)) return null;
   const { locale } = splitMarketingLocale(path);
   // An explicit /he, /es, /pt-br, or /ar link is the visitor's choice.
   // A saved cookie must not send that address to another language.

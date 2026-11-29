@@ -637,7 +637,7 @@
 .ax-create-modal {
   position: relative;
   width: min(760px, 100%);
-  border: 1px solid rgba(91, 33, 182, 0.18);
+  border: 1px solid rgba(37, 65, 245, 0.18);
   border-radius: 0;
   border-top: 4px solid #2541F5;
   background: #fff;
@@ -697,7 +697,7 @@
   width: 100%;
   min-height: 108px;
   text-align: start;
-  border: 1px solid rgba(91, 33, 182, 0.16);
+  border: 1px solid rgba(37, 65, 245, 0.16);
   border-radius: 0;
   background: #f7f5fb;
   padding: 18px;
@@ -814,19 +814,19 @@
 
 .ax-template-card--highlight {
   border-color: #2541F5;
-  box-shadow: 0 0 0 4px rgba(124, 58, 237, 0.22);
+  box-shadow: 0 0 0 4px rgba(37, 65, 245, 0.22);
   animation: ax-template-highlight-pulse 2.2s ease;
 }
 
 @keyframes ax-template-highlight-pulse {
   0% {
-    box-shadow: 0 0 0 0 rgba(124, 58, 237, 0.45);
+    box-shadow: 0 0 0 0 rgba(37, 65, 245, 0.45);
   }
   40% {
-    box-shadow: 0 0 0 8px rgba(124, 58, 237, 0.18);
+    box-shadow: 0 0 0 8px rgba(37, 65, 245, 0.18);
   }
   100% {
-    box-shadow: 0 0 0 4px rgba(124, 58, 237, 0.22);
+    box-shadow: 0 0 0 4px rgba(37, 65, 245, 0.22);
   }
 }
 

@@ -114,7 +114,7 @@ body {
   padding: 10px 16px;
   border-radius: 10px;
   text-decoration: none;
-  box-shadow: 0 8px 24px rgba(91, 33, 182, 0.35);
+  box-shadow: 0 8px 24px rgba(37, 65, 245, 0.35);
 }
 
 .bizuply-skip-link:focus,

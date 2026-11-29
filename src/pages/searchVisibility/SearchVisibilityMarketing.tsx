@@ -3,7 +3,7 @@ import { Helmet } from "react-helmet-async";
 import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { runPublicPreview } from "./publicPreview";
-import { svCopy } from "./copy";
+import { pick, svCopy } from "./copy";
 import "./searchVisibility.css";
 
 type Preview = {
@@ -61,7 +61,7 @@ export default function SearchVisibilityMarketing() {
             <p>{preview.note}</p>
             <ul>
               {(preview.findings || []).slice(0, 6).map((row) => (
-                <li key={row.ruleId}>{i18n.language.startsWith("he") ? row.titleHe : row.titleEn} — {row.status === "render_required" ? t.renderRequired : row.status}</li>
+                <li key={row.ruleId}>{pick(row, i18n.language, "titleHe", "titleEn")} — {row.status === "render_required" ? t.renderRequired : row.status}</li>
               ))}
             </ul>
             <Link className="sv-link-button" to={`/search-visibility?url=${encodeURIComponent(url)}`}>{t.login}</Link>

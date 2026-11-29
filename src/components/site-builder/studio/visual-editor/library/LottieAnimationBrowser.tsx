@@ -1970,7 +1970,7 @@ export default function LottieAnimationBrowser({
               return (
                 <article
                   key={animation.id}
-                  className="group overflow-hidden rounded-[24px] border border-slate-200 bg-white shadow-sm transition duration-200 hover:-translate-y-1 hover:border-violet-300 hover:shadow-[0_20px_45px_rgba(91,33,182,0.12)]"
+                  className="group overflow-hidden rounded-[24px] border border-slate-200 bg-white shadow-sm transition duration-200 hover:-translate-y-1 hover:border-violet-300 hover:shadow-[0_20px_45px_rgba(37, 65, 245,0.12)]"
                 >
                   <div className="relative h-[220px] overflow-hidden border-b border-slate-100 bg-[radial-gradient(circle_at_center,_#ffffff_0%,_#f8fafc_68%,_#f1f5f9_100%)]">
                     <div className="absolute inset-0 bg-[linear-gradient(45deg,rgba(148,163,184,0.06)_25%,transparent_25%),linear-gradient(-45deg,rgba(148,163,184,0.06)_25%,transparent_25%),linear-gradient(45deg,transparent_75%,rgba(148,163,184,0.06)_75%),linear-gradient(-45deg,transparent_75%,rgba(148,163,184,0.06)_75%)] bg-[length:22px_22px] bg-[position:0_0,0_11px,11px_-11px,-11px_0px]" />

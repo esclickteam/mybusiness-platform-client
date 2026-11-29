@@ -33,25 +33,17 @@ describe("admin nav active state", () => {
     expect(isNavItemActive("/admin/saas", "/admin/saas-deals")).toBe(false);
   });
 
-  it("translates every admin menu label in Hebrew and English", () => {
-    const he = adminShellCopy("he");
-    const en = adminShellCopy("en");
+  it("keeps every admin menu in Hebrew no matter which business language is active", () => {
     expect(getTextDirection("he")).toBe("rtl");
-    expect(getTextDirection("en")).toBe("ltr");
-    for (const group of NAV_GROUPS) {
-      expect(he.groups[group.id]).toBe(group.label);
-      expect(en.groups[group.id]).toBeTruthy();
-      expect(en.groups[group.id]).not.toMatch(/[\u0590-\u05FF]/);
-      for (const item of group.items) {
-        expect(he.items[item.path]).toBe(item.label);
-        expect(en.items[item.path]).toBeTruthy();
-        expect(en.items[item.path]).not.toMatch(/[\u0590-\u05FF]/);
+    for (const code of ["he", "en", "es", "pt-BR", "ar"]) {
+      const copy = adminShellCopy(code);
+      expect(copy.chrome.adminCrumb).toBe("אדמין");
+      expect(copy.chrome.search).toBe("חיפוש");
+      for (const group of NAV_GROUPS) {
+        expect(copy.groups[group.id]).toBe(group.label);
+        for (const item of group.items) expect(copy.items[item.path]).toBe(item.label);
       }
     }
     expect(adminNavPaths()).toHaveLength(NAV_GROUPS.reduce((sum, group) => sum + group.items.length, 0));
-    expect(en.items["/admin/managed-whatsapp"]).toBe("Managed connection");
-    expect(en.chrome.search).toBe("Search");
-    expect(he.chrome.adminCrumb).toBe("אדמין");
-    expect(JSON.stringify(en.chrome)).not.toMatch(/[\u0590-\u05FF]/);
   });
 });

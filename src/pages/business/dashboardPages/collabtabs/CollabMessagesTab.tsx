@@ -545,12 +545,12 @@ export default function CollabMessagesTab({
             <button
               type="button"
               onClick={() => navigate("../find-partner")}
-              className="inline-flex h-12 items-center justify-center gap-2 border border-[rgba(91,33,182,0.2)] bg-[#2541F5] px-5 text-sm font-black text-white"
+              className="inline-flex h-12 items-center justify-center gap-2 border border-[rgba(37, 65, 245,0.2)] bg-[#2541F5] px-5 text-sm font-black text-white"
             >
               <Send className="h-4 w-4" />
               {t("leftover.collab.activeTab.createProposal")}
             </button>
-          <div className="border border-[rgba(91,33,182,0.14)] bg-white p-4">
+          <div className="border border-[rgba(37, 65, 245,0.14)] bg-white p-4">
             <p className="text-xs font-black uppercase tracking-[0.16em] text-slate-400">
               {t("collab.messages.shownLabel")}
             </p>
@@ -666,7 +666,7 @@ export default function CollabMessagesTab({
 
       {modalOpen && selectedAgreementId && (
         <AppModal onClose={closeModal}>
-          <div className="biz-doc mx-auto max-h-[92vh] w-full max-w-5xl overflow-y-auto border border-[rgba(91,33,182,0.16)] bg-white p-5">
+          <div className="biz-doc mx-auto max-h-[92vh] w-full max-w-5xl overflow-y-auto border border-[rgba(37, 65, 245,0.16)] bg-white p-5">
             <TypedPartnershipAgreementView
               agreementId={selectedAgreementId}
               currentBusinessId={userBusinessId || ""}

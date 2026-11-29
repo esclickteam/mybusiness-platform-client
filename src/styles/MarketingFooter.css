@@ -164,7 +164,7 @@ body:has(.bz-world) .site-footer__bar {
 }
 
 .site-footer__region select {
-  border: 1px solid rgba(91, 33, 182, 0.22);
+  border: 1px solid rgba(37, 65, 245, 0.22);
   border-radius: 0;
   background: rgba(255, 255, 255, 0.72);
   color: #111936;

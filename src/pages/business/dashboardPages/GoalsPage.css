@@ -17,7 +17,7 @@
   align-items: flex-end;
   padding: 16px 18px;
   background: #fff;
-  border: 1px solid rgba(91, 33, 182, 0.16);
+  border: 1px solid rgba(37, 65, 245, 0.16);
   border-inline-start: 4px solid #2541F5;
 }
 
@@ -41,7 +41,7 @@
 .goals-empty,
 .summary-box {
   background: #fff;
-  border: 1px solid rgba(91, 33, 182, 0.16);
+  border: 1px solid rgba(37, 65, 245, 0.16);
 }
 
 .new-goal-form {
@@ -69,7 +69,7 @@
 .add-goal-btn,
 .summary-btn {
   min-height: 44px;
-  border: 1px solid rgba(91, 33, 182, 0.22);
+  border: 1px solid rgba(37, 65, 245, 0.22);
   background: #fff;
   color: #111932;
   font-weight: 800;
@@ -133,7 +133,7 @@
 .progress-bar {
   height: 8px;
   background: #F5F7FB;
-  border: 1px solid rgba(91, 33, 182, 0.16);
+  border: 1px solid rgba(37, 65, 245, 0.16);
 }
 
 .progress {

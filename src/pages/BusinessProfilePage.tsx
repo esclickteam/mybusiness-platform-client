@@ -307,10 +307,10 @@ export default function BusinessProfilePage({
           </button>
         )}
 
-        <section className="border border-[rgba(91,33,182,0.16)] border-s-4 border-s-[#5B21B6] bg-white p-5 sm:p-6">
+        <section className="border border-[rgba(37, 65, 245,0.16)] border-s-4 border-s-[#2541F5] bg-white p-5 sm:p-6">
           <div className="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
             <div className="flex flex-col gap-5 sm:flex-row sm:items-center">
-              <div className="flex h-20 w-20 shrink-0 items-center justify-center overflow-hidden border border-[rgba(91,33,182,0.16)] bg-[#F4F1FA]">
+              <div className="flex h-20 w-20 shrink-0 items-center justify-center overflow-hidden border border-[rgba(37, 65, 245,0.16)] bg-[#F4F1FA]">
                 {business.logo ? (
                   <img
                     src={business.logo}
@@ -345,7 +345,7 @@ export default function BusinessProfilePage({
                   type="button"
                   onClick={openProposalModal}
                   disabled={!currentUserBusinessName}
-                  className="inline-flex h-12 items-center justify-center gap-2 border border-[#5B21B6] bg-[#5B21B6] px-5 text-sm font-black text-white disabled:cursor-not-allowed disabled:opacity-50"
+                  className="inline-flex h-12 items-center justify-center gap-2 border border-[#2541F5] bg-[#2541F5] px-5 text-sm font-black text-white disabled:cursor-not-allowed disabled:opacity-50"
                 >
                   <FileSignature className="h-5 w-5" />
                   {t("collab.businessPage.sendProposal")}
@@ -354,7 +354,7 @@ export default function BusinessProfilePage({
                 <button
                   type="button"
                   onClick={openChatModal}
-                  className="inline-flex h-12 items-center justify-center gap-2 border border-[rgba(91,33,182,0.2)] bg-white px-5 text-sm font-black text-[#21172F]"
+                  className="inline-flex h-12 items-center justify-center gap-2 border border-[rgba(37, 65, 245,0.2)] bg-white px-5 text-sm font-black text-[#21172F]"
                 >
                   <MessageCircle className="h-5 w-5" />
                   {t("collab.businessPage.startChat")}
@@ -482,7 +482,7 @@ export default function BusinessProfilePage({
 
       {isProposalModalOpen && (
         <AppModal onClose={() => setIsProposalModalOpen(false)}>
-          <div className="biz-doc mx-auto max-h-[92vh] w-full max-w-6xl overflow-y-auto border border-[rgba(91,33,182,0.16)] bg-white p-4 sm:p-6">
+          <div className="biz-doc mx-auto max-h-[92vh] w-full max-w-6xl overflow-y-auto border border-[rgba(37, 65, 245,0.16)] bg-white p-4 sm:p-6">
             <ProposalForm
               fromBusinessName={currentUserBusinessName}
               toBusiness={business}
