@@ -142,6 +142,22 @@ describe("marketing edge integration", () => {
     expect(join.headers.get("location")).toBe("https://bizuply.com/business");
     expect(pricing.status).toBe(301);
     expect(pricing.headers.get("location")).toBe("https://bizuply.com/pricing");
+    const scanner = await middleware(request("https://bizuply.com/seo-scanner", "bizuply.com"));
+    expect(scanner.status).toBe(301);
+    expect(scanner.headers.get("location")).toBe("https://bizuply.com/products/ai-visibility-scanner");
+    const hebrewScanner = await middleware(request("https://bizuply.com/he/seo-scanner", "bizuply.com"));
+    expect(hebrewScanner.status).toBe(301);
+    expect(hebrewScanner.headers.get("location")).toBe("https://bizuply.com/he/products/ai-visibility-scanner");
+    const legal = await read(await middleware(request("https://bizuply.com/legal/partner", "bizuply.com")));
+    expect(legal.status).toBe(200);
+    expect(legal.body).toContain('rel="canonical" href="https://bizuply.com/legal/partner"');
+    expect(legal.body).toContain("International Partner Terms");
+    const unknownLegal = await read(await middleware(request("https://bizuply.com/legal/nope", "bizuply.com")));
+    expect(unknownLegal.status).toBe(404);
+    expect(unknownLegal.body).toContain("noindex");
+    const accountScanner = await read(await middleware(request("https://bizuply.com/search-visibility", "bizuply.com")));
+    expect(accountScanner.status).toBe(200);
+    expect(accountScanner.headers.get("x-robots-tag")).toBe("noindex, nofollow");
   });
 
   it("marks a search URL with a query as noindex and leaves the bare search page indexed", async () => {

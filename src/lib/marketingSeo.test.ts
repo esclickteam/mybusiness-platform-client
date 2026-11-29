@@ -300,4 +300,38 @@ describe("marketing crawl files", () => {
       expect(messages.termsPage.title.length).toBeGreaterThan(3);
     }
   });
+
+  it("serves legal annexes and redirects the old scanner path", () => {
+    expect(marketingLegacyRedirectPath("/seo-scanner")).toBe("/products/ai-visibility-scanner");
+    expect(marketingPublicRedirect("/seo-scanner")).toBe("/products/ai-visibility-scanner");
+    expect(marketingPublicRedirect("/he/seo-scanner")).toBe("/he/products/ai-visibility-scanner");
+    expect(isUnknownMarketingPath("/seo-scanner")).toBe(false);
+    expect(buildMarketingSitemapXml()).not.toContain("/seo-scanner");
+
+    expect(isUnknownMarketingPath("/search-visibility")).toBe(false);
+    expect(buildMarketingDocumentHead("/search-visibility") || "").toContain("noindex, nofollow");
+    expect(buildMarketingSitemapXml()).not.toContain("/search-visibility");
+
+    expect(isUnknownMarketingPath("/legal")).toBe(true);
+    expect(isUnknownMarketingPath("/legal/nope")).toBe(true);
+    expect(isUnknownMarketingPath("/legal/partner")).toBe(false);
+    const head = buildMarketingDocumentHead("/he/legal/dpa") || "";
+    expect(head).toContain("<title>");
+    expect(head).toContain('rel="canonical" href="https://bizuply.com/he/legal/dpa"');
+    expect(head).toContain('hreflang="he" href="https://bizuply.com/he/legal/dpa"');
+    expect(head).toContain('hreflang="en" href="https://bizuply.com/legal/dpa"');
+    expect(head).toContain('hreflang="x-default" href="https://bizuply.com/legal/dpa"');
+    expect(head).toContain('"@type":"WebPage"');
+    expect(head).not.toContain('href="https://bizuply.com/"');
+    const body = buildMarketingPrerender("/he/legal/subprocessors");
+    expect(body?.lang).toBe("he");
+    expect(body?.dir).toBe("rtl");
+    expect(body?.inner).toContain("מסד הנתונים של האפליקציה");
+    expect(body?.inner).not.toContain("Application database");
+    const english = buildMarketingPrerender("/legal/subprocessors");
+    expect(english?.inner).toContain("Application database");
+    expect(buildMarketingSitemapXml()).toContain("<loc>https://bizuply.com/legal/partner</loc>");
+    expect(buildMarketingSitemapXml()).toContain("<loc>https://bizuply.com/ar/legal/subscriptions</loc>");
+    expect(isUnknownMarketingPath("/this-page-does-not-exist-xyz")).toBe(true);
+  });
 });

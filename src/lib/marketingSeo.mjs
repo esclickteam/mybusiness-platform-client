@@ -31,6 +31,7 @@ import {
 } from "./knowledgeHub.mjs";
 import { getCoreProductStory } from "./coreProductStories.mjs";
 import { legalCrawl } from "./legalCrawl.mjs";
+import { LEGAL_ANNEX_PATHS, legalAnnexCopy, legalAnnexId, legalAnnexPrerender } from "./legalAnnexSeo.mjs";
 import {
   MARKETING_LOCALE_PREFIXES,
   hasLocalizedMarketingPage,
@@ -374,6 +375,7 @@ const NOINDEX_PREFIXES = [
   "/compliance/account",
   "/compliance/demo",
   "/compliance/review",
+  "/search-visibility",
 ];
 
 export function isSeoDiscoveryPath(pathname) {
@@ -395,6 +397,7 @@ export function marketingLegacyRedirectPath(pathname) {
   if (path === "/en/security-scanner") return "/security-scanner";
   if (path === "/blog") return "/guides";
   if (path === "/industries") return "/solutions";
+  if (path === "/seo-scanner") return "/products/ai-visibility-scanner";
   return "";
 }
 
@@ -924,6 +927,22 @@ function knowledgeDocumentHead(path, locale) {
 
 export function buildMarketingDocumentHead(pathname) {
   const { locale, path } = splitMarketingLocale(pathname);
+  const annex = legalAnnexCopy(pathname);
+  if (annex) {
+    const canonical = marketingPublicUrl(annex.path, annex.locale);
+    const page = { path: annex.path, title: annex.title, description: annex.description, crumb: annex.title };
+    return [
+      `<title>${escapeHtml(page.title)}</title>`,
+      `<meta name="description" content="${escapeHtml(page.description)}" />`,
+      `<meta name="robots" content="index, follow" />`,
+      `<link rel="canonical" href="${escapeHtml(canonical)}" />`,
+      hreflangTags(annex.path),
+      ...sharedSocialTags(page.title, page.description, canonical, annex.locale),
+      `<script type="application/ld+json">${jsonLd(organizationSchema())}</script>`,
+      `<script type="application/ld+json">${jsonLd(pageSchema(page, canonical, annex.locale))}</script>`,
+      `<script type="application/ld+json">${jsonLd(breadcrumbSchema(page, canonical, annex.locale))}</script>`,
+    ].join("\n");
+  }
   if (isKnowledgePath(path)) return knowledgeDocumentHead(path, locale);
   if (path === "/crm") return crmDocumentHead(locale);
   if (path === "/collaborations") return collaborationsDocumentHead(locale);
@@ -1037,6 +1056,7 @@ function hreflangXml(path) {
 export function buildMarketingSitemapXml() {
   const localizedPaths = [
     ...MARKETING_PAGES.map((page) => page.path),
+    ...LEGAL_ANNEX_PATHS,
     "/whatsapp-api",
     ...GUIDE_SLUGS.map((slug) => guidePath(slug)),
   ];
@@ -1060,6 +1080,12 @@ export function buildMarketingSitemapXml() {
       lastmod: "2026-10-23",
       changefreq: "monthly",
       priority: "0.6",
+    })),
+    ...LEGAL_ANNEX_PATHS.map((path) => ({
+      path,
+      lastmod: "2026-11-07",
+      changefreq: "yearly",
+      priority: "0.4",
     })),
     ...localizedUrls,
   ];
@@ -1145,6 +1171,7 @@ function matchesAppPrefix(path, prefix) {
 export function isUnknownMarketingPath(pathname) {
   const { path } = splitMarketingLocale(pathname);
   if (path === "/whatsapp-api") return false;
+  if (legalAnnexId(path)) return false;
   if (findMarketingPage(path) || marketingLegacyRedirectPath(path)) return false;
   if (isMarketingNoindexPath(path) || EXACT_APP_PATHS.has(path)) return false;
   if (APP_PREFIXES.some((prefix) => matchesAppPrefix(path, prefix))) return false;
@@ -1330,6 +1357,8 @@ function legalPrerender(path) {
  */
 export function buildMarketingPrerender(pathname) {
   const { locale, path } = splitMarketingLocale(pathname);
+  const annex = legalAnnexPrerender(pathname);
+  if (annex) return annex;
   if (isKnowledgePath(path)) {
     const page = knowledgePage(path, locale);
     if (!page?.h1) return null;
