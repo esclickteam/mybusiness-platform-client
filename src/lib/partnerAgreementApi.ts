@@ -156,7 +156,6 @@ export type PartnerAgreement = {
   signingMode?: "parallel" | "sequential";
   signatories?: AgreementSignatory[];
   signatureProgress?: SignatureProgress;
-  signatureStatus?: string;
   signatureStatusLabel?: string;
   bizuplyLegalCompanyName?: string;
 };
@@ -388,6 +387,9 @@ export async function createSignedPartnerAgreement(
       imageDataUrl?: string;
       confirmationText: string;
       signatoryId?: string;
+      timeZone?: string;
+      localDate?: string;
+      localTime?: string;
     };
   }
 ) {

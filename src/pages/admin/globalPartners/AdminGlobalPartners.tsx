@@ -232,7 +232,7 @@ export default function AdminGlobalPartners() {
         setMessage("המועמד נוסף ודורג לפי כללים קבועים.");
         setForm({ ...EMPTY_FORM });
       }
-      setTab("candidates");
+      setTab("discovery");
       await loadCandidates();
     } catch (err: any) {
       setError(err?.message || "שמירה נכשלה");
@@ -252,7 +252,7 @@ export default function AdminGlobalPartners() {
       setMessage(
         `ייבוא הסתיים: נמצאו ${imp.foundCount || 0}, נוצרו ${imp.createdCount || 0}, כפילויות ${imp.duplicateCount || 0}, שגיאות ${imp.errorCount || 0}.`
       );
-      setTab("candidates");
+      setTab("discovery");
       await loadCandidates();
     } catch (err: any) {
       setError(err?.message || "ייבוא נכשל");

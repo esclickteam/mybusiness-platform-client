@@ -1,4 +1,4 @@
-import { FormEvent, useEffect, useState } from "react";
+import { FormEvent, useEffect, useState, type ReactElement } from "react";
 import { useSearchParams } from "react-router-dom";
 
 type Alert = { level: "warning" | "severe" | "stopped"; message: string };
@@ -136,7 +136,7 @@ function ScreenTree({ pages, locale, picked }: { pages: DiscoveryPage[]; locale:
   const names = new Set(pages.map((page) => page.name));
   const childrenOf = (parent: string) => pages.filter((page) => page.parent === parent);
   const roots = pages.filter((page) => !page.parent || !names.has(page.parent));
-  const renderNodes = (nodes: DiscoveryPage[], depth: number): JSX.Element => (
+  const renderNodes = (nodes: DiscoveryPage[], depth: number): ReactElement => (
     <ul>
       {depth > 8 ? null : nodes.map((node, index) => {
         const children = childrenOf(node.name).filter((child) => child !== node);

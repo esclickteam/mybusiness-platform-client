@@ -356,7 +356,7 @@ export default function AdminManagedWhatsApp() {
   const [connectionEnabled, setConnectionEnabled] = useState(true);
   const embeddedSessionRef = useRef<EmbeddedSignupSession | null>(null);
   const statusSectionRef = useRef<HTMLElement | null>(null);
-  const templatesSectionRef = useRef<HTMLElement | null>(null);
+  const templatesSectionRef = useRef<HTMLDivElement | null>(null);
 
   const isAdmin = String(user?.role || "").toLowerCase() === "admin";
 
@@ -661,7 +661,7 @@ export default function AdminManagedWhatsApp() {
     }
   }
 
-  function scrollToSection(ref: React.RefObject<HTMLElement | null>) {
+  function scrollToSection<T extends HTMLElement>(ref: React.RefObject<T | null>) {
     ref.current?.scrollIntoView({ behavior: "smooth", block: "start" });
   }
 

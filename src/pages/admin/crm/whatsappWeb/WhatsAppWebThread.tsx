@@ -1132,7 +1132,7 @@ export default function WhatsAppWebThread({
                   onOpenSendDemo({
                     managedConnectionId:
                       threadConnectionId || effectiveSendFromId || null,
-                    phone,
+                    phone: matchPhone,
                     contactName,
                     connectionCountry:
                       headerConnection?.connectionCountry ||

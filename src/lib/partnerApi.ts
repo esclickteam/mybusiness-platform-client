@@ -279,6 +279,7 @@ export async function fetchPartnerWithdrawals() {
       paid: number;
     };
     cycle: { copy: string; afterCutoff: boolean; expectedPaymentBy: string; cutoffDate: string };
+    kyc?: { approved?: boolean; reviewStatus?: string } | null;
   };
 }
 
