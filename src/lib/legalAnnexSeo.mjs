@@ -3,12 +3,12 @@
  * The marketing edge must serve them, and an unknown slug must stay a 404.
  */
 
-import en from "../legal-annex/en.json";
-import he from "../legal-annex/he.json";
-import es from "../legal-annex/es.json";
-import pt from "../legal-annex/pt-BR.json";
-import ar from "../legal-annex/ar.json";
-import registry from "../legal-annex/subprocessors.registry.json";
+import en from "../legal-annex/en.json" with { type: "json" };
+import he from "../legal-annex/he.json" with { type: "json" };
+import es from "../legal-annex/es.json" with { type: "json" };
+import pt from "../legal-annex/pt-BR.json" with { type: "json" };
+import ar from "../legal-annex/ar.json" with { type: "json" };
+import registry from "../legal-annex/subprocessors.registry.json" with { type: "json" };
 import { registryDisplay } from "../legal-annex/registryDisplay.ts";
 import { marketingLocaleMeta, splitMarketingLocale } from "./localePathCore.mjs";
 

@@ -1,4 +1,4 @@
-import registry from "./subprocessors.registry.json";
+import registry from "./subprocessors.registry.json" with { type: "json" };
 
 type Display = { service: string; status: string; region: string };
 
