@@ -21,6 +21,7 @@ export {
   splitMarketingLocale,
   withMarketingLocale,
   lastLanguageCookie,
+  englishAliasPath,
   marketingLanguageRedirectPath,
   localeFromAcceptLanguage,
   localeFromLanguageTag,

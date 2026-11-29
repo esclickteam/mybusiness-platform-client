@@ -49,6 +49,19 @@ describe("persistLanguage", () => {
     document.documentElement.dir = "ltr";
   });
 
+  it("does not replace a saved language when the page came from an /en alias", () => {
+    localStorage.setItem("token", "test-token");
+    localStorage.setItem(MANUAL_LANG_FLAG, "he");
+    window.history.replaceState({}, "", "/pricing");
+    sessionStorage.setItem("bizuply_explicit_en", "/pricing");
+    document.documentElement.lang = "en";
+    const result = syncLanguageOnLogin({ language: "he", billingCountry: "IL", role: "business" });
+    expect(result).toBe("he");
+    expect(document.documentElement.lang).toBe("en");
+    expect(getManualLanguageChoice()).toBe("he");
+    expect(API.patch).not.toHaveBeenCalled();
+  });
+
   it("keeps an explicit local language over a different account language on login", () => {
     localStorage.setItem("token", "test-token");
     localStorage.setItem(MANUAL_LANG_FLAG, "he");

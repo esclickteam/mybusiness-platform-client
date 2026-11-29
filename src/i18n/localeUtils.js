@@ -281,12 +281,32 @@ export function applyLanguageFromUrl() {
  * Visitor IP geo is intentionally not a source. A person being in Israel
  * does not make the business Israeli.
  */
+export function explicitEnglishAliasPage() {
+  if (typeof sessionStorage === "undefined") return false;
+  try {
+    const dest = sessionStorage.getItem("bizuply_explicit_en");
+    if (!dest) return false;
+    let path = window.location.pathname || "/";
+    if (path.length > 1 && path.endsWith("/")) path = path.slice(0, -1);
+    if (!path) path = "/";
+    if (dest !== path) {
+      sessionStorage.removeItem("bizuply_explicit_en");
+      return false;
+    }
+    return true;
+  } catch {
+    return false;
+  }
+}
+
 export function resolvePreferredLanguage({
   accountLanguage = null,
   businessCountry = null,
   hasBusiness = false,
   allowBrowser = true,
 } = {}) {
+  if (explicitEnglishAliasPage()) return FALLBACK_LANGUAGE;
+
   const fromUrl = explicitLanguageFromUrl();
   if (fromUrl) return fromUrl;
 

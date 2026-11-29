@@ -11,6 +11,7 @@ import {
   rememberResolvedLanguage,
   languageFromCountry,
   alignAppLocaleUrl,
+  explicitEnglishAliasPage,
   FALLBACK_LANGUAGE,
 } from "./localeUtils";
 import { readGuidedDemoLocaleLock } from "../guidedDemo/sessionStore";
@@ -92,6 +93,12 @@ export function syncLanguageOnLogin(user) {
   // Admin is always Hebrew on screen. Opening it must not replace the
   // language saved for the business product.
   if (typeof window !== "undefined" && isAdminRoutePath(window.location.pathname)) {
+    return getManualLanguageChoice() || normalizeLanguage(user?.language, { fallback: null });
+  }
+
+  // /en/... already redirected to the unprefixed English page. Keep that page
+  // in English without replacing the saved preference.
+  if (typeof window !== "undefined" && explicitEnglishAliasPage()) {
     return getManualLanguageChoice() || normalizeLanguage(user?.language, { fallback: null });
   }
 

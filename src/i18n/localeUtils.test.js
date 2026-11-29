@@ -6,6 +6,7 @@ import {
   MANUAL_LANG_FLAG,
   applyLanguageFromUrl,
   appLocalePath,
+  explicitEnglishAliasPage,
   explicitLanguageFromUrl,
   coerceSupportedLanguage,
   getHtmlLang,
@@ -214,6 +215,15 @@ describe("languageFromUrl", () => {
   it("still treats a Hebrew marketing path as a language choice", () => {
     window.history.replaceState({}, "", "/he/pricing");
     expect(languageFromUrl()).toBe("he");
+  });
+
+  it("keeps an English alias page in English and leaves the saved choice", () => {
+    setSessionLanguageOverride("he");
+    window.history.replaceState({}, "", "/pricing");
+    sessionStorage.setItem("bizuply_explicit_en", "/pricing");
+    expect(explicitEnglishAliasPage()).toBe(true);
+    expect(resolvePreferredLanguage({ accountLanguage: "he", businessCountry: "IL" })).toBe("en");
+    expect(getManualLanguageChoice()).toBe("he");
   });
 });
 

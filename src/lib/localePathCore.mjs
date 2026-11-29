@@ -167,9 +167,22 @@ export function lastLanguageCookie(cookieHeader = "") {
   }
 }
 
+/** English has no prefix. /en and /en/... are aliases of the unprefixed URL. */
+export function englishAliasPath(pathname) {
+  let path = String(pathname || "/").split(/[?#]/)[0] || "/";
+  if (path.length > 1 && path.endsWith("/")) path = path.slice(0, -1);
+  if (path !== "/en" && !path.startsWith("/en/")) return "";
+  let rest = path;
+  while (rest === "/en" || rest.startsWith("/en/")) {
+    rest = rest === "/en" ? "/" : rest.slice(3) || "/";
+    if (!rest.startsWith("/")) rest = `/${rest}`;
+  }
+  return rest || "/";
+}
+
 export function marketingLanguageRedirectPath(pathname, { cookie = "", acceptLanguage = "" } = {}) {
   const path = String(pathname || "/");
-  if (path === "/en" || path.startsWith("/en/")) return null;
+  if (englishAliasPath(path)) return null;
   const { locale } = splitMarketingLocale(path);
   // An explicit /he, /es, /pt-br, or /ar link is the visitor's choice.
   // A saved cookie must not send that address to another language.

@@ -14,6 +14,7 @@ import {
   FALLBACK_LANGUAGE,
   applyDocumentLocale,
   applyLanguageFromUrl,
+  explicitEnglishAliasPage,
   explicitLanguageFromUrl,
   getManualLanguageChoice,
   resolvePreferredLanguage,
@@ -210,8 +211,9 @@ export async function bootstrapI18n() {
   }
   // Explicit /he|/es|/ar|/pt-br path wins over a stale manual preference so
   // marketing pages like /he/partners do not hydrate as English.
-  const fromUrl = typeof window === "undefined" ? null : explicitLanguageFromUrl();
-  const manual = typeof window === "undefined" ? null : getManualLanguageChoice();
+  const explicitEnglish = typeof window !== "undefined" && explicitEnglishAliasPage();
+  const fromUrl = explicitEnglish || typeof window === "undefined" ? null : explicitLanguageFromUrl();
+  const manual = explicitEnglish || typeof window === "undefined" ? null : getManualLanguageChoice();
   const target = fromUrl || manual || initialLanguage;
   if (i18n.language !== target) await i18n.changeLanguage(target);
 }

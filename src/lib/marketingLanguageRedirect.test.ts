@@ -37,6 +37,7 @@ describe("marketing language redirect", () => {
 
   it("keeps an explicit English alias even when Hebrew is saved", () => {
     expect(marketingLanguageRedirectPath("/en/security-scanner", { cookie: "he", acceptLanguage: "he-IL" })).toBeNull();
+    expect(marketingLanguageRedirectPath("/en/pricing", { cookie: "he", acceptLanguage: "he-IL" })).toBeNull();
   });
 
   it("maps Portuguese and leaves Italian on English", () => {

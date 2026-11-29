@@ -89,6 +89,15 @@ describe("marketing crawl files", () => {
     expect(marketingLegacyRedirectPath("/en/security-scanner")).toBe("/security-scanner");
     expect(marketingPublicRedirect("/en/security-scanner")).toBe("/security-scanner");
     expect(isUnknownMarketingPath("/en/security-scanner")).toBe(false);
+    expect(marketingLegacyRedirectPath("/en")).toBe("/");
+    expect(marketingLegacyRedirectPath("/en/")).toBe("/");
+    expect(marketingLegacyRedirectPath("/en/pricing")).toBe("/pricing");
+    expect(marketingLegacyRedirectPath("/en/en/crm")).toBe("/crm");
+    expect(marketingPublicRedirect("/en/pricing")).toBe("/pricing");
+    expect(isUnknownMarketingPath("/en/pricing")).toBe(false);
+    expect(marketingLegacyRedirectPath("/english")).toBe("");
+    expect(buildMarketingDocumentHead("/crm") || "").toContain('hreflang="en" href="https://bizuply.com/crm"');
+    expect(buildMarketingDocumentHead("/crm") || "").not.toContain("/en/crm");
   });
 
   it("marks private app routes noindex and leaves dynamic public routes untouched", () => {

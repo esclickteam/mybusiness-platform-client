@@ -1,3 +1,5 @@
+import { phraseFor, titleFor } from "./findingLocale";
+
 export type SvLocale = "he" | "en" | "es" | "pt-BR" | "ar";
 
 export function svLocale(language: string): SvLocale {
@@ -416,7 +418,17 @@ export function svCopy(language: string) {
   return copy[svLocale(language)];
 }
 
-export function pick(row: Record<string, string> | undefined, language: string, heKey: string, enKey: string) {
+export function pick(row: { ruleId?: string; [key: string]: string | undefined } | undefined, language: string, heKey: string, enKey: string) {
   if (!row) return "";
-  return svLocale(language) === "he" ? row[heKey] || row[enKey] || "" : row[enKey] || row[heKey] || "";
+  const locale = svLocale(language);
+  if (locale === "he") return row[heKey] || row[enKey] || "";
+  if (locale === "en") return row[enKey] || row[heKey] || "";
+  const english = row[enKey] || "";
+  if (heKey.startsWith("title")) {
+    const title = titleFor(row.ruleId, locale);
+    if (title) return title;
+  }
+  const phrase = phraseFor(english, locale);
+  if (phrase) return phrase;
+  return english || row[heKey] || "";
 }
