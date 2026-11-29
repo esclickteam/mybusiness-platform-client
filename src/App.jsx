@@ -51,6 +51,7 @@ const PublicVisualSiteRenderer = lazyWithPreload(() =>
 );
 
 import { useAuth } from "./context/AuthContext";
+import { adminSoftphoneAllowed } from "./utils/softphoneAccess";
 import {
   ensurePushSubscription,
   listenForPushSubscriptionChange,
@@ -1995,10 +1996,8 @@ export default function App() {
         <Suspense fallback={null}><PreLoginBot /></Suspense>
       )}
 
-      {/* Admin softphone — only for an admin session, including impersonation. */}
-      {(user?.role === "admin" ||
-        user?.impersonatorRole === "admin" ||
-        (typeof window !== "undefined" && Boolean(window.localStorage.getItem("impersonatedBy")))) && (
+      {/* Admin softphone — only after auth, and only for an admin session. */}
+      {adminSoftphoneAllowed(user, initialized) && (
         <Suspense fallback={null}><AdminSoftphoneHost /></Suspense>
       )}
 
