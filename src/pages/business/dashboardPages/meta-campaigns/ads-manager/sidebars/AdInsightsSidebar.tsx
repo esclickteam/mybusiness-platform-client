@@ -29,7 +29,7 @@ export default function AdInsightsSidebar({
 }: Props) {
   const { t } = useTranslation();
   const cc = (key: string, opts?: Record<string, unknown>) =>
-    t(`metaCampaigns.adsManager.chrome.${key}`, opts as never);
+    t(`metaCampaigns.adsManager.chrome.${key}`, opts);
   const [previewOn, setPreviewOn] = useState(true);
   const [tab, setTab] = useState<"ad" | "destination">("ad");
   const [device, setDevice] = useState<"mobile" | "desktop">("mobile");
