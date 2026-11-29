@@ -96,12 +96,10 @@ export function normalizeInternationalBillingInterval(value: unknown): Internati
   return null;
 }
 
-export function internationalBillingOptionsFromPlan(plan?: {
-  billingOptions?: InternationalBillingOption[] | null;
-  annualUsd?: number | null;
-  monthlyMembershipUsd?: number | null;
-  annualSavingsUsd?: number | null;
-} | null): InternationalBillingOption[] {
+export function internationalBillingOptionsFromPlan(plan?: Pick<
+  PartnerPlan,
+  "billingOptions" | "annualUsd" | "monthlyMembershipUsd" | "annualSavingsUsd"
+> | null): InternationalBillingOption[] {
   const rows = Array.isArray(plan?.billingOptions) ? plan.billingOptions : [];
   const monthly = rows.find((row) => row.interval === "monthly");
   const annual = rows.find((row) => row.interval === "annual");

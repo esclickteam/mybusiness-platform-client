@@ -19,7 +19,12 @@ export default function AdminCrmLayout() {
   const isWhatsApp = location.pathname.startsWith("/admin/crm/whatsapp");
   const { user, socket } = useAuth() as {
     user: { role?: string } | null;
-    socket?: { emit?: (event: string, ...args: any[]) => void; on?: Function; off?: Function; connected?: boolean } | null;
+    socket?: {
+      emit?: (event: string, ...args: unknown[]) => void;
+      on?: (event: string, listener: (...args: unknown[]) => void) => void;
+      off?: (event: string, listener: (...args: unknown[]) => void) => void;
+      connected?: boolean;
+    } | null;
   };
 
   React.useEffect(() => {

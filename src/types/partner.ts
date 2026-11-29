@@ -185,6 +185,9 @@ export type PartnerPriceLine = {
   enabledInStorefront?: boolean;
   visibleOnSalesPage?: boolean;
   descriptionHe?: string;
+  descriptionEn?: string;
+  amountIls?: number;
+  included?: boolean;
   uxCategory?: string;
   isMainPackage?: boolean;
   packageGroup?: string | null;
