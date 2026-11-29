@@ -17,6 +17,11 @@ import {
 import { clearSessionHint } from "./sessionHint";
 import { clearAdminActiveBusinessId } from "./adminTenant";
 import { isLoginPath, loginPathForBrowser } from "./whatsappApiPortal";
+import {
+  beginCredentialShutdown,
+  finishCredentialShutdown,
+  openCredentialSession,
+} from "./sessionGate";
 
 function getApiBaseUrl() {
   const envApiUrl = String(import.meta.env.VITE_API_URL || "")
@@ -199,6 +204,10 @@ export function handleSessionInvalidated(options = {}) {
 
   invalidated = true;
 
+  // Stop in-flight credentialed work before refresh or retry can run.
+  beginCredentialShutdown();
+  finishCredentialShutdown();
+
   // 1ג€“2. Kill refresh pipeline + access token header
   abortAuthRefreshPipeline();
   markRefreshDead();
@@ -237,6 +246,7 @@ export function resetSessionInvalidationGuard() {
   redirectScheduled = false;
   serverLogoutStarted = false;
   clearRefreshDead();
+  openCredentialSession();
 
   try {
     localStorage.removeItem(SESSION_INVALID_STORAGE_KEY);
