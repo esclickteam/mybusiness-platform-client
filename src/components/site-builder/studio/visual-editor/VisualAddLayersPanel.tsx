@@ -1,4 +1,6 @@
 import React, {
+  Suspense,
+  lazy,
   useEffect,
   useMemo,
   useRef,
@@ -57,8 +59,8 @@ import {
 } from "lucide-react";
 
 import ProfessionalMediaBrowser from "./library/ProfessionalMediaBrowser";
-import AnimatedIconBrowser from "./library/AnimatedIconBrowser";
-import LottieAnimationBrowser from "./library/LottieAnimationBrowser";
+const AnimatedIconBrowser = lazy(() => import("./library/AnimatedIconBrowser"));
+const LottieAnimationBrowser = lazy(() => import("./library/LottieAnimationBrowser"));
 import {
   SECTION_LIBRARY,
   ensureSectionCatalog,
@@ -1684,6 +1686,7 @@ export default function VisualAddLayersPanel({
                 onQueryChange={setMediaQuery}
               />
             ) : addTab === "icons" ? (
+              <Suspense fallback={null}>
               <AnimatedIconBrowser
                 editor={editor}
                 onInserted={() => {
@@ -1694,7 +1697,9 @@ export default function VisualAddLayersPanel({
                   onClose();
                 }}
               />
+              </Suspense>
             ) : addTab === "animations" ? (
+              <Suspense fallback={null}>
               <LottieAnimationBrowser
                 editor={editor}
                 onAddHtml={onAddHtml}
@@ -1706,6 +1711,7 @@ export default function VisualAddLayersPanel({
                   onClose();
                 }}
               />
+              </Suspense>
             ) : addTab === "plugins" ? (
               <VisualPluginsAddPanel
                 siteId={siteId}

@@ -11,7 +11,7 @@ import {
   getManualLanguageChoice,
   resolvePreferredLanguage,
 } from "./localeUtils";
-import { isAdminRoutePath, splitMarketingLocale } from "../lib/localePathCore.mjs";
+import { isAdminRoutePath, isAppRoutePath, splitMarketingLocale } from "../lib/localePathCore.mjs";
 import { isBizuplyTravelHost } from "../lib/travelHost.mjs";
 import { isBizuplyWhatsAppHost } from "../lib/whatsappHost.mjs";
 import { SUPPORTED_LANGUAGES } from "./languages";
@@ -114,16 +114,17 @@ export async function ensureMarketingLocale(code) {
   return language;
 }
 
-function scheduleFullLocale(language) {
-  if (typeof window === "undefined" || fullLocales.has(language)) return;
-  const run = () => { void ensureLocale(language); };
-  window.addEventListener("pointerdown", run, { once: true, capture: true });
-  const start = () => {
-    if (window.requestIdleCallback) window.requestIdleCallback(run, { timeout: 2500 });
-    else window.setTimeout(run, 1200);
-  };
-  if (document.readyState === "complete") start();
-  else window.addEventListener("load", start, { once: true });
+export function routeUsesMarketingCopy(pathname) {
+  if (typeof window === "undefined") return false;
+  const host = window.location.hostname;
+  if (isBizuplyTravelHost(host) || isBizuplyWhatsAppHost(host)) return false;
+  return !isAppRoutePath(pathname || window.location.pathname);
+}
+
+export async function ensureRouteLocale(code, pathname) {
+  const path = pathname || (typeof window !== "undefined" ? window.location.pathname : "/");
+  if (routeUsesMarketingCopy(path)) return ensureMarketingLocale(code);
+  return ensureLocale(code);
 }
 
 const initialLanguage = bootLanguage();
@@ -176,6 +177,11 @@ i18n.on("languageChanged", (lng) => {
     return;
   }
   applyDocumentLocale(lng);
+  if (typeof window === "undefined" || !lng || lng === "he") return;
+  const path = window.location.pathname || "";
+  const needsTemplateCopy = /site-builder|automations|template-preview|website-studio/.test(path);
+  if (!needsTemplateCopy) return;
+  void import("./templateCopy").then((mod) => mod.ensureTemplateLexicon(lng));
 });
 
 {
@@ -187,9 +193,8 @@ i18n.on("languageChanged", (lng) => {
 export async function bootstrapI18n() {
   if (import.meta.env.MODE === "test") {
     await Promise.all(["en", "he", "es", "pt-BR", "ar"].map((code) => ensureLocale(code)));
-  } else if (isMarketingHomepage()) {
+  } else if (isMarketingHomepage() || routeUsesMarketingCopy()) {
     await ensureMarketingLocale(initialLanguage);
-    scheduleFullLocale(initialLanguage);
   } else {
     await ensureLocale(initialLanguage);
     // Missing keys must resolve to English, never to the raw key. The English

@@ -253,6 +253,8 @@ export default function CRMLeadsWorkspace({
         rows.push(row);
       });
     } else {
+      const { ensureBrowserBuffer } = await import("../../../../../utils/browserBuffer");
+      await ensureBrowserBuffer();
       const ExcelJS = (await import("exceljs")).default;
       const workbook = new ExcelJS.Workbook();
       await workbook.xlsx.load(await file.arrayBuffer());
@@ -278,6 +280,8 @@ export default function CRMLeadsWorkspace({
 
   const onExportExcel = async () => {
     const rows = await exportLeadsJson(query);
+    const { ensureBrowserBuffer } = await import("../../../../../utils/browserBuffer");
+    await ensureBrowserBuffer();
     const ExcelJS = (await import("exceljs")).default;
     const workbook = new ExcelJS.Workbook();
     const sheet = workbook.addWorksheet("leads");

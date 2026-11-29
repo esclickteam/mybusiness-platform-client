@@ -1,6 +1,8 @@
 import { readFileSync } from "node:fs";
-import { describe, expect, it } from "vitest";
-import { homeText } from "./homeCopy";
+import { beforeAll, describe, expect, it } from "vitest";
+import { homeText, preloadHomeCopy } from "./homeCopy";
+import { GUIDE_TITLES } from "./ShowHome";
+import { getGuide } from "../../lib/guidesMarketing.mjs";
 import locales from "./homeLocales.json";
 
 const source = [
@@ -48,6 +50,10 @@ const PROPER = new Set([
 ]);
 
 describe("homepage copy", () => {
+  beforeAll(async () => {
+    await Promise.all([preloadHomeCopy("es"), preloadHomeCopy("pt-BR"), preloadHomeCopy("ar")]);
+  });
+
   it("translates every homepage string into Spanish, Portuguese, and Arabic", () => {
     const missing: string[] = [];
     for (const english of englishStrings()) {
@@ -66,5 +72,13 @@ describe("homepage copy", () => {
     expect(homeText("es", "דילוג לתוכן", "Skip to content")).toBe("Saltar al contenido");
     expect(homeText("pt-BR", "לצפות בהדגמה", "Watch the demo")).toBe("Ver a demonstração");
     expect(homeText("en", "שלום", "See the system")).toBe("See the system");
+  });
+
+  it("uses the real guide titles without loading the guide catalog into the homepage", () => {
+    for (const [slug, titles] of Object.entries(GUIDE_TITLES)) {
+      for (const [locale, title] of Object.entries(titles)) {
+        expect(getGuide(slug, locale)?.h1).toBe(title);
+      }
+    }
   });
 });

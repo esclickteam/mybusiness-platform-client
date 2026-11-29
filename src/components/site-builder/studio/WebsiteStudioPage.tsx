@@ -1,5 +1,11 @@
-import React, { useEffect, useMemo, useRef, useState } from "react";
-import { renderToStaticMarkup } from "react-dom/server";
+import React, { Suspense, lazy, useEffect, useMemo, useRef, useState } from "react";
+let renderToStaticMarkup: ((node: React.ReactNode) => string) | null = null;
+
+async function ensureStaticMarkup() {
+  if (renderToStaticMarkup) return;
+  const mod = await import("react-dom/server");
+  renderToStaticMarkup = mod.renderToStaticMarkup;
+}
 import { useLocation, useNavigate } from "react-router-dom";
 import { useLocaleDir } from "../../../hooks/useLocaleDir";
 import { useTranslation } from "react-i18next";
@@ -30,13 +36,13 @@ import type { ReadyWebsiteTemplateSeed } from "./data/readyWebsiteTypes";
 
 import StudioTopbar from "./StudioTopbar";
 import "../../../pages/interiorDesign.css";
-import StudioSidebar from "./StudioSidebar";
+const StudioSidebar = lazy(() => import("./StudioSidebar"));
 import { SaasVisualRestore } from "./SaasVisualRestore";
 import StudioCanvas from "./StudioCanvas";
 import SaasLiveCanvas from "./SaasLiveCanvas";
 import BizuplyLoader from "../../ui/BizuplyLoader";
 import { bizAlert, bizConfirm, bizPrompt } from "../../ui/bizDialog";
-import TemplateVisualEditor from "./TemplateVisualEditor";
+const TemplateVisualEditor = lazy(() => import("./TemplateVisualEditor"));
 import ConnectDomainModal from "../../website/ConnectDomainModal";
 import PageSettingsModal, {
   type PageSettingsModalTab,
@@ -1642,6 +1648,7 @@ function renderRegisteredTemplateToStaticHtml(
   try {
     const TemplateComponent = renderer.Component as React.ComponentType<any>;
 
+    if (!renderToStaticMarkup) return "";
     const rawHtml = renderToStaticMarkup(
       <TemplateComponent
         initialPage={pageId}
@@ -4765,7 +4772,6 @@ export default function WebsiteStudioPage({
   forceTemplateLoad = false,
   onSave,
 }: WebsiteStudioPageRuntimeProps) {
-  const templateLexiconReady = useTemplateLexicon();
   const studioChromeDir = useLocaleDir();
   const { t } = useTranslation();
   const editorContainerRef = useRef<HTMLDivElement | null>(null);
@@ -4800,6 +4806,7 @@ export default function WebsiteStudioPage({
       normalizeStudioTemplateKey((selectedTemplateSeed as any).key) ||
       normalizeStudioTemplateKey(selectedTemplateSeed.id)
     : "";
+  const templateLexiconReady = useTemplateLexicon(selectedRendererKey);
   const { renderer: selectedTemplateRenderer, loading: loadingTemplateRenderer } =
     useStudioTemplateRenderer(selectedRendererKey);
 
@@ -5641,6 +5648,9 @@ export default function WebsiteStudioPage({
     }
 
     const editor = editorRef.current;
+    let cancelled = false;
+    void ensureStaticMarkup().then(() => {
+      if (cancelled || editorRef.current !== editor) return;
     const builtTemplate = createPagesFromTemplateSeed(selectedTemplateSeed);
     const pageToLoad =
       builtTemplate.pages.find(
@@ -5672,6 +5682,10 @@ export default function WebsiteStudioPage({
     } else {
       studioWarn("templateLoadEffect:no-page-to-load");
     }
+    });
+    return () => {
+      cancelled = true;
+    };
   }, [ready, selectedTemplateSeed, isVisualReactTemplate]);
 
   useEffect(() => {
@@ -7172,6 +7186,7 @@ const getSafeAppendTarget = (editor: Editor | null | undefined) => {
     const ok = await bizConfirm(t("studio.alerts.resetDesignConfirm"));
     if (!ok) return;
 
+    await ensureStaticMarkup();
     runEditor((editor) => {
       const active = pages.find((page) => page.id === activePageId);
       const templatePages = selectedTemplateSeed
@@ -9212,6 +9227,7 @@ const getSafeAppendTarget = (editor: Editor | null | undefined) => {
           }}
         />
 
+        <Suspense fallback={<BizuplyLoader fullScreen label={t("studio.loadingSavedSite")} />}>
         <TemplateVisualEditor
   siteId={siteId}
   renderer={selectedTemplateRenderer}
@@ -9320,6 +9336,7 @@ const getSafeAppendTarget = (editor: Editor | null | undefined) => {
   onSitePageAction={handleVisualSitePageAction}
   onRenameSitePage={updatePageTitle}
 />
+        </Suspense>
         <PageSettingsModal
           open={pageSettingsModal.open}
           tab={pageSettingsModal.tab}
@@ -9551,6 +9568,7 @@ const getSafeAppendTarget = (editor: Editor | null | undefined) => {
 
                   <div className="min-h-0 flex-1 overflow-hidden">
                     <SaasVisualRestore siteId={siteId} businessId={businessId} />
+                    <Suspense fallback={null}>
                     <StudioSidebar
                       activePanel={activePanel}
                       setActivePanel={setActivePanel}
@@ -9590,6 +9608,7 @@ const getSafeAppendTarget = (editor: Editor | null | undefined) => {
                         });
                       }}
                     />
+                    </Suspense>
                   </div>
                 </div>
               </div>

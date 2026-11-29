@@ -1,4 +1,4 @@
-import i18n, { ensureLocale } from "./i18n";
+import i18n, { ensureRouteLocale } from "./i18n";
 import API from "../api";
 import {
   applyDocumentLocale,
@@ -29,7 +29,10 @@ export function applyUiLanguage(lng, { persist = false } = {}) {
   }
 
   if (i18n.language !== language) {
-    void ensureLocale(language).then(() => i18n.changeLanguage(language));
+    void ensureRouteLocale(language)
+      .then(() => import("../components/home-experience/homeCopy"))
+      .then((mod) => mod.preloadHomeCopy(language))
+      .then(() => i18n.changeLanguage(language));
   }
 
   return language;
@@ -69,7 +72,9 @@ export async function changeAppLanguage(lng) {
   const language = coerceSupportedLanguage(lng);
   markManualLanguageChoice(language);
   applyDocumentLocale(language);
-  await ensureLocale(language);
+  await ensureRouteLocale(language);
+  const { preloadHomeCopy } = await import("../components/home-experience/homeCopy");
+  await preloadHomeCopy(language);
   await i18n.changeLanguage(language);
   await persistAccountLanguage(language);
   alignAppLocaleUrl(language);

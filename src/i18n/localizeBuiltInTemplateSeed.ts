@@ -1,6 +1,5 @@
 export {
   ensureTemplateLexicon,
-  isTemplateLexiconReady,
   localizeBuiltInTemplateSeed,
   localizeBuiltInText,
   localizeLibraryInsertStyle,

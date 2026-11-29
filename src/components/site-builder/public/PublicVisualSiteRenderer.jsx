@@ -2556,7 +2556,6 @@ export default function PublicVisualSiteRenderer({
   className = "",
   disableAnalytics = false,
 }) {
-  const templateLexiconReady = useTemplateLexicon();
   const rootRef = useRef(null);
 
   const activePage = useMemo(
@@ -2568,6 +2567,7 @@ export default function PublicVisualSiteRenderer({
     () => readTemplateKey(site, activePage),
     [site, activePage],
   );
+  const templateLexiconReady = useTemplateLexicon(templateKey);
 
   const { renderer } = useStudioTemplateRenderer(templateKey);
 

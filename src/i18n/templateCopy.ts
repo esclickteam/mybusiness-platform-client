@@ -12,50 +12,10 @@ type PhraseTranslation = {
   ar?: string;
 };
 
-const EXACT_LEXICON: Record<string, PhraseTranslation | LocaleCopy> = {
-  ...TEMPLATE_EXACT_LEXICON,
-};
-let book: Record<string, PhraseTranslation> = {};
-let lexiconReady = false;
-let lexiconPromise: Promise<void> | null = null;
-let exactKeys: string[] = [];
-let bookKeys: string[] = [];
-
-function rebuildLexiconKeys() {
-  exactKeys = Object.keys(EXACT_LEXICON).sort((a, b) => b.length - a.length);
-  bookKeys = Object.keys(book).sort((a, b) => b.length - a.length);
-}
-
-rebuildLexiconKeys();
-
-export function isTemplateLexiconReady() {
-  return lexiconReady;
-}
-
-/** Downloads the template dictionaries once. Hebrew rendering does not call this. */
-export function ensureTemplateLexicon(): Promise<void> {
-  if (lexiconReady) return Promise.resolve();
-  if (!lexiconPromise) {
-    lexiconPromise = import("./templateLexiconData").then((mod) => {
-      const generated = mod.loadGeneratedLexicon();
-      for (const [key, value] of Object.entries(generated)) {
-        if (!Object.prototype.hasOwnProperty.call(EXACT_LEXICON, key)) {
-          EXACT_LEXICON[key] = value;
-        }
-      }
-      Object.assign(EXACT_LEXICON, TEMPLATE_EXACT_LEXICON);
-      book = mod.loadPhrasebook();
-      lexiconReady = true;
-      rebuildLexiconKeys();
-      try {
-        i18n.emit("languageChanged", i18n.language);
-      } catch {
-        /* i18n may still be starting */
-      }
-    });
-  }
-  return lexiconPromise;
-}
+const shardLoaders = import.meta.glob("./lexicon-shards/**/*.json") as Record<
+  string,
+  () => Promise<{ default: Record<string, string> }>
+>;
 
 function localeKey(language?: string): "he" | "en" | "es" | "pt-BR" | "ar" {
   const normalized = normalizeLanguage(resolveTemplateLanguage(language) || i18n.language);
@@ -71,6 +31,143 @@ const HE = /[\u0590-\u05FF]/;
 
 function hebrewScore(value: string): number {
   return (String(value || "").match(/[\u0590-\u05FF]/g) || []).length;
+}
+
+const localeMaps = new Map<string, Map<string, string>>();
+const bookMaps = new Map<string, Map<string, string>>();
+const loadedScopes = new Set<string>();
+const keyCache = new Map<string, string[]>();
+let appliedLocale = "";
+let scopeChain: Promise<void> = Promise.resolve();
+let testLoad: Promise<void> | null = null;
+
+function lookupPhrase(key: string, locale: string): string {
+  const hand = pickLocaleCopy(TEMPLATE_EXACT_LEXICON[key], locale);
+  if (hand) return hand;
+  return localeMaps.get(locale)?.get(key) || "";
+}
+
+function keysFor(locale: string): string[] {
+  const cached = keyCache.get(locale);
+  if (cached) return cached;
+  const map = localeMaps.get(locale);
+  const keys = [...new Set([...Object.keys(TEMPLATE_EXACT_LEXICON), ...(map ? map.keys() : [])])].sort(
+    (a, b) => b.length - a.length,
+  );
+  keyCache.set(locale, keys);
+  return keys;
+}
+
+function shardUrl(locale: string, scope: string) {
+  return scope === "shared" || scope === "rest" || scope === "book"
+    ? `/lexicon-shards/${locale}/${scope}.json`
+    : `/lexicon-shards/${locale}/templates/${scope}.json`;
+}
+
+function findShardLoader(locale: string, scope: string) {
+  const suffix = shardUrl(locale, scope).toLowerCase();
+  return Object.entries(shardLoaders).find(([key]) => key.replace(/\\/g, "/").toLowerCase().endsWith(suffix))?.[1];
+}
+
+function rememberRows(locale: string, rows: Record<string, string>, book = false) {
+  const maps = book ? bookMaps : localeMaps;
+  let map = maps.get(locale);
+  if (!map) {
+    map = new Map();
+    maps.set(locale, map);
+  }
+  for (const [key, text] of Object.entries(rows)) {
+    if (text) map.set(key, text);
+  }
+  keyCache.delete(`${book ? "book:" : ""}${locale}`);
+}
+
+function bookKeysFor(locale: string) {
+  const cached = keyCache.get(`book:${locale}`);
+  if (cached) return cached;
+  const keys = [...(bookMaps.get(locale)?.keys() || [])].sort((a, b) => b.length - a.length);
+  keyCache.set(`book:${locale}`, keys);
+  return keys;
+}
+
+async function loadScope(locale: string, scope: string) {
+  const id = `${locale}:${scope}`;
+  if (loadedScopes.has(id)) return;
+  const loader = findShardLoader(locale, scope);
+  loadedScopes.add(id);
+  if (!loader) return;
+  const mod = await loader();
+  rememberRows(locale, mod.default || {}, scope === "book");
+}
+
+function enqueueScope(task: () => Promise<void>) {
+  const run = scopeChain.then(task, task);
+  scopeChain = run.then(
+    () => undefined,
+    () => undefined,
+  );
+  return run;
+}
+
+export function isTemplateScopeReady(language?: string, templateKey?: string) {
+  const locale = localeKey(language);
+  if (locale === "he") return true;
+  if (!loadedScopes.has(`${locale}:shared`)) return false;
+  return !templateKey || loadedScopes.has(`${locale}:${templateKey}`);
+}
+
+function canPaintTemplateCopy(language?: string, templateKey?: string) {
+  const locale = localeKey(language);
+  if (locale === "he" || isTemplateScopeReady(locale, templateKey)) return true;
+  if (loadedScopes.has(`${locale}:shared`)) return true;
+  return Boolean(appliedLocale) && loadedScopes.has(`${appliedLocale}:shared`);
+}
+
+async function loadRequestedScope(locale: string, templateKey?: string) {
+  await loadScope(locale, "shared");
+  if (templateKey) await loadScope(locale, templateKey);
+  if (!loadedScopes.has(`${locale}:rest`)) void enqueueScope(() => loadScope(locale, "rest"));
+  if (!loadedScopes.has(`${locale}:book`)) void enqueueScope(() => loadScope(locale, "book"));
+  if (isTemplateScopeReady(locale, templateKey)) appliedLocale = locale;
+}
+
+async function loadEverythingForTests() {
+  if (!testLoad) {
+    testLoad = (async () => {
+      for (const [file, loader] of Object.entries(shardLoaders)) {
+        const match = file.replace(/\\/g, "/").match(/lexicon-shards\/([^/]+)\//);
+        if (!match) continue;
+        const mod = await loader();
+        const book = file.includes("/book.json");
+        rememberRows(match[1], mod.default || {}, book);
+        loadedScopes.add(`${match[1]}:shared`);
+        loadedScopes.add(`${match[1]}:rest`);
+        loadedScopes.add(`${match[1]}:book`);
+      }
+      appliedLocale = "en";
+    })();
+  }
+  await testLoad;
+}
+
+/** Loads one language, and only the shared phrases plus the opened template. */
+export function ensureTemplateLexicon(language?: string, templateKey?: string): Promise<void> {
+  const locale = localeKey(language);
+  if (locale === "he") return Promise.resolve();
+  if (import.meta.env.MODE === "test") return loadEverythingForTests();
+  const folder = String(templateKey || "").trim();
+  return enqueueScope(async () => {
+    const before = localeMaps.get(locale)?.size || 0;
+    await loadRequestedScope(locale, folder || undefined);
+    const after = localeMaps.get(locale)?.size || 0;
+    if (after !== before) {
+      try {
+        i18n.emit("languageChanged", i18n.language);
+      } catch {
+        /* i18n may still be starting */
+      }
+    }
+  });
 }
 
 function pickLocaleCopy(entry: PhraseTranslation | LocaleCopy | undefined, locale: string): string {
@@ -431,7 +528,7 @@ function localizeNamedCatalogProductLine(text: string, locale: string): string {
   if (!category) return "";
   let product = rawProduct;
   if (HE.test(rawProduct)) {
-    product = pickLocaleCopy(EXACT_LEXICON[rawProduct], locale);
+    product = lookupPhrase(rawProduct, locale);
     if (!isUsableTranslation(rawProduct, product, locale)) return "";
   }
   if (locale === "es") return `${product} del catálogo ${brand} — ${category}.`;
@@ -447,7 +544,7 @@ function localizeStoreAddonLine(text: string, locale: string): string {
   const tagline = match[2];
   let localizedTag = tagline;
   if (HE.test(tagline)) {
-    localizedTag = pickLocaleCopy(EXACT_LEXICON[tagline], locale);
+    localizedTag = lookupPhrase(tagline, locale);
     if (!isUsableTranslation(tagline, localizedTag, locale)) return "";
   }
   if (locale === "es") return `${brand} · ${localizedTag} · productos del extra de tienda`;
@@ -458,7 +555,7 @@ function localizeStoreAddonLine(text: string, locale: string): string {
 
 function localizeFragment(text: string, locale: string): string {
   if (!HE.test(text)) return text;
-  const exact = pickLocaleCopy(EXACT_LEXICON[text], locale);
+  const exact = lookupPhrase(text, locale);
   if (isUsableTranslation(text, exact, locale)) return exact;
   const category = pickLocaleCopy(CATALOG_CATEGORY[text], locale);
   if (isUsableTranslation(text, category, locale)) return category;
@@ -1308,7 +1405,7 @@ function localizePlainBuiltInText(text: string, locale: string): string {
     return adaptBuiltInDirectionalCss(galleryLine, locale);
   }
 
-  const exact = pickLocaleCopy(EXACT_LEXICON[text], locale);
+  const exact = lookupPhrase(text, locale);
   if (isUsableTranslation(text, exact, locale)) {
     return adaptBuiltInDirectionalCss(exact, locale);
   }
@@ -1603,7 +1700,7 @@ function localizePlainBuiltInText(text: string, locale: string): string {
     return adaptBuiltInDirectionalCss(behindScenes, locale);
   }
 
-  const bookHit = pickLocaleCopy(book[text], locale);
+  const bookHit = bookMaps.get(locale)?.get(text) || "";
   if (isUsableTranslation(text, bookHit, locale)) {
     return adaptBuiltInDirectionalCss(bookHit, locale);
   }
@@ -1616,15 +1713,15 @@ function localizePlainBuiltInText(text: string, locale: string): string {
   }
 
   let out = text;
-  for (const source of exactKeys) {
-    if (!out.includes(source)) continue;
-    const translated = pickLocaleCopy(EXACT_LEXICON[source], locale);
+  for (const source of keysFor(locale)) {
+    if (source.length < 2 || !out.includes(source)) continue;
+    const translated = lookupPhrase(source, locale);
     if (!isUsableTranslation(source, translated, locale)) continue;
     out = out.split(source).join(translated);
   }
-  for (const source of bookKeys) {
-    if (!out.includes(source)) continue;
-    const translated = pickLocaleCopy(book[source], locale);
+  for (const source of bookKeysFor(locale)) {
+    if (source.length < 2 || !out.includes(source)) continue;
+    const translated = bookMaps.get(locale)?.get(source) || "";
     if (!isUsableTranslation(source, translated, locale)) continue;
     out = out.split(source).join(translated);
   }
@@ -1635,11 +1732,21 @@ function localizePlainBuiltInText(text: string, locale: string): string {
   return adaptBuiltInDirectionalCss(text, locale);
 }
 
+function resolvedLocale(language?: string, templateKey?: string) {
+  const requested = localeKey(language);
+  if (requested === "he" || isTemplateScopeReady(requested, templateKey)) return requested;
+  if (appliedLocale && appliedLocale !== requested && isTemplateScopeReady(appliedLocale, templateKey)) {
+    return appliedLocale;
+  }
+  return requested;
+}
+
 export function localizeBuiltInText(text: string, language?: string): string {
   if (!text) return text;
-  const locale = localeKey(language);
+  const requested = localeKey(language);
+  if (requested !== "he" && !isTemplateScopeReady(requested)) void ensureTemplateLexicon(requested);
+  const locale = resolvedLocale(language);
   if (locale === "he") return text;
-  if (!lexiconReady) void ensureTemplateLexicon();
   if (looksLikeHtml(text)) return localizeHtmlDocument(text, locale);
   return localizePlainBuiltInText(text, locale);
 }
@@ -1671,23 +1778,28 @@ export function tx(text: string, language?: string): string {
   return localizeBuiltInText(text, language);
 }
 
-/** True immediately for Hebrew. Other locales wait until the dictionary chunk has loaded. */
-export function useTemplateLexicon() {
+/**
+ * Hebrew paints immediately. Another language paints when its own shard is ready.
+ * A language switch keeps the previous translation until the next shard arrives,
+ * so the screen does not fall back to Hebrew or open another loader.
+ */
+export function useTemplateLexicon(templateKey?: string) {
   const language = i18n.language;
-  const [ready, setReady] = useState(() => localeKey(language) === "he" || lexiconReady);
+  const folder = String(templateKey || "").trim();
+  const [paint, setPaint] = useState(() => canPaintTemplateCopy(language, folder));
+  const [, setTick] = useState(0);
   useEffect(() => {
-    if (localeKey(i18n.language) === "he") {
-      setReady(true);
-      return;
-    }
     let alive = true;
-    setReady(lexiconReady);
-    void ensureTemplateLexicon().then(() => {
-      if (alive) setReady(true);
+    setPaint(canPaintTemplateCopy(language, folder));
+    if (localeKey(language) === "he") return;
+    void ensureTemplateLexicon(language, folder).then(() => {
+      if (!alive) return;
+      setPaint(true);
+      setTick((value) => value + 1);
     });
     return () => {
       alive = false;
     };
-  }, [language]);
-  return ready;
+  }, [language, folder]);
+  return paint;
 }

@@ -90,6 +90,8 @@ export default function CRMReportsPage() {
   const exportCsv = () => downloadText(`crm-reports-${from}-${to}.csv`, toCsv(exportRows));
 
   const exportExcel = async () => {
+    const { ensureBrowserBuffer } = await import("../../../../../utils/browserBuffer");
+    await ensureBrowserBuffer();
     const ExcelJS = (await import("exceljs")).default;
     const workbook = new ExcelJS.Workbook();
     const sheet = workbook.addWorksheet("CRM");

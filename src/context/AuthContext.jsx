@@ -2,7 +2,10 @@ import React, { createContext, useContext, useState, useEffect } from "react";
 import { useNavigate, useLocation } from "react-router-dom";
 import { useQueryClient } from "@tanstack/react-query";
 import API, { setAuthToken } from "../api";
-import createSocket from "../socket";
+async function openSocket(...args) {
+  const { default: createSocket } = await import("../socket");
+  return createSocket(...args);
+}
 import {
   getValidAccessToken,
   refreshAccessTokenOnce,
@@ -956,7 +959,7 @@ export function AuthProvider({ children }) {
           !location.pathname.startsWith("/business/") &&
           !location.pathname.startsWith("/partner-materials")
         ) {
-          const adminSocket = await createSocket(
+          const adminSocket = await openSocket(
             getValidAccessToken,
             null,
             freshUser.businessId
@@ -989,7 +992,7 @@ export function AuthProvider({ children }) {
           }
         }
 
-        const newSocket = await createSocket(
+        const newSocket = await openSocket(
           getValidAccessToken,
           null,
           freshUser.managedBusinessId || freshUser.businessId
@@ -1217,7 +1220,7 @@ export function AuthProvider({ children }) {
     if (!initialized || !user || socket) return;
     let cancelled = false;
     (async () => {
-      const recovered = await createSocket(
+      const recovered = await openSocket(
         getValidAccessToken,
         null,
         user.businessId

@@ -25,6 +25,8 @@ ehthumbs.db
 .cache/
 .next/
 dist/
+src/i18n/lexicon-shards/
+src/components/home-experience/home-packs/
 e2e-results/
 e2e-report/
 qa-artifacts/

@@ -1,7 +1,13 @@
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 import tailwindcss from "@tailwindcss/vite";
+import fs from "node:fs";
 import path from "path";
+import { generateLexiconShards } from "./scripts/build-lexicon-shards.mjs";
+import { generateHomePacks } from "./scripts/build-home-packs.mjs";
+
+generateLexiconShards();
+generateHomePacks();
 
 // Only the protected preview build of PR #1221 may call the production API.
 // Production deploys and every other preview keep the existing target.
@@ -10,8 +16,29 @@ const thisPreviewUsesProductionApi =
   (process.env.VERCEL_GIT_COMMIT_REF === "cursor/bizuply-public-brand" ||
     String(process.env.VERCEL_GIT_PULL_REQUEST_ID || "") === "1221");
 
+function reportEntryModules() {
+  return {
+    name: "report-entry-modules",
+    generateBundle(_options, bundle) {
+      if (process.env.ANALYZE_CHUNKS !== "1") return;
+      const rows = [];
+      for (const item of Object.values(bundle)) {
+        if (item.type !== "chunk") continue;
+        const interesting = item.isEntry || /WebsiteStudioPage|assets\/index-/.test(item.fileName);
+        if (!interesting || item.code.length < 80000) continue;
+        const mods = Object.entries(item.modules || {})
+          .map(([id, meta]) => [meta.renderedLength || 0, id])
+          .sort((a, b) => b[0] - a[0])
+          .slice(0, 40);
+        rows.push({ file: item.fileName, bytes: item.code.length, modules: mods });
+      }
+      fs.writeFileSync("/tmp/chunk-modules.json", JSON.stringify(rows, null, 2));
+    },
+  };
+}
+
 export default defineConfig({
-  plugins: [react(), tailwindcss()],
+  plugins: [react(), tailwindcss(), reportEntryModules()],
 
   base: "/",
 

@@ -10,6 +10,7 @@ vi.mock("./i18n", () => {
   return {
     default: i18n,
     ensureLocale: vi.fn(async (lng) => lng),
+    ensureRouteLocale: vi.fn(async (lng) => lng),
   };
 });
 
