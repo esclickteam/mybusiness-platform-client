@@ -5,7 +5,7 @@
  * dictionaries so the edge bundle does not load the whole application.
  */
 
-import packs from "./publicLegalPacks.json" with { type: "json" };
+import packs from "./publicLegalPacks.mjs";
 import { SCOPE, TERMS_CHAPTER } from "./complianceConsentCopy.ts";
 import { LEGAL_ANNEX_PATHS } from "./legalAnnexSeo.mjs";
 import { marketingLocaleMeta, marketingPublicUrl, splitMarketingLocale } from "./localePathCore.mjs";

@@ -3,16 +3,9 @@
  * The marketing edge must serve them, and an unknown slug must stay a 404.
  */
 
-import en from "../legal-annex/en.json" with { type: "json" };
-import he from "../legal-annex/he.json" with { type: "json" };
-import es from "../legal-annex/es.json" with { type: "json" };
-import pt from "../legal-annex/pt-BR.json" with { type: "json" };
-import ar from "../legal-annex/ar.json" with { type: "json" };
-import registry from "../legal-annex/subprocessors.registry.json" with { type: "json" };
+import { packs, registry } from "./legalAnnexEdge.mjs";
 import { registryDisplay } from "../legal-annex/registryDisplay.ts";
 import { marketingLocaleMeta, splitMarketingLocale } from "./localePathCore.mjs";
-
-const packs = { en, he, es, "pt-BR": pt, ar };
 
 export const LEGAL_ANNEX_IDS = ["partner", "dpa", "subprocessors", "transfers", "use", "ai", "subscriptions"];
 export const LEGAL_ANNEX_PATHS = LEGAL_ANNEX_IDS.map((id) => `/legal/${id}`);

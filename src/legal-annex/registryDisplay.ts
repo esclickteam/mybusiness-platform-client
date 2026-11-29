@@ -1,6 +1,5 @@
-import registry from "./subprocessors.registry.json" with { type: "json" };
-
 type Display = { service: string; status: string; region: string };
+type RegistryRow = { service: string; status: string; region: string };
 
 const status: Record<string, Record<string, string>> = {
   he: { ACTION_REQUIRED: "נדרשת פעולה", UNKNOWN: "לא נקבע" },
@@ -112,7 +111,7 @@ function localeKey(language: string) {
   return "en";
 }
 
-export function registryDisplay(language: string, row: (typeof registry.rows)[number]): Display {
+export function registryDisplay(language: string, row: RegistryRow): Display {
   const code = localeKey(language);
   if (code === "en") return { service: row.service, status: row.status, region: row.region };
   return {

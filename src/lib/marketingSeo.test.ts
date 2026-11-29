@@ -3,6 +3,8 @@ import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { HOME_FAQ } from "./homeFaq.mjs";
 import { legalCrawl } from "./legalCrawl.mjs";
+import packedLegal from "./publicLegalPacks.mjs";
+import { packs as edgeAnnex } from "./legalAnnexEdge.mjs";
 import {
   MARKETING_PAGES,
   buildMarketingDocumentHead,
@@ -358,12 +360,13 @@ describe("marketing crawl files", () => {
   });
 
   it("keeps the edge legal packs identical to the locale files", () => {
-    const packed = JSON.parse(readFileSync(path.join(root, "src/lib/publicLegalPacks.json"), "utf8"));
     for (const locale of ["en", "he", "es", "pt-BR", "ar"]) {
       const messages = JSON.parse(readFileSync(path.join(root, "src/i18n/locales", `${locale}.json`), "utf8"));
-      expect(packed[locale].privacy).toEqual(messages.privacyPage);
-      expect(packed[locale].terms).toEqual(messages.termsPage);
-      expect(packed[locale].accessibility).toEqual(messages.accessibilityPage);
+      const annex = JSON.parse(readFileSync(path.join(root, "src/legal-annex", `${locale}.json`), "utf8"));
+      expect(packedLegal[locale].privacy).toEqual(messages.privacyPage);
+      expect(packedLegal[locale].terms).toEqual(messages.termsPage);
+      expect(packedLegal[locale].accessibility).toEqual(messages.accessibilityPage);
+      expect(edgeAnnex[locale]).toEqual(annex);
     }
   });
 });

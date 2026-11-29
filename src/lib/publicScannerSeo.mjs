@@ -1,4 +1,4 @@
-import crawl from "./publicScannerCrawl.json" with { type: "json" };
+import crawl from "./publicScannerCrawl.mjs";
 import { marketingLocaleMeta, splitMarketingLocale } from "./localePathCore.mjs";
 
 function escapeHtml(value) {
