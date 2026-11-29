@@ -310,7 +310,9 @@ export default function VisualEditorShell({
     );
 
     if (pageIds.length && typeof onAddLibraryPage === "function") {
-      import("./library/pageLibrary").then(({ getPageTemplateById }) => {
+      import("./library/pageLibrary").then(async ({ getPageTemplateById }) => {
+        const { ensureSectionCatalog } = await import("./library/sectionLibrary");
+        await ensureSectionCatalog();
         for (const id of pageIds) {
           const page = getPageTemplateById(id);
           if (page) onAddLibraryPage(page);
@@ -611,7 +613,9 @@ export default function VisualEditorShell({
                 ? info.pageTemplateIds
                 : [];
               if (!ids.length || typeof onAddLibraryPage !== "function") return;
-              void import("./library/pageLibrary").then(({ getPageTemplateById }) => {
+              void import("./library/pageLibrary").then(async ({ getPageTemplateById }) => {
+                const { ensureSectionCatalog } = await import("./library/sectionLibrary");
+                await ensureSectionCatalog();
                 ids.forEach((id) => {
                   const page = getPageTemplateById(id);
                   if (page) onAddLibraryPage(page);

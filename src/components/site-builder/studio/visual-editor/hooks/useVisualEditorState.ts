@@ -140,6 +140,7 @@ import type { PexelsMediaItem } from "../library/pexelsMediaService";
 import { ELEMENT_LIBRARY } from "../library/elementLibrary";
 import { buildTableHtml } from "../library/tableBuilder";
 import {
+  ensureSectionCatalog,
   getSectionTemplateById,
 } from "../library/sectionLibrary";
 import type { VisualLibraryNodeTemplate } from "../library/visualLibraryTypes";
@@ -1154,6 +1155,9 @@ export function useVisualEditorState({
   onSiteCustomCodeChange,
 }: UseVisualEditorStateOptions) {
   const canvasRef = useRef<HTMLElement | null>(null);
+  useEffect(() => {
+    void ensureSectionCatalog();
+  }, []);
 
   /*
     העלאות מדיה מתבצעות ברקע, אבל שמירה/פרסום ממתינים להן.
