@@ -125,8 +125,10 @@ function voiceSessionStatusLabel(
       return session.metaVerifyStatus === "verified"
         ? t("whatsapp.settings.voiceComplete")
         : t("whatsapp.settings.voiceUsed");
-    default:
-      return session.status.replace(/_/g, " ");
+    default: {
+      const status: string = session.status;
+      return status.replace(/_/g, " ");
+    }
   }
 }
 
@@ -425,7 +427,7 @@ export default function WhatsAppSettingsTab() {
       setEnteredSignupPhone(entered.e164);
     }
 
-    let voiceKeepAlive: ReturnType<typeof setInterval> | undefined;
+    let voiceKeepAlive: number | undefined;
     try {
       setConnecting(true);
 
@@ -1822,7 +1824,9 @@ export default function WhatsAppSettingsTab() {
                   type="button"
                   className={btnPrimary}
                   disabled={connecting}
-                  onClick={handleConnect}
+                  onClick={() => {
+                    void handleConnect();
+                  }}
                 >
                   {connecting ? (
                     <Loader2 className="h-4 w-4 animate-spin" />

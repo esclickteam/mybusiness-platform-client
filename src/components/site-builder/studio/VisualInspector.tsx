@@ -131,7 +131,7 @@ const fontOptions = [
 ];
 
 const quickSizes: Array<{
-  label: string;
+  labelKey: string;
   style: StylePatch;
 }> = [
   {
@@ -1188,6 +1188,7 @@ export default function VisualInspector({
 }
 
 function EmptySelection() {
+  const { t } = useTranslation();
   return (
     <div className="rounded-3xl border border-dashed border-slate-300 bg-white p-8 text-center">
       <div className="mx-auto grid h-14 w-14 place-items-center rounded-2xl border border-violet-200/80 bg-gradient-to-l from-violet-100 via-sky-100 to-cyan-100 text-slate-800">

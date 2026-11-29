@@ -3,11 +3,13 @@
  * In guided-demo QA, missing keys are logged so English silent fallback is visible.
  */
 
+import type { TFunction } from "i18next";
 import i18n from "../i18n/i18n";
+import { tString } from "../i18n/stringTranslator";
 import { tourModuleTitle, tourStepText } from "./tourCopy";
 import { isGuidedDemoActive, readGuidedDemoLocaleLock } from "./sessionStore";
 
-type TranslateFn = (key: string, defaultValue?: string) => string;
+type TranslateFn = TFunction;
 
 const warnedKeys = new Set<string>();
 
@@ -36,7 +38,7 @@ function translateDemo(
         })
       : true;
   if (!exists) warnMissingDemoKey(key, language);
-  return t(key, defaultValue);
+  return tString(t, key, defaultValue);
 }
 
 export function resolveGuidedDemoStepText(

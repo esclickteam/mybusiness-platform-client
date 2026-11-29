@@ -13,11 +13,9 @@ export type OutboundTerminal =
   | "no-answer"
   | "canceled";
 
-export type OutboundTelnyxUpdate = {
-  status: OutboundProgress | OutboundTerminal;
-  terminal: boolean;
-  error: string | null;
-};
+export type OutboundTelnyxUpdate =
+  | { status: OutboundProgress; terminal: false; error: null }
+  | { status: OutboundTerminal; terminal: true; error: string | null };
 
 const LIVE_UI_STATUSES = new Set([
   "connecting",
