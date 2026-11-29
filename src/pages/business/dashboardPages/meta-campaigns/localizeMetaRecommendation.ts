@@ -52,22 +52,22 @@ export function localizeRecommendationCopy(
   language: string
 ) {
   const kind = recommendationKind(rec);
-  const useMapped = (raw?: string) =>
+  const preferCatalog = (raw?: string) =>
     !raw ||
     isTechnicalRecommendationCopy(raw) ||
     looksForeignForLocale(raw, language);
 
-  const title = useMapped(rec.title)
+  const title = preferCatalog(rec.title)
     ? t(`metaCampaigns.recommendations.kinds.${kind}.title`)
     : String(rec.title).replace(META_ID_RE, "").replace(/\s+/g, " ").trim();
-  const body = useMapped(rec.explanation || rec.finding)
+  const body = preferCatalog(rec.explanation || rec.finding)
     ? t(`metaCampaigns.recommendations.kinds.${kind}.body`)
     : String(rec.explanation || rec.finding)
         .replace(META_ID_RE, "")
         .replace(ENUM_RE, "")
         .replace(/\s+/g, " ")
         .trim();
-  const why = useMapped(rec.finding)
+  const why = preferCatalog(rec.finding)
     ? t(`metaCampaigns.recommendations.kinds.${kind}.why`)
     : String(rec.finding).replace(META_ID_RE, "").replace(ENUM_RE, "").replace(/\s+/g, " ").trim();
   const campaignName =

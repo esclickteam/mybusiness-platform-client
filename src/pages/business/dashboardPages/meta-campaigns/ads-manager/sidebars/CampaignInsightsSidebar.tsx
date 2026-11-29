@@ -16,7 +16,7 @@ export default function CampaignInsightsSidebar({
 }: Props) {
   const { t } = useTranslation();
   const cc = (key: string, opts?: Record<string, unknown>) =>
-    t(`metaCampaigns.adsManager.chrome.${key}`, opts as never);
+    t(`metaCampaigns.adsManager.chrome.${key}`, opts);
   const ring = Math.max(0, Math.min(100, score));
   return (
     <div className="space-y-3">
