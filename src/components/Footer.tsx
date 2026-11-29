@@ -27,14 +27,6 @@ const SCAN_LABEL: Record<string, string> = {
   ar: "فحص ذكي للموقع",
 };
 
-const SYSTEMS: Record<string, string> = {
-  en: "SaaS systems",
-  he: "מערכות",
-  es: "Sistemas",
-  "pt-BR": "Sistemas",
-  ar: "الأنظمة",
-};
-
 const SOLUTION_LABELS: Record<string, Record<string, string>> = {
   clinics: { en: "Clinics", he: "קליניקות", es: "Clínicas", "pt-BR": "Clínicas", ar: "عيادات" },
   beauty: { en: "Beauty", he: "מכוני יופי", es: "Belleza", "pt-BR": "Beleza", ar: "التجميل" },
@@ -77,7 +69,6 @@ export default function Footer() {
         { label: t("footer.automations"), to: "/automations" },
         { label: t("footer.website"), to: "/website-builder" },
         { label: t("footer.agents"), to: "/agents" },
-        { label: SYSTEMS[region] || SYSTEMS.en, to: "/saas" },
       ],
     },
     {

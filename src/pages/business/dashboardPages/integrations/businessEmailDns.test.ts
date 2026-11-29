@@ -1,7 +1,10 @@
+import i18n from "../../../../i18n/i18n";
 import { buildDomainManagerInstructions, senderDisplayName } from "./businessEmailDns";
 
 describe("business email DNS helpers", () => {
-  test("builds copyable instructions with real records", () => {
+  test("builds copyable instructions with real records", async () => {
+    const previous = i18n.language;
+    await i18n.changeLanguage("he");
     const text = buildDomainManagerInstructions({
       domain: "invistimo.com",
       email: "support@invistimo.com",
@@ -18,6 +21,7 @@ describe("business email DNS helpers", () => {
     expect(text).toContain("resend._domainkey");
     expect(text).toContain("p=abc");
     expect(text).toContain("עדיפות: 10");
+    await i18n.changeLanguage(previous);
   });
 
   test("strips raw header characters from the card name", () => {

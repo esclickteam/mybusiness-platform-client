@@ -9,6 +9,8 @@ const LIVE = new Set([
   "/features",
   "/automations",
   "/crm",
+  "/appointments",
+  "/agents",
   "/whatsapp-api",
   "/meta-campaigns",
   "/website-builder",

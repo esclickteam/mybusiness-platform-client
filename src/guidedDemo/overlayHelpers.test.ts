@@ -49,7 +49,7 @@ describe("guided demo hand orientation", () => {
 
 describe("guided demo intro categories", () => {
   it("shows a short visual set instead of a long checklist", () => {
-    expect(INTRO_CATEGORIES).toHaveLength(6);
+    expect(INTRO_CATEGORIES).toHaveLength(8);
     expect(INTRO_CATEGORIES.map((item) => item.title)).toEqual([
       "Dashboard",
       "CRM and leads",
@@ -57,6 +57,8 @@ describe("guided demo intro categories", () => {
       "Automations",
       "Growth tools",
       "Website builder",
+      "WhatsApp API",
+      "Meta campaigns",
     ]);
     expect(INTRO_CATEGORIES.map((item) => item.title)).not.toContain("עמוד עסקי");
   });

@@ -30,7 +30,9 @@ function collectTranslationKeys(): string[] {
     const source = fs.readFileSync(absolutePath, "utf8");
 
     for (const match of source.matchAll(/\bt\(\s*["'`]([^"'`]+)["'`]/g)) {
-      keys.add(match[1]);
+      const key = match[1];
+      if (key.includes("${")) continue;
+      keys.add(key);
     }
   }
 

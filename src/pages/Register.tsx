@@ -400,7 +400,11 @@ export default function Register() {
                   disabled={loading || socialBusy !== null}
                   className="inline-flex h-12 w-full items-center justify-center gap-2 rounded-2xl bg-[#2541F5] text-base font-black text-white shadow-[0_14px_30px_rgba(37,65,245,0.28)] transition hover:-translate-y-0.5 disabled:cursor-not-allowed disabled:opacity-70"
                 >
-                  {loading ? t("register.identity.sendingCode") : t("register.identity.sendCode")}
+                  {loading
+                    ? t("register.identity.sendingCode")
+                    : selectedPlan
+                      ? t("register.identity.sendCode")
+                      : t("register.submit")}
                 </button>
               </form>
             </>
