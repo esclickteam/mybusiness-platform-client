@@ -138,7 +138,7 @@ export default function SiteManagementPanelPage() {
       try {
         await loadPanel();
       } finally {
-        if (cancelled) return;
+        if (!cancelled) {
         const next = new URLSearchParams(searchParams);
         next.delete("portalBilling");
         next.delete("pluginBilling");
@@ -151,6 +151,7 @@ export default function SiteManagementPanelPage() {
           },
           { replace: true }
         );
+        }
       }
     })();
 

@@ -8,7 +8,7 @@ import {
 
 type UseVisualAutosaveOptions = {
   enabled?: boolean;
-  saveDraft: (context: { revision: number }) => Promise<void>;
+  saveDraft: (context: { revision: number }) => Promise<unknown>;
 };
 
 function writeAutosaveWindow(

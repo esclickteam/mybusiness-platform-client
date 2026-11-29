@@ -10,7 +10,13 @@ import {
 describe("pageSeoUtils hardening", () => {
   it("normalizes keywords: trim, drop empty, dedupe", () => {
     expect(normalizeKeywords("  a , , B, a, b ,C  ")).toBe("a, B, C");
-    expect(normalizeSiteSeoSettings({ keywords: " x , , x ,Y " }).keywords).toBe(
+    expect(
+      normalizeSiteSeoSettings({
+        title: "",
+        description: "",
+        keywords: " x , , x ,Y ",
+      }).keywords,
+    ).toBe(
       "x, Y",
     );
   });

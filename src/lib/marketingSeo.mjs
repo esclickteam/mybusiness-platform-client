@@ -1324,6 +1324,10 @@ function legalPrerender(path) {
   };
 }
 
+/**
+ * @param {string} pathname
+ * @returns {null | { lang: string, dir: string, inner: string, headline?: string, crawl?: string }}
+ */
 export function buildMarketingPrerender(pathname) {
   const { locale, path } = splitMarketingLocale(pathname);
   if (isKnowledgePath(path)) {

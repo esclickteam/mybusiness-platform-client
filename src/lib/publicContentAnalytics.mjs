@@ -20,6 +20,9 @@ const FILES = new Set([
 ]);
 const PRODUCTS = new Set(["crm", "automations", "appointments", "website-builder", "platform", "whatsapp-api"]);
 
+/**
+ * @param {{ VITE_PUBLIC_CONTENT_ANALYTICS?: string }} [env]
+ */
 export function publicContentAnalyticsEnabled(env = import.meta.env) {
   return publicContentAnalyticsReleased()
     && String(env?.VITE_PUBLIC_CONTENT_ANALYTICS || "") === "1";

@@ -769,6 +769,9 @@ export type SiteSavePayload = {
 
   /** דפי האתר של העסק לפי שמות שהוא קבע. */
   pages?: StudioSitePage[];
+  /** When true, `pages` replaces the stored page list instead of merging. */
+  pagesAuthoritative?: boolean;
+  deletedPageIds?: string[];
 
   /** העמוד הפעיל בזמן השמירה. */
   activePageId?: string;

@@ -7343,9 +7343,10 @@ const getSafeAppendTarget = (editor: Editor | null | undefined) => {
       );
 
       void payload;
-    } catch (error: any) {
-      const message = error?.message || t("studio.alerts.saveFailedRetry");
-      if (overrides) throw new Error(message);
+    } catch (error: unknown) {
+      const message =
+        (error instanceof Error && error.message) || t("studio.alerts.saveFailedRetry");
+      if (overrides) throw new Error(message, { cause: error });
       void bizAlert(message);
     } finally {
       setSaving(false);

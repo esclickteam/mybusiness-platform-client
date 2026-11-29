@@ -47,7 +47,7 @@ export function AnalyticsProPanel(props: PluginPanelProps) {
       description={t("leftover.addonOps.analyticsDesc", "Conversion events, sources, devices, and funnel.")}
       loading={!data && !error}
       saving={false}
-      message={error}
+      message={error ? { type: "error", text: error } : null}
       onSave={() => reload()}
     >
       <div data-testid="analytics-overview" className="space-y-3">
@@ -102,7 +102,7 @@ export function SeoProPanel(props: PluginPanelProps) {
       description={t("leftover.addonOps.seoDesc", "SEO audit with a score and recommendations. Core SEO stays free.")}
       loading={!data && !error}
       saving={false}
-      message={error}
+      message={error ? { type: "error", text: error } : null}
       onSave={() => reload()}
     >
       <div data-testid="seo-audit" className="space-y-3 text-sm">
@@ -150,7 +150,7 @@ export function MultiLanguagePanel(props: PluginPanelProps) {
       description={t("leftover.addonOps.multilingualDesc", "Hebrew /he and English /en with hreflang.")}
       loading={!data && !error}
       saving={false}
-      message={error}
+      message={error ? { type: "error", text: error } : null}
       onSave={() => reload()}
     >
       <div data-testid="i18n-settings" className="space-y-2 text-sm">
@@ -178,7 +178,7 @@ export function ReferAFriendPanel(props: PluginPanelProps) {
       description={t("leftover.addonOps.referralDesc", "Campaign, code, visit, and conversion — without a real payment.")}
       loading={!data && !error}
       saving={false}
-      message={error}
+      message={error ? { type: "error", text: error } : null}
       onSave={() => reload()}
     >
       <div data-testid="referral-dashboard" className="space-y-3">
@@ -242,7 +242,7 @@ export function BirthdayClubPanel(props: PluginPanelProps) {
       description={t("leftover.addonOps.birthdayClubDesc", "Birthday field, upcoming dates, and a yearly segment.")}
       loading={!data && !error}
       saving={false}
-      message={error}
+      message={error ? { type: "error", text: error } : null}
       onSave={() => reload()}
     >
       <div className="space-y-3">
@@ -308,7 +308,7 @@ export function QrGeneratorPanel(props: PluginPanelProps) {
       description={t("leftover.addonOps.qrDesc", "Create, download, a dynamic destination, and scan analytics.")}
       loading={!data && !error}
       saving={false}
-      message={error}
+      message={error ? { type: "error", text: error } : null}
       onSave={() => reload()}
     >
       <div className="space-y-3">
@@ -383,7 +383,7 @@ export function FaqProPanel(props: PluginPanelProps) {
       description={t("leftover.addonOps.faqDesc", "A reusable FAQ set, category, search, and schema.")}
       loading={!data && !error}
       saving={false}
-      message={error}
+      message={error ? { type: "error", text: error } : null}
       onSave={() => reload()}
     >
       <div className="space-y-3">
