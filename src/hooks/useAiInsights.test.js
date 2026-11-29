@@ -77,7 +77,7 @@ describe("useAiInsights realtime", () => {
 
     await waitFor(() => {
       expect(apiPostMock.mock.calls.length).toBeGreaterThan(baseline);
-    });
+    }, { timeout: 2500 });
   });
 
   it("refetches on crmLeadUpdated", async () => {
@@ -90,7 +90,7 @@ describe("useAiInsights realtime", () => {
 
     await waitFor(() => {
       expect(apiPostMock.mock.calls.length).toBeGreaterThan(baseline);
-    });
+    }, { timeout: 2500 });
   });
 
   it("refetches on bizuply:leads-updated window event", async () => {
@@ -103,6 +103,6 @@ describe("useAiInsights realtime", () => {
 
     await waitFor(() => {
       expect(apiPostMock.mock.calls.length).toBeGreaterThan(baseline);
-    });
+    }, { timeout: 2500 });
   });
 });

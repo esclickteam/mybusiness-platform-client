@@ -1,4 +1,6 @@
 import { readFileSync } from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
 import { dishesForCategory, guestFrame } from "./tableflowGuestLayout";
 
@@ -22,7 +24,10 @@ describe("TableFlow guest frame", () => {
   }
 
   it("does not cap the menu at 440px", () => {
-    const css = readFileSync(new URL("./tableflowGuest.css", import.meta.url), "utf8");
+    const css = readFileSync(
+      path.join(path.dirname(fileURLToPath(import.meta.url)), "tableflowGuest.css"),
+      "utf8"
+    );
     expect(css).not.toContain("440px");
     expect(css).toContain("35%");
     expect(css).toContain("minmax(0, 1fr)");
