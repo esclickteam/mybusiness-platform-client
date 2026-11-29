@@ -29,7 +29,7 @@ function isTypingTarget(target: EventTarget | null) {
     tagName === "textarea" ||
     tagName === "select" ||
     target.isContentEditable ||
-    target.closest?.("[data-visual-inline-editing='true']")
+    Boolean(target.closest?.("[data-visual-inline-editing='true']"))
   );
 }
 

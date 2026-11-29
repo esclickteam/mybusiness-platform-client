@@ -473,7 +473,8 @@ export function readVisualInsertedSections(
   const next: VisualInsertedSectionMap = {};
 
   Object.entries(raw).forEach(([key, item]) => {
-    const source = item && typeof item === "object" ? item : {};
+    const source =
+      item && typeof item === "object" ? item : { id: key, libraryId: key };
     const id = String(source.id || key || "").trim();
     if (!id) return;
     next[id] = {

@@ -36,6 +36,7 @@ import {
   narrowAnchorRect,
   placeTextSettingsPanel,
   TEXT_SETTINGS_PANEL_WIDTH,
+  type RectLike,
   type TextSettingsPlacementSide,
 } from "./utils/textSettingsPlacement";
 
@@ -379,7 +380,7 @@ export default function VisualTextSettingsPanel({
       }
 
       const blockRect = node.getBoundingClientRect();
-      let rect = blockRect;
+      let rect: RectLike = blockRect;
       try {
         const walker = document.createTreeWalker(node, NodeFilter.SHOW_TEXT);
         let textNode = walker.nextNode();

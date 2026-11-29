@@ -15,7 +15,7 @@ export default function UpsellPicker({
   onAmountChange,
   allowCustomPrice = false,
   packageSku = "monthly",
-  title,
+  title = undefined,
   hint,
 }) {
   const { t, i18n } = useTranslation();

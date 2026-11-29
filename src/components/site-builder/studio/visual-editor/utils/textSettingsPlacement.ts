@@ -11,7 +11,7 @@ export type TextSettingsPlacement = {
   side: TextSettingsPlacementSide;
 };
 
-type RectLike = {
+export type RectLike = {
   top: number;
   left: number;
   right: number;
@@ -114,8 +114,16 @@ export function placeTextSettingsPanel(input: {
       { side: "left", space: spaceLeft },
       { side: "below", space: spaceBelow },
       { side: "above", space: spaceAbove },
-    ].sort((a, b) => b.space - a.space);
-    side = ranked[0]?.side || "right";
+    ];
+    ranked.sort((a, b) => b.space - a.space);
+    const rankedSide = ranked[0]?.side;
+    side =
+      rankedSide === "left" ||
+      rankedSide === "below" ||
+      rankedSide === "above" ||
+      rankedSide === "right"
+        ? rankedSide
+        : "right";
     if (side === "right") {
       left = element.right + gap;
       top = element.top;

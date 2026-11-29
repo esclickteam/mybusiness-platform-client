@@ -1003,13 +1003,13 @@ function PracticeAreasSection({
         <div className="grid gap-6 lg:grid-cols-2 lg:items-start">
           <div className="grid gap-6">
             {rightColumn.map((item, index) => (
-              <PracticeCard key={item.title} item={tx(item)} index={index * 2} />
+              <PracticeCard key={item.title} item={item} index={index * 2} />
             ))}
           </div>
 
           <div className="grid gap-6 lg:pt-20">
             {leftColumn.map((item, index) => (
-              <PracticeCard key={item.title} item={tx(item)} index={index * 2 + 1} />
+              <PracticeCard key={item.title} item={item} index={index * 2 + 1} />
             ))}
           </div>
         </div>
