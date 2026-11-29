@@ -61,6 +61,7 @@ import AnimatedIconBrowser from "./library/AnimatedIconBrowser";
 import LottieAnimationBrowser from "./library/LottieAnimationBrowser";
 import {
   SECTION_LIBRARY,
+  ensureSectionCatalog,
   getSectionsByCategory,
 } from "./library/sectionLibrary";
 import {
@@ -690,6 +691,17 @@ export default function VisualAddLayersPanel({
     setSections(Array.isArray(nextSections) ? nextSections : []);
   };
 
+  const [sectionCatalogReady, setSectionCatalogReady] = useState(false);
+  useEffect(() => {
+    let alive = true;
+    void ensureSectionCatalog().then(() => {
+      if (alive) setSectionCatalogReady(true);
+    });
+    return () => {
+      alive = false;
+    };
+  }, []);
+
   useEffect(() => {
     if (mode !== "layers") return;
 
@@ -1214,6 +1226,7 @@ export default function VisualAddLayersPanel({
     sectionLibraryMode,
     sectionQuickFilter,
     portalSectionKind,
+    sectionCatalogReady,
     t,
   ]);
 
@@ -1281,6 +1294,7 @@ export default function VisualAddLayersPanel({
     pageCategory,
     pageLibraryMode,
     portalPageKind,
+    sectionCatalogReady,
     t,
   ]);
 

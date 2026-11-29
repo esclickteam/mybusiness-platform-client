@@ -1,9 +1,14 @@
-import { describe, expect, it } from "vitest";
+import { beforeAll, describe, expect, it } from "vitest";
 import {
+  ensureTemplateLexicon,
   localizeBuiltInTemplateSeed,
   localizeBuiltInText,
   localizeLibraryInsertStyle,
 } from "./localizeBuiltInTemplateSeed";
+
+beforeAll(async () => {
+  await ensureTemplateLexicon();
+});
 
 describe("localizeBuiltInTemplateSeed", () => {
   it("keeps Hebrew source when the dashboard language is Hebrew", () => {

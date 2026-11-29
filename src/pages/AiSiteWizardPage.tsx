@@ -13,6 +13,7 @@ import { createMySite } from "../api/mySitesApi";
 import {
   loadStudioTemplateSeedById,
 } from "../components/site-builder/studio/data/templates/loadStudioTemplate";
+import { ensureSectionCatalog } from "../components/site-builder/studio/visual-editor/library/sectionLibrary";
 import {
   buildClientAiSitePlan,
   materializeAiSitePlan,
@@ -205,6 +206,7 @@ export default function AiSiteWizardPage() {
         throw new Error(t("aiSiteWizard.errors.cannotBuild"));
       }
 
+      await ensureSectionCatalog();
       stage = "materialize";
       setStatusText(
         usedLocalFallback

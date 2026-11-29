@@ -26,6 +26,8 @@ import {
 } from "../studio/visual-editor/utils/visualCustomCodeRuntime";
 
 import PublicSitePluginOverlays from "./PublicSitePluginOverlays";
+import PublicSiteLoader from "../../ui/PublicSiteLoader";
+import { useTemplateLexicon } from "../../../i18n/localizeBuiltInTemplateSeed";
 import { mergeCountdownSettings } from "./countdownPublicUtils";
 import { mountCountdownWidgets } from "../../site-plugins/countdown/mountCountdownWidgets";
 import { mountBookingWidgets } from "../../site-plugins/booking/mountBookingWidgets";
@@ -2554,6 +2556,7 @@ export default function PublicVisualSiteRenderer({
   className = "",
   disableAnalytics = false,
 }) {
+  const templateLexiconReady = useTemplateLexicon();
   const rootRef = useRef(null);
 
   const activePage = useMemo(
@@ -3050,6 +3053,10 @@ export default function PublicVisualSiteRenderer({
     site,
     handleTemplatePageChange,
   ]);
+
+  if (!templateLexiconReady) {
+    return <PublicSiteLoader fullScreen label="Loading" />;
+  }
 
   if (hasSavedHtml && !preferTemplateRender) {
     return (

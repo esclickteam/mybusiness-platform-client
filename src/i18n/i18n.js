@@ -2,14 +2,6 @@ import i18n from "i18next";
 import { initReactI18next } from "react-i18next";
 import LanguageDetector from "i18next-browser-languagedetector";
 
-import clubEn from "./locales/club/en.json";
-import clubHe from "./locales/club/he.json";
-import clubEs from "./locales/club/es.json";
-import clubPtBR from "./locales/club/pt-BR.json";
-import clubAr from "./locales/club/ar.json";
-import { saasMarketCopy } from "./saasMarketplace";
-import { withWhatsappPerformance } from "./whatsappPerformanceCopy";
-import { withMetaCostCopy } from "./metaCostCopy";
 import {
   FALLBACK_LANGUAGE,
   applyDocumentLocale,
@@ -53,7 +45,7 @@ function bootLanguage() {
 const languageDetector = new LanguageDetector();
 languageDetector.addDetector(browserGeoDetector);
 
-const CLUB = { en: clubEn, he: clubHe, es: clubEs, "pt-BR": clubPtBR, ar: clubAr };
+const SUPPORTED = new Set(["en", "he", "es", "pt-BR", "ar"]);
 const fullLocales = new Set();
 const partialLocales = new Set();
 
@@ -92,18 +84,13 @@ async function importMarketingLocale(code) {
   }
 }
 
-function packLocale(code, messages) {
-  return withMetaCostCopy(
-    withWhatsappPerformance(
-      { ...messages, club: CLUB[code] || clubEn, saasMarket: saasMarketCopy[code] || saasMarketCopy.en },
-      code
-    ),
-    code
-  );
+async function packFullLocale(code, messages) {
+  const extras = await import("./localeDashboardExtras");
+  return extras.packDashboardLocale(code, messages);
 }
 
 function supportedLocale(code) {
-  return CLUB[code] ? code : FALLBACK_LANGUAGE;
+  return SUPPORTED.has(code) ? code : FALLBACK_LANGUAGE;
 }
 
 export async function ensureLocale(code) {
@@ -111,7 +98,7 @@ export async function ensureLocale(code) {
   if (fullLocales.has(language)) return language;
   const upgrading = partialLocales.has(language);
   const messages = await importFullLocale(language);
-  i18n.addResourceBundle(language, "translation", packLocale(language, messages), true, true);
+  i18n.addResourceBundle(language, "translation", await packFullLocale(language, messages), true, true);
   fullLocales.add(language);
   partialLocales.add(language);
   if (upgrading && i18n.language === language) i18n.emit("languageChanged", language);
@@ -122,7 +109,7 @@ export async function ensureMarketingLocale(code) {
   const language = supportedLocale(code);
   if (fullLocales.has(language) || partialLocales.has(language)) return language;
   const messages = await importMarketingLocale(language);
-  i18n.addResourceBundle(language, "translation", packLocale(language, messages), true, true);
+  i18n.addResourceBundle(language, "translation", messages, true, true);
   partialLocales.add(language);
   return language;
 }

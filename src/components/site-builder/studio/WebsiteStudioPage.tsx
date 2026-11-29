@@ -8,6 +8,7 @@ import { getIntlLocale } from "../../../i18n/localeUtils";
 import {
   localizeBuiltInTemplateSeed,
   localizeBuiltInText,
+  useTemplateLexicon,
 } from "../../../i18n/localizeBuiltInTemplateSeed";
 import { withGuidedDemoSiteContent } from "../../../guidedDemo/demoSiteContent";
 
@@ -62,7 +63,7 @@ import {
 import { useStudioTemplateRenderer } from "./data/templates/useStudioTemplateRenderer";
 import { TEMPLATE_MEDIA } from "./data/templates/shared/templateBreakpoints";
 
-import { initBizuplyEditor } from "./grapes/initEditor";
+import { ensureSectionCatalog } from "./visual-editor/library/sectionLibrary";
 
 /*
   WebsiteStudioPage only needs the editor as a runtime object.
@@ -4764,6 +4765,7 @@ export default function WebsiteStudioPage({
   forceTemplateLoad = false,
   onSave,
 }: WebsiteStudioPageRuntimeProps) {
+  const templateLexiconReady = useTemplateLexicon();
   const studioChromeDir = useLocaleDir();
   const { t } = useTranslation();
   const editorContainerRef = useRef<HTMLDivElement | null>(null);
@@ -5582,32 +5584,42 @@ export default function WebsiteStudioPage({
     if (isVisualReactTemplate) return;
     if (!editorContainerRef.current || editorRef.current) return;
 
-    const editor = initBizuplyEditor({
-      container: editorContainerRef.current,
-      stylesContainer: stylesRef.current,
-      traitsContainer: traitsRef.current,
-      layersContainer: layersRef.current,
-      onReady: (createdEditor) => {
-        editorRef.current = createdEditor;
-        setReady(true);
-        syncSelected(createdEditor);
-      },
-      onSelect: () => {
-        if (editorRef.current) syncSelected(editorRef.current);
-      },
-    });
+    let alive = true;
+    let editor: Editor | null = null;
 
-    editorRef.current = editor;
-
-    editor.on("component:selected", () => syncSelected(editor));
-    editor.on("component:deselected", () => syncSelected(editor));
-    editor.on("component:add", () => syncSections(editor));
-    editor.on("component:remove", () => syncSections(editor));
-    editor.on("component:update", () => syncSections(editor));
-    editor.on("component:styleUpdate", () => syncSections(editor));
+    void (async () => {
+      const { initBizuplyEditor } = await import("./grapes/initEditor");
+      if (!alive || !editorContainerRef.current || editorRef.current) return;
+      editor = initBizuplyEditor({
+        container: editorContainerRef.current,
+        stylesContainer: stylesRef.current,
+        traitsContainer: traitsRef.current,
+        layersContainer: layersRef.current,
+        onReady: (createdEditor) => {
+          editorRef.current = createdEditor;
+          setReady(true);
+          syncSelected(createdEditor);
+        },
+        onSelect: () => {
+          if (editorRef.current) syncSelected(editorRef.current);
+        },
+      });
+      if (!alive) {
+        editor.destroy();
+        return;
+      }
+      editorRef.current = editor;
+      editor.on("component:selected", () => syncSelected(editor));
+      editor.on("component:deselected", () => syncSelected(editor));
+      editor.on("component:add", () => syncSections(editor));
+      editor.on("component:remove", () => syncSections(editor));
+      editor.on("component:update", () => syncSections(editor));
+      editor.on("component:styleUpdate", () => syncSections(editor));
+    })();
 
     return () => {
-      editor.destroy();
+      alive = false;
+      if (editor) editor.destroy();
       editorRef.current = null;
       setSelectedComponent(null);
       setActivePageSections([]);
@@ -6104,6 +6116,9 @@ const getSafeAppendTarget = (editor: Editor | null | undefined) => {
   useEffect(() => {
     if (!clientPortalPluginEnabled) return;
     if (!pagesRef.current.length) return;
+    let alive = true;
+    void ensureSectionCatalog().then(() => {
+      if (!alive) return;
     const missing = CLIENT_PORTAL_PAGE_TEMPLATE_IDS.filter((templateId) => {
       const pageTemplate = getPageTemplateById(templateId);
       if (!pageTemplate) return false;
@@ -6137,6 +6152,10 @@ const getSafeAppendTarget = (editor: Editor | null | undefined) => {
         void editor.save("draft");
       }
     }, 900);
+    });
+    return () => {
+      alive = false;
+    };
   }, [clientPortalPluginEnabled, pages]);
 
   useEffect(() => {
@@ -6744,6 +6763,7 @@ const getSafeAppendTarget = (editor: Editor | null | undefined) => {
       ).length;
 
       const slug = normalizePageSlug(cleanTitle, pages);
+      await ensureSectionCatalog();
       const nextVisualData = {
         ...materializePageVisualData({
           id: newId,
@@ -8728,7 +8748,7 @@ const getSafeAppendTarget = (editor: Editor | null | undefined) => {
       ? buildPublicSiteUrl(normalizePublicBusinessSlug(slug))
       : "";
 
-  if (!studioModeResolved) {
+  if (!templateLexiconReady || !studioModeResolved) {
     return (
       <BizuplyLoader
         fullScreen

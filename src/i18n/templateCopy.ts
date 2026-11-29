@@ -1,118 +1,7 @@
+import { useEffect, useState } from "react";
 import i18n from "./i18n";
 import { getHtmlLang, getTextDirection, normalizeLanguage } from "./languages";
 import { resolveTemplateLanguage } from "./templateDir";
-import phrasebook from "./templateSeedPhrasebook.json";
-import generatedExactLexicon from "./templateExactLexicon.generated.json";
-import studioExactLexicon from "./templateExactLexicon.studio.json";
-import storeExactLexicon from "./templateExactLexicon.store.json";
-import sharedExactLexicon from "./templateExactLexicon.shared.json";
-import heroesExactLexicon from "./templateExactLexicon.heroes.json";
-import beautyExactLexicon from "./templateExactLexicon.beauty.json";
-import bodyExactLexicon from "./templateExactLexicon.body.json";
-import galleryExactLexicon from "./templateExactLexicon.gallery.json";
-import catalogExactLexicon from "./templateExactLexicon.catalog.json";
-import moreExactLexicon from "./templateExactLexicon.more.json";
-import uniqueExactLexicon from "./templateExactLexicon.unique.json";
-import unique2ExactLexicon from "./templateExactLexicon.unique2.json";
-import unique3ExactLexicon from "./templateExactLexicon.unique3.json";
-import unique4ExactLexicon from "./templateExactLexicon.unique4.json";
-import unique5ExactLexicon from "./templateExactLexicon.unique5.json";
-import unique6ExactLexicon from "./templateExactLexicon.unique6.json";
-import unique7ExactLexicon from "./templateExactLexicon.unique7.json";
-import unique8ExactLexicon from "./templateExactLexicon.unique8.json";
-import unique9ExactLexicon from "./templateExactLexicon.unique9.json";
-import unique10ExactLexicon from "./templateExactLexicon.unique10.json";
-import unique11ExactLexicon from "./templateExactLexicon.unique11.json";
-import unique12ExactLexicon from "./templateExactLexicon.unique12.json";
-import unique13ExactLexicon from "./templateExactLexicon.unique13.json";
-import unique14ExactLexicon from "./templateExactLexicon.unique14.json";
-import unique15ExactLexicon from "./templateExactLexicon.unique15.json";
-import unique16ExactLexicon from "./templateExactLexicon.unique16.json";
-import unique17ExactLexicon from "./templateExactLexicon.unique17.json";
-import unique18ExactLexicon from "./templateExactLexicon.unique18.json";
-import unique19ExactLexicon from "./templateExactLexicon.unique19.json";
-import unique20ExactLexicon from "./templateExactLexicon.unique20.json";
-import unique21ExactLexicon from "./templateExactLexicon.unique21.json";
-import unique22ExactLexicon from "./templateExactLexicon.unique22.json";
-import unique23ExactLexicon from "./templateExactLexicon.unique23.json";
-import unique24ExactLexicon from "./templateExactLexicon.unique24.json";
-import unique25ExactLexicon from "./templateExactLexicon.unique25.json";
-import unique26ExactLexicon from "./templateExactLexicon.unique26.json";
-import unique27ExactLexicon from "./templateExactLexicon.unique27.json";
-import unique28ExactLexicon from "./templateExactLexicon.unique28.json";
-import unique29ExactLexicon from "./templateExactLexicon.unique29.json";
-import unique30ExactLexicon from "./templateExactLexicon.unique30.json";
-import unique31ExactLexicon from "./templateExactLexicon.unique31.json";
-import unique32ExactLexicon from "./templateExactLexicon.unique32.json";
-import unique33ExactLexicon from "./templateExactLexicon.unique33.json";
-import unique34ExactLexicon from "./templateExactLexicon.unique34.json";
-import unique35ExactLexicon from "./templateExactLexicon.unique35.json";
-import unique36ExactLexicon from "./templateExactLexicon.unique36.json";
-import unique37ExactLexicon from "./templateExactLexicon.unique37.json";
-import unique38ExactLexicon from "./templateExactLexicon.unique38.json";
-import unique39ExactLexicon from "./templateExactLexicon.unique39.json";
-import unique40ExactLexicon from "./templateExactLexicon.unique40.json";
-import unique41ExactLexicon from "./templateExactLexicon.unique41.json";
-import unique42ExactLexicon from "./templateExactLexicon.unique42.json";
-import unique43ExactLexicon from "./templateExactLexicon.unique43.json";
-import unique44ExactLexicon from "./templateExactLexicon.unique44.json";
-import unique45ExactLexicon from "./templateExactLexicon.unique45.json";
-import unique46ExactLexicon from "./templateExactLexicon.unique46.json";
-import unique47ExactLexicon from "./templateExactLexicon.unique47.json";
-import unique48ExactLexicon from "./templateExactLexicon.unique48.json";
-import unique49ExactLexicon from "./templateExactLexicon.unique49.json";
-import unique50ExactLexicon from "./templateExactLexicon.unique50.json";
-import unique51ExactLexicon from "./templateExactLexicon.unique51.json";
-import unique52ExactLexicon from "./templateExactLexicon.unique52.json";
-import unique53ExactLexicon from "./templateExactLexicon.unique53.json";
-import unique54ExactLexicon from "./templateExactLexicon.unique54.json";
-import unique55ExactLexicon from "./templateExactLexicon.unique55.json";
-import unique56ExactLexicon from "./templateExactLexicon.unique56.json";
-import unique57ExactLexicon from "./templateExactLexicon.unique57.json";
-import unique58ExactLexicon from "./templateExactLexicon.unique58.json";
-import unique59ExactLexicon from "./templateExactLexicon.unique59.json";
-import unique60ExactLexicon from "./templateExactLexicon.unique60.json";
-import unique61ExactLexicon from "./templateExactLexicon.unique61.json";
-import unique62ExactLexicon from "./templateExactLexicon.unique62.json";
-import unique63ExactLexicon from "./templateExactLexicon.unique63.json";
-import unique64ExactLexicon from "./templateExactLexicon.unique64.json";
-import unique65ExactLexicon from "./templateExactLexicon.unique65.json";
-import unique66ExactLexicon from "./templateExactLexicon.unique66.json";
-import unique67ExactLexicon from "./templateExactLexicon.unique67.json";
-import unique68ExactLexicon from "./templateExactLexicon.unique68.json";
-import unique69ExactLexicon from "./templateExactLexicon.unique69.json";
-import unique70ExactLexicon from "./templateExactLexicon.unique70.json";
-import unique71ExactLexicon from "./templateExactLexicon.unique71.json";
-import unique72ExactLexicon from "./templateExactLexicon.unique72.json";
-import unique73ExactLexicon from "./templateExactLexicon.unique73.json";
-import unique74ExactLexicon from "./templateExactLexicon.unique74.json";
-import unique75ExactLexicon from "./templateExactLexicon.unique75.json";
-import unique76ExactLexicon from "./templateExactLexicon.unique76.json";
-import unique77ExactLexicon from "./templateExactLexicon.unique77.json";
-import unique78ExactLexicon from "./templateExactLexicon.unique78.json";
-import unique79ExactLexicon from "./templateExactLexicon.unique79.json";
-import unique80ExactLexicon from "./templateExactLexicon.unique80.json";
-import unique81ExactLexicon from "./templateExactLexicon.unique81.json";
-import unique82ExactLexicon from "./templateExactLexicon.unique82.json";
-import unique83ExactLexicon from "./templateExactLexicon.unique83.json";
-import unique84ExactLexicon from "./templateExactLexicon.unique84.json";
-import unique85ExactLexicon from "./templateExactLexicon.unique85.json";
-import unique86ExactLexicon from "./templateExactLexicon.unique86.json";
-import unique87ExactLexicon from "./templateExactLexicon.unique87.json";
-import unique88ExactLexicon from "./templateExactLexicon.unique88.json";
-import unique89ExactLexicon from "./templateExactLexicon.unique89.json";
-import unique90ExactLexicon from "./templateExactLexicon.unique90.json";
-import unique91ExactLexicon from "./templateExactLexicon.unique91.json";
-import unique92ExactLexicon from "./templateExactLexicon.unique92.json";
-import unique93ExactLexicon from "./templateExactLexicon.unique93.json";
-import unique94ExactLexicon from "./templateExactLexicon.unique94.json";
-import unique95ExactLexicon from "./templateExactLexicon.unique95.json";
-import unique96ExactLexicon from "./templateExactLexicon.unique96.json";
-import unique97ExactLexicon from "./templateExactLexicon.unique97.json";
-import unique98ExactLexicon from "./templateExactLexicon.unique98.json";
-import unique99ExactLexicon from "./templateExactLexicon.unique99.json";
-import unique100ExactLexicon from "./templateExactLexicon.unique100.json";
-import unique101ExactLexicon from "./templateExactLexicon.unique101.json";
 import { TEMPLATE_EXACT_LEXICON, type LocaleCopy } from "./templateExactLexicon";
 import { GALLERY_ENGLISH_LINES } from "./galleryEnglishLines";
 
@@ -123,124 +12,50 @@ type PhraseTranslation = {
   ar?: string;
 };
 
-const book = phrasebook as Record<string, PhraseTranslation>;
-const HE = /[\u0590-\u05FF]/;
-
-/** Generated rows first; studio chrome next; hand-written lexicon always wins. */
 const EXACT_LEXICON: Record<string, PhraseTranslation | LocaleCopy> = {
-  ...(generatedExactLexicon as Record<string, PhraseTranslation>),
-  ...(studioExactLexicon as Record<string, PhraseTranslation>),
-  ...(storeExactLexicon as Record<string, PhraseTranslation>),
-  ...(sharedExactLexicon as Record<string, PhraseTranslation>),
-  ...(heroesExactLexicon as Record<string, PhraseTranslation>),
-  ...(beautyExactLexicon as Record<string, PhraseTranslation>),
-  ...(bodyExactLexicon as Record<string, PhraseTranslation>),
-  ...(galleryExactLexicon as Record<string, PhraseTranslation>),
-  ...(catalogExactLexicon as Record<string, PhraseTranslation>),
-  ...(moreExactLexicon as Record<string, PhraseTranslation>),
-  ...(uniqueExactLexicon as Record<string, PhraseTranslation>),
-  ...(unique2ExactLexicon as Record<string, PhraseTranslation>),
-  ...(unique3ExactLexicon as Record<string, PhraseTranslation>),
-  ...(unique4ExactLexicon as Record<string, PhraseTranslation>),
-  ...(unique5ExactLexicon as Record<string, PhraseTranslation>),
-  ...(unique6ExactLexicon as Record<string, PhraseTranslation>),
-  ...(unique7ExactLexicon as Record<string, PhraseTranslation>),
-  ...(unique8ExactLexicon as Record<string, PhraseTranslation>),
-  ...(unique9ExactLexicon as Record<string, PhraseTranslation>),
-  ...(unique10ExactLexicon as Record<string, PhraseTranslation>),
-  ...(unique11ExactLexicon as Record<string, PhraseTranslation>),
-  ...(unique12ExactLexicon as Record<string, PhraseTranslation>),
-  ...(unique13ExactLexicon as Record<string, PhraseTranslation>),
-  ...(unique14ExactLexicon as Record<string, PhraseTranslation>),
-  ...(unique15ExactLexicon as Record<string, PhraseTranslation>),
-  ...(unique16ExactLexicon as Record<string, PhraseTranslation>),
-  ...(unique17ExactLexicon as Record<string, PhraseTranslation>),
-  ...(unique18ExactLexicon as Record<string, PhraseTranslation>),
-  ...(unique19ExactLexicon as Record<string, PhraseTranslation>),
-  ...(unique20ExactLexicon as Record<string, PhraseTranslation>),
-  ...(unique21ExactLexicon as Record<string, PhraseTranslation>),
-  ...(unique22ExactLexicon as Record<string, PhraseTranslation>),
-  ...(unique23ExactLexicon as Record<string, PhraseTranslation>),
-  ...(unique24ExactLexicon as Record<string, PhraseTranslation>),
-  ...(unique25ExactLexicon as Record<string, PhraseTranslation>),
-  ...(unique26ExactLexicon as Record<string, PhraseTranslation>),
-  ...(unique27ExactLexicon as Record<string, PhraseTranslation>),
-  ...(unique28ExactLexicon as Record<string, PhraseTranslation>),
-  ...(unique29ExactLexicon as Record<string, PhraseTranslation>),
-  ...(unique30ExactLexicon as Record<string, PhraseTranslation>),
-  ...(unique31ExactLexicon as Record<string, PhraseTranslation>),
-  ...(unique32ExactLexicon as Record<string, PhraseTranslation>),
-  ...(unique33ExactLexicon as Record<string, PhraseTranslation>),
-  ...(unique34ExactLexicon as Record<string, PhraseTranslation>),
-  ...(unique35ExactLexicon as Record<string, PhraseTranslation>),
-  ...(unique36ExactLexicon as Record<string, PhraseTranslation>),
-  ...(unique37ExactLexicon as Record<string, PhraseTranslation>),
-  ...(unique38ExactLexicon as Record<string, PhraseTranslation>),
-  ...(unique39ExactLexicon as Record<string, PhraseTranslation>),
-  ...(unique40ExactLexicon as Record<string, PhraseTranslation>),
-  ...(unique41ExactLexicon as Record<string, PhraseTranslation>),
-  ...(unique42ExactLexicon as Record<string, PhraseTranslation>),
-  ...(unique43ExactLexicon as Record<string, PhraseTranslation>),
-  ...(unique44ExactLexicon as Record<string, PhraseTranslation>),
-  ...(unique45ExactLexicon as Record<string, PhraseTranslation>),
-  ...(unique46ExactLexicon as Record<string, PhraseTranslation>),
-  ...(unique47ExactLexicon as Record<string, PhraseTranslation>),
-  ...(unique48ExactLexicon as Record<string, PhraseTranslation>),
-  ...(unique49ExactLexicon as Record<string, PhraseTranslation>),
-  ...(unique50ExactLexicon as Record<string, PhraseTranslation>),
-  ...(unique51ExactLexicon as Record<string, PhraseTranslation>),
-  ...(unique52ExactLexicon as Record<string, PhraseTranslation>),
-  ...(unique53ExactLexicon as Record<string, PhraseTranslation>),
-  ...(unique54ExactLexicon as Record<string, PhraseTranslation>),
-  ...(unique55ExactLexicon as Record<string, PhraseTranslation>),
-  ...(unique56ExactLexicon as Record<string, PhraseTranslation>),
-  ...(unique57ExactLexicon as Record<string, PhraseTranslation>),
-  ...(unique58ExactLexicon as Record<string, PhraseTranslation>),
-  ...(unique59ExactLexicon as Record<string, PhraseTranslation>),
-  ...(unique60ExactLexicon as Record<string, PhraseTranslation>),
-  ...(unique61ExactLexicon as Record<string, PhraseTranslation>),
-  ...(unique62ExactLexicon as Record<string, PhraseTranslation>),
-  ...(unique63ExactLexicon as Record<string, PhraseTranslation>),
-  ...(unique64ExactLexicon as Record<string, PhraseTranslation>),
-  ...(unique65ExactLexicon as Record<string, PhraseTranslation>),
-  ...(unique66ExactLexicon as Record<string, PhraseTranslation>),
-  ...(unique67ExactLexicon as Record<string, PhraseTranslation>),
-  ...(unique68ExactLexicon as Record<string, PhraseTranslation>),
-  ...(unique69ExactLexicon as Record<string, PhraseTranslation>),
-  ...(unique70ExactLexicon as Record<string, PhraseTranslation>),
-  ...(unique71ExactLexicon as Record<string, PhraseTranslation>),
-  ...(unique72ExactLexicon as Record<string, PhraseTranslation>),
-  ...(unique73ExactLexicon as Record<string, PhraseTranslation>),
-  ...(unique74ExactLexicon as Record<string, PhraseTranslation>),
-  ...(unique75ExactLexicon as Record<string, PhraseTranslation>),
-  ...(unique76ExactLexicon as Record<string, PhraseTranslation>),
-  ...(unique77ExactLexicon as Record<string, PhraseTranslation>),
-  ...(unique78ExactLexicon as Record<string, PhraseTranslation>),
-  ...(unique79ExactLexicon as Record<string, PhraseTranslation>),
-  ...(unique80ExactLexicon as Record<string, PhraseTranslation>),
-  ...(unique81ExactLexicon as Record<string, PhraseTranslation>),
-  ...(unique82ExactLexicon as Record<string, PhraseTranslation>),
-  ...(unique83ExactLexicon as Record<string, PhraseTranslation>),
-  ...(unique84ExactLexicon as Record<string, PhraseTranslation>),
-  ...(unique85ExactLexicon as Record<string, PhraseTranslation>),
-  ...(unique86ExactLexicon as Record<string, PhraseTranslation>),
-  ...(unique87ExactLexicon as Record<string, PhraseTranslation>),
-  ...(unique88ExactLexicon as Record<string, PhraseTranslation>),
-  ...(unique89ExactLexicon as Record<string, PhraseTranslation>),
-  ...(unique90ExactLexicon as Record<string, PhraseTranslation>),
-  ...(unique91ExactLexicon as Record<string, PhraseTranslation>),
-  ...(unique92ExactLexicon as Record<string, PhraseTranslation>),
-  ...(unique93ExactLexicon as Record<string, PhraseTranslation>),
-  ...(unique94ExactLexicon as Record<string, PhraseTranslation>),
-  ...(unique95ExactLexicon as Record<string, PhraseTranslation>),
-  ...(unique96ExactLexicon as Record<string, PhraseTranslation>),
-  ...(unique97ExactLexicon as Record<string, PhraseTranslation>),
-  ...(unique98ExactLexicon as Record<string, PhraseTranslation>),
-  ...(unique99ExactLexicon as Record<string, PhraseTranslation>),
-  ...(unique100ExactLexicon as Record<string, PhraseTranslation>),
-  ...(unique101ExactLexicon as Record<string, PhraseTranslation>),
   ...TEMPLATE_EXACT_LEXICON,
 };
+let book: Record<string, PhraseTranslation> = {};
+let lexiconReady = false;
+let lexiconPromise: Promise<void> | null = null;
+let exactKeys: string[] = [];
+let bookKeys: string[] = [];
+
+function rebuildLexiconKeys() {
+  exactKeys = Object.keys(EXACT_LEXICON).sort((a, b) => b.length - a.length);
+  bookKeys = Object.keys(book).sort((a, b) => b.length - a.length);
+}
+
+rebuildLexiconKeys();
+
+export function isTemplateLexiconReady() {
+  return lexiconReady;
+}
+
+/** Downloads the template dictionaries once. Hebrew rendering does not call this. */
+export function ensureTemplateLexicon(): Promise<void> {
+  if (lexiconReady) return Promise.resolve();
+  if (!lexiconPromise) {
+    lexiconPromise = import("./templateLexiconData").then((mod) => {
+      const generated = mod.loadGeneratedLexicon();
+      for (const [key, value] of Object.entries(generated)) {
+        if (!Object.prototype.hasOwnProperty.call(EXACT_LEXICON, key)) {
+          EXACT_LEXICON[key] = value;
+        }
+      }
+      Object.assign(EXACT_LEXICON, TEMPLATE_EXACT_LEXICON);
+      book = mod.loadPhrasebook();
+      lexiconReady = true;
+      rebuildLexiconKeys();
+      try {
+        i18n.emit("languageChanged", i18n.language);
+      } catch {
+        /* i18n may still be starting */
+      }
+    });
+  }
+  return lexiconPromise;
+}
 
 function localeKey(language?: string): "he" | "en" | "es" | "pt-BR" | "ar" {
   const normalized = normalizeLanguage(resolveTemplateLanguage(language) || i18n.language);
@@ -251,6 +66,8 @@ function localeKey(language?: string): "he" | "en" | "es" | "pt-BR" | "ar" {
   }
   return "en";
 }
+
+const HE = /[\u0590-\u05FF]/;
 
 function hebrewScore(value: string): number {
   return (String(value || "").match(/[\u0590-\u05FF]/g) || []).length;
@@ -1413,8 +1230,6 @@ function isUsableTranslation(source: string, translated: string, locale: string)
   return outHe === 0;
 }
 
-const exactKeys = Object.keys(EXACT_LEXICON).sort((a, b) => b.length - a.length);
-const bookKeys = Object.keys(book).sort((a, b) => b.length - a.length);
 
 function adaptBuiltInDirectionalCss(text: string, locale: string): string {
   if (locale === "he") return text;
@@ -1824,6 +1639,7 @@ export function localizeBuiltInText(text: string, language?: string): string {
   if (!text) return text;
   const locale = localeKey(language);
   if (locale === "he") return text;
+  if (!lexiconReady) void ensureTemplateLexicon();
   if (looksLikeHtml(text)) return localizeHtmlDocument(text, locale);
   return localizePlainBuiltInText(text, locale);
 }
@@ -1853,4 +1669,25 @@ export function localizeBuiltInTemplateSeed<T>(data: T, language?: string): T {
 /** Localize a built-in Hebrew demo string for the active dashboard language. */
 export function tx(text: string, language?: string): string {
   return localizeBuiltInText(text, language);
+}
+
+/** True immediately for Hebrew. Other locales wait until the dictionary chunk has loaded. */
+export function useTemplateLexicon() {
+  const language = i18n.language;
+  const [ready, setReady] = useState(() => localeKey(language) === "he" || lexiconReady);
+  useEffect(() => {
+    if (localeKey(i18n.language) === "he") {
+      setReady(true);
+      return;
+    }
+    let alive = true;
+    setReady(lexiconReady);
+    void ensureTemplateLexicon().then(() => {
+      if (alive) setReady(true);
+    });
+    return () => {
+      alive = false;
+    };
+  }, [language]);
+  return ready;
 }
