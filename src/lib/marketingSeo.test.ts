@@ -5,6 +5,8 @@ import { HOME_FAQ } from "./homeFaq.mjs";
 import { legalCrawl } from "./legalCrawl.mjs";
 import packedLegal from "./publicLegalPacks.mjs";
 import { packs as edgeAnnex } from "./legalAnnexEdge.mjs";
+import { SCOPE as edgeScope, SIGNATURES } from "./publicLegalConsent.mjs";
+import { SCOPE, TERMS_CHAPTER } from "./complianceConsentCopy";
 import {
   MARKETING_PAGES,
   buildMarketingDocumentHead,
@@ -367,6 +369,8 @@ describe("marketing crawl files", () => {
       expect(packedLegal[locale].terms).toEqual(messages.termsPage);
       expect(packedLegal[locale].accessibility).toEqual(messages.accessibilityPage);
       expect(edgeAnnex[locale]).toEqual(annex);
+      expect(edgeScope[locale]).toEqual(SCOPE[locale]);
+      expect(SIGNATURES[locale]).toEqual(TERMS_CHAPTER[locale].blocks[10].p);
     }
   });
 });

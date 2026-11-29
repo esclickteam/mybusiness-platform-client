@@ -4,7 +4,7 @@
  */
 
 import { packs, registry } from "./legalAnnexEdge.mjs";
-import { registryDisplay } from "../legal-annex/registryDisplay.ts";
+import { registryDisplay } from "../legal-annex/registryDisplay.mjs";
 import { marketingLocaleMeta, splitMarketingLocale } from "./localePathCore.mjs";
 
 export const LEGAL_ANNEX_IDS = ["partner", "dpa", "subprocessors", "transfers", "use", "ai", "subscriptions"];

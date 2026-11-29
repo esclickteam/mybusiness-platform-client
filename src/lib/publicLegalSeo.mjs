@@ -6,7 +6,7 @@
  */
 
 import packs from "./publicLegalPacks.mjs";
-import { SCOPE, TERMS_CHAPTER } from "./complianceConsentCopy.ts";
+import { SCOPE, SIGNATURES } from "./publicLegalConsent.mjs";
 import { LEGAL_ANNEX_PATHS } from "./legalAnnexSeo.mjs";
 import { marketingLocaleMeta, marketingPublicUrl, splitMarketingLocale } from "./localePathCore.mjs";
 
@@ -86,7 +86,7 @@ export function publicLegalPrerender(pathname) {
   walk(pack, html);
   if (meta.kind === "privacy") {
     const scope = SCOPE[meta.locale] || SCOPE.en;
-    const signature = TERMS_CHAPTER[meta.locale]?.blocks?.[10]?.p || TERMS_CHAPTER.en.blocks[10].p;
+    const signature = SIGNATURES[meta.locale] || SIGNATURES.en;
     html.push(`<h2>Bizuply Compliance AI</h2>`);
     html.push(`<p>${escapeHtml(scope)}</p>`);
     for (const paragraph of signature) html.push(`<p>${escapeHtml(paragraph)}</p>`);
