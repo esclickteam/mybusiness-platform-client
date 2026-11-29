@@ -8,6 +8,7 @@ import { getHebrewMarketingPage } from "../../lib/hebrewMarketing.mjs";
 import { getLocaleMarketingPage } from "../../lib/localeMarketing.mjs";
 import { marketingPublicUrl, normalizeMarketingLocale } from "../../lib/localePath.mjs";
 import ProductDemoVideo from "../../components/product-marketing/ProductDemoVideo";
+import ProductFilm from "../../components/product-marketing/ProductFilm";
 import GuideFigure from "./GuideFigure";
 import "../../components/product-marketing/marketingKit.css";
 import "./guidesArticle.css";
@@ -21,14 +22,31 @@ const INDEX = {
 };
 
 const CAPTURES = {
-  "what-is-a-crm": "/demo-media/crm/poster.jpg",
-  "follow-up-on-leads": "/demo-media/crm/poster.jpg",
-  "business-automation": "/demo-media/automations/poster.jpg",
-  "build-a-website-without-code": "/demo-media/websites/poster.jpg",
-  "manage-meta-campaigns": "/demo-media/campaigns/poster.jpg",
-  "appointments-for-a-service-business": "/demo-media/appointments/poster.jpg",
-  "whatsapp-message-templates": "/demo-media/whatsapp/poster.jpg",
+  "what-is-a-crm": "crm",
+  "follow-up-on-leads": "crm",
+  "business-automation": "automations",
+  "build-a-website-without-code": "websites",
+  "manage-meta-campaigns": "campaigns",
+  "appointments-for-a-service-business": "appointments",
+  "whatsapp-message-templates": "whatsapp",
 };
+
+const SHOT_FILMS = [
+  ["/demo-media/crm/", "crm"],
+  ["/demo-media/automations/", "automations"],
+  ["/demo-media/websites/", "websites"],
+  ["/demo-media/campaigns/", "campaigns"],
+  ["/demo-media/appointments/", "appointments"],
+  ["/demo-media/whatsapp/", "whatsapp"],
+  ["/demo-media/meta/", "campaigns"],
+  ["/demo-media/forms/", "crm"],
+  ["/images/about/shot-", "dashboard"],
+];
+
+function filmForShot(src) {
+  const match = SHOT_FILMS.find(([prefix]) => String(src || "").startsWith(prefix));
+  return match ? match[1] : "";
+}
 
 function sectionParagraphs(section) {
   return Array.isArray(section) ? section[1] : section.paragraphs || [];
@@ -78,7 +96,7 @@ export function GuidesIndexPage() {
           <p>{lead.description}</p>
           <Link className="guide-read" to={`/guides/${featured}`}>{copy.read}</Link>
         </div>
-        <img src={CAPTURES[featured]} alt={copy.capture} />
+        <ProductFilm id={CAPTURES[featured] || "crm"} alt={copy.capture} />
       </article>
       <ol className="guide-rail">
         {rest.map((slug, index) => {
@@ -150,7 +168,11 @@ function GuideSection({ section, locale }) {
         <div className="guide-shots">
           {section.shots.map((shot) => (
             <figure className="guide-shot" key={shot.src}>
-              <img src={shot.src} alt={shot.caption || heading} />
+              {filmForShot(shot.src) ? (
+                <ProductFilm id={filmForShot(shot.src)} alt={shot.caption || heading} />
+              ) : (
+                <img src={shot.src} alt={shot.caption || heading} />
+              )}
               {shot.caption ? <figcaption>{shot.caption}</figcaption> : null}
             </figure>
           ))}

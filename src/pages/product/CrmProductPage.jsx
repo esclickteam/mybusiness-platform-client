@@ -8,12 +8,11 @@ import {
   getTextDirection,
 } from "../../i18n/localeUtils";
 import {
-  CRM_MEDIA,
-  CRM_MEDIA_READY,
   crmAppPath,
   crmPublicUrl,
   getCrmCopy,
 } from "../../lib/crmMarketingCopy.mjs";
+import ProductFilm from "../../components/product-marketing/ProductFilm";
 import "./crmProductPage.css";
 
 const LOCALES = [
@@ -24,33 +23,19 @@ const LOCALES = [
   { code: "ar", hrefLang: "ar", og: "ar_AE" },
 ];
 
-function DemoVideo({ src, poster, label }) {
-  if (!CRM_MEDIA_READY) return null;
+function DemoVideo({ film, label }) {
   return (
     <figure className="crmx-media">
-      <video
-        className="crmx-video"
-        controls
-        muted
-        playsInline
-        preload="metadata"
-        poster={poster}
-      >
-        <source src={src} type="video/mp4" />
-      </video>
+      <ProductFilm id={film} alt={label} />
       <figcaption>{label}</figcaption>
     </figure>
   );
 }
 
-function Shot({ src, mobile, alt, wide = false }) {
-  if (!CRM_MEDIA_READY) return null;
+function Shot({ film, alt, wide = false }) {
   return (
     <figure className={`crmx-shot${wide ? " crmx-shot--wide" : ""}`}>
-      <picture>
-        {mobile ? <source media="(max-width: 720px)" srcSet={mobile} /> : null}
-        <img src={src} alt={alt} width="1600" height="1000" />
-      </picture>
+      <ProductFilm id={film} alt={alt} width={1600} height={1000} />
     </figure>
   );
 }
@@ -72,18 +57,19 @@ export default function CrmProductPage() {
       name: question,
       acceptedAnswer: { "@type": "Answer", text: answer },
     }));
+    const filmLocale = lang === "pt-BR" ? "pt-BR" : lang;
     const videos = [
-      [copy.pipeline.videoAlt, CRM_MEDIA.pipelineVideo, CRM_MEDIA.pipelinePoster],
-      [copy.sources.videoAlt, CRM_MEDIA.intakeVideo, CRM_MEDIA.intakePoster],
-      [copy.profile.videoAlt, CRM_MEDIA.noteVideo, CRM_MEDIA.notePoster],
-      [copy.tasks.videoAlt, CRM_MEDIA.taskVideo, CRM_MEDIA.taskPoster],
-    ].map(([name, file, poster]) => ({
+      [copy.pipeline.videoAlt, "crm"],
+      [copy.sources.videoAlt, "crm"],
+      [copy.profile.videoAlt, "clients"],
+      [copy.tasks.videoAlt, "appointments"],
+    ].map(([name, film]) => ({
       "@type": "VideoObject",
       name,
       description: name,
-      thumbnailUrl: `https://bizuply.com${poster}`,
-      uploadDate: "2026-10-27",
-      contentUrl: `https://bizuply.com${file}`,
+      thumbnailUrl: `https://bizuply.com/demo-media/films/${filmLocale}/desktop/${film}.jpg`,
+      uploadDate: "2026-11-29",
+      contentUrl: `https://bizuply.com/demo-media/films/${filmLocale}/desktop/${film}.mp4`,
       embedUrl: canonical,
     }));
     return {
@@ -123,7 +109,7 @@ export default function CrmProductPage() {
         ...videos,
       ],
     };
-  }, [canonical, copy, htmlLang]);
+  }, [canonical, copy, htmlLang, lang]);
 
   return (
     <div className="crmx" dir={dir} lang={htmlLang}>
@@ -149,7 +135,7 @@ export default function CrmProductPage() {
           <link key={item.hrefLang} rel="alternate" hrefLang={item.hrefLang} href={crmPublicUrl(item.code)} />
         ))}
         <link rel="alternate" hrefLang="x-default" href="https://bizuply.com/crm" />
-        <link rel="preload" as="image" href={CRM_MEDIA.hero} />
+        <link rel="preload" as="image" href={`/demo-media/films/${lang === "pt-BR" ? "pt-BR" : lang}/desktop/crm.jpg`} />
         <script type="application/ld+json">{JSON.stringify(schema)}</script>
       </Helmet>
 
@@ -167,7 +153,7 @@ export default function CrmProductPage() {
               {copy.hero.points.map((point) => <li key={point}>{point}</li>)}
             </ul>
           </div>
-          <Shot src={CRM_MEDIA.hero} mobile={CRM_MEDIA.heroMobile} alt={copy.hero.imageAlt} />
+          <Shot film="crm" alt={copy.hero.imageAlt} />
         </div>
       </section>
 
@@ -208,7 +194,7 @@ export default function CrmProductPage() {
             <strong>{copy.pipeline.journeyLabel}</strong>
             <span>{copy.pipeline.journey}</span>
           </p>
-          <DemoVideo src={CRM_MEDIA.pipelineVideo} poster={CRM_MEDIA.pipelinePoster} label={copy.pipeline.videoCaption} />
+          <DemoVideo film="crm" label={copy.pipeline.videoCaption} />
         </div>
       </section>
 
@@ -246,7 +232,7 @@ export default function CrmProductPage() {
             {" · "}
             <Link to={to("/features")}>Bizuply</Link>
           </p>
-          <DemoVideo src={CRM_MEDIA.intakeVideo} poster={CRM_MEDIA.intakePoster} label={copy.sources.videoCaption} />
+          <DemoVideo film="crm" label={copy.sources.videoCaption} />
         </div>
       </section>
 
@@ -260,10 +246,10 @@ export default function CrmProductPage() {
             </ul>
             <p>{copy.profile.closing}</p>
           </div>
-          <Shot src={CRM_MEDIA.profile} mobile={CRM_MEDIA.profileMobile} alt={copy.profile.imageAlt} wide />
+          <Shot film="clients" alt={copy.profile.imageAlt} wide />
         </div>
         <div className="crmx-wrap">
-          <DemoVideo src={CRM_MEDIA.noteVideo} poster={CRM_MEDIA.notePoster} label={copy.profile.videoCaption} />
+          <DemoVideo film="crm" label={copy.profile.videoCaption} />
         </div>
       </section>
 
@@ -279,7 +265,7 @@ export default function CrmProductPage() {
               </article>
             ))}
           </div>
-          <DemoVideo src={CRM_MEDIA.taskVideo} poster={CRM_MEDIA.taskPoster} label={copy.tasks.videoCaption} />
+          <DemoVideo film="appointments" label={copy.tasks.videoCaption} />
         </div>
       </section>
 
@@ -297,7 +283,7 @@ export default function CrmProductPage() {
           </div>
           <p className="crmx-note">{copy.appointments.planNote}</p>
           <p><Link className="crmx-textlink" to={to("/appointments")}>{copy.appointments.link}</Link></p>
-          <Shot src={CRM_MEDIA.appointments} alt={copy.appointments.imageAlt} wide />
+          <Shot film="appointments" alt={copy.appointments.imageAlt} wide />
         </div>
       </section>
 
@@ -313,7 +299,7 @@ export default function CrmProductPage() {
               </article>
             ))}
           </div>
-          <Shot src={CRM_MEDIA.dashboard} mobile={CRM_MEDIA.dashboardMobile} alt={copy.dashboard.imageAlt} wide />
+          <Shot film="dashboard" alt={copy.dashboard.imageAlt} wide />
         </div>
       </section>
 

@@ -11,6 +11,7 @@ import {
   withMarketingLocale,
 } from "../../lib/localePath.mjs";
 import { scrubSection } from "./scrollScrub.js";
+import ProductFilm from "../../components/product-marketing/ProductFilm";
 import "./platformExperience.css";
 
 const GUIDES = ["what-is-a-crm", "follow-up-on-leads", "whatsapp-cloud-api-cost", "business-automation", "manage-meta-campaigns", "crm-and-business-platform"];
@@ -18,9 +19,8 @@ const FIT_SITES = ["studiora", "advisora", "studiora", "lashora", "primeview", "
 const JOURNEY_SHOTS = ["crm-list", "crm-card", "whatsapp", "dashboard", "automation"];
 const DAY_SHOTS = ["crm-list", "crm-card", "dashboard", "automation"];
 
-function shot(locale, name) {
-  const folder = locale === "he" || locale === "ar" ? "he" : "en";
-  return `/demo-media/home/screens/${folder}-desktop-${name}.webp`;
+function Shot({ name }: { name: string }) {
+  return <ProductFilm id={name} alt="" />;
 }
 
 function siteShot(locale, name) {
@@ -175,7 +175,7 @@ export default function PlatformExperience() {
             <span className="pf-slab pink" />
             <span className="pf-slab yellow" />
             <figure className="pf-frame">
-              <img src={shot(language, "crm-list")} alt="" width="1440" height="900" />
+              <Shot name="crm-list" />
             </figure>
           </div>
         </div>
@@ -220,7 +220,7 @@ export default function PlatformExperience() {
           </div>
           <div className="pf-explorer">
             <figure className="pf-frame" key={activeTool.id}>
-              <img src={shot(language, activeTool.shot)} alt="" width="1440" height="900" />
+              <Shot name={activeTool.shot} />
             </figure>
             <div>
               {ui.products.map((product, index) => (
@@ -273,14 +273,14 @@ export default function PlatformExperience() {
                   <div>
                     <h3>{step.title}</h3>
                     <p>{step.body}</p>
-                    <img className="scrub-step-shot" src={shot(language, JOURNEY_SHOTS[index] || "crm-list")} alt="" width="1440" height="900" />
+                    <Shot name={JOURNEY_SHOTS[index] || "crm-list"} />
                   </div>
                 </li>
               ))}
             </ol>
           </div>
           <figure className="pf-frame pf-journey-shot scrub-stage-shot">
-            <img src={shot(language, JOURNEY_SHOTS[journeyStep] || "crm-list")} alt="" width="1440" height="900" />
+            <Shot name={JOURNEY_SHOTS[journeyStep] || "crm-list"} />
           </figure>
         </div>
         </div>
@@ -296,13 +296,13 @@ export default function PlatformExperience() {
                 <li key={item.title} className={index === dayStep ? "is-on" : ""}>
                   <h3>{item.title}</h3>
                   <p>{item.body}</p>
-                  <img className="scrub-step-shot" src={shot(language, DAY_SHOTS[index] || "crm-card")} alt="" width="1440" height="900" />
+                  <Shot name={DAY_SHOTS[index] || "crm-card"} />
                 </li>
               ))}
             </ul>
           </div>
           <figure className="pf-frame scrub-stage-shot">
-            <img src={shot(language, DAY_SHOTS[dayStep] || "crm-card")} alt="" width="1440" height="900" />
+            <Shot name={DAY_SHOTS[dayStep] || "crm-card"} />
           </figure>
         </div>
         </div>

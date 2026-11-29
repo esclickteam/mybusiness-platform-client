@@ -3,12 +3,8 @@ import { Helmet } from "react-helmet-async";
 import { Link } from "react-router-dom";
 import { marketingPublicUrl, withMarketingLocale } from "../../lib/localePath.mjs";
 import { FEATURES } from "./featuresCopy.mjs";
+import ProductFilm from "../../components/product-marketing/ProductFilm";
 import "./featuresExperience.css";
-
-function shot(language, name) {
-  const folder = language === "he" || language === "ar" ? "he" : "en";
-  return `/demo-media/home/screens/${folder}-desktop-${name}.webp`;
-}
 
 function site(language, name) {
   const folder = language === "he" || language === "ar" ? "he" : "en";
@@ -86,9 +82,9 @@ export default function FeaturesExperience({ language }: { language: string }) {
             </div>
           </div>
           <div className="ft-shots">
-            <figure><img src={shot(language, "crm-list")} alt={copy.altCrm} width="1440" height="900" /></figure>
-            <figure><img src={shot(language, "whatsapp")} alt={copy.altWa} width="1440" height="900" /></figure>
-            <figure><img src={shot(language, "campaigns")} alt={copy.altCamp} width="1440" height="900" /></figure>
+            <figure><ProductFilm id="crm-list" alt={copy.altCrm} /></figure>
+            <figure><ProductFilm id="whatsapp" alt={copy.altWa} /></figure>
+            <figure><ProductFilm id="campaigns" alt={copy.altCamp} /></figure>
           </div>
         </div>
       </header>
@@ -119,7 +115,11 @@ export default function FeaturesExperience({ language }: { language: string }) {
               {group.link ? <p><Link to={href(group.link[0])}>{group.link[1]}</Link></p> : null}
             </div>
             <figure>
-              <img src={group.site ? site(language, group.site) : shot(language, group.shot || "dashboard")} alt="" width="1440" height="900" loading="lazy" />
+              {group.site ? (
+                <img src={site(language, group.site)} alt="" width="1440" height="900" loading="lazy" />
+              ) : (
+                <ProductFilm id={group.shot || "dashboard"} alt="" />
+              )}
             </figure>
           </div>
         </section>
