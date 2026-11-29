@@ -438,7 +438,7 @@ function applyOutboundTelnyxState(call: any, state: string) {
   const update = outboundUpdateFromTelnyxState(state, cause, outboundAnswered);
   if (!update) return;
 
-  if (!update.terminal) {
+  if (update.terminal === false) {
     if (update.status === "in-progress") outboundAnswered = true;
     if (update.status === "ringing" || update.status === "in-progress") {
       clearOutboundWatch();
@@ -715,7 +715,6 @@ function ensureRemoteAudioElement() {
   const audio = document.createElement("audio");
   audio.id = "bizuply-softphone-remote-audio";
   audio.autoplay = true;
-  audio.playsInline = true;
   audio.setAttribute("playsinline", "true");
   // Keep in DOM (not display:none) — some browsers block playback otherwise.
   audio.style.cssText =

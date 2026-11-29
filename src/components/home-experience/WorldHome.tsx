@@ -115,7 +115,7 @@ export default function WorldHome() {
               {hero.lineTwo || hero.lineThree ? (
                 <span className="hx-line">
                   {hero.lineTwo ? <Words text={hero.lineTwo} /> : null}
-                  {hero.lineThree ? <> <Words text={hero.lineThree} hot={hot} delay={120} /></> : null}
+                  {hero.lineThree ? <> <Words text={hero.lineThree} hot={hot} /></> : null}
                 </span>
               ) : null}
             </h1>

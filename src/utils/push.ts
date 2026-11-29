@@ -23,14 +23,15 @@ function registrationScriptURLs(reg: ServiceWorkerRegistration): string[] {
 
 async function listPushRegistrations(): Promise<ServiceWorkerRegistration[]> {
   if (!("serviceWorker" in navigator)) return [];
-  if ("getRegistrations" in navigator.serviceWorker) {
-    return navigator.serviceWorker.getRegistrations();
+  try {
+    return Array.from(await navigator.serviceWorker.getRegistrations());
+  } catch {
+    const one =
+      (await navigator.serviceWorker.getRegistration(SW_SCOPE)) ||
+      (await navigator.serviceWorker.getRegistration()) ||
+      null;
+    return one ? [one] : [];
   }
-  const one =
-    (await navigator.serviceWorker.getRegistration(SW_SCOPE)) ||
-    (await navigator.serviceWorker.getRegistration()) ||
-    null;
-  return one ? [one] : [];
 }
 
 async function getPushRegistration(): Promise<ServiceWorkerRegistration | null> {

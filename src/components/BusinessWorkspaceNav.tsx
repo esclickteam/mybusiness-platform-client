@@ -256,6 +256,8 @@ export default function BusinessWorkspaceNav({
       role?: string | null;
       accountKind?: string | null;
       subscriptionPlan?: string | null;
+      activeProducts?: Array<{ key?: string } | string> | null;
+      securityScannerAccess?: boolean;
     } | null;
   };
   const t = tProp || ((key: string) => tI18n(key));

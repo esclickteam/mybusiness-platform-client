@@ -838,7 +838,6 @@ export async function syncWhatsAppTemplatesForAutomation(
       errors?: Array<{ source?: string; code?: string; message?: string }>;
     };
     code?: string;
-    message?: string;
     customerUnavailableMessage?: string;
     managedStatus?: {
       configured?: boolean;

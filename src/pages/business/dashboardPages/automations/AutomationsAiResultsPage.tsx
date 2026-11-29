@@ -1,7 +1,9 @@
+import type { TFunction } from "i18next";
 import React, { useMemo, useState } from "react";
 import { useNavigate, useOutletContext, useSearchParams } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { getTextDirection } from "../../../../i18n/localeUtils";
+import { tString } from "../../../../i18n/stringTranslator";
 import { useQuery } from "@tanstack/react-query";
 import { Loader2, RefreshCw, Search, Sparkles, ExternalLink } from "lucide-react";
 import {
@@ -38,19 +40,16 @@ function formatWhen(value: string | undefined, locale: string) {
   }
 }
 
-function categoryLabel(
-  cat: string | undefined,
-  t: (key: string, defaultValue?: string) => string
-) {
+function categoryLabel(cat: string | undefined, t: TFunction) {
   switch (cat) {
     case "leads":
-      return t("automations.aiResults.filterLeads", "Leads");
+      return tString(t, "automations.aiResults.filterLeads", "Leads");
     case "drafts":
-      return t("automations.aiResults.filterDrafts", "Drafts");
+      return tString(t, "automations.aiResults.filterDrafts", "Drafts");
     case "digests":
-      return t("automations.aiResults.filterDigests", "Digests");
+      return tString(t, "automations.aiResults.filterDigests", "Digests");
     case "tasks":
-      return t("automations.aiResults.filterTasks", "Tasks");
+      return tString(t, "automations.aiResults.filterTasks", "Tasks");
     default:
       return cat || "";
   }

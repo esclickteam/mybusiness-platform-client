@@ -2,6 +2,8 @@ import React from "react";
 import { AlertTriangle, CheckCircle2, ExternalLink, Megaphone, MessageCircle } from "lucide-react";
 import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
+import type { TFunction } from "i18next";
+import { tString } from "../../i18n/stringTranslator";
 import type { MetaAdAccountBillingHealth } from "../../api/metaCampaignsApi";
 import type { WhatsAppWabaBillingHealth } from "../../api/whatsappApi";
 import { getTextDirection } from "../../i18n/localeUtils";
@@ -40,13 +42,10 @@ function tone(severity?: string) {
   };
 }
 
-function severityLabel(
-  severity: string | undefined,
-  t: (key: string, defaultValue?: string) => string
-) {
-  if (severity === "ok") return t("meta.billing.ok", "תקין");
-  if (severity === "error") return t("meta.billing.error", "דורש טיפול");
-  return t("meta.billing.warning", "נדרשת בדיקה");
+function severityLabel(severity: string | undefined, t: TFunction) {
+  if (severity === "ok") return tString(t, "meta.billing.ok", "תקין");
+  if (severity === "error") return tString(t, "meta.billing.error", "דורש טיפול");
+  return tString(t, "meta.billing.warning", "נדרשת בדיקה");
 }
 
 function BillingCardShell({
