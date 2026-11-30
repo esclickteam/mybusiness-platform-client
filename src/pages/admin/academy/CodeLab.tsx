@@ -27,13 +27,21 @@ function languageFor(name: string) {
   return "javascript";
 }
 
-function filesFrom(seed?: Array<{ name: string; value: string }> | null): LabFile[] {
-  if (!seed?.length) return starter;
+function starterFor(runner: string): LabFile[] {
+  if (runner === "python") return [{ name: "indent.py", language: "python", value: "print(\"North Studio\")\n" }];
+  if (runner === "sql") return [{ name: "select.sql", language: "sql", value: "SELECT 1;\n" }];
+  if (runner === "typescript") return [{ name: "annotation.ts", language: "typescript", value: "const businessName: string = \"North Studio\";\nconsole.log(businessName);\n" }];
+  if (runner === "react") return [{ name: "App.jsx", language: "javascript", value: "export function App() {\n  return <p>North Studio</p>;\n}\n" }];
+  return starter;
+}
+
+function filesFrom(seed: Array<{ name: string; value: string }> | null | undefined, runner: string): LabFile[] {
+  if (!seed?.length) return starterFor(runner);
   return seed.map((file) => ({ name: file.name, language: languageFor(file.name), value: file.value }));
 }
 
-export default function CodeLab({ onCode, onFiles, seed }: { onCode: (code: string) => void; onFiles?: (files: Array<{ name: string; value: string }>) => void; seed?: Array<{ name: string; value: string }> | null }) {
-  const [files, setFiles] = useState<LabFile[]>(() => filesFrom(seed));
+export default function CodeLab({ onCode, onFiles, seed, runner = "javascript" }: { onCode: (code: string) => void; onFiles?: (files: Array<{ name: string; value: string }>) => void; seed?: Array<{ name: string; value: string }> | null; runner?: string }) {
+  const [files, setFiles] = useState<LabFile[]>(() => filesFrom(seed, runner));
   const [active, setActive] = useState("main.js");
   const [name, setName] = useState("");
   const [logs, setLogs] = useState<string[]>([]);
@@ -55,6 +63,55 @@ export default function CodeLab({ onCode, onFiles, seed }: { onCode: (code: stri
   }, []);
 
   const tree = useMemo(() => files.map((file) => file.name), [files]);
+
+  async function runCode() {
+    setLogs([]);
+    const source = current.value;
+    try {
+      if (runner === "python") {
+        const runtime = window as Window & { loadPyodide?: (options: { indexURL: string }) => Promise<{ runPython: (code: string) => unknown }> };
+        if (!runtime.loadPyodide) {
+          await new Promise<void>((resolve, reject) => {
+            const script = document.createElement("script");
+            script.src = "https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js";
+            script.onload = () => resolve();
+            script.onerror = () => reject(new Error("pyodide_unavailable"));
+            document.head.appendChild(script);
+          });
+        }
+        const pyodide = await runtime.loadPyodide?.({ indexURL: "https://cdn.jsdelivr.net/pyodide/v0.26.4/full/" });
+        setLogs([String(pyodide?.runPython(source) ?? "")]);
+        return;
+      }
+      if (runner === "sql") {
+        const sql = await import("sql.js");
+        const SQL = await sql.default({ locateFile: () => "https://sql.js.org/dist/sql-wasm.wasm" });
+        const db = new SQL.Database();
+        const results = db.exec(source);
+        db.close();
+        setLogs(results.length ? results.map((result) => JSON.stringify(result.values)) : ["ok"]);
+        return;
+      }
+      let javascript = source;
+      if (runner === "typescript" || runner === "react") {
+        const sucrase = await import("sucrase");
+        javascript = sucrase.transform(javascript, { transforms: runner === "react" ? ["typescript", "jsx"] : ["typescript"] }).code;
+      }
+      if (runner === "react") {
+        setFrame(`<!doctype html><html><body><div id="out"></div><script type="module">
+import React from "https://esm.sh/react@19";
+import { createRoot } from "https://esm.sh/react-dom@19/client";
+${javascript}
+if (typeof App === "function") createRoot(document.querySelector("#out")).render(React.createElement(App));
+</script></body></html>`);
+        return;
+      }
+      const previewFiles = files.map((file) => file.name === current.name ? { ...file, name: "main.js", value: javascript } : file);
+      setFrame(previewDocument(previewFiles.some((file) => file.name === "main.js") ? previewFiles : [...previewFiles, { name: "main.js", language: "javascript", value: javascript }]));
+    } catch (error) {
+      setLogs([error instanceof Error ? error.message : "lab_failed"]);
+    }
+  }
 
   function update(value: string) {
     setFiles((prev) => prev.map((file) => file.name === current.name ? { ...file, value } : file));
@@ -98,7 +155,7 @@ export default function CodeLab({ onCode, onFiles, seed }: { onCode: (code: stri
         options={{ minimap: { enabled: false }, fontSize: 14, scrollBeyondLastLine: false }}
       />
       <div className="academy-actions">
-        <button className="academy-primary" type="button" onClick={() => { setLogs([]); setFrame(previewDocument(files)); }}>Run</button>
+        <button className="academy-primary" type="button" onClick={() => { void runCode(); }}>Run</button>
       </div>
       <iframe className="academy-preview" title="preview" sandbox="allow-scripts" srcDoc={frame} />
       <pre className="academy-console">{logs.join("\n")}</pre>

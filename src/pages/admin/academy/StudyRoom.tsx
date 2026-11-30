@@ -23,7 +23,8 @@ type LessonPayload = {
   lesson: {
     title: string;
     kind: string;
-    blocks: Array<{ type: string; text?: string; code?: string }>;
+    runner?: string;
+    blocks: Array<{ type: string; text?: string; code?: string; calculator?: string }>;
     tokens: Array<{ text: string; body?: Record<string, string> }>;
     video: { storageKey?: string; captionsKey?: string; durationSeconds?: number; naturalVoice?: boolean; chapters?: Array<{ title: string; start: number }> } | null;
   };
@@ -37,6 +38,25 @@ const modes = [
   ["coding", "Code"],
   ["business", "Business"],
 ] as const;
+
+function UnitMargin() {
+  const [cost, setCost] = useState("");
+  const [price, setPrice] = useState("");
+  const [margin, setMargin] = useState("");
+  return (
+    <form onSubmit={(event) => {
+      event.preventDefault();
+      API.post("/academy/learn/calculators/unit-margin", { cost: Number(cost), price: Number(price) })
+        .then((response) => setMargin(String(response.data.margin)))
+        .catch(() => setMargin(""));
+    }}>
+      <label className="academy-field">cost<input dir="ltr" value={cost} onChange={(event) => setCost(event.target.value)} /></label>
+      <label className="academy-field">price<input dir="ltr" value={price} onChange={(event) => setPrice(event.target.value)} /></label>
+      <button className="academy-primary" type="submit">margin</button>
+      {margin ? <p>{margin}</p> : null}
+    </form>
+  );
+}
 
 export default function StudyRoom({ copy, locale }: { copy: (typeof academyCopy)["he"]; locale: AcademyLocale }) {
   const [courses, setCourses] = useState<CourseCard[]>([]);
@@ -257,7 +277,9 @@ export default function StudyRoom({ copy, locale }: { copy: (typeof academyCopy)
             {lesson.lesson.blocks.map((block, index) => (
               block.type === "code"
                 ? <pre key={index} className="academy-code">{block.code}</pre>
-                : <p key={index}>{block.text}</p>
+                : block.type === "calculator"
+                  ? <UnitMargin key={index} />
+                  : <p key={index}>{block.text}</p>
             ))}
             <div className="academy-tokens">
               {lesson.lesson.tokens.map((token) => (
@@ -274,7 +296,7 @@ export default function StudyRoom({ copy, locale }: { copy: (typeof academyCopy)
                 ))}
               </ol>
             ) : null}
-            {lesson.lesson.kind === "lab" ? <CodeLab key={seed ? seed.map((file) => file.name).join("|") : "starter"} onCode={setCode} onFiles={setFiles} seed={seed} /> : null}
+            {lesson.lesson.kind === "lab" ? <CodeLab key={`${lesson.lesson.runner || "javascript"}:${seed ? seed.map((file) => file.name).join("|") : "starter"}`} onCode={setCode} onFiles={setFiles} seed={seed} runner={lesson.lesson.runner || "javascript"} /> : null}
             {lesson.exercise ? (
               <label className="academy-field">{lesson.exercise.prompt}
                 <textarea dir="ltr" value={code} onChange={(event) => setCode(event.target.value)} rows={3} />
