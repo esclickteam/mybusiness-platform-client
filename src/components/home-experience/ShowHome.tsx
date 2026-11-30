@@ -33,6 +33,7 @@ export const GUIDE_TITLES: Record<string, Record<string, string>> = {
 };
 import { CircleUserRound, Megaphone } from "lucide-react";
 import { localize } from "./showLocale.mjs";
+import ProductFilm from "../product-marketing/ProductFilm";
 import "./showHome.css";
 
 const SITES = [
@@ -380,8 +381,6 @@ export default function ShowHome({ language }: { language: string }) {
     const top = scene.getBoundingClientRect().top + window.scrollY;
     window.scrollTo({ top: top + total * (index / 6), behavior: "smooth" });
   }
-  const screen = (name: string) => `/demo-media/home/screens/${locale === "he" ? "he" : "en"}-desktop-${name}.webp`;
-  const shot = (_locale: string, name: string) => `/demo-media/home/screens/${locale === "he" ? "he" : "en"}-desktop-${name}.webp`;
   const [focus, setFocus] = useState(0);
   const [siteAt, setSiteAt] = useState(0);
   const faqs = ((HOME_FAQ as Record<string, [string, string][]>)[locale] || HOME_FAQ.en);
@@ -472,7 +471,11 @@ export default function ShowHome({ language }: { language: string }) {
                     </div>
                     <div className="deck-ui">
                       {Math.abs(focus - index) < 2 ? (
-                        <img src={product.file === "sites" ? `/demo-media/home/sites/lashora-${locale === "he" ? "he" : "en"}-desk.webp` : shot(locale, product.file)} alt={t(product.tabHe, product.tabEn)} width="1280" height="800" loading="lazy" decoding="async" />
+                        product.file === "sites" ? (
+                          <img src={`/demo-media/home/sites/lashora-${locale === "he" ? "he" : "en"}-desk.webp`} alt={t(product.tabHe, product.tabEn)} width="1280" height="800" loading="lazy" decoding="async" />
+                        ) : (
+                          <ProductFilm id={product.file} alt={t(product.tabHe, product.tabEn)} width={1280} height={800} />
+                        )
                       ) : null}
                     </div>
                   </div>
@@ -814,7 +817,7 @@ export default function ShowHome({ language }: { language: string }) {
       <section className="sc sc-part" data-scene>
         <div className="sc-pin">
           <div className="sc-wrap part">
-            <div className="part-photo"><img src={screen("dashboard")} alt="" /></div>
+            <div className="part-photo"><ProductFilm id="dashboard" alt="" /></div>
             <div>
               <h2>{t("הזדמנויות גדולות מתחילות בשיתוף פעולה.", "Big opportunities start with a partnership.")}</h2>
               <p>{t("אחרי אישור, הסכם חתום ותשלום שאומת, חברות Business Partner פותחת את מרכז השותפים. העמלה היא על הכנסה זכאית שהתקבלה בפועל. אין כאן קוד מקור, White Label, טריטוריה בלעדית או הבטחת הכנסה.", "After approval, a signed agreement and a verified payment, Business Partner membership opens the partner center. Commission is on eligible revenue actually received. There is no source code, white label, exclusive territory or income guarantee.")}</p>
