@@ -1,6 +1,6 @@
 import { Helmet } from "react-helmet-async";
 import { useLocation, useParams } from "react-router-dom";
-import { MARKETING_LOCALE_PREFIXES, marketingPublicUrl, splitMarketingLocale } from "../lib/localePathCore.mjs";
+import { MARKETING_LOCALE_PREFIXES, browserMarketingPath, marketingPublicUrl, splitMarketingLocale } from "../lib/localePathCore.mjs";
 import { legalAnnexCopy } from "../lib/legalAnnexSeo.mjs";
 import { getTextDirection } from "../i18n/localeUtils";
 import LegalDocumentLinks from "../components/legal/LegalDocumentLinks";
@@ -17,8 +17,9 @@ const packs = { en, he, es, "pt-BR": pt, ar };
 export default function LegalAnnex() {
   const { doc } = useParams();
   const { pathname } = useLocation();
-  const { locale } = splitMarketingLocale(pathname);
-  const annex = legalAnnexCopy(pathname);
+  const routePath = browserMarketingPath(pathname);
+  const { locale } = splitMarketingLocale(routePath);
+  const annex = legalAnnexCopy(routePath);
   const pack = packs[locale] || packs.en;
   const entry = pack.docs[doc] || null;
   const dir = getTextDirection(locale);
