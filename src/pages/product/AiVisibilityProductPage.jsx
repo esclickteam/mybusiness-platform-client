@@ -2,13 +2,13 @@ import { useMemo, useState } from "react";
 import { Helmet } from "react-helmet-async";
 import { Link, useLocation } from "react-router-dom";
 import { runPublicPreview } from "../searchVisibility/publicPreview";
-import { MARKETING_LOCALE_PREFIXES, marketingPublicUrl, splitMarketingLocale } from "../../lib/localePathCore.mjs";
+import { MARKETING_LOCALE_PREFIXES, browserMarketingPath, marketingPublicUrl, splitMarketingLocale } from "../../lib/localePathCore.mjs";
 import { AI_VISIBILITY_COPY as COPY } from "./aiVisibilityCopy.mjs";
 import "./aiVisibilityProduct.css";
 
 export default function AiVisibilityProductPage() {
   const { pathname } = useLocation();
-  const routePath = typeof window !== "undefined" ? window.location.pathname : pathname;
+  const routePath = browserMarketingPath(pathname);
   const locale = splitMarketingLocale(routePath).locale;
   const he = locale === "he";
   const t = COPY[locale] || COPY.en;
