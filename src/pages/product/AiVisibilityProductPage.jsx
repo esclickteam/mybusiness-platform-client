@@ -1,50 +1,59 @@
 import { useMemo, useState } from "react";
 import { Helmet } from "react-helmet-async";
-import { Link } from "react-router-dom";
-import { useTranslation } from "react-i18next";
+import { Link, useLocation } from "react-router-dom";
 import { runPublicPreview } from "../searchVisibility/publicPreview";
-import { marketingPublicUrl } from "../../lib/localePathCore.mjs";
+import { MARKETING_LOCALE_PREFIXES, marketingPublicUrl, splitMarketingLocale } from "../../lib/localePathCore.mjs";
 import { AI_VISIBILITY_COPY as COPY } from "./aiVisibilityCopy.mjs";
 import "./aiVisibilityProduct.css";
 
 export default function AiVisibilityProductPage() {
-  const { i18n } = useTranslation();
-  const he = String(i18n.language || "").toLowerCase().startsWith("he");
-  const t = he ? COPY.he : COPY.en;
+  const { pathname } = useLocation();
+  const routePath = typeof window !== "undefined" ? window.location.pathname : pathname;
+  const locale = splitMarketingLocale(routePath).locale;
+  const he = locale === "he";
+  const t = COPY[locale] || COPY.en;
   const [url, setUrl] = useState("");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const [preview, setPreview] = useState(null);
   const [progress, setProgress] = useState("");
-  const canonical = marketingPublicUrl("/products/ai-visibility-scanner", he ? "he" : "en");
+  const canonical = marketingPublicUrl("/products/ai-visibility-scanner", locale);
   const schema = useMemo(() => ({
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
-    name: he ? "סורק נראות AI" : "AI Visibility Scanner",
+    name: t.crumb,
     applicationCategory: "BusinessApplication",
     operatingSystem: "Web",
     url: canonical,
     description: t.description,
-    offers: { "@type": "Offer", availability: "https://schema.org/PreOrder", price: "0", priceCurrency: "USD", description: he ? "סריקה ציבורית מוגבלת. אין מחיר לחבילות בתשלום." : "Limited public scan. Paid plans have no price yet." },
-  }), [canonical, he, t.description]);
+    offers: { "@type": "Offer", availability: "https://schema.org/PreOrder", price: "0", priceCurrency: "USD", description: t.offer },
+  }), [canonical, t.crumb, t.description, t.offer]);
+  const faqSchema = useMemo(() => ({
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    url: canonical,
+    mainEntity: t.faq.map(([question, answer]) => ({
+      "@type": "Question",
+      name: question,
+      acceptedAnswer: { "@type": "Answer", text: answer },
+    })),
+  }), [canonical, t.faq]);
 
   async function onScan(event) {
     event.preventDefault();
     setBusy(true);
     setError("");
     setPreview(null);
-    setProgress(he ? "מתחברים לאתר" : "Connecting to the site");
+    setProgress(t.connecting);
     try {
       const row = await runPublicPreview(url, (update) => {
         const pages = update.pages || 0;
-        setProgress(he
-          ? (pages ? `נבדקו ${pages} עמודים` : "מתחברים לאתר")
-          : (pages ? `${pages} pages checked` : "Connecting to the site"));
+        setProgress(pages ? t.pagesChecked.replace("{count}", String(pages)) : t.connecting);
       });
       setPreview(row);
       setProgress("");
     } catch (err) {
-      setError(err instanceof Error ? err.message : (he ? "הסריקה לא הושלמה" : "The scan did not finish"));
+      setError(err instanceof Error ? err.message : t.failed);
       setProgress("");
     } finally {
       setBusy(false);
@@ -57,13 +66,17 @@ export default function AiVisibilityProductPage() {
         <title>{t.title}</title>
         <meta name="description" content={t.description} />
         <link rel="canonical" href={canonical} />
-        <link rel="alternate" hrefLang="he" href={marketingPublicUrl("/products/ai-visibility-scanner", "he")} />
+        <meta name="robots" content="index, follow" />
         <link rel="alternate" hrefLang="en" href={marketingPublicUrl("/products/ai-visibility-scanner", "en")} />
         <link rel="alternate" hrefLang="x-default" href={marketingPublicUrl("/products/ai-visibility-scanner", "en")} />
+        {MARKETING_LOCALE_PREFIXES.map((language) => (
+          <link key={language.locale} rel="alternate" hrefLang={language.htmlLang} href={marketingPublicUrl("/products/ai-visibility-scanner", language.locale)} />
+        ))}
         <meta property="og:title" content={t.title} />
         <meta property="og:description" content={t.description} />
         <meta property="og:url" content={canonical} />
         <script type="application/ld+json">{JSON.stringify(schema)}</script>
+        <script type="application/ld+json">{JSON.stringify(faqSchema)}</script>
       </Helmet>
       <section className="aiv-hero">
         <p className="aiv-kicker">Bizuply</p>

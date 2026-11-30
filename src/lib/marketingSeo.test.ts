@@ -7,6 +7,7 @@ import packedLegal from "./publicLegalPacks.mjs";
 import { packs as edgeAnnex } from "./legalAnnexEdge.mjs";
 import { SCOPE as edgeScope, SIGNATURES } from "./publicLegalConsent.mjs";
 import { SCOPE, TERMS_CHAPTER } from "./complianceConsentCopy";
+import { AI_VISIBILITY_COPY } from "../pages/product/aiVisibilityCopy.mjs";
 import {
   MARKETING_PAGES,
   buildMarketingDocumentHead,
@@ -308,7 +309,6 @@ describe("marketing crawl files", () => {
     expect(spanishPrivacy).toContain('hreflang="en" href="https://bizuply.com/privacy"');
     expect(spanishPrivacy).toContain('hreflang="x-default" href="https://bizuply.com/privacy"');
     expect(buildMarketingDocumentHead("/ar/accessibility") || "").toContain('content="index, follow"');
-    expect(buildMarketingDocumentHead("/es/products/ai-visibility-scanner") || "").toContain("noindex");
     expect(buildMarketingPrerender("/he/products/ai-visibility-scanner")?.inner).toContain("גלו איך האתר שלכם נראה בגוגל ובמנועי AI");
     expect(buildMarketingDocumentHead("/privacy") || "").toContain('rel="canonical" href="https://bizuply.com/privacy"');
     expect(buildMarketingDocumentHead("/terms") || "").toContain('rel="canonical" href="https://bizuply.com/terms"');
@@ -372,5 +372,52 @@ describe("marketing crawl files", () => {
       expect(edgeScope[locale]).toEqual(SCOPE[locale]);
       expect(SIGNATURES[locale]).toEqual(TERMS_CHAPTER[locale].blocks[10].p);
     }
+  });
+
+  it("indexes the AI visibility product page only when that language has the full copy", () => {
+    const englishKeys = Object.keys(AI_VISIBILITY_COPY.en).sort();
+    const urls = {
+      en: "https://bizuply.com/products/ai-visibility-scanner",
+      he: "https://bizuply.com/he/products/ai-visibility-scanner",
+      es: "https://bizuply.com/es/products/ai-visibility-scanner",
+      "pt-BR": "https://bizuply.com/pt-br/products/ai-visibility-scanner",
+      ar: "https://bizuply.com/ar/products/ai-visibility-scanner",
+    };
+    for (const locale of Object.keys(urls)) {
+      const copy = AI_VISIBILITY_COPY[locale];
+      expect(Object.keys(copy).sort()).toEqual(englishKeys);
+      expect(copy.areas).toHaveLength(copy.areas.length && AI_VISIBILITY_COPY.en.areas.length);
+      expect(copy.steps).toHaveLength(AI_VISIBILITY_COPY.en.steps.length);
+      expect(copy.planItems).toHaveLength(AI_VISIBILITY_COPY.en.planItems.length);
+      expect(copy.faq).toHaveLength(AI_VISIBILITY_COPY.en.faq.length);
+      for (const value of Object.values(copy)) {
+        if (typeof value === "string") expect(value.trim().length).toBeGreaterThan(1);
+      }
+      const head = buildMarketingDocumentHead(urls[locale].replace("https://bizuply.com", "") || "/") || "";
+      const body = buildMarketingPrerender(urls[locale].replace("https://bizuply.com", "") || "/");
+      expect(head).toContain('content="index, follow"');
+      expect(head).not.toContain("noindex");
+      expect(head).toContain(`rel="canonical" href="${urls[locale]}"`);
+      expect(head).toContain('hreflang="es" href="https://bizuply.com/es/products/ai-visibility-scanner"');
+      expect(head).toContain('hreflang="pt-BR" href="https://bizuply.com/pt-br/products/ai-visibility-scanner"');
+      expect(head).toContain('hreflang="ar" href="https://bizuply.com/ar/products/ai-visibility-scanner"');
+      expect(head).toContain('"@type":"FAQPage"');
+      expect(head).toContain('"@type":"SoftwareApplication"');
+      expect(body?.inner).toContain(copy.hero);
+      expect(body?.inner).toContain(copy.scan);
+      expect(body?.inner).toContain(copy.faq[0][0]);
+      expect(body?.inner).toContain(copy.planItems[0][0]);
+      expect(buildMarketingSitemapXml()).toContain(`<loc>${urls[locale]}</loc>`);
+    }
+    const spanish = buildMarketingPrerender("/es/products/ai-visibility-scanner");
+    expect(spanish?.dir).toBe("ltr");
+    expect(spanish?.inner).not.toContain(AI_VISIBILITY_COPY.en.hero);
+    expect(spanish?.inner).not.toContain(AI_VISIBILITY_COPY.he.hero);
+    const arabic = buildMarketingPrerender("/ar/products/ai-visibility-scanner");
+    expect(arabic?.dir).toBe("rtl");
+    expect(arabic?.lang).toBe("ar");
+    expect(arabic?.inner).toContain("كيف يعمل");
+    const englishHead = buildMarketingDocumentHead("/products/ai-visibility-scanner") || "";
+    expect(englishHead).toContain("Scan any public website for SEO, GEO and AEO readiness.");
   });
 });

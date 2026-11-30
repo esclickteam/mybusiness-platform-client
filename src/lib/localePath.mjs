@@ -10,6 +10,7 @@ import { GUIDE_SLUGS } from "./guidesMarketing.mjs";
 import { getActivityPage } from "./activityPages.mjs";
 import { isKnowledgePath } from "./knowledgeHub.mjs";
 import { legalAnnexId } from "./legalAnnexSeo.mjs";
+import { AI_VISIBILITY_COPY } from "../pages/product/aiVisibilityCopy.mjs";
 
 export {
   MARKETING_LOCALE_PREFIXES,
@@ -42,7 +43,7 @@ export function hasLocalizedMarketingPage(path, locale) {
   if (isKnowledgePath(path)) return true;
   if (legalAnnexId(path)) return true;
   if (path === "/privacy" || path === "/privacy-policy" || path === "/terms" || path === "/accessibility" || path === "/seo-scanner") return true;
-  if (path === "/products/ai-visibility-scanner") return language === "en" || language === "he";
+  if (path === "/products/ai-visibility-scanner") return Boolean(AI_VISIBILITY_COPY[language]);
   if (getActivityPage(path, language)) return true;
   if (language === "en") return path !== "/whatsapp-api";
   if (language === "he") return Boolean(getHebrewMarketingPage(path));

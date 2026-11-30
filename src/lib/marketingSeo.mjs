@@ -934,9 +934,42 @@ export function buildMarketingDocumentHead(pathname) {
   if (legal) return indexedDocumentHead(legal.path, legal.locale, legal);
   const scanner = publicScannerCopy(pathname);
   if (scanner) return indexedDocumentHead(scanner.path, scanner.locale, { title: scanner.title, description: scanner.description, crumb: scanner.product });
-  if (path === "/products/ai-visibility-scanner" && locale === "he") {
-    const copy = AI_VISIBILITY_COPY.he;
-    return indexedDocumentHead(path, locale, { title: copy.title, description: copy.description, crumb: copy.crumb });
+  if (path === "/products/ai-visibility-scanner") {
+    const copy = AI_VISIBILITY_COPY[locale];
+    if (copy) {
+      const catalog = locale === "en" ? MARKETING_PAGES.find((page) => page.path === path) : null;
+      const page = catalog
+        ? { title: catalog.title, description: catalog.description, crumb: catalog.crumb }
+        : { title: copy.title, description: copy.description, crumb: copy.crumb };
+      const canonical = marketingPublicUrl(path, locale);
+      const faq = {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        url: canonical,
+        mainEntity: copy.faq.map(([question, answer]) => ({
+          "@type": "Question",
+          name: question,
+          acceptedAnswer: { "@type": "Answer", text: answer },
+        })),
+      };
+      const application = {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        name: page.crumb,
+        applicationCategory: "BusinessApplication",
+        operatingSystem: "Web",
+        url: canonical,
+        description: page.description,
+        offers: {
+          "@type": "Offer",
+          availability: "https://schema.org/PreOrder",
+          price: "0",
+          priceCurrency: "USD",
+          description: copy.offer,
+        },
+      };
+      return `${indexedDocumentHead(path, locale, page)}\n<script type="application/ld+json">${jsonLd(faq)}</script>\n<script type="application/ld+json">${jsonLd(application)}</script>`;
+    }
   }
   if (isKnowledgePath(path)) return knowledgeDocumentHead(path, locale);
   if (path === "/crm") return crmDocumentHead(locale);
@@ -1371,7 +1404,7 @@ export function buildMarketingPrerender(pathname) {
   if (legal) return legal;
   const scanner = publicScannerPrerender(pathname);
   if (scanner) return scanner;
-  if (path === "/products/ai-visibility-scanner" && (locale === "en" || locale === "he")) {
+  if (path === "/products/ai-visibility-scanner" && AI_VISIBILITY_COPY[locale]) {
     const language = marketingLocaleMeta(locale);
     return { lang: language.htmlLang, dir: language.dir, inner: aiVisibilityPrerender(locale) };
   }
