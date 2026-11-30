@@ -1,4 +1,6 @@
+import type { TFunction } from "i18next";
 import { useState, type FormEvent, type ReactNode } from "react";
+import { tOptions, tString } from "../i18n/stringTranslator";
 import { motion, useReducedMotion } from "framer-motion";
 import { Link } from "react-router-dom";
 import { checkCountryAvailability, submitSaasLead } from "./api";
@@ -70,8 +72,8 @@ export function useStory(product: SaasProduct) {
   };
 }
 
-export function screenLabel(key: string, fallback: string, t: (key: string, opts?: object) => string) {
-  return t(`saasMarket.screens.${key}`, { defaultValue: fallback || key });
+export function screenLabel(key: string, fallback: string, t: TFunction) {
+  return tOptions(t, `saasMarket.screens.${key}`, { defaultValue: fallback || key }, fallback || key);
 }
 
 export function PlatformCard({
@@ -635,12 +637,12 @@ export function IncludedGrid() {
   );
 }
 
-export function messageFor(t: (key: string, opts?: object) => string, platform: string, model?: string) {
+export function messageFor(t: TFunction, platform: string, model?: string) {
   if (model) {
-    return t("saasMarket.whatsapp.prefill", {
-      model: t(`saasMarket.form.models.${model}`),
+    return tOptions(t, "saasMarket.whatsapp.prefill", {
+      model: tString(t, `saasMarket.form.models.${model}`, model),
       platform,
-    });
+    }, platform);
   }
-  return t("saasMarket.whatsapp.prefillGeneric", { platform });
+  return tOptions(t, "saasMarket.whatsapp.prefillGeneric", { platform }, platform);
 }

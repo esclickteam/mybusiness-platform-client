@@ -12,7 +12,7 @@ import "react-phone-input-2/lib/style.css";
 import ImageLoader from "@components/ImageLoader";
 import CityAutocomplete from "@components/CityAutocomplete";
 import CategoryAutocomplete from "../../../../components/CategoryAutocomplete";
-import PublicProfileCard from "@/components/shared/PublicProfileCard";
+import PublicProfileCard, { type ReviewItem } from "@/components/shared/PublicProfileCard";
 import "@/components/shared/publicProfile.css";
 import { REVIEW_RATING_PARAMETER_DEFINITIONS } from "@/utils/reviewDisplay";
 import { useLocaleDir } from "@/hooks/useLocaleDir";
@@ -34,21 +34,7 @@ const TAB_LABEL_KEYS: Record<BuildTab, string> = {
 const GALLERY_MAX = 12;
 const MAIN_IMAGES_MAX = 6;
 
-type Review = {
-  _id?: string;
-  id?: string;
-  rating?: number | string;
-  averageScore?: number | string;
-  comment?: string;
-  text?: string;
-  userName?: string;
-  client?: {
-    name?: string;
-  };
-  createdAt?: string | Date;
-  date?: string | Date;
-  [key: string]: unknown;
-};
+type Review = ReviewItem;
 
 type FaqItem = {
   _id?: string;

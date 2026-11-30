@@ -17,14 +17,22 @@ vi.mock("../../../../context/AuthContext", () => ({
 
 vi.mock("../../../../api/whatsappApi", () => ({
   getWhatsAppStatus: vi.fn(async () => ({
+    success: true,
     connected: true,
     readyToSend: true,
-    readiness: "ready",
-    verifiedName: "Test Biz",
+    status: "connected",
+    phoneNumberId: "phone-1",
+    wabaId: "waba-1",
     displayPhoneNumber: "+972500000000",
+    verifiedName: "Test Biz",
+    hasAccessToken: true,
+    usingEnvFallback: false,
+    lastError: "",
+    connectedAt: "2026-01-01T00:00:00.000Z",
+    readiness: "ready",
     qualityRating: "GREEN",
     messagingLimitTier: "TIER_1K",
-    lastMetaSyncAt: new Date().toISOString(),
+    lastMetaSyncAt: "2026-01-01T00:00:00.000Z",
   })),
   syncWhatsAppAccountHealth: vi.fn(async () => ({})),
 }));
@@ -49,7 +57,28 @@ vi.mock("../../../dev/whatsappVisualQaContext", () => ({
 }));
 
 import WhatsAppMain from "./WhatsAppMain";
-import { getWhatsAppStatus } from "../../../../api/whatsappApi";
+import { getWhatsAppStatus, type WhatsAppConnection } from "../../../../api/whatsappApi";
+
+function whatsAppStatus(connected: boolean): { success: true } & WhatsAppConnection {
+  return {
+    success: true,
+    connected,
+    readyToSend: connected,
+    status: connected ? "connected" : "disconnected",
+    phoneNumberId: connected ? "phone-1" : "",
+    wabaId: connected ? "waba-1" : "",
+    displayPhoneNumber: connected ? "+972500000000" : "",
+    verifiedName: connected ? "Test Biz" : "",
+    hasAccessToken: connected,
+    usingEnvFallback: false,
+    lastError: "",
+    connectedAt: connected ? "2026-01-01T00:00:00.000Z" : null,
+    readiness: connected ? "ready" : "disconnected",
+    qualityRating: connected ? "GREEN" : undefined,
+    messagingLimitTier: connected ? "TIER_1K" : undefined,
+    lastMetaSyncAt: connected ? "2026-01-01T00:00:00.000Z" : null,
+  };
+}
 
 function LocationProbe() {
   const location = useLocation();
@@ -206,23 +235,11 @@ describe("WhatsApp hub tab navigation", () => {
   });
 
   afterEach(() => {
-    vi.mocked(getWhatsAppStatus).mockResolvedValue({
-      connected: true,
-      readyToSend: true,
-      readiness: "ready",
-      verifiedName: "Test Biz",
-      displayPhoneNumber: "+972500000000",
-      qualityRating: "GREEN",
-      messagingLimitTier: "TIER_1K",
-      lastMetaSyncAt: new Date().toISOString(),
-    });
+    vi.mocked(getWhatsAppStatus).mockResolvedValue(whatsAppStatus(true));
   });
 
   it("keeps Invistimo overview when WhatsApp is not linked", async () => {
-    vi.mocked(getWhatsAppStatus).mockResolvedValue({
-      connected: false,
-      readyToSend: false,
-    } as never);
+    vi.mocked(getWhatsAppStatus).mockResolvedValue(whatsAppStatus(false));
     const path = `/business/${INVISTIMO_BUSINESS_ID}/dashboard/whatsapp/overview`;
     render(<HubHarness initial={path} />);
     await waitFor(() => {
@@ -232,10 +249,7 @@ describe("WhatsApp hub tab navigation", () => {
   });
 
   it("keeps Invistimo inbox, templates, and insights when WhatsApp is not linked", async () => {
-    vi.mocked(getWhatsAppStatus).mockResolvedValue({
-      connected: false,
-      readyToSend: false,
-    } as never);
+    vi.mocked(getWhatsAppStatus).mockResolvedValue(whatsAppStatus(false));
     for (const [rest, testId] of [
       ["inbox", "tab-inbox"],
       ["templates", "tab-templates"],
@@ -252,10 +266,7 @@ describe("WhatsApp hub tab navigation", () => {
   });
 
   it("sends a disconnected non-Invistimo tenant from overview to connection", async () => {
-    vi.mocked(getWhatsAppStatus).mockResolvedValue({
-      connected: false,
-      readyToSend: false,
-    } as never);
+    vi.mocked(getWhatsAppStatus).mockResolvedValue(whatsAppStatus(false));
     render(
       <HubHarness initial="/business/biz-1/dashboard/whatsapp/overview" />
     );

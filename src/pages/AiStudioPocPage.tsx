@@ -18,6 +18,7 @@ import {
   restoreAiStudioVersion,
   type AiStudioStatus,
 } from "../api/aiStudioApi";
+import { ensureSectionCatalog } from "../components/site-builder/studio/visual-editor/library/sectionLibrary";
 import { materializeAiSitePlan, type AiSitePlan } from "../utils/materializeAiSitePlan";
 import { createMySite } from "../api/mySitesApi";
 import API from "../api";
@@ -71,6 +72,7 @@ export default function AiStudioPocPage() {
   const [sitePublished, setSitePublished] = useState(false);
   const [publishArmed, setPublishArmed] = useState(false);
   const [previewPath, setPreviewPath] = useState("/");
+  const [sectionCatalogReady, setSectionCatalogReady] = useState(false);
 
   useEffect(() => {
     let cancelled = false;
@@ -122,8 +124,18 @@ export default function AiStudioPocPage() {
     };
   }, [t]);
 
+  useEffect(() => {
+    let alive = true;
+    void ensureSectionCatalog().then(() => {
+      if (alive) setSectionCatalogReady(true);
+    });
+    return () => {
+      alive = false;
+    };
+  }, []);
+
   const preview = useMemo(() => {
-    if (!plan) return null;
+    if (!plan || !sectionCatalogReady) return null;
     try {
       const materialized = materializeAiSitePlan(plan);
       return {
@@ -139,7 +151,7 @@ export default function AiStudioPocPage() {
     } catch {
       return null;
     }
-  }, [plan]);
+  }, [plan, sectionCatalogReady]);
 
   async function ensureProject() {
     if (projectId) return projectId;
@@ -205,6 +217,7 @@ export default function AiStudioPocPage() {
       siteId = String((created as any)?._id || (created as any)?.id || "");
     }
     if (!siteId) throw new Error("create site failed");
+    await ensureSectionCatalog();
     const materialized = materializeAiSitePlan(nextPlan);
     const home = materialized.pages.find((p) => p.isHome) || materialized.pages[0];
     const publish = Boolean(options?.publish);

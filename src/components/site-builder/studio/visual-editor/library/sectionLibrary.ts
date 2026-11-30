@@ -9,43 +9,7 @@ import {
 } from "./libraryFactories";
 import { VISUAL_LIBRARY_IMAGES } from "./libraryAssets";
 import type { VisualLibrarySectionTemplate } from "./visualLibraryTypes";
-import { SECTION_LIBRARY_EXTRA } from "./sectionLibraryExtra";
-import { SECTION_LIBRARY_MEGA } from "./sectionCatalogMega";
-import { WELCOME_SHOWCASE_SECTIONS } from "./welcomeShowcaseSections";
-import { ABOUT_SHOWCASE_SECTIONS } from "./aboutShowcaseSections";
-import { ABOUT_PAGE_SHOWCASE_SECTIONS } from "./aboutPageShowcaseSections";
-import { HOME_PAGE_SHOWCASE_SECTIONS } from "./homePageShowcaseSections";
-import { SERVICES_PAGE_SHOWCASE_SECTIONS } from "./servicesPageShowcaseSections";
-import { GALLERY_PAGE_SHOWCASE_SECTIONS } from "./galleryPageShowcaseSections";
-import { CONTACT_PAGE_SHOWCASE_SECTIONS } from "./contactPageShowcaseSections";
-import { LANDING_PAGE_SHOWCASE_SECTIONS } from "./landingPageShowcaseSections";
-import { PRODUCTS_PAGE_SHOWCASE_SECTIONS } from "./productsPageShowcaseSections";
-import { PRICING_PAGE_SHOWCASE_SECTIONS } from "./pricingPageShowcaseSections";
-import { BLOG_PAGE_SHOWCASE_SECTIONS } from "./blogPageShowcaseSections";
-import { EVENTS_PAGE_SHOWCASE_SECTIONS } from "./eventsPageShowcaseSections";
-import { TESTIMONIALS_PAGE_SHOWCASE_SECTIONS } from "./testimonialsPageShowcaseSections";
-import { TEAM_PAGE_SHOWCASE_SECTIONS } from "./teamPageShowcaseSections";
-import { FAQ_PAGE_SHOWCASE_SECTIONS } from "./faqPageShowcaseSections";
-import { RESUME_PAGE_SHOWCASE_SECTIONS } from "./resumePageShowcaseSections";
 
-import { PORTFOLIO_SHOWCASE_SECTIONS } from "./portfolioShowcaseSections";
-import { SERVICES_SHOWCASE_SECTIONS } from "./servicesShowcaseSections";
-import { CONTACT_SHOWCASE_SECTIONS } from "./contactShowcaseSections";
-import { COMMERCE_SHOWCASE_SECTIONS } from "./commerceShowcaseSections";
-import { FEATURES_SHOWCASE_SECTIONS } from "./featuresShowcaseSections";
-import { PROMOTE_SHOWCASE_SECTIONS } from "./promoteShowcaseSections";
-import { CTA_SHOWCASE_SECTIONS } from "./ctaShowcaseSections";
-import { TESTIMONIALS_SHOWCASE_SECTIONS } from "./testimonialsShowcaseSections";
-import { EVENTS_SHOWCASE_SECTIONS } from "./eventsShowcaseSections";
-import { BOOKING_SHOWCASE_SECTIONS } from "./bookingShowcaseSections";
-import { PORTAL_SHOWCASE_SECTIONS } from "./portalShowcaseSections";
-import { BLOG_SHOWCASE_SECTIONS } from "./blogShowcaseSections";
-import { PRICING_SHOWCASE_SECTIONS } from "./pricingShowcaseSections";
-import { RESUME_SHOWCASE_SECTIONS } from "./resumeShowcaseSections";
-import { TEAM_SHOWCASE_SECTIONS } from "./teamShowcaseSections";
-import { FAQ_SHOWCASE_SECTIONS } from "./faqShowcaseSections";
-import { STATS_SHOWCASE_SECTIONS } from "./statsShowcaseSections";
-import { FOOTER_SHOWCASE_SECTIONS } from "./footerShowcaseSections";
 
 const titleStyle = {
   color: "#0f172a",
@@ -1283,48 +1247,8 @@ const SECTION_LIBRARY_CORE: VisualLibrarySectionTemplate[] = [
   },
 ];
 
-const _SECTION_LIBRARY_MERGED: VisualLibrarySectionTemplate[] = [
-  ...WELCOME_SHOWCASE_SECTIONS,
-  ...ABOUT_SHOWCASE_SECTIONS,
-  ...ABOUT_PAGE_SHOWCASE_SECTIONS,
-  ...HOME_PAGE_SHOWCASE_SECTIONS,
-  ...SERVICES_PAGE_SHOWCASE_SECTIONS,
-  ...GALLERY_PAGE_SHOWCASE_SECTIONS,
-  ...CONTACT_PAGE_SHOWCASE_SECTIONS,
-  ...LANDING_PAGE_SHOWCASE_SECTIONS,
-  ...PRODUCTS_PAGE_SHOWCASE_SECTIONS,
-  ...PRICING_PAGE_SHOWCASE_SECTIONS,
-  ...BLOG_PAGE_SHOWCASE_SECTIONS,
-  ...EVENTS_PAGE_SHOWCASE_SECTIONS,
-  ...TESTIMONIALS_PAGE_SHOWCASE_SECTIONS,
-  ...TEAM_PAGE_SHOWCASE_SECTIONS,
-  ...FAQ_PAGE_SHOWCASE_SECTIONS,
-  ...RESUME_PAGE_SHOWCASE_SECTIONS,
-  ...PORTFOLIO_SHOWCASE_SECTIONS,
-  ...SERVICES_SHOWCASE_SECTIONS,
-  ...CONTACT_SHOWCASE_SECTIONS,
-  ...COMMERCE_SHOWCASE_SECTIONS,
-  ...FEATURES_SHOWCASE_SECTIONS,
-  ...PROMOTE_SHOWCASE_SECTIONS,
-  ...CTA_SHOWCASE_SECTIONS,
-  ...TESTIMONIALS_SHOWCASE_SECTIONS,
-  ...EVENTS_SHOWCASE_SECTIONS,
-  ...BOOKING_SHOWCASE_SECTIONS,
-  ...PORTAL_SHOWCASE_SECTIONS,
-  ...BLOG_SHOWCASE_SECTIONS,
-  ...PRICING_SHOWCASE_SECTIONS,
-  ...RESUME_SHOWCASE_SECTIONS,
-  ...TEAM_SHOWCASE_SECTIONS,
-  ...FAQ_SHOWCASE_SECTIONS,
-  ...STATS_SHOWCASE_SECTIONS,
-  ...FOOTER_SHOWCASE_SECTIONS,
-  ...SECTION_LIBRARY_CORE,
-  ...SECTION_LIBRARY_EXTRA,
-  ...SECTION_LIBRARY_MEGA,
-];
-const _MEGA_SECTION_IDS = new Set(
-  SECTION_LIBRARY_MEGA.map((item) => item.id),
-);
+const _MEGA_SECTION_IDS = new Set<string>();
+
 
 const I = VISUAL_LIBRARY_IMAGES;
 
@@ -1491,12 +1415,19 @@ function polishSectionTemplate(
   };
 }
 
-const _seenSectionIds = new Set<string>();
-const SECTION_LIBRARY_ALL: VisualLibrarySectionTemplate[] =
-  _SECTION_LIBRARY_MERGED
+let SECTION_LIBRARY_ALL: VisualLibrarySectionTemplate[] = [];
+export let SECTION_LIBRARY: VisualLibrarySectionTemplate[] = [];
+let catalogReady = false;
+let catalogPromise: Promise<void> | null = null;
+
+function publishSectionLibrary(merged: VisualLibrarySectionTemplate[]) {
+  _categoryThumbCursor.clear();
+  _usedThumbnails.clear();
+  const seen = new Set<string>();
+  SECTION_LIBRARY_ALL = merged
     .filter((item) => {
-      if (_seenSectionIds.has(item.id)) return false;
-      _seenSectionIds.add(item.id);
+      if (seen.has(item.id)) return false;
+      seen.add(item.id);
       return true;
     })
     .map((item) =>
@@ -1505,6 +1436,31 @@ const SECTION_LIBRARY_ALL: VisualLibrarySectionTemplate[] =
         previewLayout: item.previewLayout || item.id,
       }),
     );
+  SECTION_LIBRARY = curateSectionLibrary(SECTION_LIBRARY_ALL);
+}
+
+export function sectionCatalogReady() {
+  return catalogReady;
+}
+
+/** Section blueprints are a separate chunk, loaded when the visual editor needs them. */
+export function ensureSectionCatalog(): Promise<void> {
+  if (catalogReady) return Promise.resolve();
+  if (!catalogPromise) {
+    catalogPromise = import("./sectionLibraryCatalog").then((mod) => {
+      _MEGA_SECTION_IDS.clear();
+      mod.SECTION_LIBRARY_MEGA.forEach((item) => _MEGA_SECTION_IDS.add(item.id));
+      publishSectionLibrary([
+        ...mod.SHOWCASE_SECTIONS,
+        ...SECTION_LIBRARY_CORE,
+        ...mod.SECTION_LIBRARY_EXTRA,
+        ...mod.SECTION_LIBRARY_MEGA,
+      ]);
+      catalogReady = true;
+    });
+  }
+  return catalogPromise;
+}
 
 function previewFamily(item: VisualLibrarySectionTemplate) {
   return String(item.previewLayout || item.id)
@@ -1542,9 +1498,6 @@ function curateSectionLibrary(
 
   return selected;
 }
-
-export const SECTION_LIBRARY: VisualLibrarySectionTemplate[] =
-  curateSectionLibrary(SECTION_LIBRARY_ALL);
 
 export function getSectionTemplateById(id: string) {
   return SECTION_LIBRARY_ALL.find((item) => item.id === id) || null;

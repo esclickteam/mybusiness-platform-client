@@ -6,9 +6,9 @@
     link.media = "all";
   }
   function scan() {
-    var links = document.querySelectorAll('link[rel="stylesheet"][href*="/assets/"]');
-    for (var i = 0; i < links.length; i += 1) {
-      var link = links[i];
+    const links = document.querySelectorAll('link[rel="stylesheet"][href*="/assets/"]');
+    for (let i = 0; i < links.length; i += 1) {
+      const link = links[i];
       if (link.media !== "print" && link.media !== "only x") continue;
       if (link.sheet) {
         promote(link);
@@ -20,8 +20,8 @@
       });
       // Cached stylesheets may not fire load; poll briefly.
       (function (node) {
-        var tries = 0;
-        var timer = setInterval(function () {
+        let tries = 0;
+        const timer = setInterval(function () {
           tries += 1;
           if (node.sheet || tries > 40) {
             clearInterval(timer);

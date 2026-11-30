@@ -1,5 +1,5 @@
 import React from "react";
-import { describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { fireEvent, render, screen } from "@testing-library/react";
 import i18n from "../../i18n/i18n";
 import { getTextDirection } from "../../i18n/localeUtils";
@@ -10,6 +10,14 @@ import {
 } from "./PushDiscoverabilityCards";
 
 describe("PushDiscoverabilityCards", () => {
+  beforeEach(async () => {
+    await i18n.changeLanguage("he");
+  });
+
+  afterEach(async () => {
+    await i18n.changeLanguage("en");
+  });
+
   it("empty state trial-eligible shows trial CTA and badge", () => {
     const onOpen = vi.fn();
     render(
@@ -24,7 +32,7 @@ describe("PushDiscoverabilityCards", () => {
     expect(screen.getByTestId("push-empty-upsell-cta")).toHaveTextContent(
       "נסו התראות Push"
     );
-    expect(screen.getByText("או 228 ₪ לשנה (19 ₪ לחודש)")).toBeInTheDocument();
+    expect(screen.getByText("או $99 לשנה ($8.25 לחודש)")).toBeInTheDocument();
   });
 
   it("empty state trial-used hides free-trial copy", () => {
@@ -37,9 +45,9 @@ describe("PushDiscoverabilityCards", () => {
 
     expect(screen.queryByTestId("push-upsell-trial-badge")).not.toBeInTheDocument();
     expect(screen.getByTestId("push-upsell-paid-price")).toHaveTextContent(
-      "29 ₪ לחודש"
+      "$12 לחודש"
     );
-    expect(screen.getByText("או 228 ₪ לשנה")).toBeInTheDocument();
+    expect(screen.getByText("או $99 לשנה")).toBeInTheDocument();
     expect(screen.getByTestId("push-empty-upsell-cta")).toHaveTextContent(
       "הפעלת התראות Push"
     );
@@ -70,7 +78,7 @@ describe("PushDiscoverabilityCards", () => {
 
     expect(screen.queryByTestId("push-upsell-trial-badge")).not.toBeInTheDocument();
     expect(screen.queryByText("7 ימים חינם")).not.toBeInTheDocument();
-    expect(screen.getByText(/29 ₪ לחודש/)).toBeInTheDocument();
+    expect(screen.getByText(/\$12 לחודש/)).toBeInTheDocument();
   });
 
   it("bell chip is a distinct button that opens settings", () => {

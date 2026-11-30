@@ -1,11 +1,12 @@
 import React, { Suspense } from "react";
 import ReactDOM from "react-dom/client";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { registerSessionQueryClient } from "./utils/sessionGate";
 import { HelmetProvider } from "react-helmet-async";
-import { Buffer } from "buffer";
 
 /* i18n */
-import { i18nReady } from "./i18n/i18n";
+import i18n, { i18nReady } from "./i18n/i18n";
+import { preloadHomeCopy } from "./components/home-experience/homeCopy";
 import "./styles/rtl.css";
 
 /* Contexts */
@@ -37,20 +38,6 @@ function isMarketingHomeBootPath(pathname: string) {
 /* ==========================================================
    Types
 ========================================================== */
-
-declare global {
-  interface Window {
-    Buffer?: typeof Buffer;
-  }
-}
-
-/* ==========================================================
-   Buffer Polyfill
-========================================================== */
-
-if (!window.Buffer) {
-  window.Buffer = Buffer;
-}
 
 /* ==========================================================
    Silence dev-only console noise in production.
@@ -127,6 +114,8 @@ const queryClient = new QueryClient({
   },
 });
 
+registerSessionQueryClient(queryClient);
+
 /* ==========================================================
    Fallback (nested lazy routes inside App)
 ========================================================== */
@@ -166,7 +155,8 @@ if (prerender) {
   rootElement.setAttribute("hidden", "");
 }
 
-void i18nReady.finally(() => {
+void i18nReady.then(async () => {
+  await preloadHomeCopy(i18n.language);
 ReactDOM.createRoot(rootElement).render(
   <React.StrictMode>
     <HelmetProvider>

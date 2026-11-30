@@ -17,7 +17,7 @@ export type VisualAutosaveSaveContext = {
 export type VisualAutosaveControllerOptions = {
   debounceMs?: number;
   maxRetries?: number;
-  save: (context: VisualAutosaveSaveContext) => Promise<void>;
+  save: (context: VisualAutosaveSaveContext) => Promise<unknown>;
   isOnline?: () => boolean;
   setTimeoutFn?: (fn: () => void, ms: number) => unknown;
   clearTimeoutFn?: (id: unknown) => void;

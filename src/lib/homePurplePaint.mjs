@@ -148,7 +148,7 @@ function faqBodyHtml(items) {
 
 /**
  * @param {string} locale
- * @returns {{ lang: string, dir: string, inner: string, headline: string }}
+ * @returns {{ lang: string, dir: string, inner: string, headline: string, crawl: string }}
  */
 export function renderPurpleHomePrerender(locale) {
   const meta = marketingLocaleMeta(locale);

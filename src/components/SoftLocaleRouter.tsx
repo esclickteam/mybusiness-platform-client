@@ -1,6 +1,7 @@
 import { useEffect, useState, type ReactNode } from "react";
 import { BrowserRouter } from "react-router-dom";
 import { marketingLocaleBasename } from "../lib/localePathCore.mjs";
+import { installMarketingHeadLock } from "../lib/marketingHeadLock";
 import {
   SOFT_LOCALE_EVENT,
   type SoftLocaleDetail,
@@ -24,6 +25,8 @@ export default function SoftLocaleRouter({ children }: SoftLocaleRouterProps) {
   const [basename, setBasename] = useState(() =>
     marketingLocaleBasename(window.location.pathname),
   );
+
+  useEffect(() => installMarketingHeadLock(document), []);
 
   useEffect(() => {
     setSoftLocaleHandlerInstalled(true);

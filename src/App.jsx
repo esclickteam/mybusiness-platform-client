@@ -2,7 +2,7 @@ import React, { Suspense, lazy, useEffect, useLayoutEffect, useState } from "rea
 import { Routes, Route, Navigate, useLocation } from "react-router-dom";
 import { AnimatePresence, motion } from "framer-motion";
 import { useTranslation } from "react-i18next";
-import i18n, { ensureLocale } from "./i18n/i18n";
+import i18n, { ensureRouteLocale } from "./i18n/i18n";
 import { getHtmlLang, getTextDirection } from "./i18n/localeUtils";
 import {
   clearHomeDocumentPaint,
@@ -51,11 +51,10 @@ const PublicVisualSiteRenderer = lazyWithPreload(() =>
 );
 
 import { useAuth } from "./context/AuthContext";
-import {
-  ensurePushSubscription,
-  listenForPushSubscriptionChange,
-  registerServiceWorker,
-} from "./utils/push";
+import { adminSoftphoneAllowed } from "./utils/softphoneAccess";
+async function loadPush() {
+  return import("./utils/push");
+}
 import { canUseBusinessPushContext } from "./utils/pushBusinessContext";
 import { LoginSkeleton } from "./components/LoginSkeleton";
 import { LoginFormSkeleton } from "./components/auth/LoginFormSkeleton";
@@ -968,7 +967,7 @@ export default function App() {
     // Never leave home purple chrome on app routes (login/dashboard/CRM).
     if (!isHomePaintPath(location.pathname)) {
       clearHomeDocumentPaint();
-      void ensureLocale(i18n.language);
+      void ensureRouteLocale(i18n.language, location.pathname);
       return undefined;
     }
     const cinematicReady = () =>
@@ -1106,12 +1105,20 @@ export default function App() {
 
   useEffect(() => {
     if (isMiniSiteHost || publicMarketingHost) return;
-    void registerServiceWorker();
+    void loadPush().then((mod) => mod.registerServiceWorker());
   }, [isMiniSiteHost, publicMarketingHost]);
 
   useEffect(() => {
     if (isMiniSiteHost || publicMarketingHost) return undefined;
-    return listenForPushSubscriptionChange();
+    let stop = () => {};
+    let cancelled = false;
+    void loadPush().then((mod) => {
+      if (!cancelled) stop = mod.listenForPushSubscriptionChange();
+    });
+    return () => {
+      cancelled = true;
+      stop();
+    };
   }, [isMiniSiteHost, publicMarketingHost]);
 
   useEffect(() => {
@@ -1119,7 +1126,7 @@ export default function App() {
     // Partner (and other non-tenant) sessions have no businessId — skip the
     // business notification-settings / push/subscribe bootstrap entirely.
     if (!canUseBusinessPushContext(user)) return;
-    void ensurePushSubscription();
+    void loadPush().then((mod) => mod.ensurePushSubscription());
   }, [isMiniSiteHost, publicMarketingHost, user]);
 
   useEffect(() => {
@@ -1995,10 +2002,8 @@ export default function App() {
         <Suspense fallback={null}><PreLoginBot /></Suspense>
       )}
 
-      {/* Admin softphone — only for an admin session, including impersonation. */}
-      {(user?.role === "admin" ||
-        user?.impersonatorRole === "admin" ||
-        (typeof window !== "undefined" && Boolean(window.localStorage.getItem("impersonatedBy")))) && (
+      {/* Admin softphone — only after auth, and only for an admin session. */}
+      {adminSoftphoneAllowed(user, initialized) && (
         <Suspense fallback={null}><AdminSoftphoneHost /></Suspense>
       )}
 

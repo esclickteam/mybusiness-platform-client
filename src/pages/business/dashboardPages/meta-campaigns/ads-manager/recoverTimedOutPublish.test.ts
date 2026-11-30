@@ -1,8 +1,32 @@
 import { describe, expect, it, vi } from "vitest";
+import type { MetaCampaignPublishRecord } from "../../../../../api/metaCampaignsApi";
 import {
   isPublishTimeoutError,
   recoverTimedOutPublish,
 } from "./recoverTimedOutPublish";
+
+function publishRecord(
+  partial: Partial<MetaCampaignPublishRecord> & Pick<MetaCampaignPublishRecord, "id" | "publishStatus">
+): MetaCampaignPublishRecord {
+  return {
+    id: partial.id,
+    businessId: partial.businessId ?? "",
+    localName: partial.localName ?? "",
+    objective: partial.objective ?? "",
+    publishStatus: partial.publishStatus,
+    failedStage: partial.failedStage,
+    adAccountId: partial.adAccountId ?? "",
+    pageId: partial.pageId ?? "",
+    instantFormId: partial.instantFormId ?? "",
+    metaCampaignId: partial.metaCampaignId ?? "",
+    metaAdSetId: partial.metaAdSetId ?? "",
+    metaCreativeId: partial.metaCreativeId ?? "",
+    metaAdId: partial.metaAdId ?? "",
+    displayStatus: partial.displayStatus ?? "",
+    lastError: partial.lastError,
+    outcome: partial.outcome,
+  };
+}
 
 describe("recoverTimedOutPublish", () => {
   it("detects the 20s Axios timeout the interceptor used to flatten", () => {
@@ -23,7 +47,7 @@ describe("recoverTimedOutPublish", () => {
   });
 
   it("returns the Meta ad once the server finishes after a client timeout", async () => {
-    const wait = vi.fn().mockResolvedValue({
+    const wait = vi.fn().mockResolvedValue(publishRecord({
       id: "pub-1",
       publishStatus: "submitted",
       metaAdId: "120251824746210469",
@@ -32,7 +56,7 @@ describe("recoverTimedOutPublish", () => {
       metaCreativeId: "cr-1",
       displayStatus: "PAUSED",
       outcome: "created_paused",
-    });
+    }));
     const result = await recoverTimedOutPublish(
       { isTimeout: true, code: "NETWORK_TIMEOUT", message: "Network timeout" },
       "pub-1",
@@ -48,7 +72,7 @@ describe("recoverTimedOutPublish", () => {
       recoverTimedOutPublish(
         { isTimeout: true },
         "pub-1",
-        async () => ({
+        async () => publishRecord({
           id: "pub-1",
           publishStatus: "partial_failed",
           lastError: "אין הרשאה לפרסם בחשבון המודעות או בדף הזה.",

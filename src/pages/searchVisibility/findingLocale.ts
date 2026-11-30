@@ -1054,6 +1054,126 @@ export const FINDING_PHRASES: Record<string, Trio> = {
     "es": "Sustituyan un eslogan por una explicación que el lector pueda comprobar.",
     "pt-BR": "Substituam um slogan por uma explicação que o leitor possa conferir.",
     "ar": "استبدلوا الشعار بشرح يستطيع القارئ التحقق منه."
+  },
+  "A canonical points at another host or at a URL that looked broken.": {
+    "es": "Un canonical apunta a otro host o a una URL que parecía rota.",
+    "pt-BR": "Um canonical aponta para outro host ou para um URL que parecia quebrado.",
+    "ar": "canonical يشير إلى مضيف آخر أو إلى عنوان بدا معطلًا."
+  },
+  "A page declares more than one canonical.": {
+    "es": "Una página declara más de un canonical.",
+    "pt-BR": "Uma página declara mais de um canonical.",
+    "ar": "صفحة تصرّح بأكثر من canonical واحد."
+  },
+  "Some pages have no canonical. That is not an automatic failure, but it leaves the URL choice to the search engine.": {
+    "es": "Algunas páginas no tienen canonical. Eso no es un fallo automático, pero deja al buscador elegir la URL.",
+    "pt-BR": "Algumas páginas não têm canonical. Isso não é uma falha automática, mas deixa o buscador escolher o URL.",
+    "ar": "بعض الصفحات بلا canonical. هذا ليس إخفاقًا تلقائيًا، لكنه يترك لمحرك البحث اختيار العنوان."
+  },
+  "The canonicals that were found point inside the site.": {
+    "es": "Los canonical que se encontraron apuntan dentro del sitio.",
+    "pt-BR": "Os canonical encontrados apontam para dentro do site.",
+    "ar": "عناوين canonical التي وُجدت تشير إلى داخل الموقع."
+  },
+  "robots.txt blocks a crawler associated with search. That is file policy, not proof the vendor did or did not crawl.": {
+    "es": "robots.txt bloquea un rastreador asociado a la búsqueda. Es la política del archivo, no una prueba de que el proveedor haya rastreado o no.",
+    "pt-BR": "robots.txt bloqueia um rastreador associado à busca. É a política do arquivo, não uma prova de que o fornecedor rastreou ou não.",
+    "ar": "robots.txt يحظر برنامج زحف مرتبطًا بالبحث. هذه سياسة الملف، وليست دليلًا على أن المزوّد زحف أو لم يزحف."
+  },
+  "No robots block was found for the search crawlers that were checked. That does not prove they visited.": {
+    "es": "No se encontró un bloqueo de robots para los rastreadores de búsqueda que se revisaron. Eso no demuestra que hayan visitado el sitio.",
+    "pt-BR": "Não foi encontrado um bloqueio de robots para os rastreadores de busca que foram verificados. Isso não prova que eles tenham visitado o site.",
+    "ar": "لم يُعثر على حظر robots لبرامج زحف البحث التي فُحصت. هذا لا يثبت أنها زارت الموقع."
+  },
+  "Training crawlers are blocked. Blocking GPTBot alone does not prove ChatGPT search results are blocked.": {
+    "es": "Los rastreadores de entrenamiento están bloqueados. Bloquear solo GPTBot no demuestra que los resultados de búsqueda de ChatGPT estén bloqueados.",
+    "pt-BR": "Os rastreadores de treinamento estão bloqueados. Bloquear só o GPTBot não prova que os resultados de busca do ChatGPT estejam bloqueados.",
+    "ar": "برامج زحف التدريب محظورة. حظر GPTBot وحده لا يثبت أن نتائج بحث ChatGPT محظورة."
+  },
+  "No training-crawler block was found. That is not a visibility score.": {
+    "es": "No se encontró un bloqueo de rastreadores de entrenamiento. Eso no es una puntuación de visibilidad.",
+    "pt-BR": "Não foi encontrado um bloqueio de rastreadores de treinamento. Isso não é uma pontuação de visibilidade.",
+    "ar": "لم يُعثر على حظر لبرامج زحف التدريب. هذه ليست درجة ظهور."
+  },
+  "The file exists and was read. It has no score weight. It is not a documented Google or OpenAI requirement in this scanner.": {
+    "es": "El archivo existe y se leyó. No tiene peso en la puntuación. No es un requisito documentado de Google ni de OpenAI en este escáner.",
+    "pt-BR": "O arquivo existe e foi lido. Ele não tem peso na pontuação. Não é um requisito documentado do Google nem da OpenAI neste scanner.",
+    "ar": "الملف موجود وقُرئ. ليس له وزن في الدرجة. ليس متطلبًا موثّقًا من Google أو OpenAI في هذا الفاحص."
+  },
+  "The file was not found. Its absence does not lower the score and is not an official requirement.": {
+    "es": "No se encontró el archivo. Su ausencia no baja la puntuación y no es un requisito oficial.",
+    "pt-BR": "O arquivo não foi encontrado. A ausência dele não reduz a pontuação e não é um requisito oficial.",
+    "ar": "لم يُعثر على الملف. غيابه لا يخفض الدرجة وليس متطلبًا رسميًا."
+  },
+  "No question heading was found, so the check does not apply.": {
+    "es": "No se encontró un encabezado de pregunta, así que la prueba no aplica.",
+    "pt-BR": "Não foi encontrado um título de pergunta, então a verificação não se aplica.",
+    "ar": "لم يُعثر على عنوان سؤال، لذلك لا ينطبق الفحص."
+  },
+  "Some questions are not followed by a paragraph that answers them.": {
+    "es": "Algunas preguntas no van seguidas de un párrafo que las responda.",
+    "pt-BR": "Algumas perguntas não são seguidas de um parágrafo que as responda.",
+    "ar": "بعض الأسئلة لا تليها فقرة تجيب عنها."
+  },
+  "Questions were found on a page whose HTML does not represent the content. Rendering did not finish, so no warning was scored.": {
+    "es": "Se encontraron preguntas en una página cuyo HTML no representa el contenido. El renderizado no terminó, así que no se puntuó una advertencia.",
+    "pt-BR": "Foram encontradas perguntas numa página cujo HTML não representa o conteúdo. A renderização não terminou, então nenhum aviso entrou na pontuação.",
+    "ar": "وُجدت أسئلة في صفحة لا يمثّل HTML فيها المحتوى. لم يكتمل العرض، لذلك لم تُسجَّل درجة للتنبيه."
+  },
+  "Every question heading that was found is followed by explanatory text.": {
+    "es": "Cada encabezado de pregunta que se encontró va seguido de un texto explicativo.",
+    "pt-BR": "Cada título de pergunta encontrado é seguido de um texto explicativo.",
+    "ar": "كل عنوان سؤال وُجد يليه نص شارح."
+  },
+  "No page type was identified from the URL, so intent fit was not checked.": {
+    "es": "No se identificó un tipo de página a partir de la URL, así que no se comprobó el ajuste a la intención.",
+    "pt-BR": "Não foi identificado um tipo de página a partir do URL, então a adequação à intenção não foi verificada.",
+    "ar": "لم يُحدَّد نوع الصفحة من العنوان، لذلك لم تُفحص ملاءمة القصد."
+  },
+  "A pricing, about, contact, or guide URL has little visible text.": {
+    "es": "Una URL de precios, acerca de, contacto o guía tiene poco texto visible.",
+    "pt-BR": "Um URL de preços, sobre, contato ou guia tem pouco texto visível.",
+    "ar": "عنوان لأسعار أو تعريف أو اتصال أو دليل فيه نص ظاهر قليل."
+  },
+  "The page type was identified, but the raw text is not enough. Rendering is required before a score.": {
+    "es": "Se identificó el tipo de página, pero el texto en bruto no basta. Hace falta renderizar antes de una puntuación.",
+    "pt-BR": "O tipo de página foi identificado, mas o texto bruto não basta. A renderização é necessária antes de uma pontuação.",
+    "ar": "حُدّد نوع الصفحة، لكن النص الخام لا يكفي. العرض مطلوب قبل الدرجة."
+  },
+  "Pages whose type was identified from the URL have text above the threshold.": {
+    "es": "Las páginas cuyo tipo se identificó por la URL tienen texto por encima del umbral.",
+    "pt-BR": "As páginas cujo tipo foi identificado pelo URL têm texto acima do limite.",
+    "ar": "الصفحات التي حُدّد نوعها من العنوان فيها نص فوق العتبة."
+  },
+  "A title is missing, or there is more than one title.": {
+    "es": "Falta un título, o hay más de un título.",
+    "pt-BR": "Falta um título, ou há mais de um título.",
+    "ar": "العنوان ناقص، أو يوجد أكثر من عنوان."
+  },
+  "Write one clear title for the page.": {
+    "es": "Escriban un título claro para la página.",
+    "pt-BR": "Escrevam um título claro para a página.",
+    "ar": "اكتبوا عنوانًا واضحًا للصفحة."
+  },
+  "A title is missing or duplicated.": {
+    "es": "Falta un título o está duplicado.",
+    "pt-BR": "Falta um título ou ele está duplicado.",
+    "ar": "العنوان ناقص أو مكرر."
+  },
+  "Missing title": {
+    "es": "Falta el título.",
+    "pt-BR": "Título ausente.",
+    "ar": "العنوان ناقص."
+  },
+  "Add a title": {
+    "es": "Añadan un título.",
+    "pt-BR": "Acrescentem um título.",
+    "ar": "أضيفوا عنوانًا."
+  },
+  "The page has no clear title.": {
+    "es": "La página no tiene un título claro.",
+    "pt-BR": "A página não tem um título claro.",
+    "ar": "الصفحة بلا عنوان واضح."
   }
 };
 
@@ -1062,7 +1182,32 @@ export function titleFor(ruleId: string | undefined, locale: FindingLocale) {
   return FINDING_TITLES[ruleId]?.[locale] || "";
 }
 
+const PHRASE_PATTERNS: Array<{ pattern: RegExp; text: Trio }> = [
+  {
+    pattern: /^Found (\d+) URLs in sitemaps\.$/,
+    text: {
+      es: "Se encontraron {n} URLs en los sitemaps.",
+      "pt-BR": "Foram encontrados {n} URLs nos sitemaps.",
+      ar: "وُجدت {n} عناوين في ملفات sitemap.",
+    },
+  },
+  {
+    pattern: /^HTML weight was measured\. Largest seen: (\d+) bytes\.$/,
+    text: {
+      es: "Se midió el peso del HTML. El mayor observado: {n} bytes.",
+      "pt-BR": "O peso do HTML foi medido. O maior observado: {n} bytes.",
+      ar: "قِيس حجم HTML. الأكبر الذي ظهر: {n} بايت.",
+    },
+  },
+];
+
 export function phraseFor(english: string | undefined, locale: FindingLocale) {
   if (!english) return "";
-  return FINDING_PHRASES[english]?.[locale] || "";
+  const exact = FINDING_PHRASES[english]?.[locale] || "";
+  if (exact) return exact;
+  for (const row of PHRASE_PATTERNS) {
+    const match = english.match(row.pattern);
+    if (match) return row.text[locale].replace("{n}", match[1]);
+  }
+  return "";
 }

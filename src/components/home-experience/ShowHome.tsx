@@ -1,7 +1,36 @@
 import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { HOME_FAQ } from "../../lib/homeFaq.mjs";
-import { getGuide } from "../../lib/guidesMarketing.mjs";
+export const GUIDE_TITLES: Record<string, Record<string, string>> = {
+  "what-is-a-crm": {
+    en: "What is a CRM for a small business?",
+    he: "מהו CRM לעסק קטן?",
+    es: "Qué es un CRM para un negocio pequeño",
+    "pt-BR": "O que é um CRM para um pequeno negócio",
+    ar: "ما هو CRM لنشاط صغير؟",
+  },
+  "meta-lead-ads-to-crm": {
+    en: "How Meta Lead Ads enter the CRM",
+    he: "איך לידים ממודעות Meta נכנסים ל־CRM",
+    es: "Cómo entran los Lead Ads de Meta en el CRM",
+    "pt-BR": "Como os Lead Ads da Meta entram no CRM",
+    ar: "كيف يدخل عملاء إعلانات Meta إلى CRM",
+  },
+  "whatsapp-cloud-api-cost": {
+    en: "How much the WhatsApp number costs",
+    he: "כמה עולה מספר הוואטסאפ",
+    es: "Cuánto cuesta el número de WhatsApp",
+    "pt-BR": "Quanto custa o número de WhatsApp",
+    ar: "كم يكلف رقم واتساب",
+  },
+  "follow-up-on-leads": {
+    en: "How to follow up on a lead",
+    he: "איך עוקבים אחרי ליד",
+    es: "Cómo hacer seguimiento de un lead",
+    "pt-BR": "Como acompanhar um lead",
+    ar: "كيف تتابعون عميلاً محتملاً",
+  },
+};
 import { CircleUserRound, Megaphone } from "lucide-react";
 import { localize } from "./showLocale.mjs";
 import ProductFilm from "../product-marketing/ProductFilm";
@@ -355,7 +384,10 @@ export default function ShowHome({ language }: { language: string }) {
   const [focus, setFocus] = useState(0);
   const [siteAt, setSiteAt] = useState(0);
   const faqs = ((HOME_FAQ as Record<string, [string, string][]>)[locale] || HOME_FAQ.en);
-  const guides = GUIDES.map((slug) => ({ slug, article: getGuide(slug, locale) })).filter((item) => item.article?.h1);
+  const guides = GUIDES.map((slug) => ({
+    slug,
+    title: GUIDE_TITLES[slug]?.[locale] || GUIDE_TITLES[slug]?.en || "",
+  })).filter((item) => item.title);
 
   useEffect(() => {
     const root = document.querySelector<HTMLElement>(".sh");
@@ -802,7 +834,7 @@ export default function ShowHome({ language }: { language: string }) {
             <h2>{t("ידע שעוזר לעסק להתקדם.", "Knowledge that helps the business move.")}</h2>
             <div className="mag">
               {guides.map((guide, index) => (
-                <Link key={guide.slug} to={`/guides/${guide.slug}`} style={{ ["--i" as string]: index }}>{guide.article.h1}</Link>
+                <Link key={guide.slug} to={`/guides/${guide.slug}`} style={{ ["--i" as string]: index }}>{guide.title}</Link>
               ))}
             </div>
           </div>

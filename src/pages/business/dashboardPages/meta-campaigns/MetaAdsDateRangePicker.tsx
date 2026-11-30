@@ -69,12 +69,14 @@ export default function MetaAdsDateRangePicker({ now }: { now?: Date }) {
     const since = range.resolved.since || today;
     const until = range.resolved.until || since;
     const comparison = range.comparison;
+    const compareMode: Draft["compareMode"] =
+      range.compareMode === "custom" ? "custom" : "previous";
     setDraft({
       preset: range.preset,
       since,
       until,
       compare: range.compare,
-      compareMode: range.compareMode,
+      compareMode,
       compareSince: comparison?.since || "",
       compareUntil: comparison?.until || "",
     });

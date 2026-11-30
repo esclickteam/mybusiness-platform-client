@@ -90,10 +90,10 @@ export default function AutomationUsageCard({
   if (error && !usage) {
     return (
       <div className="ax-billing-card ax-billing-card--error" role="status">
-        <p>{t("automations.billing.loadError")}</p>
+        <p>{t("automations.billing.loadError", "לא הצלחנו לטעון את נתוני החבילה כרגע.")}</p>
         <button type="button" className="ax-btn ax-btn--secondary" onClick={onRetry}>
           <RefreshCw size={14} />
-          {t("automations.billing.tryAgain")}
+          {t("automations.billing.tryAgain", "נסו שוב")}
         </button>
       </div>
     );

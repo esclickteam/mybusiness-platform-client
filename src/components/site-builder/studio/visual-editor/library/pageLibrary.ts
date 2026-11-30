@@ -2,7 +2,7 @@ import type {
   VisualLibraryCategory,
   VisualLibraryPageTemplate,
 } from "./visualLibraryTypes";
-import { getSectionTemplateById } from "./sectionLibrary";
+import { getSectionTemplateById, sectionCatalogReady } from "./sectionLibrary";
 
 type PageDef = {
   title: string;
@@ -1365,21 +1365,38 @@ function buildPageLibrary(): VisualLibraryPageTemplate[] {
  * Ready-to-add Hebrew page templates (10 per category × 14 categories = 140).
  * Each page is a unique full Wix-style composition + footer.
  */
-export const PAGE_LIBRARY: VisualLibraryPageTemplate[] = buildPageLibrary();
+let pageLibraryCache: VisualLibraryPageTemplate[] | null = null;
+let pageLibraryBuiltWithCatalog = false;
+
+/** Built after the section catalog chunk loads, so thumbnails match the full library. */
+export function readPageLibrary(): VisualLibraryPageTemplate[] {
+  const ready = sectionCatalogReady();
+  if (!pageLibraryCache || (ready && !pageLibraryBuiltWithCatalog)) {
+    pageLibraryCache = buildPageLibrary();
+    pageLibraryBuiltWithCatalog = ready;
+    rememberPageLibrary(pageLibraryCache);
+  }
+  return pageLibraryCache;
+}
+
+export const PAGE_LIBRARY: VisualLibraryPageTemplate[] = [];
 
 export const PAGE_LIBRARY_BY_CATEGORY: Record<
   string,
   VisualLibraryPageTemplate[]
-> = PAGE_LIBRARY.reduce(
-  (acc, page) => {
-    if (!acc[page.category]) {
-      acc[page.category] = [];
-    }
-    acc[page.category].push(page);
-    return acc;
-  },
-  {} as Record<string, VisualLibraryPageTemplate[]>,
-);
+> = {};
+
+function rememberPageLibrary(pages: VisualLibraryPageTemplate[]) {
+  PAGE_LIBRARY.splice(0, PAGE_LIBRARY.length, ...pages);
+  for (const key of Object.keys(PAGE_LIBRARY_BY_CATEGORY)) {
+    delete PAGE_LIBRARY_BY_CATEGORY[key];
+  }
+  pages.forEach((page) => {
+    const list = PAGE_LIBRARY_BY_CATEGORY[page.category] || [];
+    list.push(page);
+    PAGE_LIBRARY_BY_CATEGORY[page.category] = list;
+  });
+}
 
 export const PAGE_LIBRARY_NAV: Array<{
   id: string;
@@ -1440,12 +1457,13 @@ export const PORTAL_PAGE_KIND_NAV: Array<{
 export function getPagesByCategory(
   cat: string,
 ): VisualLibraryPageTemplate[] {
+  const pages = readPageLibrary();
   if (!cat || cat === "all") {
-    return PAGE_LIBRARY;
+    return pages;
   }
-  return PAGE_LIBRARY.filter((page) => page.category === cat);
+  return pages.filter((page) => page.category === cat);
 }
 
 export function getPageTemplateById(id: string) {
-  return PAGE_LIBRARY.find((item) => item.id === id) || null;
+  return readPageLibrary().find((item) => item.id === id) || null;
 }

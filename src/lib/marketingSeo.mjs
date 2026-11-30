@@ -12,7 +12,9 @@ import { collaborationsPrerender, collaborationsSchemas } from "./collaborations
 import { getCollaborationsCopy } from "../pages/product/collaborations/runtime.js";
 import { getHebrewMarketingPage } from "./hebrewMarketing.mjs";
 import { WEBSITE_SCAN } from "./websiteScanStory.mjs";
-import { SECURITY_SCANNER } from "./securityScannerStory.mjs";
+import { SECURITY_SCANNER, securityScannerPrerender } from "./securityScannerStory.mjs";
+import { PARTNER_LOCALES } from "../pages/public/partners/partnerLocales.mjs";
+import { businessSearchCopy, businessSearchPrerender } from "../pages/businessSearchCopy.mjs";
 import { HOME_FAQ, HOME_FAQ_TITLE } from "./homeFaq.mjs";
 import { HOME_SHELL } from "./homeShell.mjs";
 import { STORY } from "./homepageStory.mjs";
@@ -30,7 +32,10 @@ import {
   renderKnowledgeInner,
 } from "./knowledgeHub.mjs";
 import { getCoreProductStory } from "./coreProductStories.mjs";
-import { legalCrawl } from "./legalCrawl.mjs";
+import { LEGAL_ANNEX_PATHS, legalAnnexCopy, legalAnnexId, legalAnnexPrerender } from "./legalAnnexSeo.mjs";
+import { publicLegalMeta, publicLegalPrerender } from "./publicLegalSeo.mjs";
+import { isPublicScannerPath, publicScannerCopy, publicScannerPrerender } from "./publicScannerSeo.mjs";
+import { AI_VISIBILITY_COPY, aiVisibilityPrerender } from "../pages/product/aiVisibilityCopy.mjs";
 import {
   MARKETING_LOCALE_PREFIXES,
   hasLocalizedMarketingPage,
@@ -187,8 +192,8 @@ export const MARKETING_PAGES = [
   },
   {
     path: "/search",
-    title: "Business Search | Bizuply",
-    description: "Find businesses listed on Bizuply.",
+    title: "Find a business | BizUply",
+    description: "Search businesses that published a profile. A result is not a recommendation or a partnership.",
     crumb: "Business search",
     lastmod: "2025-07-09",
     changefreq: "daily",
@@ -328,7 +333,7 @@ export const MARKETING_PAGES = [
     path: "/accessibility",
     title: "Accessibility Statement - Bizuply",
     description:
-      "Bizuply's accessibility statement — commitment to digital accessibility, WCAG standards, and support options.",
+      "Bizuply accessibility statement: what was checked, what was not checked, and how to ask for help.",
     crumb: "Accessibility",
     lastmod: "2026-08-01",
     changefreq: "yearly",
@@ -374,6 +379,7 @@ const NOINDEX_PREFIXES = [
   "/compliance/account",
   "/compliance/demo",
   "/compliance/review",
+  "/search-visibility",
 ];
 
 export function isSeoDiscoveryPath(pathname) {
@@ -674,6 +680,7 @@ function faqItems(path, language) {
   if (isKnowledgePath(path)) return knowledgeFaq(path, language);
   if (path === "/website-scan") return WEBSITE_SCAN[language]?.faq || WEBSITE_SCAN.en.faq;
   if (path === "/security-scanner") return SECURITY_SCANNER[language]?.faq || SECURITY_SCANNER.en.faq;
+  if (path === "/whatsapp-api") return getCoreProductStory(path, language)?.faq || [];
   if (path === "/partners") return partnerFaqPairs(language);
   if (path === "/crm") return crmFaqPairs(language);
   if (path === "/about" && ABOUT_FAQ[language]) return ABOUT_FAQ[language];
@@ -706,9 +713,6 @@ function faqItems(path, language) {
           ["Can I see a snapshot without opening the CRM?", "Yes. The business dashboard shows new leads, untreated leads, the change versus the previous period, a table of the most recent leads with source and status, and the upcoming appointments."],
           ["What does the CRM cost?", "CRM only is $49 per month and renews monthly. The business plan, which includes CRM together with appointments, collaborations and automations, is $99 per month or $990 per year."],
         ];
-  }
-  if (path === "/whatsapp-api" && language === "he") {
-    return getHebrewMarketingPage("/whatsapp-api")?.faq || [];
   }
   return null;
 }
@@ -924,6 +928,49 @@ function knowledgeDocumentHead(path, locale) {
 
 export function buildMarketingDocumentHead(pathname) {
   const { locale, path } = splitMarketingLocale(pathname);
+  const annex = legalAnnexCopy(pathname);
+  if (annex) return indexedDocumentHead(annex.path, annex.locale, annex);
+  const legal = publicLegalMeta(pathname);
+  if (legal) return indexedDocumentHead(legal.path, legal.locale, legal);
+  const scanner = publicScannerCopy(pathname);
+  if (scanner) return indexedDocumentHead(scanner.path, scanner.locale, { title: scanner.title, description: scanner.description, crumb: scanner.product });
+  if (path === "/products/ai-visibility-scanner") {
+    const copy = AI_VISIBILITY_COPY[locale];
+    if (copy) {
+      const catalog = locale === "en" ? MARKETING_PAGES.find((page) => page.path === path) : null;
+      const page = catalog
+        ? { title: catalog.title, description: catalog.description, crumb: catalog.crumb }
+        : { title: copy.title, description: copy.description, crumb: copy.crumb };
+      const canonical = marketingPublicUrl(path, locale);
+      const faq = {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        url: canonical,
+        mainEntity: copy.faq.map(([question, answer]) => ({
+          "@type": "Question",
+          name: question,
+          acceptedAnswer: { "@type": "Answer", text: answer },
+        })),
+      };
+      const application = {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        name: page.crumb,
+        applicationCategory: "BusinessApplication",
+        operatingSystem: "Web",
+        url: canonical,
+        description: page.description,
+        offers: {
+          "@type": "Offer",
+          availability: "https://schema.org/PreOrder",
+          price: "0",
+          priceCurrency: "USD",
+          description: copy.offer,
+        },
+      };
+      return `${indexedDocumentHead(path, locale, page)}\n<script type="application/ld+json">${jsonLd(faq)}</script>\n<script type="application/ld+json">${jsonLd(application)}</script>`;
+    }
+  }
   if (isKnowledgePath(path)) return knowledgeDocumentHead(path, locale);
   if (path === "/crm") return crmDocumentHead(locale);
   if (path === "/collaborations") return collaborationsDocumentHead(locale);
@@ -958,6 +1005,43 @@ export function buildMarketingDocumentHead(pathname) {
   if (path.startsWith("/guides/") && path !== "/guides") {
     const head = guideHead(path, locale);
     if (head) return head;
+  }
+  if (path === "/security-scanner" && SECURITY_SCANNER[locale]) {
+    const copy = SECURITY_SCANNER[locale];
+    const canonical = marketingPublicUrl(path, locale);
+    const page = { title: copy.title, description: copy.description, crumb: copy.crumb };
+    return [
+      indexedDocumentHead(path, locale, page),
+      `<script type="application/ld+json">${jsonLd({
+        "@context": "https://schema.org",
+        "@type": "Service",
+        name: copy.h1,
+        description: copy.description,
+        url: canonical,
+        provider: { "@type": "Organization", name: "Bizuply", url: "https://bizuply.com" },
+      })}</script>`,
+      faqSchemaTag(path, locale),
+    ].filter(Boolean).join("\n");
+  }
+  if (path === "/partners" && PARTNER_LOCALES[locale]) {
+    const copy = PARTNER_LOCALES[locale];
+    return [
+      indexedDocumentHead(path, locale, { title: copy.seoTitle, description: copy.seoDescription, crumb: copy.h1 }),
+      faqSchemaTag(path, locale),
+    ].filter(Boolean).join("\n");
+  }
+  if (path === "/search" && locale !== "en") {
+    const copy = businessSearchCopy(locale);
+    return indexedDocumentHead(path, locale, { title: copy.title, description: copy.description, crumb: copy.crumb });
+  }
+  if (path === "/whatsapp-api" && locale !== "en") {
+    const story = getCoreProductStory(path, locale);
+    if (story) {
+      return [
+        indexedDocumentHead(path, locale, story),
+        faqSchemaTag(path, locale),
+      ].filter(Boolean).join("\n");
+    }
   }
   const localized = locale === "en" ? null : localizedPage(path, locale);
   const found = findMarketingPage(path);
@@ -1012,6 +1096,22 @@ export function buildMarketingDocumentHead(pathname) {
   ].join("\n");
 }
 
+function indexedDocumentHead(path, locale, page) {
+  const canonical = marketingPublicUrl(path, locale);
+  const document = { path, title: page.title, description: page.description, crumb: page.crumb || page.title };
+  return [
+    `<title>${escapeHtml(document.title)}</title>`,
+    `<meta name="description" content="${escapeHtml(document.description)}" />`,
+    `<meta name="robots" content="index, follow" />`,
+    `<link rel="canonical" href="${escapeHtml(canonical)}" />`,
+    hreflangTags(path),
+    ...sharedSocialTags(document.title, document.description, canonical, locale),
+    `<script type="application/ld+json">${jsonLd(organizationSchema())}</script>`,
+    `<script type="application/ld+json">${jsonLd(pageSchema(document, canonical, locale))}</script>`,
+    `<script type="application/ld+json">${jsonLd(breadcrumbSchema(document, canonical, locale))}</script>`,
+  ].join("\n");
+}
+
 function hreflangXml(path) {
   if (path === "/whatsapp-api") {
     const extras = MARKETING_LOCALE_PREFIXES
@@ -1037,6 +1137,8 @@ function hreflangXml(path) {
 export function buildMarketingSitemapXml() {
   const localizedPaths = [
     ...MARKETING_PAGES.map((page) => page.path),
+    ...LEGAL_ANNEX_PATHS,
+    "/seo-scanner",
     "/whatsapp-api",
     ...GUIDE_SLUGS.map((slug) => guidePath(slug)),
   ];
@@ -1061,6 +1163,18 @@ export function buildMarketingSitemapXml() {
       changefreq: "monthly",
       priority: "0.6",
     })),
+    ...LEGAL_ANNEX_PATHS.map((path) => ({
+      path,
+      lastmod: "2026-11-07",
+      changefreq: "yearly",
+      priority: "0.4",
+    })),
+    {
+      path: "/seo-scanner",
+      lastmod: "2026-11-29",
+      changefreq: "monthly",
+      priority: "0.6",
+    },
     ...localizedUrls,
   ];
   const urls = pages.map((page) => {
@@ -1145,6 +1259,7 @@ function matchesAppPrefix(path, prefix) {
 export function isUnknownMarketingPath(pathname) {
   const { path } = splitMarketingLocale(pathname);
   if (path === "/whatsapp-api") return false;
+  if (legalAnnexId(path) || isPublicScannerPath(path)) return false;
   if (findMarketingPage(path) || marketingLegacyRedirectPath(path)) return false;
   if (isMarketingNoindexPath(path) || EXACT_APP_PATHS.has(path)) return false;
   if (APP_PREFIXES.some((prefix) => matchesAppPrefix(path, prefix))) return false;
@@ -1314,25 +1429,47 @@ function renderHomePrerender(locale) {
   return renderPurpleHomePrerender(locale);
 }
 
-function legalPrerender(path) {
-  const doc = path === "/terms" ? legalCrawl.terms : legalCrawl.privacy;
-  const body = doc.paragraphs.map((paragraph) => `<p>${escapeText(paragraph)}</p>`).join("");
-  return {
-    lang: "en",
-    dir: "ltr",
-    inner: `<article lang="en" dir="ltr"><h1>${escapeText(doc.title)}</h1>${body}</article>`,
-  };
-}
-
+/**
+ * @param {string} pathname
+ * @returns {null | { lang: string, dir: string, inner: string, headline?: string, crawl?: string }}
+ */
 export function buildMarketingPrerender(pathname) {
   const { locale, path } = splitMarketingLocale(pathname);
+  const annex = legalAnnexPrerender(pathname);
+  if (annex) return annex;
+  const legal = publicLegalPrerender(pathname);
+  if (legal) return legal;
+  const scanner = publicScannerPrerender(pathname);
+  if (scanner) return scanner;
+  if (path === "/products/ai-visibility-scanner" && AI_VISIBILITY_COPY[locale]) {
+    const language = marketingLocaleMeta(locale);
+    return { lang: language.htmlLang, dir: language.dir, inner: aiVisibilityPrerender(locale) };
+  }
+  if (path === "/security-scanner") {
+    const language = marketingLocaleMeta(locale);
+    return { lang: language.htmlLang, dir: language.dir, inner: securityScannerPrerender(locale) };
+  }
+  if (path === "/search") {
+    const language = marketingLocaleMeta(locale);
+    return { lang: language.htmlLang, dir: language.dir, inner: businessSearchPrerender(locale) };
+  }
+  if (path === "/partners" && PARTNER_LOCALES[locale]) {
+    const copy = PARTNER_LOCALES[locale];
+    const language = marketingLocaleMeta(locale);
+    const register = `${localeHref(locale, "/partner/register")}?planKey=partner_international&billing=annual`;
+    const inner = `<main lang="${language.htmlLang}" dir="${language.dir}"><h1>${escapeText(copy.h1)}</h1><p>${escapeText(copy.heroBody)}</p><p>${escapeText(copy.heroFacts.join(" "))}</p><p>${escapeText(copy.noCharge)}</p><p>${escapeText(copy.levelsLead)}</p><h2>${escapeText(copy.faqTitle)}</h2>${faqBodyHtml(partnerFaqPairs(locale))}<p><a href="${escapeHtml(localeHref(locale, "/partners"))}#apply">${escapeText(copy.become)}</a> <a href="${escapeHtml(register)}">${escapeText(copy.registerCta)}</a></p></main>`;
+    return { lang: language.htmlLang, dir: language.dir, inner };
+  }
+  if (path === "/whatsapp-api") {
+    const story = getCoreProductStory(path, locale);
+    if (story) return renderLocalized(story, locale, path);
+  }
   if (isKnowledgePath(path)) {
     const page = knowledgePage(path, locale);
     if (!page?.h1) return null;
     const meta = marketingLocaleMeta(locale);
     return { lang: meta.htmlLang, dir: meta.dir, inner: renderKnowledgeInner(path, locale) };
   }
-  if (locale === "en" && (path === "/privacy" || path === "/privacy-policy" || path === "/terms")) return legalPrerender(path);
   if (path === "/crm") {
     const copy = getCrmCopy(locale);
     return { lang: copy.lang, dir: copy.dir, inner: renderCrmPrerender(locale) };

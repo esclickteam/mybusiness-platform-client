@@ -336,7 +336,7 @@ export default function AutomationsHomePage() {
     <div className="ax-home">
       <header className="ax-home__header">
         <div className="min-w-0">
-          <h1 className="ax-home__title">{t("automations.home.title")}</h1>
+          <h1 className="ax-home__title">{t("automations.home.title", "אוטומציות")}</h1>
           <p className="ax-home__subtitle">
             {t("automations.home.subtitle")}
           </p>

@@ -200,10 +200,19 @@ function reportClientDiagnostic(code: string, detail?: string) {
   );
 }
 
+function notePresenceForbidden() {
+  presencePermitted = false;
+  if (presenceTimer != null) {
+    window.clearInterval(presenceTimer);
+    presenceTimer = null;
+  }
+}
+
 function reportPresence(
   status: "ready" | "busy" | "offline" | "background",
   keepalive = false
 ) {
+  if (!presencePermitted) return;
   if (keepalive) {
     try {
       const base = String(API.defaults?.baseURL || "");
@@ -217,13 +226,17 @@ function reportPresence(
           ...(auth ? { Authorization: String(auth) } : {}),
         },
         body: JSON.stringify({ status }),
+      }).then((res) => {
+        if (res.status === 403) notePresenceForbidden();
       }).catch(() => {});
       return;
     } catch {
       /* fall through */
     }
   }
-  void API.post("/admin/softphone/presence", { status }).catch(() => {});
+  void API.post("/admin/softphone/presence", { status }).catch((err: { status?: number; response?: { status?: number } }) => {
+    if (err?.status === 403 || err?.response?.status === 403) notePresenceForbidden();
+  });
 }
 
 function readTelnyxIds(call: any) {
@@ -381,6 +394,8 @@ let outboundDialInFlight = false;
 let outboundAnswered = false;
 let outboundWatchTimer: number | null = null;
 let presenceTimer: number | null = null;
+/** Set only after the status endpoint accepts this signed-in role. */
+let presencePermitted = false;
 let lineReconnectTimer: number | null = null;
 let lineConnectInFlight: Promise<void> | null = null;
 /** Component bridge so a Telnyx failure can re-enable the dial button with a message. */
@@ -423,7 +438,7 @@ function applyOutboundTelnyxState(call: any, state: string) {
   const update = outboundUpdateFromTelnyxState(state, cause, outboundAnswered);
   if (!update) return;
 
-  if (!update.terminal) {
+  if (update.terminal === false) {
     if (update.status === "in-progress") outboundAnswered = true;
     if (update.status === "ringing" || update.status === "in-progress") {
       clearOutboundWatch();
@@ -562,7 +577,8 @@ function stopPresenceHeartbeat(sendOffline: boolean) {
     window.clearInterval(presenceTimer);
     presenceTimer = null;
   }
-  if (sendOffline) reportPresence("offline", true);
+  if (sendOffline && presencePermitted) reportPresence("offline", true);
+  presencePermitted = false;
 }
 
 function startPresenceHeartbeat() {
@@ -699,7 +715,6 @@ function ensureRemoteAudioElement() {
   const audio = document.createElement("audio");
   audio.id = "bizuply-softphone-remote-audio";
   audio.autoplay = true;
-  audio.playsInline = true;
   audio.setAttribute("playsinline", "true");
   // Keep in DOM (not display:none) — some browsers block playback otherwise.
   audio.style.cssText =
@@ -1232,6 +1247,7 @@ export default function AdminSoftphone({
   const loadStatus = useCallback(async () => {
     try {
       const res = await API.get("/admin/softphone/status");
+      presencePermitted = true;
       const provider =
         res.data?.provider === "telnyx" || res.data?.provider === "twilio"
           ? res.data.provider
@@ -1246,6 +1262,11 @@ export default function AdminSoftphone({
       });
       return Boolean(res.data?.voipReady);
     } catch {
+      presencePermitted = false;
+      if (presenceTimer != null) {
+        window.clearInterval(presenceTimer);
+        presenceTimer = null;
+      }
       voipProvider = "none";
       setStatus({
         mode: "device",

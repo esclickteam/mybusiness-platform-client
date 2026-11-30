@@ -12,9 +12,6 @@ import {
   XAxis,
   YAxis,
 } from "recharts";
-import ExcelJS from "exceljs";
-import { jsPDF } from "jspdf";
-import autoTable from "jspdf-autotable";
 import { fetchFunnel, fetchReports } from "./crmWorkspaceApi";
 import { getApiErrorMessage } from "../../../../../utils/apiErrorMessage";
 import { downloadBlob, downloadText, periodChange, toCsv } from "../crmUi";
@@ -93,6 +90,9 @@ export default function CRMReportsPage() {
   const exportCsv = () => downloadText(`crm-reports-${from}-${to}.csv`, toCsv(exportRows));
 
   const exportExcel = async () => {
+    const { ensureBrowserBuffer } = await import("../../../../../utils/browserBuffer");
+    await ensureBrowserBuffer();
+    const ExcelJS = (await import("exceljs")).default;
     const workbook = new ExcelJS.Workbook();
     const sheet = workbook.addWorksheet("CRM");
     exportRows.forEach((row) => sheet.addRow(row));
@@ -103,7 +103,9 @@ export default function CRMReportsPage() {
     );
   };
 
-  const exportPdf = () => {
+  const exportPdf = async () => {
+    const { jsPDF } = await import("jspdf");
+    const { default: autoTable } = await import("jspdf-autotable");
     const doc = new jsPDF();
     doc.setFontSize(14);
     doc.text("Bizuply CRM", 14, 16);
@@ -129,7 +131,7 @@ export default function CRMReportsPage() {
         <div className="ms-auto flex flex-wrap gap-2">
           <button type="button" className="crm-btn" onClick={exportCsv}>CSV</button>
           <button type="button" className="crm-btn" onClick={() => void exportExcel()}>Excel</button>
-          <button type="button" className="crm-btn" onClick={exportPdf}>PDF</button>
+          <button type="button" className="crm-btn" onClick={() => void exportPdf()}>PDF</button>
         </div>
       </div>
       {error && <p className="rounded-xl bg-rose-50 p-3 text-sm font-bold text-rose-700">{error}</p>}
@@ -147,7 +149,7 @@ export default function CRMReportsPage() {
               <div key={String(key)} className="crm-kpi">
                 <h3>{t(`crm.workspace.metrics.${key}`)}</h3>
                 <p>
-                  {value ?? 0}
+                  {String(value ?? 0)}
                   {suffix || ""}
                 </p>
                 {delta ? (

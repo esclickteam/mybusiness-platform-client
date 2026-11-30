@@ -155,7 +155,7 @@ const COPY = {
   },
 } as const;
 
-type Copy = (typeof COPY)["he"];
+type Copy = (typeof COPY)["he"] | (typeof COPY)["en"];
 
 function formatClock(seconds: number) {
   const safe = Math.max(0, Math.floor(seconds));

@@ -1,6 +1,11 @@
 import { defineConfig } from "vitest/config";
 import react from "@vitejs/plugin-react";
 import path from "path";
+import { generateLexiconShards } from "./scripts/build-lexicon-shards.mjs";
+import { generateHomePacks } from "./scripts/build-home-packs.mjs";
+
+generateLexiconShards();
+generateHomePacks();
 
 export default defineConfig({
   plugins: [react()],

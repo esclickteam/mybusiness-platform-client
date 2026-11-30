@@ -34,8 +34,10 @@ function foreignText(locale: DemoLocale, text: string): string[] {
   if (locale !== "he" && HEBREW.test(text)) issues.push("hebrew");
   if (locale !== "ar" && ARABIC.test(text)) issues.push("arabic");
   if (locale === "he" || locale === "ar") {
-    const latin = (text.replace(/https?:\/\/\S+|\S+@\S+|\{\{[^}]+\}\}/g, "").match(LATIN_WORD) || [])
-      .filter((w) => !WHITELIST.has(w.toUpperCase()));
+    const latin = Array.from(
+      text.replace(/https?:\/\/\S+|\S+@\S+|\{\{[^}]+\}\}/g, "").matchAll(LATIN_WORD),
+      (match) => match[0],
+    ).filter((word) => !WHITELIST.has(word.toUpperCase()));
     if (latin.length) issues.push(`latin:${latin.join(",")}`);
   }
   return issues;

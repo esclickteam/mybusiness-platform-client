@@ -1,3 +1,5 @@
+import { PARTNER_FAQ_LOCALES } from "./partnerFaqLocales.mjs";
+
 /** Visible FAQ for /partners. Answers follow the published partner terms. */
 
 const en = [
@@ -119,5 +121,10 @@ const he = [
 ];
 
 export function partnerFaqPairs(language) {
-  return String(language || "").startsWith("he") ? he : en;
+  const raw = String(language || "");
+  if (raw.startsWith("he")) return he;
+  if (raw.startsWith("es")) return PARTNER_FAQ_LOCALES.es;
+  if (raw.startsWith("pt")) return PARTNER_FAQ_LOCALES["pt-BR"];
+  if (raw.startsWith("ar")) return PARTNER_FAQ_LOCALES.ar;
+  return en;
 }

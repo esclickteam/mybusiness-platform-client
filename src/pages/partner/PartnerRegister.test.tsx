@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import { fireEvent, render, screen } from "@testing-library/react";
 import { MemoryRouter, Route, Routes } from "react-router-dom";
 import { beforeEach, describe, expect, it, vi } from "vitest";
@@ -13,8 +14,8 @@ vi.mock("react-i18next", () => ({
 
 vi.mock("../../components/auth/AuthShell", () => ({
   __esModule: true,
-  default: ({ children }: { children: unknown }) => <div>{children}</div>,
-  AuthCard: ({ title, subtitle, children }: { title: string; subtitle: string; children: unknown }) => (
+  default: ({ children }: { children: ReactNode }) => <div>{children}</div>,
+  AuthCard: ({ title, subtitle, children }: { title: string; subtitle: string; children: ReactNode }) => (
     <section>
       <h1>{title}</h1>
       <p>{subtitle}</p>

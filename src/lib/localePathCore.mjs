@@ -84,6 +84,13 @@ export function marketingLocaleBasename(pathname) {
   return localeUrlPrefix(splitMarketingLocale(pathname).locale);
 }
 
+/** The router basename hides /he, /es, /pt-br, and /ar. The browser address still has them. */
+export function browserMarketingPath(routerPathname = "/") {
+  const browserPath = globalThis.window?.location?.pathname;
+  if (browserPath) return browserPath;
+  return routerPathname || "/";
+}
+
 export function hebrewPublicUrl(path) {
   return path === "/" ? "https://bizuply.com/he" : `https://bizuply.com/he${path}`;
 }
@@ -95,6 +102,14 @@ export function normalizeMarketingLocale(locale) {
   if (raw.startsWith("es")) return "es";
   if (raw.startsWith("ar")) return "ar";
   return "en";
+}
+
+/** A prefixed public URL wins. A bare path keeps the language the app already selected. */
+export function activeMarketingLocale(i18nLanguage = "en") {
+  const browserPath = globalThis.window?.location?.pathname || "";
+  const fromPath = browserPath ? splitMarketingLocale(browserPath).locale : "en";
+  if (fromPath !== "en") return fromPath;
+  return normalizeMarketingLocale(i18nLanguage);
 }
 
 const LOCALE_FROM_TAG = [

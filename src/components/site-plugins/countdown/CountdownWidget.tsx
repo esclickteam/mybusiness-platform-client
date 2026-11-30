@@ -226,20 +226,6 @@ export default function CountdownWidget({
     }
   }, [editorMode, expired, preview, timerSettings.redirectOnExpiry]);
 
-  if (!preview && !editorMode && expired && timerSettings.hideOnExpiry) {
-    return null;
-  }
-  if (
-    !preview &&
-    !editorMode &&
-    (!matchesPageTarget(timerSettings.pageTargeting) ||
-      !matchesDeviceTarget(timerSettings.deviceTargeting))
-  ) {
-    return null;
-  }
-
-  const displayUnits = units;
-
   const onPointerDown = useCallback(
     (event: React.PointerEvent) => {
       if (!editorMode || !isFloating) return;
@@ -282,6 +268,20 @@ export default function CountdownWidget({
     },
     [dragPos, onFloatingPositionChange]
   );
+
+  if (!preview && !editorMode && expired && timerSettings.hideOnExpiry) {
+    return null;
+  }
+  if (
+    !preview &&
+    !editorMode &&
+    (!matchesPageTarget(timerSettings.pageTargeting) ||
+      !matchesDeviceTarget(timerSettings.deviceTargeting))
+  ) {
+    return null;
+  }
+
+  const displayUnits = units;
 
   const body = (
     <CountdownBody

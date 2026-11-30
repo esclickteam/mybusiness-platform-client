@@ -2,14 +2,6 @@ import i18n from "i18next";
 import { initReactI18next } from "react-i18next";
 import LanguageDetector from "i18next-browser-languagedetector";
 
-import clubEn from "./locales/club/en.json";
-import clubHe from "./locales/club/he.json";
-import clubEs from "./locales/club/es.json";
-import clubPtBR from "./locales/club/pt-BR.json";
-import clubAr from "./locales/club/ar.json";
-import { saasMarketCopy } from "./saasMarketplace";
-import { withWhatsappPerformance } from "./whatsappPerformanceCopy";
-import { withMetaCostCopy } from "./metaCostCopy";
 import {
   FALLBACK_LANGUAGE,
   applyDocumentLocale,
@@ -19,7 +11,7 @@ import {
   getManualLanguageChoice,
   resolvePreferredLanguage,
 } from "./localeUtils";
-import { isAdminRoutePath, splitMarketingLocale } from "../lib/localePathCore.mjs";
+import { isAdminRoutePath, isAppRoutePath, splitMarketingLocale } from "../lib/localePathCore.mjs";
 import { isBizuplyTravelHost } from "../lib/travelHost.mjs";
 import { isBizuplyWhatsAppHost } from "../lib/whatsappHost.mjs";
 import { SUPPORTED_LANGUAGES } from "./languages";
@@ -53,7 +45,7 @@ function bootLanguage() {
 const languageDetector = new LanguageDetector();
 languageDetector.addDetector(browserGeoDetector);
 
-const CLUB = { en: clubEn, he: clubHe, es: clubEs, "pt-BR": clubPtBR, ar: clubAr };
+const SUPPORTED = new Set(["en", "he", "es", "pt-BR", "ar"]);
 const fullLocales = new Set();
 const partialLocales = new Set();
 
@@ -92,18 +84,13 @@ async function importMarketingLocale(code) {
   }
 }
 
-function packLocale(code, messages) {
-  return withMetaCostCopy(
-    withWhatsappPerformance(
-      { ...messages, club: CLUB[code] || clubEn, saasMarket: saasMarketCopy[code] || saasMarketCopy.en },
-      code
-    ),
-    code
-  );
+async function packFullLocale(code, messages) {
+  const extras = await import("./localeDashboardExtras");
+  return extras.packDashboardLocale(code, messages);
 }
 
 function supportedLocale(code) {
-  return CLUB[code] ? code : FALLBACK_LANGUAGE;
+  return SUPPORTED.has(code) ? code : FALLBACK_LANGUAGE;
 }
 
 export async function ensureLocale(code) {
@@ -111,7 +98,7 @@ export async function ensureLocale(code) {
   if (fullLocales.has(language)) return language;
   const upgrading = partialLocales.has(language);
   const messages = await importFullLocale(language);
-  i18n.addResourceBundle(language, "translation", packLocale(language, messages), true, true);
+  i18n.addResourceBundle(language, "translation", await packFullLocale(language, messages), true, true);
   fullLocales.add(language);
   partialLocales.add(language);
   if (upgrading && i18n.language === language) i18n.emit("languageChanged", language);
@@ -122,21 +109,28 @@ export async function ensureMarketingLocale(code) {
   const language = supportedLocale(code);
   if (fullLocales.has(language) || partialLocales.has(language)) return language;
   const messages = await importMarketingLocale(language);
-  i18n.addResourceBundle(language, "translation", packLocale(language, messages), true, true);
+  i18n.addResourceBundle(language, "translation", messages, true, true);
   partialLocales.add(language);
   return language;
 }
 
-function scheduleFullLocale(language) {
-  if (typeof window === "undefined" || fullLocales.has(language)) return;
-  const run = () => { void ensureLocale(language); };
-  window.addEventListener("pointerdown", run, { once: true, capture: true });
-  const start = () => {
-    if (window.requestIdleCallback) window.requestIdleCallback(run, { timeout: 2500 });
-    else window.setTimeout(run, 1200);
-  };
-  if (document.readyState === "complete") start();
-  else window.addEventListener("load", start, { once: true });
+export function routeUsesMarketingCopy(pathname) {
+  if (typeof window === "undefined") return false;
+  const host = window.location.hostname;
+  if (isBizuplyTravelHost(host) || isBizuplyWhatsAppHost(host)) return false;
+  const current = pathname || window.location.pathname;
+  if (isAppRoutePath(current)) return false;
+  // The slim marketing pack covers the homepage. Privacy, terms, about,
+  // contact, pricing, and solutions still live in the full dictionary.
+  // Loading that pack only when one of those pages opens keeps the homepage
+  // small without showing raw translation keys.
+  return splitMarketingLocale(current).path === "/";
+}
+
+export async function ensureRouteLocale(code, pathname) {
+  const path = pathname || (typeof window !== "undefined" ? window.location.pathname : "/");
+  if (routeUsesMarketingCopy(path)) return ensureMarketingLocale(code);
+  return ensureLocale(code);
 }
 
 const initialLanguage = bootLanguage();
@@ -189,6 +183,11 @@ i18n.on("languageChanged", (lng) => {
     return;
   }
   applyDocumentLocale(lng);
+  if (typeof window === "undefined" || !lng || lng === "he") return;
+  const path = window.location.pathname || "";
+  const needsTemplateCopy = /site-builder|automations|template-preview|website-studio/.test(path);
+  if (!needsTemplateCopy) return;
+  void import("./templateCopy").then((mod) => mod.ensureTemplateLexicon(lng));
 });
 
 {
@@ -200,9 +199,8 @@ i18n.on("languageChanged", (lng) => {
 export async function bootstrapI18n() {
   if (import.meta.env.MODE === "test") {
     await Promise.all(["en", "he", "es", "pt-BR", "ar"].map((code) => ensureLocale(code)));
-  } else if (isMarketingHomepage()) {
+  } else if (isMarketingHomepage() || routeUsesMarketingCopy()) {
     await ensureMarketingLocale(initialLanguage);
-    scheduleFullLocale(initialLanguage);
   } else {
     await ensureLocale(initialLanguage);
     // Missing keys must resolve to English, never to the raw key. The English

@@ -51,7 +51,7 @@ export function sceneAt(time: number) {
       return {
         index,
         scene,
-        local: scene.seconds === 0 ? 1 : Math.min(1, Math.max(0, (t - cursor) / scene.seconds)),
+        local: Math.min(1, Math.max(0, (t - cursor) / scene.seconds)),
       };
     }
     cursor = next;
