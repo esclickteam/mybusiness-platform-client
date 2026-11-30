@@ -100,7 +100,13 @@ export default function LanguageSwitcher({
       import("../lib/localePath.mjs"),
       import("../i18n/persistLanguage"),
     ]);
-    const canMove = Boolean(findMarketingPage(bare) || bare === "/whatsapp-api" || bare.startsWith("/guides/"));
+    const canMove = Boolean(
+      findMarketingPage(bare) ||
+      bare === "/whatsapp-api" ||
+      bare.startsWith("/guides/") ||
+      bare === "/seo-scanner" ||
+      /^\/legal\/[a-z]+$/.test(bare)
+    );
     const targetReady = lng === "en" || hasLocalizedMarketingPage(bare, lng);
     if (onMarketingHost && canMove && targetReady) {
       const next = withMarketingLocale(bare, lng);
