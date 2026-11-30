@@ -1315,12 +1315,6 @@ export default function App() {
                       }}
                     >
                       <Routes location={location}>
-                        {import.meta.env.DEV ? (
-                          <Route
-                            path="/dev/academy-preview/*"
-                            element={<Suspense fallback={null}><AcademyWorkspace fixture /></Suspense>}
-                          />
-                        ) : null}
                         {import.meta.env.DEV && KeywordResearchDevPreview ? (
                           <Route
                             path="/dev/keyword-research"
