@@ -59,7 +59,7 @@ export default function AcademyWorkspace({ fixture = false }: { fixture?: boolea
   let panel = <OverviewPanel copy={copy} locale={locale} fixture={fixture} />;
   if (section === "library") panel = <LibraryPanel copy={copy} locale={locale} fixture={fixture} />;
   if (section === "studio") panel = <StudioPanel copy={copy} locale={locale} fixture={fixture} />;
-  if (section === "readiness") panel = <ReadinessPanel copy={copy} fixture={fixture} />;
+  if (section === "readiness") panel = <ReadinessPanel copy={copy} locale={locale} fixture={fixture} />;
   if (section === "study") {
     panel = fixture
       ? (import.meta.env.PROD ? null : <StudyPanel key={locale} copy={copy} locale={locale} fixture={fixture} />)
@@ -124,6 +124,7 @@ function OverviewPanel({ copy, locale, fixture }: { copy: (typeof academyCopy)["
         <p>{copy.prices}: {copy.pricesUnset}</p>
         <p>{copy.noMentor}</p>
         <p>{copy.noVideo}</p>
+        <p><NavLink to={fixture ? "/dev/academy-preview/study" : "/admin/academy/study"}>{copy.study}</NavLink></p>
         <p>videos: {data.counts.videos}. publicMarketing: {String(data.flags.publicMarketing)}</p>
       </div>
     </section>
@@ -252,7 +253,15 @@ function StudioPanel({ copy, locale, fixture }: { copy: (typeof academyCopy)["he
   );
 }
 
-function ReadinessPanel({ copy, fixture }: { copy: (typeof academyCopy)["he"]; fixture: boolean }) {
+const COURSE_STATUS: Record<string, Record<string, string>> = {
+  he: { complete: "הושלם", in_progress: "בפיתוח", not_started: "חסר" },
+  en: { complete: "Complete", in_progress: "In progress", not_started: "Missing" },
+  es: { complete: "Completo", in_progress: "En desarrollo", not_started: "Falta" },
+  "pt-BR": { complete: "Concluído", in_progress: "Em desenvolvimento", not_started: "Falta" },
+  ar: { complete: "مكتمل", in_progress: "قيد التطوير", not_started: "ناقص" },
+};
+
+function ReadinessPanel({ copy, locale, fixture }: { copy: (typeof academyCopy)["he"]; locale: AcademyLocale; fixture: boolean }) {
   const [percent, setPercent] = useState<number | null>(fixture ? 3 : null);
   const [note, setNote] = useState(fixture ? "a syllabus row without a published lesson counts as missing" : "");
   const [summary, setSummary] = useState<Record<string, unknown> | null>(null);
@@ -274,10 +283,23 @@ function ReadinessPanel({ copy, fixture }: { copy: (typeof academyCopy)["he"]; f
       <p>{note}</p>
       {summary ? (
         <ul className="academy-summary">
-          {Object.entries(summary).map(([key, value]) => (
-            <li key={key}><strong>{key}</strong> {typeof value === "object" ? JSON.stringify(value) : String(value)}</li>
+          {Object.entries(summary).filter(([key, value]) => key !== "courseReports" && typeof value !== "object").map(([key, value]) => (
+            <li key={key}><strong>{key}</strong> {String(value)}</li>
           ))}
         </ul>
+      ) : null}
+      {Array.isArray(summary?.courseReports) ? (
+        <table className="academy-table">
+          <tbody>
+            {(summary.courseReports as Array<{ slug: string; status: string; missing: string[] }>).map((course) => (
+              <tr key={course.slug}>
+                <td>{course.slug}</td>
+                <td>{COURSE_STATUS[locale]?.[course.status] || course.status}</td>
+                <td>{(course.missing || []).join(", ")}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
       ) : null}
       {error ? <p className="academy-error" role="alert">{error}</p> : null}
     </section>

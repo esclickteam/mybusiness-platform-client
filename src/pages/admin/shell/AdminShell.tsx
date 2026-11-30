@@ -113,6 +113,7 @@ export default function AdminShell() {
   const [profileOpen, setProfileOpen] = useState(false);
   const [openGroups, setOpenGroups] = useState<Record<string, boolean>>(readOpenGroups);
   const [supportBadge, setSupportBadge] = useState(0);
+  const [academyOwner, setAcademyOwner] = useState(false);
   const searchRef = useRef<HTMLDivElement>(null);
   const profileRef = useRef<HTMLDivElement>(null);
   const softphone = useSyncExternalStore(
@@ -138,10 +139,29 @@ export default function AdminShell() {
       softphone.activeCall?.status || ""
     );
 
+  useEffect(() => {
+    let cancelled = false;
+    API.get("/academy/access")
+      .then(() => {
+        if (!cancelled) setAcademyOwner(true);
+      })
+      .catch(() => {
+        if (!cancelled) setAcademyOwner(false);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [user?.email]);
+
+  const groups = useMemo(
+    () => NAV_GROUPS.filter((group) => group.id !== "academy" || academyOwner),
+    [academyOwner],
+  );
+
   const results = useMemo(() => {
     const term = query.trim().toLowerCase();
     if (!term) return [];
-    return NAV_GROUPS.flatMap((group) =>
+    return groups.flatMap((group) =>
       group.items
         .filter((item) => {
           const label = itemLabel(item, shell.items).toLowerCase();
@@ -154,7 +174,7 @@ export default function AdminShell() {
           labelText: itemLabel(item, shell.items),
         }))
     ).slice(0, 8);
-  }, [query, shell]);
+  }, [groups, query, shell]);
 
   useEffect(() => {
     setSidebarOpen(false);
@@ -369,7 +389,7 @@ export default function AdminShell() {
 
         <aside className={sidebarOpen ? "biz-admin-sidebar is-open" : "biz-admin-sidebar"}>
           <nav aria-label={shell.chrome.navigation}>
-            {NAV_GROUPS.map((group) => {
+            {groups.map((group) => {
               const Icon = GROUP_ICONS[group.id as keyof typeof GROUP_ICONS] || LayoutDashboard;
               const open = Boolean(openGroups[group.id]);
               return (
