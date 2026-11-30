@@ -142,6 +142,51 @@ describe("marketing edge integration", () => {
     expect(join.headers.get("location")).toBe("https://bizuply.com/business");
     expect(pricing.status).toBe(301);
     expect(pricing.headers.get("location")).toBe("https://bizuply.com/pricing");
+    const scanner = await read(await middleware(request("https://bizuply.com/seo-scanner", "bizuply.com")));
+    expect(scanner.status).toBe(200);
+    expect(scanner.body).toContain("Scan a site for free");
+    expect(scanner.body).toContain('rel="canonical" href="https://bizuply.com/seo-scanner"');
+    const hebrewScanner = await read(await middleware(request("https://bizuply.com/he/seo-scanner", "bizuply.com")));
+    expect(hebrewScanner.status).toBe(200);
+    expect(hebrewScanner.body).toContain("סריקת אתר בחינם");
+    expect(hebrewScanner.body).not.toContain("Scan a site for free");
+    const legal = await read(await middleware(request("https://bizuply.com/legal/partner", "bizuply.com")));
+    expect(legal.status).toBe(200);
+    expect(legal.body).toContain('rel="canonical" href="https://bizuply.com/legal/partner"');
+    expect(legal.body).toContain("International Partner Terms");
+    const unknownLegal = await read(await middleware(request("https://bizuply.com/legal/nope", "bizuply.com")));
+    expect(unknownLegal.status).toBe(404);
+    expect(unknownLegal.body).toContain("noindex");
+    const accountScanner = await read(await middleware(request("https://bizuply.com/search-visibility", "bizuply.com")));
+    expect(accountScanner.status).toBe(200);
+    expect(accountScanner.headers.get("x-robots-tag")).toBe("noindex, nofollow");
+    const hebrewPrivacy = await read(await middleware(request("https://bizuply.com/he/privacy", "bizuply.com")));
+    expect(hebrewPrivacy.status).toBe(200);
+    expect(hebrewPrivacy.body).toContain("אינם משמשים בשום אופן לאימון");
+    expect(hebrewPrivacy.body).not.toContain('content="noindex');
+    const hebrewTerms = await read(await middleware(request("https://bizuply.com/he/terms", "bizuply.com")));
+    expect(hebrewTerms.status).toBe(200);
+    expect(hebrewTerms.body).toContain('lang="he" dir="rtl"');
+  });
+
+  it("serves every sitemap url and keeps unknown urls as real 404s", async () => {
+    stubShellFetch();
+    const sitemap = await read(await middleware(request("https://bizuply.com/sitemap.xml", "bizuply.com")));
+    const locs = [...sitemap.body.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1]);
+    expect(locs.length).toBeGreaterThan(270);
+    for (const loc of locs) {
+      const url = new URL(loc);
+      expect(url.hostname).toBe("bizuply.com");
+      const response = await read(await middleware(request(loc, "bizuply.com")));
+      expect(response.status, loc).toBe(200);
+      const visible = response.body.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, "");
+      expect(visible, loc).toContain('content="index, follow"');
+      expect(visible, loc).not.toContain("noindex");
+      expect(visible, loc).toContain("<h1");
+    }
+    const missing = await read(await middleware(request("https://bizuply.com/this-page-does-not-exist-xyz", "bizuply.com")));
+    expect(missing.status).toBe(404);
+    expect(missing.body).toContain("Page not found");
   });
 
   it("marks a search URL with a query as noindex and leaves the bare search page indexed", async () => {

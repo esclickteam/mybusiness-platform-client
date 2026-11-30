@@ -3,6 +3,10 @@ import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { HOME_FAQ } from "./homeFaq.mjs";
 import { legalCrawl } from "./legalCrawl.mjs";
+import packedLegal from "./publicLegalPacks.mjs";
+import { packs as edgeAnnex } from "./legalAnnexEdge.mjs";
+import { SCOPE as edgeScope, SIGNATURES } from "./publicLegalConsent.mjs";
+import { SCOPE, TERMS_CHAPTER } from "./complianceConsentCopy";
 import {
   MARKETING_PAGES,
   buildMarketingDocumentHead,
@@ -165,7 +169,7 @@ describe("marketing crawl files", () => {
     expect(buildMarketingSitemapXml()).toContain("<loc>https://bizuply.com/he/crm</loc>");
     expect(buildMarketingSitemapXml()).toContain("<loc>https://bizuply.com/he/whatsapp-api</loc>");
     expect(buildMarketingSitemapXml()).toContain("<loc>https://bizuply.com/he/about</loc>");
-    expect(buildMarketingSitemapXml()).not.toContain("<loc>https://bizuply.com/he/terms</loc>");
+    expect(buildMarketingSitemapXml()).toContain("<loc>https://bizuply.com/he/terms</loc>");
     expect(buildMarketingPrerender("/crm")?.inner).toContain("CRM only is $49 per month");
     expect(buildMarketingPrerender("/crm")?.inner).toContain("<h1>A CRM that connects leads, customers and everyday work</h1>");
     expect(buildMarketingPrerender("/he/crm")?.inner).toContain("49 דולר");
@@ -176,7 +180,7 @@ describe("marketing crawl files", () => {
     expect(buildMarketingPrerender("/about")?.inner).toContain("Meet Bizuply");
     expect(buildMarketingPrerender("/about")?.inner).toContain("Ready-Made SaaS Solutions");
     expect(buildMarketingPrerender("/he/about")?.inner).toContain("הכירו את ביזאפלי");
-    expect(buildMarketingPrerender("/he/terms")).toBeNull();
+    expect(buildMarketingPrerender("/he/terms")?.dir).toBe("rtl");
     const spanish = buildMarketingDocumentHead("/es/crm") || "";
     expect(spanish).toContain('hreflang="es" href="https://bizuply.com/es/crm"');
     expect(spanish).toContain('hreflang="pt-BR" href="https://bizuply.com/pt-br/crm"');
@@ -187,7 +191,8 @@ describe("marketing crawl files", () => {
     expect(buildMarketingDocumentHead("/meta-campaigns") || "").toContain("Meta Campaign Management");
     expect(buildMarketingSitemapXml()).toContain("<loc>https://bizuply.com/guides/what-is-a-crm</loc>");
     expect(buildMarketingSitemapXml()).toContain("<loc>https://bizuply.com/he/guides/whatsapp-cloud-api-cost</loc>");
-    expect(buildMarketingDocumentHead("/es/terms") || "").toContain("noindex");
+    expect(buildMarketingDocumentHead("/es/terms") || "").toContain('content="index, follow"');
+    expect(buildMarketingDocumentHead("/es/terms") || "").not.toContain("noindex");
     expect(buildMarketingDocumentHead("/p/acme")).toBeNull();
     expect(buildMarketingDocumentHead("/s/northwind")).toBeNull();
   });
@@ -289,15 +294,83 @@ describe("marketing crawl files", () => {
     expect(termsHtml).toContain("Terms of Service");
     expect(termsHtml.length).toBeGreaterThan(4000);
     expect(buildMarketingPrerender("/privacy-policy")?.inner).toBe(privacyHtml);
-    expect(buildMarketingPrerender("/he/terms")).toBeNull();
-    expect(buildMarketingPrerender("/he/privacy")).toBeNull();
+    const hebrewPrivacy = buildMarketingPrerender("/he/privacy");
+    const hebrewTerms = buildMarketingPrerender("/he/terms");
+    expect(hebrewPrivacy?.dir).toBe("rtl");
+    expect(hebrewPrivacy?.inner).toContain("אינם משמשים בשום אופן לאימון");
+    expect(hebrewPrivacy?.inner).toContain("https://bizuply.com/he/legal/subprocessors");
+    expect(hebrewPrivacy?.inner).not.toContain("For clarity, data received through Google Workspace APIs");
+    expect(hebrewTerms?.inner.length || 0).toBeGreaterThan(4000);
+    expect(hebrewTerms?.inner).not.toContain("Terms of Service");
+    const spanishPrivacy = buildMarketingDocumentHead("/es/privacy") || "";
+    expect(spanishPrivacy).toContain('rel="canonical" href="https://bizuply.com/es/privacy"');
+    expect(spanishPrivacy).toContain('hreflang="he" href="https://bizuply.com/he/privacy"');
+    expect(spanishPrivacy).toContain('hreflang="en" href="https://bizuply.com/privacy"');
+    expect(spanishPrivacy).toContain('hreflang="x-default" href="https://bizuply.com/privacy"');
+    expect(buildMarketingDocumentHead("/ar/accessibility") || "").toContain('content="index, follow"');
+    expect(buildMarketingDocumentHead("/es/products/ai-visibility-scanner") || "").toContain("noindex");
+    expect(buildMarketingPrerender("/he/products/ai-visibility-scanner")?.inner).toContain("גלו איך האתר שלכם נראה בגוגל ובמנועי AI");
     expect(buildMarketingDocumentHead("/privacy") || "").toContain('rel="canonical" href="https://bizuply.com/privacy"');
     expect(buildMarketingDocumentHead("/terms") || "").toContain('rel="canonical" href="https://bizuply.com/terms"');
-    expect(buildMarketingDocumentHead("/es/terms") || "").toContain("noindex");
+    expect(buildMarketingDocumentHead("/es/terms") || "").toContain('content="index, follow"');
+    expect(buildMarketingDocumentHead("/es/terms") || "").not.toContain("noindex");
     for (const locale of ["he", "en", "es", "pt-BR", "ar"]) {
       const messages = JSON.parse(readFileSync(path.join(root, "src/i18n/locales", `${locale}.json`), "utf8"));
       expect(messages.privacyPage.title.length).toBeGreaterThan(3);
       expect(messages.termsPage.title.length).toBeGreaterThan(3);
+    }
+  });
+
+  it("serves legal annexes and redirects the old scanner path", () => {
+    expect(marketingLegacyRedirectPath("/seo-scanner")).toBe("");
+    expect(marketingPublicRedirect("/seo-scanner")).toBe("");
+    expect(isUnknownMarketingPath("/seo-scanner")).toBe(false);
+    const scanner = buildMarketingDocumentHead("/es/seo-scanner") || "";
+    expect(scanner).toContain('content="index, follow"');
+    expect(scanner).toContain('rel="canonical" href="https://bizuply.com/es/seo-scanner"');
+    expect(scanner).toContain('hreflang="ar" href="https://bizuply.com/ar/seo-scanner"');
+    expect(buildMarketingPrerender("/es/seo-scanner")?.inner).toContain("Escanear un sitio gratis");
+    expect(buildMarketingPrerender("/he/seo-scanner")?.inner).toContain("סריקת אתר בחינם");
+    expect(buildMarketingSitemapXml()).toContain("<loc>https://bizuply.com/seo-scanner</loc>");
+    expect(buildMarketingSitemapXml()).toContain("<loc>https://bizuply.com/ar/seo-scanner</loc>");
+
+    expect(isUnknownMarketingPath("/search-visibility")).toBe(false);
+    expect(buildMarketingDocumentHead("/search-visibility") || "").toContain("noindex, nofollow");
+    expect(buildMarketingSitemapXml()).not.toContain("/search-visibility");
+
+    expect(isUnknownMarketingPath("/legal")).toBe(true);
+    expect(isUnknownMarketingPath("/legal/nope")).toBe(true);
+    expect(isUnknownMarketingPath("/legal/partner")).toBe(false);
+    const head = buildMarketingDocumentHead("/he/legal/dpa") || "";
+    expect(head).toContain("<title>");
+    expect(head).toContain('rel="canonical" href="https://bizuply.com/he/legal/dpa"');
+    expect(head).toContain('hreflang="he" href="https://bizuply.com/he/legal/dpa"');
+    expect(head).toContain('hreflang="en" href="https://bizuply.com/legal/dpa"');
+    expect(head).toContain('hreflang="x-default" href="https://bizuply.com/legal/dpa"');
+    expect(head).toContain('"@type":"WebPage"');
+    expect(head).not.toContain('href="https://bizuply.com/"');
+    const body = buildMarketingPrerender("/he/legal/subprocessors");
+    expect(body?.lang).toBe("he");
+    expect(body?.dir).toBe("rtl");
+    expect(body?.inner).toContain("מסד הנתונים של האפליקציה");
+    expect(body?.inner).not.toContain("Application database");
+    const english = buildMarketingPrerender("/legal/subprocessors");
+    expect(english?.inner).toContain("Application database");
+    expect(buildMarketingSitemapXml()).toContain("<loc>https://bizuply.com/legal/partner</loc>");
+    expect(buildMarketingSitemapXml()).toContain("<loc>https://bizuply.com/ar/legal/subscriptions</loc>");
+    expect(isUnknownMarketingPath("/this-page-does-not-exist-xyz")).toBe(true);
+  });
+
+  it("keeps the edge legal packs identical to the locale files", () => {
+    for (const locale of ["en", "he", "es", "pt-BR", "ar"]) {
+      const messages = JSON.parse(readFileSync(path.join(root, "src/i18n/locales", `${locale}.json`), "utf8"));
+      const annex = JSON.parse(readFileSync(path.join(root, "src/legal-annex", `${locale}.json`), "utf8"));
+      expect(packedLegal[locale].privacy).toEqual(messages.privacyPage);
+      expect(packedLegal[locale].terms).toEqual(messages.termsPage);
+      expect(packedLegal[locale].accessibility).toEqual(messages.accessibilityPage);
+      expect(edgeAnnex[locale]).toEqual(annex);
+      expect(edgeScope[locale]).toEqual(SCOPE[locale]);
+      expect(SIGNATURES[locale]).toEqual(TERMS_CHAPTER[locale].blocks[10].p);
     }
   });
 });

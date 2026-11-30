@@ -5,6 +5,7 @@ import { getTextDirection } from "../i18n/localeUtils";
 import LegalDocumentLinks from "../components/legal/LegalDocumentLinks";
 import { TERMS_CHAPTER } from "../lib/complianceConsentCopy";
 import { marketingPublicUrl, normalizeMarketingLocale } from "../lib/localePath.mjs";
+import { MARKETING_LOCALE_PREFIXES } from "../lib/localePathCore.mjs";
 
 function Terms() {
   const { t, i18n } = useTranslation();
@@ -54,6 +55,11 @@ function Terms() {
         <meta name="description" content={t("termsPage.seoDesc")} />
         <link rel="canonical" href={marketingPublicUrl("/terms", locale)} />
         <meta name="robots" content="index, follow" />
+        <link rel="alternate" hrefLang="en" href={marketingPublicUrl("/terms", "en")} />
+        <link rel="alternate" hrefLang="x-default" href={marketingPublicUrl("/terms", "en")} />
+        {MARKETING_LOCALE_PREFIXES.map((language) => (
+          <link key={language.locale} rel="alternate" hrefLang={language.htmlLang} href={marketingPublicUrl("/terms", language.locale)} />
+        ))}
       </Helmet>
 
       {/* Background */}

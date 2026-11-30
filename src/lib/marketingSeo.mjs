@@ -30,7 +30,10 @@ import {
   renderKnowledgeInner,
 } from "./knowledgeHub.mjs";
 import { getCoreProductStory } from "./coreProductStories.mjs";
-import { legalCrawl } from "./legalCrawl.mjs";
+import { LEGAL_ANNEX_PATHS, legalAnnexCopy, legalAnnexId, legalAnnexPrerender } from "./legalAnnexSeo.mjs";
+import { publicLegalMeta, publicLegalPrerender } from "./publicLegalSeo.mjs";
+import { isPublicScannerPath, publicScannerCopy, publicScannerPrerender } from "./publicScannerSeo.mjs";
+import { AI_VISIBILITY_COPY, aiVisibilityPrerender } from "../pages/product/aiVisibilityCopy.mjs";
 import {
   MARKETING_LOCALE_PREFIXES,
   hasLocalizedMarketingPage,
@@ -328,7 +331,7 @@ export const MARKETING_PAGES = [
     path: "/accessibility",
     title: "Accessibility Statement - Bizuply",
     description:
-      "Bizuply's accessibility statement — commitment to digital accessibility, WCAG standards, and support options.",
+      "Bizuply accessibility statement: what was checked, what was not checked, and how to ask for help.",
     crumb: "Accessibility",
     lastmod: "2026-08-01",
     changefreq: "yearly",
@@ -374,6 +377,7 @@ const NOINDEX_PREFIXES = [
   "/compliance/account",
   "/compliance/demo",
   "/compliance/review",
+  "/search-visibility",
 ];
 
 export function isSeoDiscoveryPath(pathname) {
@@ -924,6 +928,16 @@ function knowledgeDocumentHead(path, locale) {
 
 export function buildMarketingDocumentHead(pathname) {
   const { locale, path } = splitMarketingLocale(pathname);
+  const annex = legalAnnexCopy(pathname);
+  if (annex) return indexedDocumentHead(annex.path, annex.locale, annex);
+  const legal = publicLegalMeta(pathname);
+  if (legal) return indexedDocumentHead(legal.path, legal.locale, legal);
+  const scanner = publicScannerCopy(pathname);
+  if (scanner) return indexedDocumentHead(scanner.path, scanner.locale, { title: scanner.title, description: scanner.description, crumb: scanner.product });
+  if (path === "/products/ai-visibility-scanner" && locale === "he") {
+    const copy = AI_VISIBILITY_COPY.he;
+    return indexedDocumentHead(path, locale, { title: copy.title, description: copy.description, crumb: copy.crumb });
+  }
   if (isKnowledgePath(path)) return knowledgeDocumentHead(path, locale);
   if (path === "/crm") return crmDocumentHead(locale);
   if (path === "/collaborations") return collaborationsDocumentHead(locale);
@@ -1012,6 +1026,22 @@ export function buildMarketingDocumentHead(pathname) {
   ].join("\n");
 }
 
+function indexedDocumentHead(path, locale, page) {
+  const canonical = marketingPublicUrl(path, locale);
+  const document = { path, title: page.title, description: page.description, crumb: page.crumb || page.title };
+  return [
+    `<title>${escapeHtml(document.title)}</title>`,
+    `<meta name="description" content="${escapeHtml(document.description)}" />`,
+    `<meta name="robots" content="index, follow" />`,
+    `<link rel="canonical" href="${escapeHtml(canonical)}" />`,
+    hreflangTags(path),
+    ...sharedSocialTags(document.title, document.description, canonical, locale),
+    `<script type="application/ld+json">${jsonLd(organizationSchema())}</script>`,
+    `<script type="application/ld+json">${jsonLd(pageSchema(document, canonical, locale))}</script>`,
+    `<script type="application/ld+json">${jsonLd(breadcrumbSchema(document, canonical, locale))}</script>`,
+  ].join("\n");
+}
+
 function hreflangXml(path) {
   if (path === "/whatsapp-api") {
     const extras = MARKETING_LOCALE_PREFIXES
@@ -1037,6 +1067,8 @@ function hreflangXml(path) {
 export function buildMarketingSitemapXml() {
   const localizedPaths = [
     ...MARKETING_PAGES.map((page) => page.path),
+    ...LEGAL_ANNEX_PATHS,
+    "/seo-scanner",
     "/whatsapp-api",
     ...GUIDE_SLUGS.map((slug) => guidePath(slug)),
   ];
@@ -1061,6 +1093,18 @@ export function buildMarketingSitemapXml() {
       changefreq: "monthly",
       priority: "0.6",
     })),
+    ...LEGAL_ANNEX_PATHS.map((path) => ({
+      path,
+      lastmod: "2026-11-07",
+      changefreq: "yearly",
+      priority: "0.4",
+    })),
+    {
+      path: "/seo-scanner",
+      lastmod: "2026-11-29",
+      changefreq: "monthly",
+      priority: "0.6",
+    },
     ...localizedUrls,
   ];
   const urls = pages.map((page) => {
@@ -1145,6 +1189,7 @@ function matchesAppPrefix(path, prefix) {
 export function isUnknownMarketingPath(pathname) {
   const { path } = splitMarketingLocale(pathname);
   if (path === "/whatsapp-api") return false;
+  if (legalAnnexId(path) || isPublicScannerPath(path)) return false;
   if (findMarketingPage(path) || marketingLegacyRedirectPath(path)) return false;
   if (isMarketingNoindexPath(path) || EXACT_APP_PATHS.has(path)) return false;
   if (APP_PREFIXES.some((prefix) => matchesAppPrefix(path, prefix))) return false;
@@ -1314,29 +1359,28 @@ function renderHomePrerender(locale) {
   return renderPurpleHomePrerender(locale);
 }
 
-function legalPrerender(path) {
-  const doc = path === "/terms" ? legalCrawl.terms : legalCrawl.privacy;
-  const body = doc.paragraphs.map((paragraph) => `<p>${escapeText(paragraph)}</p>`).join("");
-  return {
-    lang: "en",
-    dir: "ltr",
-    inner: `<article lang="en" dir="ltr"><h1>${escapeText(doc.title)}</h1>${body}</article>`,
-  };
-}
-
 /**
  * @param {string} pathname
  * @returns {null | { lang: string, dir: string, inner: string, headline?: string, crawl?: string }}
  */
 export function buildMarketingPrerender(pathname) {
   const { locale, path } = splitMarketingLocale(pathname);
+  const annex = legalAnnexPrerender(pathname);
+  if (annex) return annex;
+  const legal = publicLegalPrerender(pathname);
+  if (legal) return legal;
+  const scanner = publicScannerPrerender(pathname);
+  if (scanner) return scanner;
+  if (path === "/products/ai-visibility-scanner" && (locale === "en" || locale === "he")) {
+    const language = marketingLocaleMeta(locale);
+    return { lang: language.htmlLang, dir: language.dir, inner: aiVisibilityPrerender(locale) };
+  }
   if (isKnowledgePath(path)) {
     const page = knowledgePage(path, locale);
     if (!page?.h1) return null;
     const meta = marketingLocaleMeta(locale);
     return { lang: meta.htmlLang, dir: meta.dir, inner: renderKnowledgeInner(path, locale) };
   }
-  if (locale === "en" && (path === "/privacy" || path === "/privacy-policy" || path === "/terms")) return legalPrerender(path);
   if (path === "/crm") {
     const copy = getCrmCopy(locale);
     return { lang: copy.lang, dir: copy.dir, inner: renderCrmPrerender(locale) };
