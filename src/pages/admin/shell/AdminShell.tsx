@@ -97,7 +97,7 @@ export default function AdminShell() {
   const navigate = useNavigate();
   const location = useLocation();
   const { user, logout, socket } = useAuth() as {
-    user: { name?: string; email?: string } | null;
+    user: { name?: string; email?: string; role?: string } | null;
     logout: (opts?: { callServer?: boolean; redirect?: boolean }) => Promise<void>;
     socket: {
       emit?: (event: string, room?: string) => void;
@@ -140,18 +140,24 @@ export default function AdminShell() {
     );
 
   useEffect(() => {
+    if (user?.role !== "admin") return undefined;
     let cancelled = false;
+    const token = window.localStorage.getItem("token");
+    if (!token) return undefined;
     API.get("/academy/access")
       .then(() => {
         if (!cancelled) setAcademyOwner(true);
       })
-      .catch(() => {
-        if (!cancelled) setAcademyOwner(false);
+      .catch((reason) => {
+        if (cancelled) return;
+        const status = reason?.response?.status;
+        if (status === 401) return;
+        setAcademyOwner(false);
       });
     return () => {
       cancelled = true;
     };
-  }, [user?.email]);
+  }, [user?.email, user?.role]);
 
   const groups = useMemo(
     () => NAV_GROUPS.filter((group) => group.id !== "academy" || academyOwner),

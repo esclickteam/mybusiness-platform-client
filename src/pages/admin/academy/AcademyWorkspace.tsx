@@ -16,16 +16,46 @@ type Overview = {
 
 type CourseRow = {
   slug: string;
+  domainSlug?: string;
   titles: Record<string, string>;
   family: string;
   style: string;
   syllabusCount: number;
   publishedCount: number;
   availability: Record<string, string>;
-  syllabus: Array<{ slug: string; titles: Record<string, string> }>;
+  syllabus: Array<{ slug: string; titles: Record<string, string>; minutes?: number }>;
   sellable: boolean;
   priceAmountMinor: number | null;
 };
+
+const STUDY_AREAS: Array<{ id: string; he: string; en: string; domains: string[] }> = [
+  { id: "ai", he: "לימודי AI וכלי AI", en: "AI and AI tools", domains: ["ai-foundations", "ai-tools", "prompt-engineering", "ai-content", "ai-images", "ai-video", "ai-audio", "research", "machine-learning", "model-systems"] },
+  { id: "vibe", he: "Vibe Coding", en: "Vibe Coding", domains: ["vibe-coding"] },
+  { id: "code", he: "לימודי כתיבת קוד", en: "Writing code", domains: ["foundations", "professional-code", "frontend", "what-code-is"] },
+  { id: "systems", he: "פיתוח מערכות", en: "Building systems", domains: ["backend", "fullstack", "databases", "design"] },
+  { id: "infra", he: "תשתיות, אוטומציות ואינטגרציות", en: "Infrastructure, automation, and integrations", domains: ["cloud", "integrations", "agents", "security"] },
+  { id: "bizuply", he: "Bizuply Masterclass", en: "Bizuply Masterclass", domains: ["bizuply"] },
+  { id: "business", he: "הקמת עסקים דיגיטליים", en: "Digital business", domains: ["business", "saas", "growth"] },
+  { id: "sales", he: "שיווק ומכירות", en: "Marketing and sales", domains: ["marketing", "sales"] },
+];
+
+function areaFor(domainSlug: string) {
+  return STUDY_AREAS.find((area) => area.domains.includes(domainSlug)) || { id: "other", he: "תחומים נוספים", en: "Other areas", domains: [] };
+}
+
+function accessMessage(code: string, hebrew: boolean) {
+  if (code === "academy_not_allowlisted") {
+    return hebrew
+      ? "החשבון הוא אדמין, אבל יש לו רשימת הרשאות מפורשת בלי academy.owner. בעל מערכת ותיק, בלי רשימת הרשאות, נכנס. admin.super לבדו לא פותח את האקדמיה."
+      : "This admin has an explicit permission list without academy.owner. A legacy system owner, with no permission list, can enter. admin.super alone does not open the academy.";
+  }
+  if (code === "academy_database_unconfigured" || code === "academy_database_refused") {
+    return hebrew
+      ? "מסד bizuply_academy לא נפתח על ה-Cluster הקיים. לא נפתח Cluster חדש."
+      : "The bizuply_academy database did not open on the existing cluster. No new cluster was created.";
+  }
+  return code;
+}
 
 type LessonPayload = {
   lesson: {
@@ -113,11 +143,11 @@ function OverviewPanel({ copy, locale, fixture }: { copy: (typeof academyCopy)["
   return (
     <section>
       <p>{copy.publicOff}</p>
-      {error ? <p className="academy-error" role="alert">{error}</p> : null}
+      {error ? <p className="academy-error" role="alert">{accessMessage(error, copy.dir === "rtl")}</p> : null}
       <div className="academy-stats">
-        <div><strong>{data.counts.domains}</strong><span>{copy.library}</span></div>
-        <div><strong>{data.counts.courses}</strong><span>{locale === "he" ? "קורסים" : "Courses"}</span></div>
-        <div><strong>{data.counts.publishedLessons}</strong><span>{locale === "he" ? "שיעורים מפורסמים" : "Published lessons"}</span></div>
+        <div><strong>{data.counts?.domains ?? 0}</strong><span>{copy.library}</span></div>
+        <div><strong>{data.counts?.courses ?? 0}</strong><span>{locale === "he" ? "קורסים" : "Courses"}</span></div>
+        <div><strong>{data.counts?.publishedLessons ?? 0}</strong><span>{locale === "he" ? "שיעורים מפורסמים" : "Published lessons"}</span></div>
         <div><strong>{data.readinessPercent}%</strong><span>{copy.readiness}</span></div>
       </div>
       <div className="academy-panel">
@@ -125,7 +155,7 @@ function OverviewPanel({ copy, locale, fixture }: { copy: (typeof academyCopy)["
         <p>{copy.noMentor}</p>
         <p>{copy.noVideo}</p>
         <p><NavLink to={fixture ? "/dev/academy-preview/study" : "/admin/academy/study"}>{copy.study}</NavLink></p>
-        <p>videos: {data.counts.videos}. publicMarketing: {String(data.flags.publicMarketing)}</p>
+        <p>videos: {data.counts?.videos ?? 0}. publicMarketing: {String(data.flags?.publicMarketing)}</p>
       </div>
     </section>
   );
@@ -160,32 +190,45 @@ function LibraryPanel({ copy, locale, fixture }: { copy: (typeof academyCopy)["h
       cancelled = true;
     };
   }, [fixture]);
+  const grouped = new Map<string, { title: string; rows: CourseRow[] }>();
+  for (const course of courses) {
+    const area = areaFor(course.domainSlug || "");
+    const current = grouped.get(area.id) || { title: copy.dir === "rtl" ? area.he : area.en, rows: [] };
+    current.rows.push(course);
+    grouped.set(area.id, current);
+  }
   return (
-    <section className="academy-panel">
-      {error ? <p className="academy-error" role="alert">{error}</p> : null}
-      <table className="academy-table">
-        <thead>
-          <tr>
-            <th>{copy.library}</th>
-            <th>family</th>
-            <th>{copy.readiness}</th>
-            <th>{copy.prices}</th>
-          </tr>
-        </thead>
-        <tbody>
-          {courses.map((course) => (
-            <tr key={course.slug}>
-              <td>
-                <strong>{course.titles[locale] || course.titles.he || course.titles.en || course.slug}</strong>
-                <div>{course.availability[locale] === "study" ? copy.partial : copy.planned}</div>
-              </td>
-              <td>{course.family} / {course.style}</td>
-              <td>{course.publishedCount}/{course.syllabusCount}</td>
-              <td>{course.priceAmountMinor == null && course.sellable === false ? copy.pricesUnset : "invalid"}</td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
+    <section>
+      {error ? <p className="academy-error" role="alert">{accessMessage(error, copy.dir === "rtl")}</p> : null}
+      {[...grouped.values()].map((group) => (
+        <section key={group.title} className="academy-panel">
+          <h2>{group.title}</h2>
+          <table className="academy-table">
+            <thead>
+              <tr>
+                <th>{copy.library}</th>
+                <th>{copy.readiness}</th>
+                <th>{locale === "he" ? "דקות בסילבוס" : "Syllabus minutes"}</th>
+              </tr>
+            </thead>
+            <tbody>
+              {group.rows.map((course) => {
+                const minutes = (course.syllabus || []).reduce((sum, item) => sum + Number(item.minutes || 0), 0);
+                return (
+                  <tr key={course.slug}>
+                    <td>
+                      <NavLink to={fixture ? `/dev/academy-preview/study` : `/admin/academy/study`}>{course.titles[locale] || course.titles.he || course.titles.en || course.slug}</NavLink>
+                      <div>{course.publishedCount}/{course.syllabusCount} · {course.family}</div>
+                    </td>
+                    <td>{course.availability[locale] === "study" ? copy.partial : copy.planned}</td>
+                    <td>{minutes || "—"}</td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+        </section>
+      ))}
     </section>
   );
 }
