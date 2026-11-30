@@ -81,4 +81,19 @@ describe("installMarketingHeadLock", () => {
     expect(document.querySelector('meta[name="description"]')?.getAttribute("content")).toBe("סרקו כל אתר");
     stop();
   });
+
+  it("updates the social locale when the page itself rewrites the canonical", async () => {
+    document.head.innerHTML = `
+      <meta property="og:locale" content="es_ES">
+      <link rel="canonical" href="https://bizuply.com/es">
+    `;
+    document.title = "Bizuply";
+    window.history.pushState({}, "", "/he");
+    const stop = installMarketingHeadLock(document);
+    document.querySelector('link[rel="canonical"]')?.setAttribute("href", "https://bizuply.com/he");
+    await flush();
+    expect(document.title).toBe("Bizuply");
+    expect(document.querySelector('meta[property="og:locale"]')?.getAttribute("content")).toBe("he_IL");
+    stop();
+  });
 });

@@ -70,6 +70,16 @@ export function installMarketingHeadLock(doc: Document = document): () => void {
     }
   };
 
+  const syncOpenGraphLocale = () => {
+    const edge = doc.querySelector('link[rel="canonical"]');
+    const href = edge?.getAttribute("href") || "";
+    if (!href || !canonicalMatchesLocation(href, win)) return;
+    const ogLocale = marketingLocaleMeta(splitMarketingLocale(win.location.pathname).locale).og;
+    doc.querySelectorAll('meta[property="og:locale"]').forEach((node) => {
+      setAttr(node, "content", ogLocale);
+    });
+  };
+
   const sync = () => {
     if (applying) return;
     const live = doc.querySelector('link[rel="canonical"][data-rh]');
@@ -80,7 +90,11 @@ export function installMarketingHeadLock(doc: Document = document): () => void {
       apply(snap);
       return;
     }
-    if (snap && canonicalMatchesLocation(snap.canonical, win)) apply(snap);
+    if (snap && canonicalMatchesLocation(snap.canonical, win)) {
+      apply(snap);
+      return;
+    }
+    syncOpenGraphLocale();
   };
 
   const observer = new win.MutationObserver(sync);
