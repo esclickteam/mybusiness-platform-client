@@ -2,7 +2,7 @@ import { useState, type FormEvent } from "react";
 import { Helmet } from "react-helmet-async";
 import { Link, useLocation } from "react-router-dom";
 import { useTranslation } from "react-i18next";
-import { MARKETING_LOCALE_PREFIXES, marketingPublicUrl, splitMarketingLocale } from "../../lib/localePathCore.mjs";
+import { MARKETING_LOCALE_PREFIXES, browserMarketingPath, marketingPublicUrl, splitMarketingLocale } from "../../lib/localePathCore.mjs";
 import { runPublicPreview } from "./publicPreview";
 import { pick, svCopy } from "./copy";
 import "./searchVisibility.css";
@@ -18,7 +18,7 @@ type Preview = {
 export default function SearchVisibilityMarketing() {
   const { i18n } = useTranslation();
   const { pathname } = useLocation();
-  const locale = splitMarketingLocale(pathname).locale;
+  const locale = splitMarketingLocale(browserMarketingPath(pathname)).locale;
   const t = svCopy(locale);
   const canonical = marketingPublicUrl("/seo-scanner", locale);
   const [url, setUrl] = useState("");

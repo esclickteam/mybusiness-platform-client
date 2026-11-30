@@ -84,6 +84,13 @@ export function marketingLocaleBasename(pathname) {
   return localeUrlPrefix(splitMarketingLocale(pathname).locale);
 }
 
+/** The router basename hides /he, /es, /pt-br, and /ar. The browser address still has them. */
+export function browserMarketingPath(routerPathname = "/") {
+  const browserPath = globalThis.window?.location?.pathname;
+  if (browserPath) return browserPath;
+  return routerPathname || "/";
+}
+
 export function hebrewPublicUrl(path) {
   return path === "/" ? "https://bizuply.com/he" : `https://bizuply.com/he${path}`;
 }
