@@ -34,5 +34,8 @@ describe("whatsapp hubFormat", () => {
   it("derives ready label", () => {
     expect(connectionReadyLabel(true, true, "ready").tone).toBe("ok");
     expect(connectionReadyLabel(false).tone).toBe("neutral");
+    expect(connectionReadyLabel(false, false, "token_expired").status).toBe(
+      "WhatsApp token expired"
+    );
   });
 });

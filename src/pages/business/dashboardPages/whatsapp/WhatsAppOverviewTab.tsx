@@ -266,10 +266,16 @@ export default function WhatsAppOverviewTab() {
               <div className="flex flex-wrap gap-1">
                 <span
                   className={`rounded-md border px-1.5 py-0.5 text-[11px] font-bold ${toneBadgeClass(
-                    connection?.connected ? "ok" : "neutral"
+                    connection?.readiness === "token_expired"
+                      ? "bad"
+                      : connection?.connected
+                        ? "ok"
+                        : "neutral"
                   )}`}
                 >
-                  {connection?.connected
+                  {connection?.readiness === "token_expired"
+                    ? t("whatsapp.hub.tokenExpired")
+                    : connection?.connected
                     ? t("whatsapp.hub.connected")
                     : t("whatsapp.hub.disconnected")}
                 </span>

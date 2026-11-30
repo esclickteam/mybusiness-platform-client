@@ -4,7 +4,7 @@ export const INVISTIMO_SHARE_PORTFOLIO_ID = "2915799725325699";
 export const INVISTIMO_SHARE_WABA_ID = "1042912532080617";
 export const INVISTIMO_SHARE_PHONE_NUMBER_ID = "1325815400610124";
 export const STALE_INVISTIMO_SHARE_PHONE_NUMBER_ID = "976924655507470";
-/** Shared production Embedded Signup config. Coexistence and other customers stay on it. */
+/** Old 60-day config. An Invistimo share launch that still receives it is mapped to the permanent config. Other customers use the config the server returns. */
 export const PRODUCTION_EMBEDDED_SIGNUP_CONFIG_ID = "1057504196895353";
 /** Account-share config diagnosed for the existing INVISTIMO number. Not used by other customers. */
 export const INVISTIMO_SHARE_EMBEDDED_SIGNUP_CONFIG_ID = "1873773577318198";

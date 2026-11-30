@@ -86,6 +86,12 @@ export function connectionReadyLabel(
   readiness?: string,
   t?: Translate
 ): { status: string; tone: "ok" | "warn" | "bad" | "neutral" } {
+  if (readiness === "token_expired") {
+    return {
+      status: tr(t, "whatsapp.hub.tokenExpired", "WhatsApp token expired"),
+      tone: "bad",
+    };
+  }
   if (!connected) {
     return { status: tr(t, "whatsapp.hub.disconnected", "Disconnected"), tone: "neutral" };
   }

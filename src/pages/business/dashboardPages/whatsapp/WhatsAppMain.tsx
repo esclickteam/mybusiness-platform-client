@@ -463,8 +463,10 @@ export default function WhatsAppMain() {
                 <div className="wa-fact">
                   <p className="wa-fact-label">{t("whatsapp.hub.connectionStatus")}</p>
                   <p className="wa-fact-value">
-                    <span className={`wa-badge ${connection?.connected ? "is-ok" : "is-neutral"}`}>
-                      {connection?.connected
+                    <span className={`wa-badge ${connection?.readiness === "token_expired" ? "is-bad" : connection?.connected ? "is-ok" : "is-neutral"}`}>
+                      {connection?.readiness === "token_expired"
+                        ? t("whatsapp.hub.tokenExpired")
+                        : connection?.connected
                         ? t("whatsapp.hub.connected")
                         : t("whatsapp.hub.disconnected")}
                     </span>
@@ -473,7 +475,7 @@ export default function WhatsAppMain() {
                 <div className="wa-fact">
                   <p className="wa-fact-label">{t("whatsapp.hub.readinessStatus")}</p>
                   <p className="wa-fact-value">
-                    {connection?.connected ? (
+                    {connection?.connected || connection?.readiness === "token_expired" ? (
                       <span className={`wa-badge ${ready.tone === "ok" ? "is-ok" : ready.tone === "bad" ? "is-bad" : "is-warn"}`}>
                         {ready.status}
                       </span>
