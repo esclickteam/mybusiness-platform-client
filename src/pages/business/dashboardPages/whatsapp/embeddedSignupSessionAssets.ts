@@ -139,6 +139,30 @@ export function extractEmbeddedSignupSessionAssets(
   };
 }
 
+/**
+ * Prefer the IDs Meta just returned. If the completion event omitted them,
+ * a reconnect can use the phone and WABA already stored for this business.
+ * The server still rejects a different number or WABA.
+ */
+export function resolveSignupTarget(input: {
+  sessionPhoneNumberId?: string;
+  sessionWabaId?: string;
+  existingPhoneNumberId?: string;
+  existingWabaId?: string;
+}): { phoneNumberId: string; wabaId: string; usedExisting: boolean } | null {
+  const sessionPhone = String(input.sessionPhoneNumberId || "").trim();
+  const sessionWaba = String(input.sessionWabaId || "").trim();
+  if (sessionPhone && sessionWaba) {
+    return { phoneNumberId: sessionPhone, wabaId: sessionWaba, usedExisting: false };
+  }
+  const existingPhone = String(input.existingPhoneNumberId || "").trim();
+  const existingWaba = String(input.existingWabaId || "").trim();
+  if (existingPhone && existingWaba) {
+    return { phoneNumberId: existingPhone, wabaId: existingWaba, usedExisting: true };
+  }
+  return null;
+}
+
 /** Safe diagnostic fields only — never include code/token/pin. */
 export function embeddedSignupAssetsLogFields(
   assets: EmbeddedSignupSessionAssets | null,

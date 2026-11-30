@@ -12,6 +12,7 @@ export type WhatsAppReadiness =
   | "ready"
   | "registration_required"
   | "registration_failed"
+  | "token_expired"
   | "error";
 
 /** WABA billing/readiness health. Meta invoices this WABA; Bizuply does not. */
@@ -62,6 +63,8 @@ export type WhatsAppWabaBillingHealth = {
 
 export type WhatsAppConnection = {
   connected: boolean;
+  tokenSendable?: boolean;
+  tokenExpiresAt?: string | null;
   readyToSend?: boolean;
   integrationId?: string;
   lastTemplatesSyncAt?: string | null;

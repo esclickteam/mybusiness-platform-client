@@ -2,6 +2,7 @@ import {
   extractEmbeddedSignupSessionAssets,
   embeddedSignupAssetsLogFields,
   isEmbeddedSignupSuccessEvent,
+  resolveSignupTarget,
 } from "./embeddedSignupSessionAssets";
 
 describe("embeddedSignupSessionAssets", () => {
@@ -107,5 +108,27 @@ describe("embeddedSignupSessionAssets", () => {
     const serialized = JSON.stringify(fields);
     expect(serialized).not.toMatch(/code|token|pin|secret/i);
     expect(fields.phoneNumberIdSuffix).toBe("773726");
+  });
+
+  it("uses the existing phone and WABA when Meta omits them on reconnect", () => {
+    expect(
+      resolveSignupTarget({
+        existingPhoneNumberId: "phone-existing",
+        existingWabaId: "waba-existing",
+      })
+    ).toEqual({
+      phoneNumberId: "phone-existing",
+      wabaId: "waba-existing",
+      usedExisting: true,
+    });
+    expect(
+      resolveSignupTarget({
+        sessionPhoneNumberId: "new-phone",
+        sessionWabaId: "new-waba",
+        existingPhoneNumberId: "old-phone",
+        existingWabaId: "old-waba",
+      }).usedExisting
+    ).toBe(false);
+    expect(resolveSignupTarget({})).toBeNull();
   });
 });

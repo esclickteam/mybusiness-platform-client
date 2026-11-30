@@ -57,6 +57,7 @@ import {
 import {
   extractEmbeddedSignupSessionAssets,
   embeddedSignupAssetsLogFields,
+  resolveSignupTarget,
 } from "./embeddedSignupSessionAssets";
 import {
   buildCloudApiEmbeddedSignupExtras,
@@ -543,47 +544,77 @@ export default function WhatsAppSettingsTab() {
                   }
 
                   setActionInfo(t("whatsapp.settings.completingConnection"));
-                  await new Promise((r) => setTimeout(r, 600));
+                  const started = Date.now();
+                  while (Date.now() - started < 8000) {
+                    if (sessionRef.current?.phoneNumberId && sessionRef.current?.wabaId) break;
+                    await new Promise((r) => setTimeout(r, 200));
+                  }
                   const assets = sessionRef.current;
-                  if (!assets?.phoneNumberId || !assets?.wabaId) {
+                  const target = resolveSignupTarget({
+                    sessionPhoneNumberId: assets?.phoneNumberId,
+                    sessionWabaId: assets?.wabaId,
+                    existingPhoneNumberId: connection?.phoneNumberId,
+                    existingWabaId: connection?.wabaId,
+                  });
+                  if (!target) {
+                    console.warn("[whatsapp] authorization code was not sent", {
+                      hasSessionPhone: Boolean(assets?.phoneNumberId),
+                      hasSessionWaba: Boolean(assets?.wabaId),
+                      hasExistingPhone: Boolean(connection?.phoneNumberId),
+                      hasExistingWaba: Boolean(connection?.wabaId),
+                    });
                     settleReject(
                       new Error(t("whatsapp.settings.missingSessionAssets"))
                     );
                     return;
                   }
+                  console.info("[whatsapp] sending authorization code to server", {
+                    phoneSuffix: target.phoneNumberId.slice(-4),
+                    wabaSuffix: target.wabaId.slice(-4),
+                    configSuffix: metaApp.configId.slice(-4),
+                    usedExistingIds: target.usedExisting,
+                  });
 
                   const status = await completeWhatsAppEmbeddedSignup(
                     businessId,
                     {
                       code,
-                      phoneNumberId: assets.phoneNumberId,
-                      wabaId: assets.wabaId,
-                      metaBusinessId: assets.metaBusinessId,
-                      metaEventType: assets.event,
+                      phoneNumberId: target.phoneNumberId,
+                      wabaId: target.wabaId,
+                      metaBusinessId: assets?.metaBusinessId,
+                      metaEventType: assets?.event,
                       connectionPath: path,
-                      isOnBizApp: Boolean(assets.isOnBizApp),
+                      isOnBizApp: Boolean(assets?.isOnBizApp),
+                      embeddedSignupConfigId: metaApp.configId,
                       session: {
-                        phone_number_id: assets.phoneNumberId,
-                        waba_id: assets.wabaId,
-                        messaging_account_ids: assets.messagingAccountIds,
-                        is_on_biz_app: Boolean(assets.isOnBizApp),
-                        event: assets.event,
+                        phone_number_id: target.phoneNumberId,
+                        waba_id: target.wabaId,
+                        messaging_account_ids: assets?.messagingAccountIds,
+                        is_on_biz_app: Boolean(assets?.isOnBizApp),
+                        event: assets?.event,
                       },
                     }
                   );
 
-                  if (status.staged) {
+                  if (status.liveUnchanged && status.readyToSend && status.tokenSendable !== false) {
                     setActionInfo("");
-                    toast.success(
-                      status.message ||
-                        t("whatsapp.settings.stagedPendingSuccess")
-                    );
+                    toast.info(status.message || t("whatsapp.settings.connectedSuccess"));
                     await load();
                     settleResolve();
                     return;
                   }
 
-                  if (!status.connected) {
+                  if (status.staged || status.liveUnchanged) {
+                    settleReject(
+                      new Error(
+                        status.message ||
+                          t("whatsapp.settings.connectFailed")
+                      )
+                    );
+                    return;
+                  }
+
+                  if (!status.connected || status.tokenSendable === false) {
                     settleReject(
                       new Error(
                         status.lastError || t("whatsapp.settings.connectFailed")
@@ -595,10 +626,12 @@ export default function WhatsAppSettingsTab() {
                   setConnection(status);
                   setRegisterPin("");
                   setActionInfo("");
-                  if (status.readyToSend) {
+                  if (status.readyToSend && status.tokenReplaced !== false) {
                     toast.success(t("whatsapp.settings.connectedSuccess"));
-                  } else {
+                  } else if (!status.readyToSend) {
                     toast.info(t("whatsapp.settings.registrationRequiredToast"));
+                  } else {
+                    toast.success(t("whatsapp.settings.connectedSuccess"));
                   }
                   await load();
                   if (!status.readyToSend) {
@@ -1036,7 +1069,10 @@ export default function WhatsAppSettingsTab() {
     );
   }
 
-  const linked = Boolean(connection?.connected);
+  const tokenExpired =
+    connection?.readiness === "token_expired" ||
+    (Boolean(connection?.phoneNumberId) && connection?.tokenSendable === false);
+  const linked = Boolean(connection?.connected) || tokenExpired;
   const isPlatformManaged = Boolean(connection?.isPlatformManagedConnection);
   const canDisconnect = connection?.canDisconnect !== false && !isPlatformManaged;
   const canConnectOwn =
@@ -1058,7 +1094,9 @@ export default function WhatsAppSettingsTab() {
       connection?.registrationStatus !== "registered"
   );
   const tone = readinessTone(connection);
-  const statusTitle = readyToSend
+  const statusTitle = tokenExpired
+    ? t("whatsapp.settings.tokenExpiredTitle")
+    : readyToSend
     ? t("whatsapp.settings.readyToSend")
     : connection?.registrationStatus === "failed"
       ? t("whatsapp.settings.registrationFailed")
@@ -1067,7 +1105,9 @@ export default function WhatsAppSettingsTab() {
         : linked
           ? t("whatsapp.hub.connected")
           : t("whatsapp.settings.disconnectedStatus");
-  const statusHint = readyToSend
+  const statusHint = tokenExpired
+    ? t("whatsapp.settings.tokenExpiredHint")
+    : readyToSend
     ? t("whatsapp.settings.connectedHint")
     : connection?.registrationStatus === "failed"
       ? t("whatsapp.settings.registrationFailedHint")

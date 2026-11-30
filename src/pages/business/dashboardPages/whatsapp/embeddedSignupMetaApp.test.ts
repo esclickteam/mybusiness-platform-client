@@ -10,7 +10,7 @@ const platform = {
   coexistence: {
     enabled: true,
     appId: "1737199444319263",
-    configId: "1057504196895353",
+    configId: "1873773577318198",
   },
 };
 
@@ -25,7 +25,7 @@ describe("resolveEmbeddedSignupMetaApp", () => {
   it("uses the approved Tech Provider Coexistence config when the server sent it", () => {
     expect(resolveEmbeddedSignupMetaApp(platform, "coexistence")).toEqual({
       appId: "1737199444319263",
-      configId: "1057504196895353",
+      configId: "1873773577318198",
     });
   });
 
