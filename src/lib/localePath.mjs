@@ -44,6 +44,7 @@ export function hasLocalizedMarketingPage(path, locale) {
   if (legalAnnexId(path)) return true;
   if (path === "/privacy" || path === "/privacy-policy" || path === "/terms" || path === "/accessibility" || path === "/seo-scanner") return true;
   if (path === "/products/ai-visibility-scanner") return Boolean(AI_VISIBILITY_COPY[language]);
+  if (path === "/security-scanner" || path === "/search" || path === "/partners") return true;
   if (getActivityPage(path, language)) return true;
   if (language === "en") return path !== "/whatsapp-api";
   if (language === "he") return Boolean(getHebrewMarketingPage(path));

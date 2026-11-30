@@ -12,7 +12,9 @@ import { collaborationsPrerender, collaborationsSchemas } from "./collaborations
 import { getCollaborationsCopy } from "../pages/product/collaborations/runtime.js";
 import { getHebrewMarketingPage } from "./hebrewMarketing.mjs";
 import { WEBSITE_SCAN } from "./websiteScanStory.mjs";
-import { SECURITY_SCANNER } from "./securityScannerStory.mjs";
+import { SECURITY_SCANNER, securityScannerPrerender } from "./securityScannerStory.mjs";
+import { PARTNER_LOCALES } from "../pages/public/partners/partnerLocales.mjs";
+import { businessSearchCopy, businessSearchPrerender } from "../pages/businessSearchCopy.mjs";
 import { HOME_FAQ, HOME_FAQ_TITLE } from "./homeFaq.mjs";
 import { HOME_SHELL } from "./homeShell.mjs";
 import { STORY } from "./homepageStory.mjs";
@@ -190,8 +192,8 @@ export const MARKETING_PAGES = [
   },
   {
     path: "/search",
-    title: "Business Search | Bizuply",
-    description: "Find businesses listed on Bizuply.",
+    title: "Find a business | BizUply",
+    description: "Search businesses that published a profile. A result is not a recommendation or a partnership.",
     crumb: "Business search",
     lastmod: "2025-07-09",
     changefreq: "daily",
@@ -678,6 +680,7 @@ function faqItems(path, language) {
   if (isKnowledgePath(path)) return knowledgeFaq(path, language);
   if (path === "/website-scan") return WEBSITE_SCAN[language]?.faq || WEBSITE_SCAN.en.faq;
   if (path === "/security-scanner") return SECURITY_SCANNER[language]?.faq || SECURITY_SCANNER.en.faq;
+  if (path === "/whatsapp-api") return getCoreProductStory(path, language)?.faq || [];
   if (path === "/partners") return partnerFaqPairs(language);
   if (path === "/crm") return crmFaqPairs(language);
   if (path === "/about" && ABOUT_FAQ[language]) return ABOUT_FAQ[language];
@@ -710,9 +713,6 @@ function faqItems(path, language) {
           ["Can I see a snapshot without opening the CRM?", "Yes. The business dashboard shows new leads, untreated leads, the change versus the previous period, a table of the most recent leads with source and status, and the upcoming appointments."],
           ["What does the CRM cost?", "CRM only is $49 per month and renews monthly. The business plan, which includes CRM together with appointments, collaborations and automations, is $99 per month or $990 per year."],
         ];
-  }
-  if (path === "/whatsapp-api" && language === "he") {
-    return getHebrewMarketingPage("/whatsapp-api")?.faq || [];
   }
   return null;
 }
@@ -1005,6 +1005,43 @@ export function buildMarketingDocumentHead(pathname) {
   if (path.startsWith("/guides/") && path !== "/guides") {
     const head = guideHead(path, locale);
     if (head) return head;
+  }
+  if (path === "/security-scanner" && SECURITY_SCANNER[locale]) {
+    const copy = SECURITY_SCANNER[locale];
+    const canonical = marketingPublicUrl(path, locale);
+    const page = { title: copy.title, description: copy.description, crumb: copy.crumb };
+    return [
+      indexedDocumentHead(path, locale, page),
+      `<script type="application/ld+json">${jsonLd({
+        "@context": "https://schema.org",
+        "@type": "Service",
+        name: copy.h1,
+        description: copy.description,
+        url: canonical,
+        provider: { "@type": "Organization", name: "Bizuply", url: "https://bizuply.com" },
+      })}</script>`,
+      faqSchemaTag(path, locale),
+    ].filter(Boolean).join("\n");
+  }
+  if (path === "/partners" && PARTNER_LOCALES[locale]) {
+    const copy = PARTNER_LOCALES[locale];
+    return [
+      indexedDocumentHead(path, locale, { title: copy.seoTitle, description: copy.seoDescription, crumb: copy.h1 }),
+      faqSchemaTag(path, locale),
+    ].filter(Boolean).join("\n");
+  }
+  if (path === "/search" && locale !== "en") {
+    const copy = businessSearchCopy(locale);
+    return indexedDocumentHead(path, locale, { title: copy.title, description: copy.description, crumb: copy.crumb });
+  }
+  if (path === "/whatsapp-api" && locale !== "en") {
+    const story = getCoreProductStory(path, locale);
+    if (story) {
+      return [
+        indexedDocumentHead(path, locale, story),
+        faqSchemaTag(path, locale),
+      ].filter(Boolean).join("\n");
+    }
   }
   const localized = locale === "en" ? null : localizedPage(path, locale);
   const found = findMarketingPage(path);
@@ -1407,6 +1444,25 @@ export function buildMarketingPrerender(pathname) {
   if (path === "/products/ai-visibility-scanner" && AI_VISIBILITY_COPY[locale]) {
     const language = marketingLocaleMeta(locale);
     return { lang: language.htmlLang, dir: language.dir, inner: aiVisibilityPrerender(locale) };
+  }
+  if (path === "/security-scanner") {
+    const language = marketingLocaleMeta(locale);
+    return { lang: language.htmlLang, dir: language.dir, inner: securityScannerPrerender(locale) };
+  }
+  if (path === "/search") {
+    const language = marketingLocaleMeta(locale);
+    return { lang: language.htmlLang, dir: language.dir, inner: businessSearchPrerender(locale) };
+  }
+  if (path === "/partners" && PARTNER_LOCALES[locale]) {
+    const copy = PARTNER_LOCALES[locale];
+    const language = marketingLocaleMeta(locale);
+    const register = `${localeHref(locale, "/partner/register")}?planKey=partner_international&billing=annual`;
+    const inner = `<main lang="${language.htmlLang}" dir="${language.dir}"><h1>${escapeText(copy.h1)}</h1><p>${escapeText(copy.heroBody)}</p><p>${escapeText(copy.heroFacts.join(" "))}</p><p>${escapeText(copy.noCharge)}</p><p>${escapeText(copy.levelsLead)}</p><h2>${escapeText(copy.faqTitle)}</h2>${faqBodyHtml(partnerFaqPairs(locale))}<p><a href="${escapeHtml(localeHref(locale, "/partners"))}#apply">${escapeText(copy.become)}</a> <a href="${escapeHtml(register)}">${escapeText(copy.registerCta)}</a></p></main>`;
+    return { lang: language.htmlLang, dir: language.dir, inner };
+  }
+  if (path === "/whatsapp-api") {
+    const story = getCoreProductStory(path, locale);
+    if (story) return renderLocalized(story, locale, path);
   }
   if (isKnowledgePath(path)) {
     const page = knowledgePage(path, locale);

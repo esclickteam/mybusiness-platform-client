@@ -3,7 +3,7 @@ import { Helmet } from "react-helmet-async";
 import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { getTextDirection } from "../../i18n/localeUtils";
-import { marketingPublicUrl, normalizeMarketingLocale } from "../../lib/localePath.mjs";
+import { activeMarketingLocale, marketingPublicUrl } from "../../lib/localePathCore.mjs";
 import { getCoreProductStory } from "../../lib/coreProductStories.mjs";
 import ProductDemoVideo from "../../components/product-marketing/ProductDemoVideo";
 import "../public/activityPage.css";
@@ -26,7 +26,7 @@ const CTA = {
 
 export default function ProductStory({ path }) {
   const { i18n } = useTranslation();
-  const locale = normalizeMarketingLocale(i18n.language);
+  const locale = activeMarketingLocale(i18n.language);
   const dir = getTextDirection(locale);
   const page = getCoreProductStory(path, locale);
   const media = MEDIA[path];

@@ -118,14 +118,14 @@ export function whatsappCanonicalUrl(pathname) {
 
 export function whatsappHomepagePrerender(pathname) {
   if (normalizeWhatsAppPath(pathname) !== "/") return "";
-  return `<main lang="en" dir="ltr"><h1>WhatsApp API. Built for Your Business.</h1><p>${WHATSAPP_SEO_DESCRIPTION}</p><p>$29 per month for one connected WhatsApp number. Meta messaging fees are billed separately. There is no free trial.</p><p><a href="https://bizuply.com/he/whatsapp-api">WhatsApp API בעברית</a></p></main>`;
+  return `<main lang="en" dir="ltr"><h1>WhatsApp API. Built for Your Business.</h1><p>${WHATSAPP_SEO_DESCRIPTION}</p><p>$29 per month for one connected WhatsApp number. Meta messaging fees are billed separately. There is no free trial.</p><p><a href="https://bizuply.com/he/whatsapp-api">WhatsApp API בעברית</a> <a href="https://bizuply.com/es/whatsapp-api">WhatsApp API en español</a> <a href="https://bizuply.com/pt-br/whatsapp-api">API do WhatsApp em português</a> <a href="https://bizuply.com/ar/whatsapp-api">WhatsApp API بالعربية</a></p></main>`;
 }
 
 export function buildWhatsAppSitemapXml() {
   const urls = WHATSAPP_PAGE_PATHS.map((path) => {
     const loc = whatsappCanonicalUrl(path);
     const alternates = path === "/"
-      ? `<xhtml:link rel="alternate" hreflang="en" href="https://whatsapp.bizuply.com/"/><xhtml:link rel="alternate" hreflang="he" href="https://bizuply.com/he/whatsapp-api"/><xhtml:link rel="alternate" hreflang="x-default" href="https://whatsapp.bizuply.com/"/>`
+      ? `<xhtml:link rel="alternate" hreflang="en" href="https://whatsapp.bizuply.com/"/><xhtml:link rel="alternate" hreflang="he" href="https://bizuply.com/he/whatsapp-api"/><xhtml:link rel="alternate" hreflang="es" href="https://bizuply.com/es/whatsapp-api"/><xhtml:link rel="alternate" hreflang="pt-BR" href="https://bizuply.com/pt-br/whatsapp-api"/><xhtml:link rel="alternate" hreflang="ar" href="https://bizuply.com/ar/whatsapp-api"/><xhtml:link rel="alternate" hreflang="x-default" href="https://whatsapp.bizuply.com/"/>`
       : "";
     return `  <url><loc>${loc}</loc>${alternates}</url>`;
   }).join("\n");

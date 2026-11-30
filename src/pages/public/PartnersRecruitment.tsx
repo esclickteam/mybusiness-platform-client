@@ -10,8 +10,9 @@ import {
   publishedInternationalBillingOptions,
   type InternationalBillingOption,
 } from "../../lib/partnerInternationalPlan";
-import { marketingPublicUrl } from "../../lib/localePathCore.mjs";
+import { activeMarketingLocale, marketingLocaleMeta, marketingPublicUrl, MARKETING_LOCALE_PREFIXES } from "../../lib/localePathCore.mjs";
 import { partnerFaqPairs } from "./partners/partnerFaq.mjs";
+import { PARTNER_LOCALES } from "./partners/partnerLocales.mjs";
 import PartnerApplyForm from "./partners/PartnerApplyForm";
 import {
   ONE_TIME_RATE,
@@ -751,6 +752,8 @@ const COPY = {
   },
 } as const;
 
+const LOCALIZED_COPY = { ...COPY, ...PARTNER_LOCALES };
+
 type Copy = (typeof COPY)["en"];
 
 function fill(template: string, values: Record<string, string>) {
@@ -759,11 +762,11 @@ function fill(template: string, values: Record<string, string>) {
 
 export default function PartnersRecruitment() {
   const { i18n } = useTranslation();
-  const hebrew = Boolean(i18n.language?.startsWith("he"));
-  const copy = (hebrew ? COPY.he : COPY.en) as Copy;
-  const dir = getTextDirection(i18n.language);
-  const locale = hebrew ? "he" : "en";
-  const faq = partnerFaqPairs(i18n.language);
+  const locale = activeMarketingLocale(i18n.language);
+  const copy = (LOCALIZED_COPY[locale as keyof typeof LOCALIZED_COPY] || COPY.en) as Copy;
+  const dir = getTextDirection(locale);
+  const faq = partnerFaqPairs(locale);
+  const meta = marketingLocaleMeta(locale);
   const canonical = marketingPublicUrl(PAGE_PATH, locale);
   const pageUrl =
     typeof window !== "undefined"
@@ -796,7 +799,7 @@ export default function PartnersRecruitment() {
     const root = document.querySelector<HTMLElement>(".ipartner");
     if (!root) return undefined;
     return revealPartnersSections(root);
-  }, [hebrew]);
+  }, [locale]);
 
   useEffect(() => {
     const apply = document.getElementById("apply");
@@ -827,7 +830,7 @@ export default function PartnersRecruitment() {
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", onScroll);
     };
-  }, [hebrew]);
+  }, [locale]);
 
   useEffect(() => {
     const root = document.documentElement;
@@ -865,12 +868,12 @@ export default function PartnersRecruitment() {
         name: copy.seoTitle,
         description: copy.seoDescription,
         url: canonical,
-        inLanguage: hebrew ? "he" : "en",
+        inLanguage: meta.htmlLang,
         isPartOf: { "@type": "WebSite", name: "Bizuply", url: "https://bizuply.com/" },
       },
       {
         "@type": "FAQPage",
-        inLanguage: hebrew ? "he" : "en",
+        inLanguage: meta.htmlLang,
         mainEntity: faq.map(([name, text]) => ({
           "@type": "Question",
           name,
@@ -882,8 +885,11 @@ export default function PartnersRecruitment() {
 
   const hreflang = [
     { lang: "en", href: marketingPublicUrl(PAGE_PATH, "en") },
-    { lang: "he", href: marketingPublicUrl(PAGE_PATH, "he") },
     { lang: "x-default", href: marketingPublicUrl(PAGE_PATH, "en") },
+    ...MARKETING_LOCALE_PREFIXES.map((entry) => ({
+      lang: entry.htmlLang,
+      href: marketingPublicUrl(PAGE_PATH, entry.locale),
+    })),
   ];
 
   return (
@@ -899,7 +905,7 @@ export default function PartnersRecruitment() {
         <meta property="og:description" content={copy.seoDescription} />
         <meta property="og:url" content={canonical} />
         <meta property="og:type" content="website" />
-        <meta property="og:locale" content={hebrew ? "he_IL" : "en_US"} />
+        <meta property="og:locale" content={meta.og} />
         <script type="application/ld+json">{JSON.stringify(faqSchema)}</script>
       </Helmet>
 
@@ -970,9 +976,9 @@ export default function PartnersRecruitment() {
                   <article className={`ip-offer is-${offer.layout}`} key={offer.id} data-testid={`product-${offer.id}`}>
                     <Mark name={offer.icon} />
                     <h3>{offer.title}</h3>
-                    <p className="ip-offer-kicker">{hebrew ? "ללקוח" : "For the customer"}</p>
+                    <p className="ip-offer-kicker">{locale === "he" ? "ללקוח" : locale === "es" ? "Para el cliente" : locale === "pt-BR" ? "Para o cliente" : locale === "ar" ? "للعميل" : "For the customer"}</p>
                     <p>{offer.value}</p>
-                    <p className="ip-offer-kicker">{hebrew ? "לשותף" : "For the partner"}</p>
+                    <p className="ip-offer-kicker">{locale === "he" ? "לשותף" : locale === "es" ? "Para el socio" : locale === "pt-BR" ? "Para o parceiro" : locale === "ar" ? "للشريك" : "For the partner"}</p>
                     <p>{offer.partner}</p>
                     <Link className="ip-product-link" to={offer.href}>{offer.link}</Link>
                   </article>
@@ -989,9 +995,9 @@ export default function PartnersRecruitment() {
                   <article className="ip-offer is-pair" key={offer.id} data-testid={`product-${offer.id}`}>
                     <Mark name={offer.icon} />
                     <h3>{offer.title}</h3>
-                    <p className="ip-offer-kicker">{hebrew ? "ללקוח" : "For the customer"}</p>
+                    <p className="ip-offer-kicker">{locale === "he" ? "ללקוח" : locale === "es" ? "Para el cliente" : locale === "pt-BR" ? "Para o cliente" : locale === "ar" ? "للعميل" : "For the customer"}</p>
                     <p>{offer.value}</p>
-                    <p className="ip-offer-kicker">{hebrew ? "לשותף" : "For the partner"}</p>
+                    <p className="ip-offer-kicker">{locale === "he" ? "לשותף" : locale === "es" ? "Para el socio" : locale === "pt-BR" ? "Para o parceiro" : locale === "ar" ? "للشريك" : "For the partner"}</p>
                     <p>{offer.partner}</p>
                     <Link className="ip-product-link" to={offer.href}>{offer.link}</Link>
                   </article>
@@ -1004,9 +1010,9 @@ export default function PartnersRecruitment() {
                   <Mark name={offer.icon} />
                   <div>
                     <h3>{offer.title}</h3>
-                    <p className="ip-offer-kicker">{hebrew ? "ללקוח" : "For the customer"}</p>
+                    <p className="ip-offer-kicker">{locale === "he" ? "ללקוח" : locale === "es" ? "Para el cliente" : locale === "pt-BR" ? "Para o cliente" : locale === "ar" ? "للعميل" : "For the customer"}</p>
                     <p>{offer.value}</p>
-                    <p className="ip-offer-kicker">{hebrew ? "לשותף" : "For the partner"}</p>
+                    <p className="ip-offer-kicker">{locale === "he" ? "לשותף" : locale === "es" ? "Para el socio" : locale === "pt-BR" ? "Para o parceiro" : locale === "ar" ? "للشريك" : "For the partner"}</p>
                     <p>{offer.partner}</p>
                     <Link className="ip-product-link" to={offer.href}>{offer.link}</Link>
                   </div>
@@ -1137,7 +1143,7 @@ export default function PartnersRecruitment() {
                 <span className="ip-badge" data-testid="annual-best-value">
                   {copy.best}
                 </span>
-                <h3>{hebrew ? annual.labelHe : annual.labelEn}</h3>
+                <h3>{locale === "he" ? annual.labelHe : locale === "es" ? "Socio anual" : locale === "pt-BR" ? "Parceiro anual" : locale === "ar" ? "شريك سنوي" : annual.labelEn}</h3>
                 <p className="ip-price" data-testid="international-annual-price">
                   {money(annual.amountUsd)} <span>{copy.perYear}</span>
                 </p>
@@ -1167,7 +1173,7 @@ export default function PartnersRecruitment() {
             </article>
             <article className="ip-billing-card" data-testid="monthly-price-card">
               <div>
-                <h3>{hebrew ? monthly.labelHe : monthly.labelEn}</h3>
+                <h3>{locale === "he" ? monthly.labelHe : locale === "es" ? "Socio mensual" : locale === "pt-BR" ? "Parceiro mensal" : locale === "ar" ? "شريك شهري" : monthly.labelEn}</h3>
                 <p className="ip-price" data-testid="international-monthly-price">
                   {money(monthly.amountUsd)} <span>{copy.perMonth}</span>
                 </p>
