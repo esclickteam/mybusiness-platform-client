@@ -38,6 +38,14 @@ export function filmIdFor(name) {
   return FILM_IDS[name] || name;
 }
 
+function localeFromPath() {
+  if (typeof window === "undefined") return "";
+  const part = window.location.pathname.split("/").filter(Boolean)[0]?.toLowerCase() || "";
+  if (part === "he" || part === "ar" || part === "es") return part;
+  if (part === "pt-br") return "pt-BR";
+  return "";
+}
+
 function viewportOf() {
   if (typeof window === "undefined") return "desktop";
   if (window.matchMedia("(max-width: 760px)").matches) return "mobile";
@@ -53,7 +61,7 @@ export default function ProductFilm({
   height = 900,
 }) {
   const { i18n } = useTranslation();
-  const locale = filmLocale(i18n.language);
+  const locale = filmLocale(localeFromPath() || i18n.language);
   const film = filmIdFor(id);
   const videoRef = useRef(null);
   const [view, setView] = useState(viewportOf);

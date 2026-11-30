@@ -3,6 +3,7 @@
  * All records are fictional Northwind Studio data.
  */
 import http from "node:http";
+import { localize, localeOf } from "./demo-copy.mjs";
 
 const BIZ = "biz-northwind";
 
@@ -251,7 +252,8 @@ function token() {
 }
 
 function send(res, status, body, type = "application/json") {
-  const payload = typeof body === "string" ? body : JSON.stringify(body);
+  const localized = typeof body === "string" ? body : localize(body, res.locale || "en");
+  const payload = typeof localized === "string" ? localized : JSON.stringify(localized);
   res.writeHead(status, {
     "content-type": type,
     "access-control-allow-origin": "http://127.0.0.1:3000",
@@ -284,7 +286,7 @@ const server = http.createServer(async (req, res) => {
     res.writeHead(204, {
       "access-control-allow-origin": "http://127.0.0.1:3000",
       "access-control-allow-credentials": "true",
-      "access-control-allow-headers": "authorization,content-type,x-business-id",
+      "access-control-allow-headers": "authorization,content-type,x-business-id,x-demo-locale",
       "access-control-allow-methods": "GET,POST,PUT,PATCH,DELETE,OPTIONS",
     });
     res.end();
@@ -292,7 +294,8 @@ const server = http.createServer(async (req, res) => {
   }
 
   const body = ["POST", "PUT", "PATCH"].includes(req.method || "") ? await readBody(req) : {};
-  console.log(`${req.method} ${path}`);
+  res.locale = localeOf(req.headers["x-demo-locale"] || req.headers["accept-language"]);
+  console.log(`${req.method} ${path} ${res.locale}`);
 
   if (path === "/api/auth/me" || path === "/api/auth/refresh-token" || path === "/api/auth/extend-access") {
     send(res, 200, path.endsWith("/me") ? user : { accessToken: token(), user });

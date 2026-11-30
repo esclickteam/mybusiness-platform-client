@@ -9,7 +9,7 @@ import films from "./theaterFilms.json";
 const ShowHome = lazy(() => import("./ShowHome"));
 
 const MEDIA = "/demo-media/home";
-const FILM_VERSION = "t8";
+const FILM_VERSION = "t9";
 const STEP_IDS = ["lead", "crm", "whatsapp", "task", "automation", "done"] as const;
 
 type FilmKey = keyof typeof films;
@@ -68,7 +68,15 @@ function Words({ text, hot = -1, delay = 0 }: { text: string; hot?: number; dela
 
 export default function WorldHome() {
   const { i18n } = useTranslation();
-  const language = i18n.language || "en";
+  const pathPart = typeof window !== "undefined"
+    ? window.location.pathname.split("/").filter(Boolean)[0]?.toLowerCase() || ""
+    : "";
+  const pathLanguage = pathPart === "pt-br"
+    ? "pt-BR"
+    : pathPart === "he" || pathPart === "ar" || pathPart === "es"
+      ? pathPart
+      : "";
+  const language = pathLanguage || i18n.language || "en";
   const cine = cinematicFor(language);
   const hero = cine.hero;
   const dir = getTextDirection(language);

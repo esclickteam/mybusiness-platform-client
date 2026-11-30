@@ -471,11 +471,7 @@ export default function ShowHome({ language }: { language: string }) {
                     </div>
                     <div className="deck-ui">
                       {Math.abs(focus - index) < 2 ? (
-                        product.file === "sites" ? (
-                          <img src={`/demo-media/home/sites/lashora-${locale === "he" ? "he" : "en"}-desk.webp`} alt={t(product.tabHe, product.tabEn)} width="1280" height="800" loading="lazy" decoding="async" />
-                        ) : (
-                          <ProductFilm id={product.file} alt={t(product.tabHe, product.tabEn)} width={1280} height={800} />
-                        )
+                        <ProductFilm id={product.file === "sites" ? "websites" : product.file} alt={t(product.tabHe, product.tabEn)} width={1280} height={800} />
                       ) : null}
                     </div>
                   </div>

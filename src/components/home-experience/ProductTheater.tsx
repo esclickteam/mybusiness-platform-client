@@ -109,13 +109,15 @@ export default function ProductTheater({
   }, []);
 
   useEffect(() => {
-    const video = videoRef.current;
-    if (!video) return undefined;
-    if (!near) return undefined;
     setReady(false);
     activeRef.current = 0;
     setActive(0);
-    video.load();
+  }, [film.src]);
+
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video) return undefined;
+    if (!near) return undefined;
     const onPlay = () => setPlaying(true);
     const onPause = () => setPlaying(false);
     const onLoaded = () => {
@@ -132,6 +134,7 @@ export default function ProductTheater({
     video.addEventListener("loadeddata", onLoaded);
     video.addEventListener("ended", onEnded);
     video.addEventListener("timeupdate", paintProgress);
+    if (video.readyState >= 2) onLoaded();
     return () => {
       video.removeEventListener("play", onPlay);
       video.removeEventListener("pause", onPause);
@@ -311,6 +314,7 @@ export default function ProductTheater({
           decoding="async"
         />
         <video
+          key={film.src}
           ref={videoRef}
           className="ht-video"
           muted
