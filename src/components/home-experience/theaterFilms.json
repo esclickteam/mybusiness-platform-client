@@ -2,7 +2,7 @@
   "en-desktop": {
     "width": 1440,
     "height": 900,
-    "duration": 62.52,
+    "duration": 55.08,
     "chapters": [
       {
         "id": "lead",
@@ -11,13 +11,161 @@
       },
       {
         "id": "crm",
-        "at": 5.32,
-        "seek": 5.32
+        "at": 3.6,
+        "seek": 3.6
       },
       {
         "id": "whatsapp",
-        "at": 13.36,
-        "seek": 13.36
+        "at": 10.52,
+        "seek": 10.52
+      },
+      {
+        "id": "task",
+        "at": 45.76,
+        "seek": 45.76
+      },
+      {
+        "id": "automation",
+        "at": 49.4,
+        "seek": 49.4
+      },
+      {
+        "id": "done",
+        "at": 52.96,
+        "seek": 52.96
+      }
+    ]
+  },
+  "en-mobile": {
+    "width": 390,
+    "height": 844,
+    "duration": 85.88,
+    "chapters": [
+      {
+        "id": "lead",
+        "at": 0,
+        "seek": 0
+      },
+      {
+        "id": "crm",
+        "at": 15.04,
+        "seek": 15.04
+      },
+      {
+        "id": "whatsapp",
+        "at": 22.24,
+        "seek": 22.24
+      },
+      {
+        "id": "task",
+        "at": 57.48,
+        "seek": 57.48
+      },
+      {
+        "id": "automation",
+        "at": 68.28,
+        "seek": 68.28
+      },
+      {
+        "id": "done",
+        "at": 83.08,
+        "seek": 83.08
+      }
+    ]
+  },
+  "he-desktop": {
+    "width": 1440,
+    "height": 900,
+    "duration": 59.24,
+    "chapters": [
+      {
+        "id": "lead",
+        "at": 0,
+        "seek": 0
+      },
+      {
+        "id": "crm",
+        "at": 11.8,
+        "seek": 11.8
+      },
+      {
+        "id": "whatsapp",
+        "at": 14.6,
+        "seek": 14.6
+      },
+      {
+        "id": "task",
+        "at": 50.16,
+        "seek": 50.16
+      },
+      {
+        "id": "automation",
+        "at": 53.64,
+        "seek": 53.64
+      },
+      {
+        "id": "done",
+        "at": 57.16,
+        "seek": 57.16
+      }
+    ]
+  },
+  "he-mobile": {
+    "width": 390,
+    "height": 844,
+    "duration": 82.64,
+    "chapters": [
+      {
+        "id": "lead",
+        "at": 0,
+        "seek": 0
+      },
+      {
+        "id": "crm",
+        "at": 15.8,
+        "seek": 15.8
+      },
+      {
+        "id": "whatsapp",
+        "at": 18.96,
+        "seek": 18.96
+      },
+      {
+        "id": "task",
+        "at": 54.44,
+        "seek": 54.44
+      },
+      {
+        "id": "automation",
+        "at": 65.2,
+        "seek": 65.2
+      },
+      {
+        "id": "done",
+        "at": 80.08,
+        "seek": 80.08
+      }
+    ]
+  },
+  "es-desktop": {
+    "width": 1440,
+    "height": 900,
+    "duration": 58.84,
+    "chapters": [
+      {
+        "id": "lead",
+        "at": 0,
+        "seek": 0
+      },
+      {
+        "id": "crm",
+        "at": 11.84,
+        "seek": 11.84
+      },
+      {
+        "id": "whatsapp",
+        "at": 14.68,
+        "seek": 14.68
       },
       {
         "id": "task",
@@ -26,168 +174,20 @@
       },
       {
         "id": "automation",
-        "at": 54.44,
-        "seek": 54.44
-      },
-      {
-        "id": "done",
-        "at": 59.2,
-        "seek": 59.2
-      }
-    ]
-  },
-  "en-mobile": {
-    "width": 390,
-    "height": 844,
-    "duration": 91.56,
-    "chapters": [
-      {
-        "id": "lead",
-        "at": 0,
-        "seek": 0
-      },
-      {
-        "id": "crm",
-        "at": 15.96,
-        "seek": 15.96
-      },
-      {
-        "id": "whatsapp",
-        "at": 24.16,
-        "seek": 24.16
-      },
-      {
-        "id": "task",
-        "at": 60.32,
-        "seek": 60.32
-      },
-      {
-        "id": "automation",
-        "at": 71.84,
-        "seek": 71.84
-      },
-      {
-        "id": "done",
-        "at": 87.76,
-        "seek": 87.76
-      }
-    ]
-  },
-  "he-desktop": {
-    "width": 1440,
-    "height": 900,
-    "duration": 66,
-    "chapters": [
-      {
-        "id": "lead",
-        "at": 0,
-        "seek": 0
-      },
-      {
-        "id": "crm",
-        "at": 12.8,
-        "seek": 12.8
-      },
-      {
-        "id": "whatsapp",
-        "at": 16.72,
-        "seek": 16.72
-      },
-      {
-        "id": "task",
         "at": 53.2,
         "seek": 53.2
       },
       {
-        "id": "automation",
-        "at": 58.08,
-        "seek": 58.08
-      },
-      {
         "id": "done",
-        "at": 62.8,
-        "seek": 62.8
-      }
-    ]
-  },
-  "he-mobile": {
-    "width": 390,
-    "height": 844,
-    "duration": 88.52,
-    "chapters": [
-      {
-        "id": "lead",
-        "at": 0,
-        "seek": 0
-      },
-      {
-        "id": "crm",
-        "at": 16.8,
-        "seek": 16.8
-      },
-      {
-        "id": "whatsapp",
-        "at": 20.96,
-        "seek": 20.96
-      },
-      {
-        "id": "task",
-        "at": 57.36,
-        "seek": 57.36
-      },
-      {
-        "id": "automation",
-        "at": 69.04,
-        "seek": 69.04
-      },
-      {
-        "id": "done",
-        "at": 85.04,
-        "seek": 85.04
-      }
-    ]
-  },
-  "es-desktop": {
-    "width": 1440,
-    "height": 900,
-    "duration": 66.4,
-    "chapters": [
-      {
-        "id": "lead",
-        "at": 0,
-        "seek": 0
-      },
-      {
-        "id": "crm",
-        "at": 12.84,
-        "seek": 12.84
-      },
-      {
-        "id": "whatsapp",
-        "at": 16.88,
-        "seek": 16.88
-      },
-      {
-        "id": "task",
-        "at": 53.8,
-        "seek": 53.8
-      },
-      {
-        "id": "automation",
-        "at": 58.52,
-        "seek": 58.52
-      },
-      {
-        "id": "done",
-        "at": 63.2,
-        "seek": 63.2
+        "at": 56.76,
+        "seek": 56.76
       }
     ]
   },
   "es-mobile": {
     "width": 390,
     "height": 844,
-    "duration": 87.24,
+    "duration": 81.36,
     "chapters": [
       {
         "id": "lead",
@@ -196,50 +196,13 @@
       },
       {
         "id": "crm",
-        "at": 16,
-        "seek": 16
+        "at": 15.08,
+        "seek": 15.08
       },
       {
         "id": "whatsapp",
-        "at": 20.04,
-        "seek": 20.04
-      },
-      {
-        "id": "task",
-        "at": 56.24,
-        "seek": 56.24
-      },
-      {
-        "id": "automation",
-        "at": 67.76,
-        "seek": 67.76
-      },
-      {
-        "id": "done",
-        "at": 83.72,
-        "seek": 83.72
-      }
-    ]
-  },
-  "pt-BR-desktop": {
-    "width": 1440,
-    "height": 900,
-    "duration": 65.92,
-    "chapters": [
-      {
-        "id": "lead",
-        "at": 0,
-        "seek": 0
-      },
-      {
-        "id": "crm",
-        "at": 12.8,
-        "seek": 12.8
-      },
-      {
-        "id": "whatsapp",
-        "at": 16.8,
-        "seek": 16.8
+        "at": 18.12,
+        "seek": 18.12
       },
       {
         "id": "task",
@@ -248,20 +211,57 @@
       },
       {
         "id": "automation",
-        "at": 58.04,
-        "seek": 58.04
+        "at": 63.92,
+        "seek": 63.92
       },
       {
         "id": "done",
-        "at": 62.72,
-        "seek": 62.72
+        "at": 78.76,
+        "seek": 78.76
+      }
+    ]
+  },
+  "pt-BR-desktop": {
+    "width": 1440,
+    "height": 900,
+    "duration": 59.4,
+    "chapters": [
+      {
+        "id": "lead",
+        "at": 0,
+        "seek": 0
+      },
+      {
+        "id": "crm",
+        "at": 11.88,
+        "seek": 11.88
+      },
+      {
+        "id": "whatsapp",
+        "at": 14.76,
+        "seek": 14.76
+      },
+      {
+        "id": "task",
+        "at": 50.36,
+        "seek": 50.36
+      },
+      {
+        "id": "automation",
+        "at": 53.96,
+        "seek": 53.96
+      },
+      {
+        "id": "done",
+        "at": 57.52,
+        "seek": 57.52
       }
     ]
   },
   "pt-BR-mobile": {
     "width": 390,
     "height": 844,
-    "duration": 87.12,
+    "duration": 81.52,
     "chapters": [
       {
         "id": "lead",
@@ -270,35 +270,35 @@
       },
       {
         "id": "crm",
-        "at": 15.96,
-        "seek": 15.96
+        "at": 15.04,
+        "seek": 15.04
       },
       {
         "id": "whatsapp",
-        "at": 20.04,
-        "seek": 20.04
+        "at": 18.12,
+        "seek": 18.12
       },
       {
         "id": "task",
-        "at": 56.16,
-        "seek": 56.16
+        "at": 53.32,
+        "seek": 53.32
       },
       {
         "id": "automation",
-        "at": 67.68,
-        "seek": 67.68
+        "at": 63.92,
+        "seek": 63.92
       },
       {
         "id": "done",
-        "at": 83.64,
-        "seek": 83.64
+        "at": 78.76,
+        "seek": 78.76
       }
     ]
   },
   "ar-desktop": {
     "width": 1440,
     "height": 900,
-    "duration": 91.92,
+    "duration": 85.12,
     "chapters": [
       {
         "id": "lead",
@@ -307,35 +307,35 @@
       },
       {
         "id": "crm",
-        "at": 12.84,
-        "seek": 12.84
+        "at": 11.84,
+        "seek": 11.84
       },
       {
         "id": "whatsapp",
-        "at": 16.84,
-        "seek": 16.84
+        "at": 14.72,
+        "seek": 14.72
       },
       {
         "id": "task",
-        "at": 53.24,
-        "seek": 53.24
+        "at": 50.2,
+        "seek": 50.2
       },
       {
         "id": "automation",
-        "at": 69.2,
-        "seek": 69.2
+        "at": 64.84,
+        "seek": 64.84
       },
       {
         "id": "done",
-        "at": 73.88,
-        "seek": 73.88
+        "at": 68.4,
+        "seek": 68.4
       }
     ]
   },
   "ar-mobile": {
     "width": 390,
     "height": 844,
-    "duration": 106.44,
+    "duration": 98.76,
     "chapters": [
       {
         "id": "lead",
@@ -344,28 +344,28 @@
       },
       {
         "id": "crm",
-        "at": 15.96,
-        "seek": 15.96
+        "at": 15.04,
+        "seek": 15.04
       },
       {
         "id": "whatsapp",
-        "at": 20.04,
-        "seek": 20.04
+        "at": 16.32,
+        "seek": 16.32
       },
       {
         "id": "task",
-        "at": 56.44,
-        "seek": 56.44
+        "at": 51.8,
+        "seek": 51.8
       },
       {
         "id": "automation",
-        "at": 72.4,
-        "seek": 72.4
+        "at": 66.84,
+        "seek": 66.84
       },
       {
         "id": "done",
-        "at": 88.4,
-        "seek": 88.4
+        "at": 81.64,
+        "seek": 81.64
       }
     ]
   }

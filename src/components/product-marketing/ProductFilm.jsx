@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
+import { activeMarketingLocale } from "../../lib/localePathCore.mjs";
 import "./productFilm.css";
 
 export function demoMediaLocale(language) {
@@ -53,7 +54,7 @@ export default function ProductFilm({
   height = 900,
 }) {
   const { i18n } = useTranslation();
-  const locale = filmLocale(i18n.language);
+  const locale = filmLocale(activeMarketingLocale(i18n.language));
   const film = filmIdFor(id);
   const videoRef = useRef(null);
   const [view, setView] = useState(viewportOf);

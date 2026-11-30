@@ -2,6 +2,7 @@ import { Fragment, lazy, Suspense, useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { getTextDirection } from "../../i18n/localeUtils";
+import { activeMarketingLocale } from "../../lib/localePathCore.mjs";
 import { cinematicFor } from "../../lib/homeCinematic.mjs";
 import { homeText } from "./homeCopy";
 import ProductTheater, { type TheaterFilm, type TheaterStep } from "./ProductTheater";
@@ -9,7 +10,7 @@ import films from "./theaterFilms.json";
 const ShowHome = lazy(() => import("./ShowHome"));
 
 const MEDIA = "/demo-media/home";
-const FILM_VERSION = "t8";
+const FILM_VERSION = "t9";
 const STEP_IDS = ["lead", "crm", "whatsapp", "task", "automation", "done"] as const;
 
 type FilmKey = keyof typeof films;
@@ -73,16 +74,7 @@ export default function WorldHome() {
   const hero = cine.hero;
   const dir = getTextDirection(language);
   const reduced = useReduced();
-  const code = language.toLowerCase();
-  const lang = code.startsWith("he")
-    ? "he"
-    : code.startsWith("ar")
-      ? "ar"
-      : code.startsWith("es")
-        ? "es"
-        : code.startsWith("pt")
-          ? "pt-BR"
-          : "en";
+  const lang = activeMarketingLocale(language);
   const openRef = useRef<HTMLElement | null>(null);
   const hot = Math.max(0, String(hero.lineThree || "").trim().split(/\s+/).filter(Boolean).length - 1);
   const labels = (hero.processSteps || []) as [string, string][];
