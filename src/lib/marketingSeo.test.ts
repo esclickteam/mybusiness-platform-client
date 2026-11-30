@@ -420,4 +420,29 @@ describe("marketing crawl files", () => {
     const englishHead = buildMarketingDocumentHead("/products/ai-visibility-scanner") || "";
     expect(englishHead).toContain("Scan any public website for SEO, GEO and AEO readiness.");
   });
+
+  it("publishes the remaining public pages in every language without indexing search results", () => {
+    const sitemap = buildMarketingSitemapXml();
+    for (const path of ["/security-scanner", "/partners", "/search"]) {
+      for (const prefix of ["", "/he", "/es", "/pt-br", "/ar"]) {
+        expect(sitemap).toContain(`<loc>https://bizuply.com${prefix}${path}</loc>`);
+        const head = buildMarketingDocumentHead(`${prefix}${path}`) || "";
+        expect(head, prefix + path).toContain('content="index, follow"');
+        expect(head, prefix + path).toContain('hreflang="ar"');
+        expect(buildMarketingPrerender(`${prefix}${path}`)?.inner || "").toContain("<h1>");
+      }
+    }
+    expect(buildMarketingPrerender("/es/security-scanner")?.inner).toContain("¿Qué tan seguro está su sitio, de verdad?");
+    expect(buildMarketingPrerender("/ar/security-scanner")?.dir).toBe("rtl");
+    expect(buildMarketingPrerender("/pt-br/partners")?.inner).toContain("299 dólares por mês");
+    expect(buildMarketingPrerender("/es/partners")?.inner).toContain("partner_international");
+    expect(buildMarketingDocumentHead("/he/search") || "").toContain("מציאת עסק");
+    expect(buildMarketingPrerender("/search")?.inner).toContain("Find a business");
+    expect(sitemap).not.toContain("?name=");
+    expect(marketingPublicRedirect("/whatsapp-api")).toBe("https://whatsapp.bizuply.com/");
+    expect(marketingPublicRedirect("/es/whatsapp-api")).toBe("");
+    const spanishWhatsapp = buildMarketingPrerender("/es/whatsapp-api")?.inner || "";
+    expect(spanishWhatsapp).toContain("29 dólares");
+    expect(spanishWhatsapp).toContain("No hay prueba gratuita");
+  });
 });

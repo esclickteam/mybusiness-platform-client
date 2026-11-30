@@ -104,6 +104,14 @@ export function normalizeMarketingLocale(locale) {
   return "en";
 }
 
+/** A prefixed public URL wins. A bare path keeps the language the app already selected. */
+export function activeMarketingLocale(i18nLanguage = "en") {
+  const browserPath = globalThis.window?.location?.pathname || "";
+  const fromPath = browserPath ? splitMarketingLocale(browserPath).locale : "en";
+  if (fromPath !== "en") return fromPath;
+  return normalizeMarketingLocale(i18nLanguage);
+}
+
 const LOCALE_FROM_TAG = [
   ["pt", "pt-BR"],
   ["he", "he"],

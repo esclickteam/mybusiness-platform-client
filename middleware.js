@@ -600,6 +600,9 @@ function whatsappHeadHtml(pathname) {
       ? [
           `<link rel="alternate" hreflang="en" href="https://whatsapp.bizuply.com/" />`,
           `<link rel="alternate" hreflang="he" href="https://bizuply.com/he/whatsapp-api" />`,
+          `<link rel="alternate" hreflang="es" href="https://bizuply.com/es/whatsapp-api" />`,
+          `<link rel="alternate" hreflang="pt-BR" href="https://bizuply.com/pt-br/whatsapp-api" />`,
+          `<link rel="alternate" hreflang="ar" href="https://bizuply.com/ar/whatsapp-api" />`,
           `<link rel="alternate" hreflang="x-default" href="https://whatsapp.bizuply.com/" />`,
         ].join("\n")
       : "",
