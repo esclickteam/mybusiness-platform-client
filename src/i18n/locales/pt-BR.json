@@ -14169,6 +14169,7 @@
       "Para dar suporte ao atendimento ao cliente e resolver problemas técnicos",
       "Analisar o comportamento do usuário para fins estatísticos e de segurança"
     ],
+    "workspaceAi": "Para maior clareza, os dados recebidos por meio das APIs do Google Workspace ficam excluídos de qualquer uso para treinar, desenvolver ou melhorar modelos generalizados de inteligência artificial ou de aprendizado de máquina.",
     "p2": "A revisão do produto não estabeleceu um protocolo de segurança escrito nem conformidade com uma lei de privacidade. Essa conformidade não é afirmada."
   },
   "s6": {
@@ -14188,6 +14189,16 @@
     "p4": "Podemos divulgar informações para autoridades policiais, agências governamentais ou consultores jurídicos, se necessário, para cumprir as leis aplicáveis, ordens judiciais ou para proteger nossos direitos, segurança ou propriedade, incluindo prevenção de fraudes e resolução de disputas.",
     "h3": "6.3. Transferências de negócios",
     "p5": "No caso de fusão, aquisição, reorganização ou venda de ativos, os dados pessoais podem ser transferidos para a entidade adquirente, desde que as mesmas obrigações de proteção de dados continuem a ser aplicadas."
+  },
+  "google": {
+    "h": "7. Dados das APIs do Google Workspace",
+    "p1": "Esta seção estabelece a regra sobre os dados de usuário recebidos por meio das APIs do Google Workspace.",
+    "p2": "Para maior clareza, os dados recebidos por meio das APIs do Google Workspace ficam excluídos de qualquer uso para treinar, desenvolver ou melhorar modelos generalizados de inteligência artificial ou de aprendizado de máquina.",
+    "p3": "A seção 5 remete a esta regra. O uso de outras informações para melhorar o desempenho do produto, a experiência de uso e a precisão da inteligência artificial não inclui os dados de usuário recebidos por meio das APIs do Google Workspace."
+  },
+    "securityScanner": {
+    "h": "Verificador de segurança de sites",
+    "p1": "Quando uma varredura de segurança é iniciada, a Bizuply guarda os identificadores do negócio e do usuário, o endereço do site, o tipo de varredura, o texto do consentimento, o horário da aprovação, os achados e o relatório. A varredura usa regras técnicas e não envia o conteúdo do site a um modelo de inteligência artificial. Os dados permanecem na conta do negócio e são excluídos quando a exclusão é solicitada ou a conta é excluída."
   },
   "s8": {
     "h": "8. Cookies e Tecnologias de Rastreamento",
@@ -14507,6 +14518,12 @@
     "p2": "Estes termos constituem o acordo integral entre o Usuário e a BizUply em relação ao uso da plataforma, e substituem qualquer entendimento prévio oral ou escrito. Se qualquer disposição for considerada inexequível, as restantes disposições permanecerão em pleno vigor e efeito.",
     "lastUpdatedLabel": "Última atualização",
     "lastUpdatedValue": "Outubro 2025"
+  },
+    "securityScanner": {
+    "h": "Verificador de segurança de sites",
+    "p1": "O verificador de segurança de sites é uma checagem automática baseada em regras técnicas. Ele não usa atualmente um modelo de inteligência artificial. Serve para identificar riscos possíveis e sugerir melhorias. Não é um teste de invasão, uma auditoria de segurança nem a opinião de um profissional qualificado.",
+    "p2": "Uma varredura só pode ser iniciada por um usuário conectado que possa agir pelo negócio, depois da verificação da titularidade do site e de um consentimento explícito novo para essa varredura. Uma varredura passiva envia pedidos de leitura limitados. Ela não tenta invasão, exploração nem alterações no site. A ausência de um achado não significa que não exista uma fraqueza.",
+    "p3": "Os dados do site, o consentimento da varredura, os achados e o relatório ficam na conta do negócio. Eles são excluídos quando a exclusão é solicitada ou a conta é excluída, como descrito na Política de Privacidade. A varredura contata o site verificado e DNS públicos. Este verificador não tem um provedor de inteligência artificial. A compra e as cobranças permanecem desligadas até uma aprovação separada, e não há promessa de encontrar todas as fraquezas."
   }
 },
   "websitePage": {

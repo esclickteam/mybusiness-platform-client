@@ -94,7 +94,13 @@ export default function AdminCrmCustomer360() {
   const { id } = useParams();
   const [searchParams] = useSearchParams();
   const navigate = useNavigate();
-  const { loginWithToken } = useAuth() as { loginWithToken: Function };
+  const { loginWithToken } = useAuth() as {
+    loginWithToken: (
+      userFromServer: unknown,
+      accessToken: string,
+      options?: { skipRedirect?: boolean; rememberMe?: boolean }
+    ) => void;
+  };
   const [tab, setTab] = useState(
     searchParams.get("tab") === "whatsapp" || searchParams.get("tab") === "timeline"
       ? searchParams.get("tab") === "whatsapp"

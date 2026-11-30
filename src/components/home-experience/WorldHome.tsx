@@ -39,14 +39,25 @@ function useReduced() {
   return reduced;
 }
 
-function Words({ text, hot = -1 }: { text: string; hot?: number }) {
+function Words({ text, hot = -1, delay = 0 }: { text: string; hot?: number; delay?: number }) {
+  const [motionReady, setMotionReady] = useState(false);
+  useEffect(() => {
+    let frame = 0;
+    const timer = window.setTimeout(() => {
+      frame = window.requestAnimationFrame(() => setMotionReady(true));
+    }, delay);
+    return () => {
+      window.clearTimeout(timer);
+      if (frame) window.cancelAnimationFrame(frame);
+    };
+  }, [delay]);
   const words = String(text || "").split(" ").filter(Boolean);
   return (
     <>
       {words.map((word, index) => (
         <Fragment key={`${word}-${index}`}>
           <span className={index === hot ? "hx-word is-hot" : "hx-word"}>
-            <span>{word}</span>
+            <span className={motionReady ? "hx-word__in" : undefined}>{word}</span>
           </span>
           {index < words.length - 1 ? " " : null}
         </Fragment>
@@ -115,7 +126,7 @@ export default function WorldHome() {
               {hero.lineTwo || hero.lineThree ? (
                 <span className="hx-line">
                   {hero.lineTwo ? <Words text={hero.lineTwo} /> : null}
-                  {hero.lineThree ? <> <Words text={hero.lineThree} hot={hot} delay={120} /></> : null}
+                  {hero.lineThree ? <> <Words text={hero.lineThree} hot={hot} /></> : null}
                 </span>
               ) : null}
             </h1>

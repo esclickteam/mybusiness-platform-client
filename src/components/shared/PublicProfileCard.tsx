@@ -14,10 +14,17 @@ type FaqItem = {
   answer?: string;
 };
 
-type ReviewItem = {
+export type ReviewItem = {
   _id?: string;
-  rating?: number;
-  averageScore?: number;
+  id?: string;
+  rating?: number | string;
+  averageScore?: number | string;
+  comment?: string;
+  text?: string;
+  userName?: string;
+  client?: { name?: string };
+  createdAt?: string | Date;
+  date?: string | Date;
   [key: string]: unknown;
 };
 

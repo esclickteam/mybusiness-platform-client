@@ -416,7 +416,7 @@ export default function MetaAiCampaignWizardPage() {
       ?.destination?.value?.key;
     const assets =
       (session as { metaAssets?: Record<string, unknown> | null }).metaAssets || {};
-    const metaDraft = session.metaDraft || {};
+    const metaDraft = session.metaDraft;
     return {
       proposal: session.proposal,
       destinationKey: dest || (session.proposal.leadForm ? "LEAD_FORM" : null),
@@ -424,9 +424,9 @@ export default function MetaAiCampaignWizardPage() {
         (session.intent as { websiteUrl?: { value?: { url?: string } } })?.websiteUrl
           ?.value?.url || null,
       metaAssets: {
-        campaignId: metaDraft.campaignId || session.meta?.campaignId || null,
-        adSetId: metaDraft.adSetId || session.meta?.adSetId || null,
-        adId: metaDraft.adId || session.meta?.adId || null,
+        campaignId: metaDraft?.campaignId || session.meta?.campaignId || null,
+        adSetId: metaDraft?.adSetId || session.meta?.adSetId || null,
+        adId: metaDraft?.adId || session.meta?.adId || null,
         leadFormId:
           (assets.leadFormId as string | undefined) ||
           session.proposal.leadForm?.existingFormId ||

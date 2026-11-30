@@ -60,6 +60,11 @@ export default function LanguageSwitcher({
   const currentLang = coerceSupportedLanguage(i18n.language);
   const dir = getTextDirection(currentLang);
 
+  const preloadLanguage = (lng) => {
+    void import("../i18n/i18n").then((mod) => mod.ensureRouteLocale(lng));
+    void import("../components/home-experience/homeCopy").then((mod) => mod.preloadHomeCopy(lng));
+  };
+
   const changeLanguage = async (lng) => {
     const host = window.location.hostname;
     const onMarketingHost =
@@ -95,7 +100,13 @@ export default function LanguageSwitcher({
       import("../lib/localePath.mjs"),
       import("../i18n/persistLanguage"),
     ]);
-    const canMove = Boolean(findMarketingPage(bare) || bare === "/whatsapp-api" || bare.startsWith("/guides/"));
+    const canMove = Boolean(
+      findMarketingPage(bare) ||
+      bare === "/whatsapp-api" ||
+      bare.startsWith("/guides/") ||
+      bare === "/seo-scanner" ||
+      /^\/legal\/[a-z]+$/.test(bare)
+    );
     const targetReady = lng === "en" || hasLocalizedMarketingPage(bare, lng);
     if (onMarketingHost && canMove && targetReady) {
       const next = withMarketingLocale(bare, lng);
@@ -165,6 +176,8 @@ export default function LanguageSwitcher({
                 type="button"
                 role="option"
                 aria-selected={isActive}
+                onMouseEnter={() => preloadLanguage(lang.code)}
+                onFocus={() => preloadLanguage(lang.code)}
                 onClick={() => changeLanguage(lang.code)}
                 className={`site-lang-menu__option${isActive ? " is-active" : ""}`}
               >

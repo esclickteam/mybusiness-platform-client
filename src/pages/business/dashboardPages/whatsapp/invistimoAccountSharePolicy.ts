@@ -122,7 +122,7 @@ export function planInvistimoShareLaunch(signup: {
     return { ok: false, reason: "app_mismatch" };
   }
   const config = selectInvistimoShareConfigId(signup?.configId);
-  if (!config.ok) return config;
+  if (!config.ok) return { ok: false, reason: "config_unrecognized" };
   return { ok: true, appId, configId: config.configId, extras };
 }
 

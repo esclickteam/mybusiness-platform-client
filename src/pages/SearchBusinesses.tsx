@@ -8,7 +8,8 @@ import BusinessCard from "../components/BusinessCard";
 import BusinessCardSkeleton from "../components/BusinessCardSkeleton";
 import BizuplyLoader from "../components/ui/BizuplyLoader";
 import { useTranslation } from "react-i18next";
-import { marketingPublicUrl, normalizeMarketingLocale } from "../lib/localePath.mjs";
+import { activeMarketingLocale, marketingLocaleMeta, marketingPublicUrl, MARKETING_LOCALE_PREFIXES } from "../lib/localePathCore.mjs";
+import { businessSearchCopy } from "./businessSearchCopy.mjs";
 import "../styles/publicStage.css";
 import ALL_CATEGORIES from "../data/categories";
 import { translateBusinessCategory } from "../i18n/businessCategoryLabels";
@@ -69,7 +70,8 @@ export default function SearchBusinesses({
   resetSearchFilters,
 }: SearchBusinessesProps = {}) {
   const { t, i18n } = useTranslation();
-  const locale = normalizeMarketingLocale(i18n.language);
+  const locale = activeMarketingLocale(i18n.language);
+  const meta = marketingLocaleMeta(locale);
   const [searchParams, setSearchParams] = useSearchParams();
   const navigate = useNavigate();
 
@@ -247,85 +249,7 @@ export default function SearchBusinesses({
   const pageItems = filtered.slice(start, start + ITEMS_PER_PAGE);
   const totalPages = Math.ceil(filtered.length / ITEMS_PER_PAGE);
 
-  const searchCopy = {
-    en: {
-      title: "Find a business | BizUply",
-      description: "Search businesses that published a profile. A result is not a recommendation or a partnership.",
-      h1: "Find a business",
-      found: "businesses found",
-      clear: "Clear filters",
-      profession: "Profession",
-      namePlaceholder: "Business name",
-      loading: "Loading businesses",
-      empty: "No businesses found.",
-      previous: "Previous",
-      next: "Next",
-    },
-    he: {
-      title: "מציאת עסק | BizUply",
-      description: "חיפוש עסקים שפרסמו פרופיל. תוצאה אינה המלצה ואינה שותפות.",
-      h1: "מציאת עסק",
-      found: "עסקים נמצאו",
-      clear: "ניקוי סינון",
-      profession: "מקצוע",
-      namePlaceholder: "שם העסק",
-      loading: "טוען עסקים",
-      empty: "לא נמצאו עסקים.",
-      previous: "הקודם",
-      next: "הבא",
-    },
-    es: {
-      title: "Encontrar un negocio | BizUply",
-      description: "Busque negocios que publicaron un perfil. Un resultado no es una recomendación ni una alianza.",
-      h1: "Encontrar un negocio",
-      found: "negocios encontrados",
-      clear: "Quitar filtros",
-      profession: "Profesión",
-      namePlaceholder: "Nombre del negocio",
-      loading: "Cargando negocios",
-      empty: "No se encontraron negocios.",
-      previous: "Anterior",
-      next: "Siguiente",
-    },
-    "pt-BR": {
-      title: "Encontrar um negócio | BizUply",
-      description: "Pesquise negócios que publicaram um perfil. Um resultado não é uma recomendação nem uma parceria.",
-      h1: "Encontrar um negócio",
-      found: "negócios encontrados",
-      clear: "Limpar filtros",
-      profession: "Profissão",
-      namePlaceholder: "Nome do negócio",
-      loading: "Carregando negócios",
-      empty: "Nenhum negócio encontrado.",
-      previous: "Anterior",
-      next: "Seguinte",
-    },
-    ar: {
-      title: "العثور على عمل | BizUply",
-      description: "ابحثوا عن أعمال نشرت ملفاً. النتيجة ليست توصية وليست شراكة.",
-      h1: "العثور على عمل",
-      found: "أعمال وُجدت",
-      clear: "مسح التصفية",
-      profession: "المهنة",
-      namePlaceholder: "اسم العمل",
-      loading: "جارٍ تحميل الأعمال",
-      empty: "لم يُعثر على أعمال.",
-      previous: "السابق",
-      next: "التالي",
-    },
-  }[locale] || {
-    title: "Find a business | BizUply",
-    description: "Search businesses that published a profile. A result is not a recommendation or a partnership.",
-    h1: "Find a business",
-    found: "businesses found",
-    clear: "Clear filters",
-    profession: "Profession",
-    namePlaceholder: "Business name",
-    loading: "Loading businesses",
-    empty: "No businesses found.",
-    previous: "Previous",
-    next: "Next",
-  };
+  const searchCopy = businessSearchCopy(locale);
   const hasQuery = Boolean(name || cat || city || page > 1);
   useLayoutEffect(() => {
     const content = hasQuery ? "noindex, follow" : "index, follow";
@@ -348,12 +272,21 @@ export default function SearchBusinesses({
     : searchCopy.title;
 
   return (
-    <div className="co-search list-page" dir={i18n.language?.startsWith("he") || i18n.language?.startsWith("ar") ? "rtl" : "ltr"}>
+    <div className="co-search list-page" dir={meta.dir} lang={meta.htmlLang}>
       <Helmet>
         <title>{seoTitle}</title>
         <meta name="description" content={searchCopy.description} />
         <link rel="canonical" href={marketingPublicUrl("/search", locale)} />
         <meta name="robots" content={hasQuery ? "noindex, follow" : "index, follow"} />
+        <link rel="alternate" hrefLang="en" href={marketingPublicUrl("/search", "en")} />
+        <link rel="alternate" hrefLang="x-default" href={marketingPublicUrl("/search", "en")} />
+        {MARKETING_LOCALE_PREFIXES.map((entry) => (
+          <link key={entry.locale} rel="alternate" hrefLang={entry.htmlLang} href={marketingPublicUrl("/search", entry.locale)} />
+        ))}
+        <meta property="og:title" content={seoTitle} />
+        <meta property="og:description" content={searchCopy.description} />
+        <meta property="og:url" content={marketingPublicUrl("/search", locale)} />
+        <meta property="og:locale" content={meta.og} />
       </Helmet>
 
       <header className="co-search-hero">
@@ -400,6 +333,7 @@ export default function SearchBusinesses({
               value={city}
               onChange={setCity}
               disabled={loadingCities}
+              placeholder={searchCopy.city}
             />
           </div>
 

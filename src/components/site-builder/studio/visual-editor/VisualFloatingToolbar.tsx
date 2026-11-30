@@ -2097,9 +2097,8 @@ export default function VisualFloatingToolbar({
                   node?.removeAttribute("data-bizuply-portal-payment-url");
                 }
                 // Remount preview with the new payment URL.
-                node &&
-                  delete (node as HTMLElement).dataset.bizuplyPortalMounted;
-                node && delete (node as HTMLElement).dataset.bizuplyPortalLive;
+                node?.removeAttribute("data-bizuply-portal-mounted");
+                node?.removeAttribute("data-bizuply-portal-live");
                 window.dispatchEvent(
                   new CustomEvent("bizuply:remount-portal-widgets"),
                 );

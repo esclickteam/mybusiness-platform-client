@@ -812,6 +812,7 @@ function LinkEditorPanel({
   pages: StudioSitePage[];
   onApplyLink?: (link: StudioEditableLink) => void;
 }) {
+  const { t } = useTranslation();
   const attrs = selectedComponent?.getAttributes?.() || {};
   const isLinkLike = isEditableLinkComponent(selectedComponent);
 

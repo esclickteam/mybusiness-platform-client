@@ -102,8 +102,11 @@ export function resolveEmailProvider(
 ): EmailProviderId | null {
   const connected = listConnectedEmailProviders(ctx);
   if (preferred === "business") return "business";
-  if (!connected.length) return preferred === "business" ? "business" : null;
-  if (preferred && connected.includes(preferred as "gmail" | "outlook")) {
+  if (!connected.length) return null;
+  if (
+    (preferred === "gmail" || preferred === "outlook") &&
+    connected.includes(preferred)
+  ) {
     return preferred;
   }
   if (connected.length === 1) return connected[0];

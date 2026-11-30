@@ -1,5 +1,11 @@
-import React, { useEffect, useMemo, useRef, useState } from "react";
-import { renderToStaticMarkup } from "react-dom/server";
+import React, { Suspense, lazy, useEffect, useMemo, useRef, useState } from "react";
+let renderToStaticMarkup: ((node: React.ReactNode) => string) | null = null;
+
+async function ensureStaticMarkup() {
+  if (renderToStaticMarkup) return;
+  const mod = await import("react-dom/server");
+  renderToStaticMarkup = mod.renderToStaticMarkup;
+}
 import { useLocation, useNavigate } from "react-router-dom";
 import { useLocaleDir } from "../../../hooks/useLocaleDir";
 import { useTranslation } from "react-i18next";
@@ -8,6 +14,7 @@ import { getIntlLocale } from "../../../i18n/localeUtils";
 import {
   localizeBuiltInTemplateSeed,
   localizeBuiltInText,
+  useTemplateLexicon,
 } from "../../../i18n/localizeBuiltInTemplateSeed";
 import { withGuidedDemoSiteContent } from "../../../guidedDemo/demoSiteContent";
 
@@ -29,13 +36,13 @@ import type { ReadyWebsiteTemplateSeed } from "./data/readyWebsiteTypes";
 
 import StudioTopbar from "./StudioTopbar";
 import "../../../pages/interiorDesign.css";
-import StudioSidebar from "./StudioSidebar";
+const StudioSidebar = lazy(() => import("./StudioSidebar"));
 import { SaasVisualRestore } from "./SaasVisualRestore";
 import StudioCanvas from "./StudioCanvas";
 import SaasLiveCanvas from "./SaasLiveCanvas";
 import BizuplyLoader from "../../ui/BizuplyLoader";
 import { bizAlert, bizConfirm, bizPrompt } from "../../ui/bizDialog";
-import TemplateVisualEditor from "./TemplateVisualEditor";
+const TemplateVisualEditor = lazy(() => import("./TemplateVisualEditor"));
 import ConnectDomainModal from "../../website/ConnectDomainModal";
 import PageSettingsModal, {
   type PageSettingsModalTab,
@@ -62,7 +69,7 @@ import {
 import { useStudioTemplateRenderer } from "./data/templates/useStudioTemplateRenderer";
 import { TEMPLATE_MEDIA } from "./data/templates/shared/templateBreakpoints";
 
-import { initBizuplyEditor } from "./grapes/initEditor";
+import { ensureSectionCatalog } from "./visual-editor/library/sectionLibrary";
 
 /*
   WebsiteStudioPage only needs the editor as a runtime object.
@@ -1641,6 +1648,7 @@ function renderRegisteredTemplateToStaticHtml(
   try {
     const TemplateComponent = renderer.Component as React.ComponentType<any>;
 
+    if (!renderToStaticMarkup) return "";
     const rawHtml = renderToStaticMarkup(
       <TemplateComponent
         initialPage={pageId}
@@ -4798,6 +4806,7 @@ export default function WebsiteStudioPage({
       normalizeStudioTemplateKey((selectedTemplateSeed as any).key) ||
       normalizeStudioTemplateKey(selectedTemplateSeed.id)
     : "";
+  const templateLexiconReady = useTemplateLexicon(selectedRendererKey);
   const { renderer: selectedTemplateRenderer, loading: loadingTemplateRenderer } =
     useStudioTemplateRenderer(selectedRendererKey);
 
@@ -5582,32 +5591,42 @@ export default function WebsiteStudioPage({
     if (isVisualReactTemplate) return;
     if (!editorContainerRef.current || editorRef.current) return;
 
-    const editor = initBizuplyEditor({
-      container: editorContainerRef.current,
-      stylesContainer: stylesRef.current,
-      traitsContainer: traitsRef.current,
-      layersContainer: layersRef.current,
-      onReady: (createdEditor) => {
-        editorRef.current = createdEditor;
-        setReady(true);
-        syncSelected(createdEditor);
-      },
-      onSelect: () => {
-        if (editorRef.current) syncSelected(editorRef.current);
-      },
-    });
+    let alive = true;
+    let editor: Editor | null = null;
 
-    editorRef.current = editor;
-
-    editor.on("component:selected", () => syncSelected(editor));
-    editor.on("component:deselected", () => syncSelected(editor));
-    editor.on("component:add", () => syncSections(editor));
-    editor.on("component:remove", () => syncSections(editor));
-    editor.on("component:update", () => syncSections(editor));
-    editor.on("component:styleUpdate", () => syncSections(editor));
+    void (async () => {
+      const { initBizuplyEditor } = await import("./grapes/initEditor");
+      if (!alive || !editorContainerRef.current || editorRef.current) return;
+      editor = initBizuplyEditor({
+        container: editorContainerRef.current,
+        stylesContainer: stylesRef.current,
+        traitsContainer: traitsRef.current,
+        layersContainer: layersRef.current,
+        onReady: (createdEditor) => {
+          editorRef.current = createdEditor;
+          setReady(true);
+          syncSelected(createdEditor);
+        },
+        onSelect: () => {
+          if (editorRef.current) syncSelected(editorRef.current);
+        },
+      });
+      if (!alive) {
+        editor.destroy();
+        return;
+      }
+      editorRef.current = editor;
+      editor.on("component:selected", () => syncSelected(editor));
+      editor.on("component:deselected", () => syncSelected(editor));
+      editor.on("component:add", () => syncSections(editor));
+      editor.on("component:remove", () => syncSections(editor));
+      editor.on("component:update", () => syncSections(editor));
+      editor.on("component:styleUpdate", () => syncSections(editor));
+    })();
 
     return () => {
-      editor.destroy();
+      alive = false;
+      if (editor) editor.destroy();
       editorRef.current = null;
       setSelectedComponent(null);
       setActivePageSections([]);
@@ -5629,6 +5648,9 @@ export default function WebsiteStudioPage({
     }
 
     const editor = editorRef.current;
+    let cancelled = false;
+    void ensureStaticMarkup().then(() => {
+      if (cancelled || editorRef.current !== editor) return;
     const builtTemplate = createPagesFromTemplateSeed(selectedTemplateSeed);
     const pageToLoad =
       builtTemplate.pages.find(
@@ -5660,6 +5682,10 @@ export default function WebsiteStudioPage({
     } else {
       studioWarn("templateLoadEffect:no-page-to-load");
     }
+    });
+    return () => {
+      cancelled = true;
+    };
   }, [ready, selectedTemplateSeed, isVisualReactTemplate]);
 
   useEffect(() => {
@@ -6104,6 +6130,9 @@ const getSafeAppendTarget = (editor: Editor | null | undefined) => {
   useEffect(() => {
     if (!clientPortalPluginEnabled) return;
     if (!pagesRef.current.length) return;
+    let alive = true;
+    void ensureSectionCatalog().then(() => {
+      if (!alive) return;
     const missing = CLIENT_PORTAL_PAGE_TEMPLATE_IDS.filter((templateId) => {
       const pageTemplate = getPageTemplateById(templateId);
       if (!pageTemplate) return false;
@@ -6137,6 +6166,10 @@ const getSafeAppendTarget = (editor: Editor | null | undefined) => {
         void editor.save("draft");
       }
     }, 900);
+    });
+    return () => {
+      alive = false;
+    };
   }, [clientPortalPluginEnabled, pages]);
 
   useEffect(() => {
@@ -6744,6 +6777,7 @@ const getSafeAppendTarget = (editor: Editor | null | undefined) => {
       ).length;
 
       const slug = normalizePageSlug(cleanTitle, pages);
+      await ensureSectionCatalog();
       const nextVisualData = {
         ...materializePageVisualData({
           id: newId,
@@ -7152,6 +7186,7 @@ const getSafeAppendTarget = (editor: Editor | null | undefined) => {
     const ok = await bizConfirm(t("studio.alerts.resetDesignConfirm"));
     if (!ok) return;
 
+    await ensureStaticMarkup();
     runEditor((editor) => {
       const active = pages.find((page) => page.id === activePageId);
       const templatePages = selectedTemplateSeed
@@ -7343,9 +7378,10 @@ const getSafeAppendTarget = (editor: Editor | null | undefined) => {
       );
 
       void payload;
-    } catch (error: any) {
-      const message = error?.message || t("studio.alerts.saveFailedRetry");
-      if (overrides) throw new Error(message);
+    } catch (error: unknown) {
+      const message =
+        (error instanceof Error && error.message) || t("studio.alerts.saveFailedRetry");
+      if (overrides) throw new Error(message, { cause: error });
       void bizAlert(message);
     } finally {
       setSaving(false);
@@ -8727,7 +8763,7 @@ const getSafeAppendTarget = (editor: Editor | null | undefined) => {
       ? buildPublicSiteUrl(normalizePublicBusinessSlug(slug))
       : "";
 
-  if (!studioModeResolved) {
+  if (!templateLexiconReady || !studioModeResolved) {
     return (
       <BizuplyLoader
         fullScreen
@@ -9191,6 +9227,7 @@ const getSafeAppendTarget = (editor: Editor | null | undefined) => {
           }}
         />
 
+        <Suspense fallback={<BizuplyLoader fullScreen label={t("studio.loadingSavedSite")} />}>
         <TemplateVisualEditor
   siteId={siteId}
   renderer={selectedTemplateRenderer}
@@ -9299,6 +9336,7 @@ const getSafeAppendTarget = (editor: Editor | null | undefined) => {
   onSitePageAction={handleVisualSitePageAction}
   onRenameSitePage={updatePageTitle}
 />
+        </Suspense>
         <PageSettingsModal
           open={pageSettingsModal.open}
           tab={pageSettingsModal.tab}
@@ -9530,6 +9568,7 @@ const getSafeAppendTarget = (editor: Editor | null | undefined) => {
 
                   <div className="min-h-0 flex-1 overflow-hidden">
                     <SaasVisualRestore siteId={siteId} businessId={businessId} />
+                    <Suspense fallback={null}>
                     <StudioSidebar
                       activePanel={activePanel}
                       setActivePanel={setActivePanel}
@@ -9569,6 +9608,7 @@ const getSafeAppendTarget = (editor: Editor | null | undefined) => {
                         });
                       }}
                     />
+                    </Suspense>
                   </div>
                 </div>
               </div>

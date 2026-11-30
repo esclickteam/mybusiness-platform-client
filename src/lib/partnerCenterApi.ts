@@ -15,6 +15,7 @@ export type PartnerMaterial = {
   estimatedDurationMinutes?: number | null;
   fileUrl?: string;
   fileName?: string;
+  mimeType?: string;
   videoUrl?: string;
   thumbnailUrl?: string;
   localeVideoUrl?: string;

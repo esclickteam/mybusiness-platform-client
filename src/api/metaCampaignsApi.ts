@@ -273,7 +273,7 @@ export type MetaLeadFormQuestion = {
   type: string;
   required?: boolean;
   answerType?: "short_answer" | "multiple_choice";
-  options?: Array<string | { key?: string; value: string }>;
+  options?: Array<string | { key?: string; value?: string }>;
   dependentConditionalQuestions?: Array<{ name?: string; fieldKey?: string; field_key?: string }>;
   dependent_conditional_questions?: Array<{ name?: string; field_key?: string; fieldKey?: string }>;
 };

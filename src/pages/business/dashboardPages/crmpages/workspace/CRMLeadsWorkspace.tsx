@@ -14,7 +14,6 @@ import {
 } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { getTextDirection } from "../../../../../i18n/localeUtils";
-import ExcelJS from "exceljs";
 import {
   assignLead,
   bulkUpdateLeads,
@@ -254,6 +253,9 @@ export default function CRMLeadsWorkspace({
         rows.push(row);
       });
     } else {
+      const { ensureBrowserBuffer } = await import("../../../../../utils/browserBuffer");
+      await ensureBrowserBuffer();
+      const ExcelJS = (await import("exceljs")).default;
       const workbook = new ExcelJS.Workbook();
       await workbook.xlsx.load(await file.arrayBuffer());
       const sheet = workbook.worksheets[0];
@@ -278,6 +280,9 @@ export default function CRMLeadsWorkspace({
 
   const onExportExcel = async () => {
     const rows = await exportLeadsJson(query);
+    const { ensureBrowserBuffer } = await import("../../../../../utils/browserBuffer");
+    await ensureBrowserBuffer();
+    const ExcelJS = (await import("exceljs")).default;
     const workbook = new ExcelJS.Workbook();
     const sheet = workbook.addWorksheet("leads");
     if (rows[0]) sheet.addRow(Object.keys(rows[0]));

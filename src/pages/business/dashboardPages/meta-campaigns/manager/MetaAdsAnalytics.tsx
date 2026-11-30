@@ -14,12 +14,13 @@ import {
   getMetaAdsManagerBreakdown,
   getMetaAdsManagerCompare,
   getMetaAdsManagerSeries,
+  type MetaCampaignMetrics,
   type MetaCampaignSeriesPoint,
   type MetaManagerQuery,
 } from "../../../../../api/metaCampaignsApi";
 import { btnSecondary, cardBase } from "../../../../../styles/bizuplyUi";
 import { formatCurrency, formatNumber, formatPercent } from "../metaCampaignUtils";
-import { chartAxisFor, chartMetricUnit, mergeChartSeries } from "./managerMetrics";
+import { chartAxisFor, chartMetricUnit, mergeChartSeries, readManagerMetric } from "./managerMetrics";
 
 const CHART_METRICS = ["spend", "impressions", "reach", "leads", "ctr", "cpc"] as const;
 const BREAKDOWNS = ["age", "gender", "country", "region", "device", "platform", "placement"] as const;
@@ -71,9 +72,9 @@ export default function MetaAdsAnalytics({ businessId, currency, rangeQuery, ser
   const [remoteSeries, setRemoteSeries] = useState<Array<Record<string, number | string | null>> | null>(null);
   const [remoteComparison, setRemoteComparison] = useState<Array<Record<string, number | string | null>> | null>(null);
   const [breakdown, setBreakdown] = useState("");
-  const [slices, setSlices] = useState<Array<{ label: string; metrics: Record<string, number | null | undefined> }>>([]);
+  const [slices, setSlices] = useState<Array<{ label: string; metrics: MetaCampaignMetrics }>>([]);
   const [breakdownNote, setBreakdownNote] = useState("");
-  const [compareRows, setCompareRows] = useState<Array<{ id: string; metrics: Record<string, number | null | undefined> }>>([]);
+  const [compareRows, setCompareRows] = useState<Array<{ id: string; metrics: MetaCampaignMetrics }>>([]);
   const [error, setError] = useState("");
   const [busy, setBusy] = useState("");
 
@@ -333,7 +334,7 @@ export default function MetaAdsAnalytics({ businessId, currency, rangeQuery, ser
                     <tr key={row.id} className="border-t border-slate-100">
                       <td className="px-2 py-1 font-bold">{row.id}</td>
                       {["spend", "impressions", "reach", "clicks", "leads", "ctr", "cpc", "costPerLead"].map((key) => {
-                        const value = readManagerMetric(row.metrics as never, key === "cpl" ? "costPerLead" : key);
+                        const value = readManagerMetric(row.metrics, key === "cpl" ? "costPerLead" : key);
                         return (
                           <td key={key} className="px-2 py-1" title={value == null ? t("metaCampaigns.levels.missingMetric") : undefined}>
                             {value == null ? "—" : formatPoint(key, value, currency)}

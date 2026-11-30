@@ -2,6 +2,7 @@ import axios from "axios";
 import jwtDecode from "jwt-decode";
 import { browserHostname, resolveApiBaseUrl } from "../apiBaseUrl";
 import { hasSessionHint } from "./sessionHint";
+import { isCredentialSessionOpen } from "./sessionGate";
 
 const BASE_URL = resolveApiBaseUrl({
   envApiUrl: import.meta.env.VITE_API_URL,
@@ -193,6 +194,10 @@ function throwHardRefreshError(code) {
  * Safe to call from Axios interceptor and AuthContext.
  */
 export async function refreshAccessTokenOnce() {
+  if (!isCredentialSessionOpen()) {
+    throwHardRefreshError("NO_REFRESH_TOKEN");
+  }
+
   const isImpersonating = Boolean(localStorage.getItem("impersonatedBy"));
 
   if (isImpersonating) {

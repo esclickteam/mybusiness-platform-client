@@ -14,12 +14,13 @@ vi.mock("react-i18next", () => ({
     t: (key: string, opts?: Record<string, unknown>) => {
       let value = resolveKey(en, key);
       if (typeof value !== "string") return key;
+      let text = value;
       if (opts) {
         for (const [name, raw] of Object.entries(opts)) {
-          value = value.replace(new RegExp(`{{${name}}}`, "g"), String(raw));
+          text = text.replace(new RegExp(`{{${name}}}`, "g"), String(raw));
         }
       }
-      return value;
+      return text;
     },
     i18n: { language: "en" },
   }),

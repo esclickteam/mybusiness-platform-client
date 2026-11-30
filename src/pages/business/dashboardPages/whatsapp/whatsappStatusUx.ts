@@ -1,4 +1,6 @@
+import type { TFunction } from "i18next";
 import type { WhatsAppConnection } from "../../../../api/whatsappApi";
+import { tString } from "../../../../i18n/stringTranslator";
 
 export type WhatsAppAlertLevel = "blocking" | "warning" | "info";
 
@@ -45,10 +47,11 @@ const REGISTRATION_ERROR_KEYS: Record<string, string> = {
 
 export function registrationFailureMessage(
   code: string | undefined,
-  t: (key: string, fallback?: string) => string
+  t: TFunction
 ): string {
   const key = REGISTRATION_ERROR_KEYS[String(code || "")] || "whatsapp.settings.registrationErrorGeneric";
-  return t(key, t("whatsapp.settings.registrationErrorGeneric", "Registration did not finish."));
+  const generic = tString(t, "whatsapp.settings.registrationErrorGeneric", "Registration did not finish.");
+  return tString(t, key, generic);
 }
 
 export function isWhatsAppReadyToSend(

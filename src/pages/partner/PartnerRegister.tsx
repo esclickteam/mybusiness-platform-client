@@ -122,7 +122,7 @@ export default function PartnerRegister() {
       requested: form.planKey,
       lockedToInternational,
     });
-    if (!resolved.ok) {
+    if (resolved.ok === false) {
       setError(resolved.error);
       return;
     }

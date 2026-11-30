@@ -1,3 +1,4 @@
+import type { TFunction } from "i18next";
 import React, { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
@@ -8,6 +9,7 @@ import {
   type AutomationExecution,
   type AutomationWorkflow,
 } from "../../../../api/automationWorkflowApi";
+import { tString } from "../../../../i18n/stringTranslator";
 import { readAutomationErrorMessage } from "./automationUiHelpers";
 import {
   buildExecutionSteps,
@@ -30,27 +32,24 @@ type Props = {
   onClose: () => void;
 };
 
-function executionStatusLabel(
-  status: string | null | undefined,
-  t: (key: string, defaultValue?: string) => string
-) {
+function executionStatusLabel(status: string | null | undefined, t: TFunction) {
   switch (String(status || "").toLowerCase()) {
     case "completed":
     case "success":
-      return t("automations.runs.success");
+      return tString(t, "automations.runs.success");
     case "failed":
     case "error":
-      return t("automations.runs.failed");
+      return tString(t, "automations.runs.failed");
     case "running":
-      return t("automations.runs.running");
+      return tString(t, "automations.runs.running");
     case "waiting":
     case "pending":
-      return t("automations.runs.pending");
+      return tString(t, "automations.runs.pending");
     case "cancelled":
     case "canceled":
-      return t("automations.runs.cancelled");
+      return tString(t, "automations.runs.cancelled");
     default:
-      return status ? String(status) : t("automations.common.none");
+      return status ? String(status) : tString(t, "automations.common.none");
   }
 }
 

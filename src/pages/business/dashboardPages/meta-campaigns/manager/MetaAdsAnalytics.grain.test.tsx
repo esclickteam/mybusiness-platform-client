@@ -3,7 +3,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import he from "../../../../../i18n/locales/he.json";
 import MetaAdsAnalytics from "./MetaAdsAnalytics";
-import { getMetaAdsManagerSeries } from "../../../../../api/metaCampaignsApi";
+import { getMetaAdsManagerSeries, type MetaCampaignMetrics } from "../../../../../api/metaCampaignsApi";
 
 vi.mock("react-i18next", () => ({
   useTranslation: () => ({
@@ -38,7 +38,7 @@ vi.mock("../../../../../api/metaCampaignsApi", () => ({
   getMetaAdsManagerCompare: vi.fn(),
 }));
 
-const point = (date: string, spend: number) => ({
+const point = (date: string, spend: number): MetaCampaignMetrics & { date: string } => ({
   date,
   spend,
   leads: 1,
@@ -47,6 +47,8 @@ const point = (date: string, spend: number) => ({
   reach: 8,
   ctr: 20,
   cpc: 1,
+  costPerLead: null,
+  roas: null,
 });
 
 describe("Meta ads chart grain", () => {
@@ -75,9 +77,9 @@ describe("Meta ads chart grain", () => {
   it("loads weekly comparison from Meta as a separate series", async () => {
     vi.mocked(getMetaAdsManagerSeries).mockImplementation(async (_businessId, query) => {
       if (query.since === "2026-10-06") {
-        return { success: true, grain: "week", series: [{ id: "1", points: [point("2026-10-06", 4)] }] };
+        return { success: true, grain: "week", insightsSync: { ok: true }, series: [{ id: "1", points: [point("2026-10-06", 4)] }] };
       }
-      return { success: true, grain: "week", series: [{ id: "1", points: [point("2026-10-13", 32)] }] };
+      return { success: true, grain: "week", insightsSync: { ok: true }, series: [{ id: "1", points: [point("2026-10-13", 32)] }] };
     });
     render(
       <MetaAdsAnalytics

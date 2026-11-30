@@ -35,7 +35,7 @@ export async function registerPartner(payload: {
     requested: payload.planKey,
     lockedToInternational: locked,
   });
-  if (!resolved.ok) {
+  if (resolved.ok === false) {
     const error = new Error(resolved.error) as Error & { response?: { data?: { error?: string } } };
     error.response = { data: { error: resolved.error } };
     throw error;
@@ -279,6 +279,7 @@ export async function fetchPartnerWithdrawals() {
       paid: number;
     };
     cycle: { copy: string; afterCutoff: boolean; expectedPaymentBy: string; cutoffDate: string };
+    kyc?: { approved?: boolean; reviewStatus?: string } | null;
   };
 }
 

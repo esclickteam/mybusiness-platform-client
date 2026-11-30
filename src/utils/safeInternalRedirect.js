@@ -173,6 +173,20 @@ function isGenericAppPath(path) {
   );
 }
 
+/**
+ * @param {{
+ *   role?: string | null,
+ *   businessId?: string | null,
+ *   hasAccess?: boolean,
+ *   enabledModules?: string[] | null,
+ *   subscriptionPlan?: string | null,
+ *   activeProducts?: unknown,
+ *   entitlements?: unknown,
+ *   accountKind?: string | null,
+ *   queryRedirect?: string | null,
+ *   storedRedirect?: string | null,
+ * }} [input]
+ */
 export function resolvePostLoginDestination({
   role,
   businessId,

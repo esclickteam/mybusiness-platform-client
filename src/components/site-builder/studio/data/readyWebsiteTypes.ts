@@ -61,6 +61,7 @@ export type ReadyWebsiteBlock = {
 
 export type ReadyWebsiteTemplateSeed = {
   id: string;
+  rendererKey?: string;
   name: string;
   category: string;
   description: string;
