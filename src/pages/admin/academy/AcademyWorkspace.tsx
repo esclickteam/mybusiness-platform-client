@@ -87,6 +87,7 @@ export default function AcademyWorkspace({ fixture = false }: { fixture?: boolea
     ? location.pathname.slice(base.length).replace(/^\//, "").split("/")[0]
     : "";
   let panel = <OverviewPanel copy={copy} locale={locale} fixture={fixture} />;
+  if (!section && !fixture) panel = <StudyRoom key={locale} copy={copy} locale={locale} />;
   if (section === "library") panel = <LibraryPanel copy={copy} locale={locale} fixture={fixture} />;
   if (section === "studio") panel = <StudioPanel copy={copy} locale={locale} fixture={fixture} />;
   if (section === "readiness") panel = <ReadinessPanel copy={copy} locale={locale} fixture={fixture} />;
@@ -115,7 +116,9 @@ export default function AcademyWorkspace({ fixture = false }: { fixture?: boolea
         <NavLink to={fixture ? "/dev/academy-preview/readiness" : "/admin/academy/readiness"}>{copy.readiness}</NavLink>
         <NavLink to={fixture ? "/dev/academy-preview/study" : "/admin/academy/study"}>{copy.study}</NavLink>
         {ACADEMY_LOCALES.map((code) => (
-          <button key={code} type="button" aria-pressed={locale === code} onClick={() => setLocale(code)}>{code}</button>
+          <button key={code} type="button" aria-pressed={locale === code} onClick={() => setLocale(code)}>
+            {code === "he" ? "עברית" : code === "en" ? "English" : code === "es" ? "Español" : code === "pt-BR" ? "Português" : "العربية"}
+          </button>
         ))}
       </nav>
       {panel}

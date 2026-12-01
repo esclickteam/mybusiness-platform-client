@@ -3,13 +3,56 @@ import API from "../../../api";
 import CodeLab from "./CodeLab";
 import { academyCopy, type AcademyLocale } from "./academyCopy";
 
-type CourseCard = { slug: string; title: string; family: string; style: string; partial: boolean };
+type CourseCard = {
+  slug: string;
+  domainSlug?: string;
+  title: string;
+  summary?: string;
+  family: string;
+  style: string;
+  level?: string;
+  syllabusCount?: number;
+  publishedCount?: number;
+  minutes?: number;
+  partial: boolean;
+};
+
+const AREAS = [
+  { id: "all", he: "הכל", en: "All", domains: [] as string[] },
+  { id: "ai", he: "AI וכלי בינה מלאכותית", en: "AI and AI tools", domains: ["ai-foundations", "ai-tools", "prompt-engineering", "ai-content", "ai-images", "ai-video", "ai-audio", "research", "machine-learning", "model-systems"] },
+  { id: "vibe", he: "Vibe Coding", en: "Vibe Coding", domains: ["vibe-coding"] },
+  { id: "code", he: "כתיבת קוד מאפס", en: "Writing code from zero", domains: ["foundations", "professional-code"] },
+  { id: "front", he: "Frontend", en: "Frontend", domains: ["frontend"] },
+  { id: "back", he: "Backend", en: "Backend", domains: ["backend"] },
+  { id: "full", he: "Full Stack", en: "Full stack", domains: ["fullstack"] },
+  { id: "data", he: "מסדי נתונים", en: "Databases", domains: ["databases"] },
+  { id: "cloud", he: "תשתיות וענן", en: "Infrastructure and cloud", domains: ["cloud", "security"] },
+  { id: "auto", he: "אוטומציות ואינטגרציות", en: "Automations and integrations", domains: ["integrations", "agents"] },
+  { id: "biz", he: "Bizuply Masterclass", en: "Bizuply Masterclass", domains: ["bizuply"] },
+  { id: "business", he: "הקמת עסקים דיגיטליים", en: "Digital business", domains: ["business", "saas", "growth", "design"] },
+  { id: "sales", he: "שיווק ומכירות", en: "Marketing and sales", domains: ["marketing", "sales"] },
+];
+
+function areaOf(domainSlug = "") {
+  return AREAS.find((area) => area.domains.includes(domainSlug)) || AREAS[0];
+}
+
+function levelLabel(level: string, hebrew: boolean) {
+  const labels: Record<string, [string, string]> = {
+    beginner: ["מתחילים", "Starting"],
+    practice: ["תרגול", "Practice"],
+    advanced: ["מתקדמים", "Advanced"],
+  };
+  const pair = labels[level] || labels.beginner;
+  return hebrew ? pair[0] : pair[1];
+}
 type SyllabusItem = {
   slug: string;
   title: string;
   objective: string;
   available: boolean;
   requiresVideo: boolean;
+  minutes?: number | null;
   progress: { status?: string } | null;
 };
 type CourseDetail = {
@@ -79,6 +122,10 @@ export default function StudyRoom({ copy, locale }: { copy: (typeof academyCopy)
   const [plan, setPlan] = useState<Array<{ courseSlug: string; slug: string; title: string }>>([]);
   const [level, setLevel] = useState("beginner");
   const [seed, setSeed] = useState<Array<{ name: string; value: string }> | null>(null);
+  const [query, setQuery] = useState("");
+  const [area, setArea] = useState("all");
+  const [stage, setStage] = useState(true);
+  const [glossary, setGlossary] = useState<Array<{ slug: string; titles: Record<string, string>; body: Record<string, string> }>>([]);
   const videoRef = useRef<HTMLVideoElement>(null);
 
   useEffect(() => {
@@ -89,15 +136,8 @@ export default function StudyRoom({ copy, locale }: { copy: (typeof academyCopy)
     API.get("/academy/learn/achievements")
       .then((response) => { if (!cancelled) setAchievements(response.data); })
       .catch(() => undefined);
-    API.get("/academy/learn/continue")
-      .then((response) => {
-        const next = response.data.progress?.find((item: { status?: string; lessonKey?: string }) => item.status !== "completed");
-        if (!cancelled && next?.lessonKey) {
-          const [slug, lesson] = String(next.lessonKey).split(":");
-          setCourseSlug(slug);
-          setLessonSlug(lesson);
-        }
-      })
+    API.get("/academy/learn/glossary")
+      .then((response) => { if (!cancelled) setGlossary(response.data.terms || []); })
       .catch(() => undefined);
     API.get("/academy/learn/plan", { params: { locale } })
       .then((response) => {
@@ -219,45 +259,98 @@ export default function StudyRoom({ copy, locale }: { copy: (typeof academyCopy)
 
   const video = lesson?.lesson.video?.storageKey ? videoUrl : "";
   const captions = lesson?.lesson.video?.captionsKey ? captionUrl : "";
+  const hebrew = copy.dir === "rtl";
+  const visible = courses.filter((course) => {
+    const matchesArea = area === "all" || areaOf(course.domainSlug).id === area;
+    return matchesArea && `${course.title} ${course.summary || ""}`.toLowerCase().includes(query.trim().toLowerCase());
+  });
+  const lessonTotal = courses.reduce((sum, course) => sum + Number(course.syllabusCount || 0), 0);
+  const finished = Boolean(detail && detail.syllabus.length && detail.syllabus.every((item) => item.progress?.status === "completed"));
 
   return (
-    <section className={`academy-study academy-family-${detail?.family || "shared"}`}>
+    <section className={`${stage ? "academy-stage" : "academy-study"} academy-family-${detail?.family || "shared"}`}>
+      <header className="academy-top">
+        <div>
+          <p className="academy-kicker">Bizuply Academy</p>
+          <h2>{hebrew ? "ספריית הלימוד" : "Study library"}</h2>
+        </div>
+        <div className="academy-actions">
+          <button type="button" onClick={() => setStage((value) => !value)}>{stage ? (hebrew ? "חזרה לניהול" : "Back to admin") : (hebrew ? "מסך לימוד מלא" : "Full study screen")}</button>
+          <button type="button" onClick={() => { setCourseSlug(""); setLessonSlug(""); setLesson(null); }}>{hebrew ? "הקטלוג" : "Catalog"}</button>
+        </div>
+      </header>
       {error ? <p className="academy-error" role="alert">{error}</p> : null}
-      <aside className="academy-panel">
-        <p>{copy.achievements}: {achievements.completedLessons} / {achievements.passedQuizzes} / {achievements.passedExercises}</p>
-        <p>{copy.plan}</p>
-        <label className="academy-field">{copy.level}
-          <select value={level} onChange={(event) => {
-            const next = event.target.value;
-            setLevel(next);
-            API.post("/academy/learn/level", { level: next }).then(() => API.get("/academy/learn/plan", { params: { locale } })).then((response) => setPlan(response.data.items || [])).catch(() => undefined);
-          }}>
-            <option value="beginner">beginner</option>
-            <option value="practice">practice</option>
-            <option value="advanced">advanced</option>
-          </select>
-        </label>
-        {plan.map((item) => (
-          <button key={`${item.courseSlug}:${item.slug}`} type="button" onClick={() => { setCourseSlug(item.courseSlug); setLessonSlug(item.slug); }}>{item.title}</button>
-        ))}
-        {courses.map((course) => (
-          <button key={course.slug} type="button" className={`academy-course academy-style-${course.style}`} onClick={() => { setCourseSlug(course.slug); setLesson(null); setLessonSlug(""); }}>
-            {course.title}
-          </button>
-        ))}
-        <button type="button" onClick={reset}>{copy.reset}</button>
-      </aside>
+      <div className="academy-metrics">
+        <article><strong>{courses.length}</strong><span>{hebrew ? "קורסים" : "Courses"}</span></article>
+        <article><strong>{lessonTotal}</strong><span>{hebrew ? "שיעורים בסילבוס" : "Syllabus lessons"}</span></article>
+        <article><strong>{achievements.completedLessons}</strong><span>{copy.achievements}</span></article>
+        <article><strong>{achievements.passedExercises}</strong><span>{copy.check}</span></article>
+      </div>
+      {!courseSlug ? (
+        <>
+          <label className="academy-field">{hebrew ? "חיפוש קורס" : "Search courses"}
+            <input value={query} onChange={(event) => setQuery(event.target.value)} />
+          </label>
+          <div className="academy-nav" role="tablist">
+            {AREAS.map((item) => (
+              <button key={item.id} type="button" aria-pressed={area === item.id} onClick={() => setArea(item.id)}>{hebrew ? item.he : item.en}</button>
+            ))}
+          </div>
+          <label className="academy-field">{copy.level}
+            <select value={level} onChange={(event) => {
+              const next = event.target.value;
+              setLevel(next);
+              API.post("/academy/learn/level", { level: next }).then(() => API.get("/academy/learn/plan", { params: { locale } })).then((response) => setPlan(response.data.items || [])).catch(() => undefined);
+            }}>
+              <option value="beginner">{levelLabel("beginner", hebrew)}</option>
+              <option value="practice">{levelLabel("practice", hebrew)}</option>
+              <option value="advanced">{levelLabel("advanced", hebrew)}</option>
+            </select>
+          </label>
+          {plan[0] ? (
+            <button className="academy-primary" type="button" onClick={() => { setCourseSlug(plan[0].courseSlug); setLessonSlug(plan[0].slug); }}>
+              {hebrew ? "המשך מהנקודה האחרונה" : "Continue"}: {plan[0].title}
+            </button>
+          ) : null}
+          <div className="academy-catalog">
+            {visible.map((course) => {
+              const group = areaOf(course.domainSlug);
+              return (
+                <button key={course.slug} type="button" className="academy-card" onClick={() => { setCourseSlug(course.slug); setLesson(null); setLessonSlug(""); }}>
+                  <span className={`academy-mark academy-mark-${group.id}`}>{course.title.slice(0, 1)}</span>
+                  <strong>{course.title}</strong>
+                  <small>{hebrew ? group.he : group.en}</small>
+                  {course.summary && course.summary !== course.title ? <p>{course.summary}</p> : null}
+                  <span>{course.syllabusCount || 0} · {course.minutes || 0} {hebrew ? "דק׳" : "min"} · {levelLabel(course.level || "beginner", hebrew)}{course.partial ? ` · ${copy.planned}` : ""}</span>
+                </button>
+              );
+            })}
+          </div>
+          {glossary.length ? (
+            <details className="academy-panel">
+              <summary>{hebrew ? "מילון מושגים" : "Glossary"}</summary>
+              <ul>
+                {glossary.map((term) => (
+                  <li key={term.slug}><strong>{term.titles?.[locale] || term.titles?.he}</strong> {term.body?.[locale] || term.body?.he}</li>
+                ))}
+              </ul>
+            </details>
+          ) : null}
+        </>
+      ) : null}
+      {courseSlug ? (
       <div className="academy-panel">
         {detail ? (
           <>
             <h2>{detail.title}</h2>
             <p>{detail.summary}</p>
             <p>{copy.prerequisites}: {detail.prerequisites.length ? detail.prerequisites.map((item) => item.title).join(", ") : "—"}</p>
+            {finished ? <p className="academy-certificate">{hebrew ? "אישור השלמה פנימי לקורס הזה. אינו תעודה ציבורית." : "Internal completion note for this course. It is not a public certificate."}</p> : null}
             <ol className="academy-syllabus">
               {detail.syllabus.map((item) => (
                 <li key={item.slug}>
                   <button type="button" disabled={!item.available} onClick={() => setLessonSlug(item.slug)}>{item.title}</button>
-                  <span>{item.available ? item.objective : copy.planned}</span>
+                  <span>{item.available ? item.objective : copy.planned}{item.minutes ? ` · ${item.minutes}` : ""}</span>
                 </li>
               ))}
             </ol>
@@ -335,7 +428,9 @@ export default function StudyRoom({ copy, locale }: { copy: (typeof academyCopy)
             </form>
           </article>
         ) : null}
+        <button type="button" onClick={reset}>{copy.reset}</button>
       </div>
+      ) : null}
     </section>
   );
 }

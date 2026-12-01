@@ -27,7 +27,7 @@ describe("closed academy workspace", () => {
 
   it("switches the shell to Spanish and does not invent a published course", () => {
     renderAt("/dev/academy-preview/study");
-    fireEvent.click(screen.getByRole("button", { name: "es" }));
+    fireEvent.click(screen.getByRole("button", { name: "Español" }));
     expect(screen.getByText(/Todavía no hay lecciones publicadas/)).toBeTruthy();
     expect(document.querySelector(".academy-app")?.getAttribute("dir")).toBe("ltr");
   });
