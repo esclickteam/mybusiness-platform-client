@@ -109,7 +109,7 @@ export function renderMarketingHeader(locale) {
 const HERO_WAVES = `<svg class="ht-waves ht-hero-waves" viewBox="0 0 1440 320" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="ht-wave-a" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#FF42B3" stop-opacity="0.55"></stop><stop offset="0.55" stop-color="#2541F5" stop-opacity="0.2"></stop><stop offset="1" stop-color="#65E5B5" stop-opacity="0.35"></stop></linearGradient><linearGradient id="ht-wave-b" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#65E5B5" stop-opacity="0.28"></stop><stop offset="1" stop-color="#FFFFFF" stop-opacity="0.2"></stop></linearGradient></defs><g class="ht-wave ht-wave-1"><path d="M0 210 C 240 140 420 280 720 214 S 1180 120 1440 190 V320 H0Z" fill="url(#ht-wave-b)"></path><path d="M1440 210 C 1680 140 1860 280 2160 214 S 2620 120 2880 190 V320 H1440Z" fill="url(#ht-wave-b)"></path></g><g class="ht-wave ht-wave-2"><path d="M0 250 C 260 196 470 300 760 252 S 1210 176 1440 236 V320 H0Z" fill="url(#ht-wave-a)"></path><path d="M1440 250 C 1700 196 1910 300 2200 252 S 2650 176 2880 236 V320 H1440Z" fill="url(#ht-wave-a)"></path></g><path class="ht-wave-line" d="M0 176 C 300 120 520 236 820 186 S 1250 110 1440 160" fill="none"></path></svg>`;
 
 const THEATER_MEDIA = "/demo-media/home/theater";
-const THEATER_VERSION = "t7";
+const THEATER_VERSION = "t9";
 
 /** Static frame of ProductTheater: same bar, stage and caption, so the swap to React does not move anything. */
 function theaterShellHtml(hx, lang) {
@@ -167,7 +167,7 @@ export function renderPurpleHomePrerender(locale) {
     ? `<span class="hx-line">${heroWords(hx.lineTwo, hx.lineThree ? -1 : lineHot)}${hx.lineThree ? ` ${heroWords(hx.lineThree, lineHot)}` : ""}</span>`
     : "";
   const sub = hx.sub ? `<p class="hx-sub">${escapeText(hx.sub)}</p>` : "";
-  const filmLang = locale === "he" ? "he" : "en";
+  const filmLang = locale === "he" || locale === "ar" || locale === "es" || locale === "pt-BR" ? locale : "en";
   const hero = `<section class="hx-hero" data-bz-tone="paper" data-hx-first-paint="true" aria-labelledby="hx-hero-title"><div class="bz-open__pin"><div class="bz-spec__copy">${kicker}<h1 class="hx-display" id="hx-hero-title"><span class="hx-line">${heroWords(
     hx.lineOne,
     Math.max(0, String(hx.lineOne || "").trim().split(/\s+/).length - 1),
