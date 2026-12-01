@@ -117,6 +117,45 @@ export default function WorldHome() {
     };
   }, [reduced]);
 
+  useEffect(() => {
+    if (reduced) return undefined;
+    const open = openRef.current;
+    if (!open) return undefined;
+    let cancel = false;
+    let drive = 0;
+    const stop = () => {
+      cancel = true;
+    };
+    window.addEventListener("wheel", stop, { passive: true });
+    window.addEventListener("touchstart", stop, { passive: true });
+    window.addEventListener("keydown", stop);
+    const timer = window.setTimeout(() => {
+      if (cancel || window.scrollY > 12) return;
+      const total = open.offsetHeight - window.innerHeight;
+      if (total <= 0) return;
+      const from = window.scrollY;
+      const to = total * 0.5;
+      const started = performance.now();
+      const duration = 2400;
+      const step = (now: number) => {
+        if (cancel) return;
+        const t = Math.min(1, (now - started) / duration);
+        const eased = 1 - (1 - t) ** 3;
+        window.scrollTo(0, from + (to - from) * eased);
+        if (t < 1) drive = window.requestAnimationFrame(step);
+      };
+      drive = window.requestAnimationFrame(step);
+    }, 2500);
+    return () => {
+      cancel = true;
+      window.clearTimeout(timer);
+      if (drive) window.cancelAnimationFrame(drive);
+      window.removeEventListener("wheel", stop);
+      window.removeEventListener("touchstart", stop);
+      window.removeEventListener("keydown", stop);
+    };
+  }, [reduced]);
+
   return (
     <div className="bz-world" dir={dir}>
       <a className="bz-skip" href="#how">{homeText(language, "דילוג לתוכן", "Skip to content")}</a>
