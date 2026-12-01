@@ -4,6 +4,7 @@ import { Link } from "react-router-dom";
 import { marketingPublicUrl, withMarketingLocale } from "../../lib/localePath.mjs";
 import { scrubSection } from "./scrollScrub.js";
 import { HOW_LOCALES } from "./howItWorksLocales.mjs";
+import ProductFilm from "../../components/product-marketing/ProductFilm";
 import "./howItWorksExperience.css";
 
 const COPY = {
@@ -28,8 +29,8 @@ const COPY = {
       ["שלב 4: מנהלים תקשורת עם WhatsApp Business API", "החיבור הוא לממשק הרשמי. שיחה יכולה להיות משויכת ללקוח. הודעות נשלחות לפי תבניות מאושרות, הרשאות ומגבלות Meta. אין הודעות ללא הגבלה, וחיובי Meta נפרדים.", "whatsapp"],
       ["שלב 5: מנהלים פעילות שיווקית כחלק מהתהליך", "אחרי חיבור חשבון המודעות אפשר לערוך קמפיינים של Meta מתוך BizUply. הליד הנתמך ממשיך לטיפול ב-CRM. BizUply אינה מחליפה את מנהל המודעות.", "campaigns"],
       ["שלב 6: הופכים פעולות חוזרות לתהליכים אוטומטיים", "בחבילה העסקית העורך בנוי מאירוע, תנאי ופעולה שקיימים במערכת. לדוגמה: ליד חדש יוצר משימת טיפול, או שינוי סטטוס מפעיל פעולה שהוגדרה.", "automation"],
-      ["שלב 7: מנהלים משימות, יומן ופגישות", "יומן הפגישות הוא חלק מהחבילה העסקית, לא המוצר היחיד. אפשר לשייך משימה או פגישה לאדם שכבר קיים ברשומה.", "dashboard"],
-      ["שלב 8: מחברים את האתר לניהול הלקוחות", "בונה האתרים יוצר נוכחות דיגיטלית, וטופס באתר יכול להמשיך כליד. האתר מתומחר בנפרד ואינו חלק ממוצר ה-CRM.", "crm-list"],
+      ["שלב 7: מנהלים משימות, יומן ופגישות", "יומן הפגישות הוא חלק מהחבילה העסקית, לא המוצר היחיד. אפשר לשייך משימה או פגישה לאדם שכבר קיים ברשומה.", "appointments"],
+      ["שלב 8: מחברים את האתר לניהול הלקוחות", "בונה האתרים יוצר נוכחות דיגיטלית, וטופס באתר יכול להמשיך כליד. האתר מתומחר בנפרד ואינו חלק ממוצר ה-CRM.", "websites"],
     ],
     aiTitle: "שלב 9: משלבים כלי בינה מלאכותית שקיימים בחשבון",
     ai: "בתוך המערכת קיימים כלי AI לפי החבילה, לצד משימות והערות. הם מסייעים בעבודה. הם אינם מנהלים את העסק במקום הצוות ואינם מקבלים החלטות במקומו.",
@@ -97,8 +98,8 @@ const COPY = {
       ["Step 4: Talk to customers with the WhatsApp Business API", "The connection uses the official interface. A thread can be linked to the customer. Messages follow approved templates, permissions and Meta limits. Messages are not unlimited, and Meta fees are separate.", "whatsapp"],
       ["Step 5: Keep marketing inside the same work", "After the ad account is connected, Meta campaigns can be edited in BizUply. A supported lead continues in the CRM. BizUply does not replace Meta Ads Manager.", "campaigns"],
       ["Step 6: Turn repeated work into automations", "On the business plan, the editor is an event, a condition and an action that exist in the product. A new lead can create a follow-up task, or a status change can run a defined action.", "automation"],
-      ["Step 7: Manage tasks, the calendar and meetings", "The appointment calendar is part of the business plan, not the only product. A task or a meeting can be attached to a person already on the record.", "dashboard"],
-      ["Step 8: Connect the website to customer management", "The website builder creates a digital presence, and a form on that site can continue as a lead. The website has its own yearly price and is not part of the CRM product.", "crm-list"],
+      ["Step 7: Manage tasks, the calendar and meetings", "The appointment calendar is part of the business plan, not the only product. A task or a meeting can be attached to a person already on the record.", "appointments"],
+      ["Step 8: Connect the website to customer management", "The website builder creates a digital presence, and a form on that site can continue as a lead. The website has its own yearly price and is not part of the CRM product.", "websites"],
     ],
     aiTitle: "Step 9: Use the AI tools that exist in the account",
     ai: "The product includes AI tools according to the plan, next to tasks and notes. They help with the work. They do not run the business instead of the team or make decisions for it.",
@@ -148,9 +149,8 @@ const COPY = {
   ...HOW_LOCALES,
 };
 
-function shot(language, name) {
-  const folder = language === "he" || language === "ar" ? "he" : "en";
-  return `/demo-media/home/screens/${folder}-desktop-${name}.webp`;
+function Shot({ name }: { name: string }) {
+  return <ProductFilm id={name} alt="" />;
 }
 
 export default function HowItWorksExperience({ language }: { language: string }) {
@@ -225,7 +225,7 @@ export default function HowItWorksExperience({ language }: { language: string })
             </div>
           </div>
           <figure>
-            <img src={shot(language, "dashboard")} alt="" width="1440" height="900" />
+            <Shot name="dashboard" />
           </figure>
         </div>
       </header>
@@ -248,7 +248,7 @@ export default function HowItWorksExperience({ language }: { language: string })
               <p>{body}</p>
             </div>
             <figure>
-              <img src={shot(language, image)} alt="" width="1440" height="900" loading="lazy" />
+              <Shot name={image} />
             </figure>
           </div>
         </section>
@@ -281,13 +281,13 @@ export default function HowItWorksExperience({ language }: { language: string })
                   <li key={title} className={index === step ? "is-on" : ""}>
                     <strong>{title}</strong>
                     <span>{body}</span>
-                    <img className="scrub-step-shot" src={shot(language, ["campaigns", "crm-list", "crm-card", "whatsapp", "dashboard", "automation"][index] || "crm-list")} alt="" width="1440" height="900" />
+                    <Shot name={["campaigns", "crm-list", "crm-card", "whatsapp", "dashboard", "automation"][index] || "crm-list"} />
                   </li>
                 ))}
               </ol>
             </div>
             <figure className="scrub-stage-shot">
-              <img src={shot(language, ["campaigns", "crm-list", "crm-card", "whatsapp", "dashboard", "automation"][step] || "crm-list")} alt="" width="1440" height="900" />
+              <Shot name={["campaigns", "crm-list", "crm-card", "whatsapp", "dashboard", "automation"][step] || "crm-list"} />
             </figure>
           </div>
         </div>

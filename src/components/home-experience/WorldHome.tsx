@@ -9,7 +9,7 @@ import films from "./theaterFilms.json";
 const ShowHome = lazy(() => import("./ShowHome"));
 
 const MEDIA = "/demo-media/home";
-const FILM_VERSION = "t7";
+const FILM_VERSION = "t9";
 const STEP_IDS = ["lead", "crm", "whatsapp", "task", "automation", "done"] as const;
 
 type FilmKey = keyof typeof films;
@@ -39,25 +39,14 @@ function useReduced() {
   return reduced;
 }
 
-function Words({ text, hot = -1, delay = 0 }: { text: string; hot?: number; delay?: number }) {
-  const [motionReady, setMotionReady] = useState(false);
-  useEffect(() => {
-    let frame = 0;
-    const timer = window.setTimeout(() => {
-      frame = window.requestAnimationFrame(() => setMotionReady(true));
-    }, delay);
-    return () => {
-      window.clearTimeout(timer);
-      if (frame) window.cancelAnimationFrame(frame);
-    };
-  }, [delay]);
+function Words({ text, hot = -1 }: { text: string; hot?: number; delay?: number }) {
   const words = String(text || "").split(" ").filter(Boolean);
   return (
     <>
       {words.map((word, index) => (
         <Fragment key={`${word}-${index}`}>
           <span className={index === hot ? "hx-word is-hot" : "hx-word"}>
-            <span className={motionReady ? "hx-word__in" : undefined}>{word}</span>
+            <span>{word}</span>
           </span>
           {index < words.length - 1 ? " " : null}
         </Fragment>
@@ -68,13 +57,29 @@ function Words({ text, hot = -1, delay = 0 }: { text: string; hot?: number; dela
 
 export default function WorldHome() {
   const { i18n } = useTranslation();
-  const language = i18n.language || "en";
+  const pathPart = typeof window !== "undefined"
+    ? window.location.pathname.split("/").filter(Boolean)[0]?.toLowerCase() || ""
+    : "";
+  const pathLanguage = pathPart === "pt-br"
+    ? "pt-BR"
+    : pathPart === "he" || pathPart === "ar" || pathPart === "es"
+      ? pathPart
+      : "";
+  const language = pathLanguage || i18n.language || "en";
   const cine = cinematicFor(language);
   const hero = cine.hero;
   const dir = getTextDirection(language);
   const reduced = useReduced();
   const code = language.toLowerCase();
-  const lang = code.startsWith("he") || code.startsWith("ar") ? "he" : "en";
+  const lang = code.startsWith("he")
+    ? "he"
+    : code.startsWith("ar")
+      ? "ar"
+      : code.startsWith("es")
+        ? "es"
+        : code.startsWith("pt")
+          ? "pt-BR"
+          : "en";
   const openRef = useRef<HTMLElement | null>(null);
   const hot = Math.max(0, String(hero.lineThree || "").trim().split(/\s+/).filter(Boolean).length - 1);
   const labels = (hero.processSteps || []) as [string, string][];
@@ -92,9 +97,8 @@ export default function WorldHome() {
     const tick = () => {
       frame = 0;
       if (open && !reduced) {
-        const rect = open.getBoundingClientRect();
         const total = open.offsetHeight - window.innerHeight;
-        const progress = total > 0 ? Math.min(1, Math.max(0, -rect.top / total)) : 0;
+        const progress = total > 0 ? Math.min(1, Math.max(0, window.scrollY / total)) : 0;
         open.style.setProperty("--p", progress.toFixed(4));
       } else if (open) {
         open.style.setProperty("--p", "0");

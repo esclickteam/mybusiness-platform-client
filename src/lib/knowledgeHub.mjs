@@ -36,19 +36,19 @@ export function knowledgeHref(locale, path) {
 }
 
 const GUIDE_META = {
-  "what-is-a-crm": { cluster: "crm", poster: "/demo-media/crm/poster.jpg", start: true },
-  "follow-up-on-leads": { cluster: "crm", poster: "/demo-media/crm/poster.jpg" },
-  "meta-lead-ads-to-crm": { cluster: "crm", poster: "/demo-media/campaigns/poster.jpg" },
-  "crm-and-business-platform": { cluster: "crm", poster: "/demo-media/crm/poster.jpg" },
-  "from-ad-to-follow-up": { cluster: "crm", poster: "/demo-media/campaigns/poster.jpg" },
-  "whatsapp-cloud-api-cost": { cluster: "whatsapp", poster: "/demo-media/whatsapp/poster.jpg", start: true },
-  "whatsapp-message-templates": { cluster: "whatsapp", poster: "/demo-media/whatsapp/poster.jpg" },
-  "business-automation": { cluster: "automations", poster: "/demo-media/automations/poster.jpg", start: true },
-  "build-a-website-without-code": { cluster: "websites", poster: "/demo-media/websites/poster.jpg" },
-  "website-form-to-crm": { cluster: "websites", poster: "/demo-media/websites/poster.jpg" },
-  "manage-meta-campaigns": { cluster: "campaigns", poster: "/demo-media/campaigns/poster.jpg" },
-  "connect-a-meta-ad-account": { cluster: "campaigns", poster: "/demo-media/campaigns/poster.jpg" },
-  "appointments-for-a-service-business": { cluster: "appointments", poster: "/demo-media/appointments/poster.jpg" },
+  "what-is-a-crm": { cluster: "crm", poster: "crm", start: true },
+  "follow-up-on-leads": { cluster: "crm", poster: "crm" },
+  "meta-lead-ads-to-crm": { cluster: "crm", poster: "campaigns" },
+  "crm-and-business-platform": { cluster: "crm", poster: "crm" },
+  "from-ad-to-follow-up": { cluster: "crm", poster: "campaigns" },
+  "whatsapp-cloud-api-cost": { cluster: "whatsapp", poster: "whatsapp", start: true },
+  "whatsapp-message-templates": { cluster: "whatsapp", poster: "whatsapp" },
+  "business-automation": { cluster: "automations", poster: "automations", start: true },
+  "build-a-website-without-code": { cluster: "websites", poster: "websites" },
+  "website-form-to-crm": { cluster: "websites", poster: "websites" },
+  "manage-meta-campaigns": { cluster: "campaigns", poster: "campaigns" },
+  "connect-a-meta-ad-account": { cluster: "campaigns", poster: "campaigns" },
+  "appointments-for-a-service-business": { cluster: "appointments", poster: "appointments" },
 };
 
 const POSTER_ALT = {
@@ -74,7 +74,7 @@ export function guideCards(locale) {
   return GUIDE_SLUGS.map((slug) => {
     const article = getGuide(slug, locale) || getGuide(slug, "en");
     if (!article) return null;
-    const meta = GUIDE_META[slug] || { cluster: "crm", poster: "/demo-media/crm/poster.jpg" };
+    const meta = GUIDE_META[slug] || { cluster: "crm", poster: "crm" };
     return {
       kind: "guide",
       cluster: meta.cluster,

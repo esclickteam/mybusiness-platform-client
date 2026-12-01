@@ -1,0 +1,9 @@
+.product-film {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 78vh;
+  object-fit: contain;
+  background: #f8f7fb;
+  border-radius: inherit;
+}
