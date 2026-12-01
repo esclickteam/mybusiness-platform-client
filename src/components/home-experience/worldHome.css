@@ -27,7 +27,7 @@
 .hx-hero[data-hx-first-paint] {
   --p: 0;
   position: relative;
-  height: calc(100svh + 720px);
+  height: auto;
   margin: 0;
   padding: 0;
   overflow: visible;
@@ -38,15 +38,15 @@
 }
 
 .bz-open__pin {
-  position: sticky;
-  top: 0;
+  position: relative;
+  top: auto;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: flex-start;
   gap: 0.35rem;
-  height: 100svh;
-  padding: 64px 48px 0;
+  height: auto;
+  padding: 64px 48px 28px;
   overflow: visible;
 }
 
@@ -66,10 +66,7 @@
 }
 
 .bz-spec__film {
-  --grow: clamp(0, (var(--p) - 0.08) / 0.36, 1);
-  --shrink: clamp(0, (var(--p) - 0.68) / 0.24, 1);
-  --room: calc(308px - (var(--grow) * 246px) + (var(--shrink) * 224px));
-  width: min(calc(100vw - 40px), calc((100svh - var(--room) - 120px) * 16 / 9));
+  width: min(calc(100vw - 40px), calc((100svh - 428px) * 16 / 9));
   margin-inline: auto;
   flex-shrink: 0;
   transform: none;
@@ -77,11 +74,11 @@
 }
 
 .bz-spec__copy {
-  max-height: calc((1 - clamp(0, var(--p) / 0.25, 1)) * 460px);
-  overflow: hidden;
-  transform: translateY(calc(var(--p) * -80px));
-  opacity: clamp(0, calc(1 - var(--p) / 0.25), 1);
-  clip-path: inset(0 0 calc(clamp(0, var(--p) / 0.25, 1) * 100%) 0);
+  max-height: none;
+  overflow: visible;
+  transform: none;
+  opacity: 1;
+  clip-path: none;
 }
 
 .bz-world .hx-hero-kicker,
@@ -376,13 +373,13 @@
 
 @media (max-width: 860px) {
   .bz-world .hx-hero,
-  .hx-hero[data-hx-first-paint] { height: calc(100svh + 560px); }
+  .hx-hero[data-hx-first-paint] { height: auto; }
 
   .bz-open__pin {
-    position: sticky;
+    position: relative;
     height: auto;
-    min-height: 100svh;
-    padding: 72px 16px 12px;
+    min-height: 0;
+    padding: 72px 16px 20px;
     overflow: visible;
   }
 

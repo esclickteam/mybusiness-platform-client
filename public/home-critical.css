@@ -1446,7 +1446,7 @@ html.hx-preview .site-header__bar {
 .hx-hero,
 .hx-hero[data-hx-first-paint] {
   display: block;
-  height: calc(100svh + 720px);
+  height: auto;
   min-height: 0;
   margin: 0;
   padding: 0;
@@ -1456,15 +1456,15 @@ html.hx-preview .site-header__bar {
   text-align: center;
 }
 .bz-open__pin {
-  position: sticky;
-  top: 0;
+  position: relative;
+  top: auto;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: flex-start;
   gap: 0.35rem;
-  height: 100svh;
-  padding: 56px 48px 0;
+  height: auto;
+  padding: 56px 48px 28px;
   overflow: visible;
 }
 .bz-spec__copy {
@@ -1473,8 +1473,8 @@ html.hx-preview .site-header__bar {
   width: min(1160px, 100%);
   max-width: 1160px;
   margin: 0 auto;
-  max-height: 460px;
-  overflow: hidden;
+  max-height: none;
+  overflow: visible;
 }
 .bz-spec__film {
   position: relative;
@@ -1541,7 +1541,7 @@ html.hx-preview .site-header__bar {
   overflow: hidden;
 }
 @media (max-width: 860px) {
-  .bz-open__pin { padding: 72px 16px 0; }
+  .bz-open__pin { position: relative; height: auto; padding: 72px 16px 20px; }
 }
 .site-header__lang {
   display: inline-flex;
