@@ -27,7 +27,7 @@
 .hx-hero[data-hx-first-paint] {
   --p: 0;
   position: relative;
-  height: auto;
+  height: calc(100svh + 720px);
   margin: 0;
   padding: 0;
   overflow: visible;
@@ -38,16 +38,15 @@
 }
 
 .bz-open__pin {
-  position: relative;
-  top: auto;
+  position: sticky;
+  top: 0;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: flex-start;
-  gap: 0.85rem;
-  height: auto;
-  min-height: 0;
-  padding: 72px 48px 36px;
+  gap: 0.35rem;
+  height: 100svh;
+  padding: 64px 48px 0;
   overflow: visible;
 }
 
@@ -67,8 +66,10 @@
 }
 
 .bz-spec__film {
-  width: min(1100px, calc(100vw - 48px), calc((100svh - 480px) * 16 / 9));
-  max-width: 100%;
+  --grow: clamp(0, (var(--p) - 0.08) / 0.36, 1);
+  --shrink: clamp(0, (var(--p) - 0.68) / 0.24, 1);
+  --room: calc(308px - (var(--grow) * 246px) + (var(--shrink) * 224px));
+  width: min(calc(100vw - 40px), calc((100svh - var(--room) - 120px) * 16 / 9));
   margin-inline: auto;
   flex-shrink: 0;
   transform: none;
@@ -76,11 +77,11 @@
 }
 
 .bz-spec__copy {
-  max-height: none;
-  overflow: visible;
-  transform: none;
-  opacity: 1;
-  clip-path: none;
+  max-height: calc((1 - clamp(0, var(--p) / 0.25, 1)) * 460px);
+  overflow: hidden;
+  transform: translateY(calc(var(--p) * -80px));
+  opacity: clamp(0, calc(1 - var(--p) / 0.25), 1);
+  clip-path: inset(0 0 calc(clamp(0, var(--p) / 0.25, 1) * 100%) 0);
 }
 
 .bz-world .hx-hero-kicker,
@@ -211,28 +212,28 @@
   border-bottom-color: rgba(17, 25, 54, 0.08);
 }
 
-.bz-world .ht-tabs { display: flex; flex-wrap: nowrap; overflow-x: auto; }
+.bz-world .ht-tabs { display: flex; flex-wrap: wrap; }
 .bz-world .ht-tab {
-  flex: 1 0 auto;
+  flex: 1 1 auto;
   min-height: 44px;
   color: #111936;
   font-size: 0.82rem;
   font-weight: 650;
-  white-space: nowrap;
+  white-space: normal;
 }
-.bz-world .ht-tab-label { overflow: visible; text-overflow: unset; white-space: nowrap; }
+.bz-world .ht-tab-label { overflow: visible; text-overflow: unset; white-space: normal; }
 .bz-world .ht-tab-num,
 .bz-world .ht-caption { display: none; }
 
 .bz-world .ht-stage {
   aspect-ratio: 16 / 9;
-  background: #fff;
+  background: #111936;
 }
 
 .bz-world .ht-poster,
 .bz-world .ht-video {
   object-fit: contain;
-  background: #fff;
+  background: #111936;
 }
 
 .bz-connect {
@@ -375,17 +376,17 @@
 
 @media (max-width: 860px) {
   .bz-world .hx-hero,
-  .hx-hero[data-hx-first-paint] { height: auto; }
+  .hx-hero[data-hx-first-paint] { height: calc(100svh + 560px); }
 
   .bz-open__pin {
-    position: relative;
+    position: sticky;
     height: auto;
-    min-height: 0;
-    padding: 72px 16px 24px;
+    min-height: 100svh;
+    padding: 72px 16px 12px;
     overflow: visible;
   }
 
-  .bz-spec__film { width: min(100%, calc(100vw - 32px)); }
+  .bz-spec__film { width: min(100%, calc((100svh - 460px) * 16 / 9)); }
 
   .bz-spec__copy,
   .bz-spec__film { opacity: 1; }
