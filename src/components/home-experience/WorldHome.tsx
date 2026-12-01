@@ -39,25 +39,14 @@ function useReduced() {
   return reduced;
 }
 
-function Words({ text, hot = -1, delay = 0 }: { text: string; hot?: number; delay?: number }) {
-  const [motionReady, setMotionReady] = useState(false);
-  useEffect(() => {
-    let frame = 0;
-    const timer = window.setTimeout(() => {
-      frame = window.requestAnimationFrame(() => setMotionReady(true));
-    }, delay);
-    return () => {
-      window.clearTimeout(timer);
-      if (frame) window.cancelAnimationFrame(frame);
-    };
-  }, [delay]);
+function Words({ text, hot = -1 }: { text: string; hot?: number; delay?: number }) {
   const words = String(text || "").split(" ").filter(Boolean);
   return (
     <>
       {words.map((word, index) => (
         <Fragment key={`${word}-${index}`}>
           <span className={index === hot ? "hx-word is-hot" : "hx-word"}>
-            <span className={motionReady ? "hx-word__in" : undefined}>{word}</span>
+            <span>{word}</span>
           </span>
           {index < words.length - 1 ? " " : null}
         </Fragment>
@@ -108,9 +97,8 @@ export default function WorldHome() {
     const tick = () => {
       frame = 0;
       if (open && !reduced) {
-        const rect = open.getBoundingClientRect();
         const total = open.offsetHeight - window.innerHeight;
-        const progress = total > 0 ? Math.min(1, Math.max(0, -rect.top / total)) : 0;
+        const progress = total > 0 ? Math.min(1, Math.max(0, window.scrollY / total)) : 0;
         open.style.setProperty("--p", progress.toFixed(4));
       } else if (open) {
         open.style.setProperty("--p", "0");
