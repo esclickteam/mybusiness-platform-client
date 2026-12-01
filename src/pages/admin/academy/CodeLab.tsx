@@ -28,6 +28,7 @@ function languageFor(name: string) {
 }
 
 function starterFor(runner: string): LabFile[] {
+  if (runner === "css") return [{ name: "styles.css", language: "css", value: "/* #out */\n" }, { name: "index.html", language: "html", value: "<p id=\"out\">North Studio</p>\n<p>Other</p>\n" }];
   if (runner === "python") return [{ name: "indent.py", language: "python", value: "print(\"North Studio\")\n" }];
   if (runner === "sql") return [{ name: "select.sql", language: "sql", value: "SELECT 1;\n" }];
   if (runner === "typescript") return [{ name: "annotation.ts", language: "typescript", value: "const businessName: string = \"North Studio\";\nconsole.log(businessName);\n" }];
@@ -49,9 +50,12 @@ export default function CodeLab({ onCode, onFiles, seed, runner = "javascript" }
   const current = files.find((file) => file.name === active) || files[0];
 
   useEffect(() => {
-    onCode(files.find((file) => file.name === "main.js")?.value || "");
+    const graded = runner === "css"
+      ? files.find((file) => file.name.endsWith(".css"))?.value || ""
+      : files.find((file) => file.name === "main.js")?.value || "";
+    onCode(graded);
     onFiles?.(files.map((file) => ({ name: file.name, value: file.value })));
-  }, [files, onCode, onFiles]);
+  }, [files, onCode, onFiles, runner]);
 
   useEffect(() => {
     const onMessage = (event: MessageEvent) => {
@@ -104,6 +108,12 @@ import { createRoot } from "https://esm.sh/react-dom@19/client";
 ${javascript}
 if (typeof App === "function") createRoot(document.querySelector("#out")).render(React.createElement(App));
 </script></body></html>`);
+        return;
+      }
+      if (runner === "css") {
+        const css = files.find((file) => file.name.endsWith(".css"))?.value || "";
+        const body = files.find((file) => file.name.endsWith(".html"))?.value || "<p id=\"out\">North Studio</p>";
+        setFrame(`<!doctype html><html><head><style>${css}</style></head><body>${body}</body></html>`);
         return;
       }
       const previewFiles = files.map((file) => file.name === current.name ? { ...file, name: "main.js", value: javascript } : file);
