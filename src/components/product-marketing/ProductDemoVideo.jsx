@@ -1,13 +1,14 @@
 import { useTranslation } from "react-i18next";
+import ProductFilm, { demoMediaLocale } from "./ProductFilm";
 import "./productDemoVideo.css";
 
 const COPY = {
   crm: {
-    en: "Recorded in Bizuply. The interface is English. A demo lead is updated, noted, and given a follow-up task.",
-    he: "צולם בתוך ביזאפלי. הממשק בסרטון באנגלית. ליד הדגמה משנה סטטוס, מקבל הערה ומשימת מעקב.",
-    es: "Grabado dentro de Bizuply. La interfaz del video está en inglés. Un lead de demostración cambia de estado, recibe una nota y una tarea.",
-    "pt-br": "Gravado dentro da Bizuply. A interface do vídeo está em inglês. Um lead de demonstração muda de status, recebe uma nota e uma tarefa.",
-    ar: "مُسجَّل داخل Bizuply. واجهة الفيديو بالإنجليزية. عميل محتمل تجريبي تتغير حالته، مع ملاحظة ومهمة متابعة.",
+    en: "Recorded in Bizuply. A demo lead is updated, noted, and given a follow-up task.",
+    he: "צולם בתוך ביזאפלי. ליד הדגמה משנה סטטוס, מקבל הערה ומשימת מעקב.",
+    es: "Grabado dentro de Bizuply. Un lead de demostración cambia de estado, recibe una nota y una tarea.",
+    "pt-br": "Gravado dentro da Bizuply. Um lead de demonstração muda de status, recebe uma nota e uma tarefa.",
+    ar: "مُسجَّل داخل Bizuply. عميل محتمل تجريبي تتغير حالته، مع ملاحظة ومهمة متابعة.",
   },
   automations: {
     en: "Recorded in Bizuply. The trigger is a lead status change to Contacted, the action creates a CRM task, and the run history shows Success.",
@@ -46,52 +47,17 @@ const COPY = {
   },
 };
 
-const TRACKS = [
-  ["en", "en", "English"],
-  ["he", "he", "עברית"],
-  ["es", "es", "Español"],
-  ["pt-br", "pt-BR", "Português"],
-  ["ar", "ar", "العربية"],
-];
-
-export function demoMediaLocale(language) {
-  const value = String(language || "en").toLowerCase();
-  if (value.startsWith("he")) return "he";
-  if (value.startsWith("es")) return "es";
-  if (value.startsWith("pt")) return "pt-br";
-  if (value.startsWith("ar")) return "ar";
-  return "en";
-}
+export { demoMediaLocale };
 
 export default function ProductDemoVideo({ moduleId }) {
   const { i18n } = useTranslation();
   const locale = demoMediaLocale(i18n.language);
-  const copy = COPY[moduleId][locale] || COPY[moduleId].en;
-  const src = `/demo-media/${moduleId}/${moduleId}-${locale}.mp4`;
+  const copy = COPY[moduleId]?.[locale] || COPY[moduleId]?.en || "";
 
   return (
     <figure className="pdv">
-      <video
-        key={src}
-        className="pdv__video"
-        controls
-        playsInline
-        preload="none"
-        poster={`/demo-media/${moduleId}/poster.jpg`}
-      >
-        <source src={src} type="video/mp4" />
-        {TRACKS.map(([fileLocale, srcLang, label]) => (
-          <track
-            key={fileLocale}
-            kind="subtitles"
-            src={`/demo-media/${moduleId}/${moduleId}.${fileLocale}.vtt`}
-            srcLang={srcLang}
-            label={label}
-            default={fileLocale === locale}
-          />
-        ))}
-      </video>
-      <figcaption className="pdv__caption">{copy}</figcaption>
+      <ProductFilm id={moduleId} alt={copy} />
+      {copy ? <figcaption className="pdv__caption">{copy}</figcaption> : null}
     </figure>
   );
 }

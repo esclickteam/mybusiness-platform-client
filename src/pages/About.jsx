@@ -8,6 +8,7 @@ import {
   getTextDirection,
 } from "../i18n/localeUtils";
 import { marketingPublicUrl } from "../lib/localePathCore.mjs";
+import ProductFilm from "../components/product-marketing/ProductFilm";
 import "../styles/About.css";
 
 const ORIGIN = "https://bizuply.com";
@@ -284,27 +285,9 @@ export default function About() {
             </div>
           </div>
           <div className="about-stage">
-            <img
-              className="about-shot about-shot--back"
-              src="/images/about/shot-campaigns.webp"
-              alt={t("about.altCampaigns")}
-              width="1600"
-              height="900"
-            />
-            <img
-              className="about-shot about-shot--main"
-              src="/images/about/shot-whatsapp.webp"
-              alt={t("about.altWhatsapp")}
-              width="1600"
-              height="900"
-            />
-            <img
-              className="about-shot about-shot--front"
-              src="/images/about/shot-calendar.webp"
-              alt={t("about.altCalendar")}
-              width="1600"
-              height="900"
-            />
+            <ProductFilm className="about-shot about-shot--back" id="campaigns" alt={t("about.altCampaigns")} width={1600} height={900} />
+            <ProductFilm className="about-shot about-shot--main" id="whatsapp" alt={t("about.altWhatsapp")} width={1600} height={900} />
+            <ProductFilm className="about-shot about-shot--front" id="appointments" alt={t("about.altCalendar")} width={1600} height={900} />
           </div>
         </div>
       </section>
@@ -319,12 +302,7 @@ export default function About() {
             <p>{t("about.whoP3")}</p>
           </div>
           <figure className="about-story__figure">
-            <img
-              src="/images/about/shot-editor.webp"
-              alt={t("about.altEditor")}
-              width="1600"
-              height="900"
-            />
+            <ProductFilm id="websites" alt={t("about.altEditor")} width={1600} height={900} />
             <figcaption>{t("about.editorCaption")}</figcaption>
           </figure>
         </div>
@@ -393,12 +371,7 @@ export default function About() {
           <h2 className="about-center__title">{t("about.offersTitle")}</h2>
           <div className="about-offers">
             <article className="about-offer about-offer--photo">
-              <img
-                src="/images/about/shot-automations.webp"
-                alt={t("about.altAutomations")}
-                width="1600"
-                height="900"
-              />
+              <ProductFilm id="automations" alt={t("about.altAutomations")} width={1600} height={900} />
               <div>
                 <h3>{t("about.offerPlatformTitle")}</h3>
                 <p>{t("about.offerPlatformText")}</p>

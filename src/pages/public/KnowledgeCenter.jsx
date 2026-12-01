@@ -20,6 +20,7 @@ import {
 import { glossaryPage } from "../../lib/glossaryContent.mjs";
 import { compareIndex, getCompare } from "../../lib/compareContent.mjs";
 import API from "../../api";
+import ProductFilm from "../../components/product-marketing/ProductFilm";
 import "./knowledgeCenter.css";
 
 function Shell({ path, children }) {
@@ -67,7 +68,11 @@ function Shell({ path, children }) {
 function Card({ item, ui }) {
   return (
     <article className="knowledge-card">
-      {item.poster ? <img src={item.poster} alt={item.alt} /> : null}
+      {item.poster ? (
+        String(item.poster).startsWith("/")
+          ? <img src={item.poster} alt={item.alt} />
+          : <ProductFilm id={item.poster} alt={item.alt} />
+      ) : null}
       <div>
         <p className="knowledge-meta">{item.kindLabel}</p>
         <h2><Link to={item.href}>{item.title}</Link></h2>

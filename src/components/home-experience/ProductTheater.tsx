@@ -63,6 +63,7 @@ export default function ProductTheater({
   const film = narrow ? mobile : desktop;
   const rootRef = useRef<HTMLDivElement | null>(null);
   const videoRef = useRef<HTMLVideoElement | null>(null);
+  const loadedSrc = useRef("");
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const tabsRef = useRef<HTMLDivElement | null>(null);
   const userPaused = useRef(false);
@@ -115,7 +116,11 @@ export default function ProductTheater({
     setReady(false);
     activeRef.current = 0;
     setActive(0);
-    video.load();
+    // The source element starts the request. Calling load() on that same
+    // address aborts it (the homepage ERR_ABORTED on the theater file).
+    // Reload only when a film that already started is replaced.
+    if (loadedSrc.current && loadedSrc.current !== film.src) video.load();
+    loadedSrc.current = film.src;
     const onPlay = () => setPlaying(true);
     const onPause = () => setPlaying(false);
     const onLoaded = () => {
