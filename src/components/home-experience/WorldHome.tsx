@@ -9,7 +9,7 @@ import films from "./theaterFilms.json";
 const ShowHome = lazy(() => import("./ShowHome"));
 
 const MEDIA = "/demo-media/home";
-const FILM_VERSION = "t10";
+const FILM_VERSION = "t11";
 const STEP_IDS = ["lead", "crm", "whatsapp", "task", "automation", "done"] as const;
 
 type FilmKey = keyof typeof films;

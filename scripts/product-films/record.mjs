@@ -97,9 +97,9 @@ const FLOWS = [
     id: "dashboard",
     path: "/business/biz-northwind/dashboard/dashboard",
     async run(page) {
-      await page.getByText("Northwind Studio").first().waitFor({ timeout: 15000 });
+      await page.getByText("Northwind Studio").first().waitFor({ state: "attached", timeout: 15000 });
       await settle(page, 900);
-      await clickText(page, "Month").catch(() => {});
+      await page.getByRole("button", { name: /Month|חודש|Mes|Mês|شهر/ }).first().click({ timeout: 1500 }).catch(() => {});
       await settle(page, 700);
       await page.mouse.wheel(0, 420);
       await settle(page, 900);
@@ -199,7 +199,7 @@ const FLOWS = [
     id: "automations",
     path: "/business/biz-northwind/dashboard/automations",
     async run(page) {
-      await page.getByText(page.demo.autoName).first().waitFor({ timeout: 15000 });
+      await page.getByText(page.demo.autoName).first().waitFor({ state: "attached", timeout: 15000 });
       await settle(page, 500);
       await clickText(page, page.demo.autoName);
       await settle(page, 1400);
@@ -209,7 +209,7 @@ const FLOWS = [
     id: "appointments",
     path: "/business/biz-northwind/dashboard/crm/appointments",
     async run(page) {
-      await page.getByText(/Appointments Calendar|יומן|Calendario|Calendário|التقويم/i).first().waitFor({ timeout: 15000 });
+      await page.getByText(/Appointments Calendar|יומן|Calendario|Calendário|جدول|التقويم/i).first().waitFor({ timeout: 15000 });
       await settle(page, 700);
       await page.getByRole("button", { name: /Month|חודש|Mes|Mês|شهر/ }).first().click().catch(() => {});
       await settle(page, 600);
@@ -373,6 +373,7 @@ async function encode(webm, mp4, poster) {
   await rm(webm, { force: true });
 }
 
+const ORIGIN = process.env.FILM_ORIGIN || "http://127.0.0.1:3000";
 const browser = await chromium.launch({ headless: true });
 const only = (process.env.FILM_ONLY || "").split(",").map((item) => item.trim()).filter(Boolean);
 const jobs = [];
@@ -425,7 +426,7 @@ async function worker() {
       page.demo = COPY[locale];
       const started = Date.now();
       try {
-        await page.goto(`http://127.0.0.1:3000${flow.path}`, { waitUntil: "domcontentloaded", timeout: 45000 });
+        await page.goto(`${ORIGIN}${flow.path}`, { waitUntil: "domcontentloaded", timeout: 45000 });
         await page.evaluate(CURSOR);
         await flow.run(page);
       } catch (error) {
