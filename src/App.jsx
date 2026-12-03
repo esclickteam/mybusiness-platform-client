@@ -293,6 +293,7 @@ const AdminPayoutPage = lazy(() => import("./pages/admin/AdminPayoutPage"));
 const AdminAffiliates = lazy(() => import("./pages/admin/AdminAffiliates"));
 const AdminMarketers = lazy(() => import("./pages/admin/AdminMarketers"));
 const AdminPartners = lazy(() => import("./pages/admin/AdminPartners"));
+const AdminDemoAccounts = lazy(() => import("./pages/admin/AdminDemoAccounts"));
 const AdminPartnerAgreements = lazy(() => import("./pages/admin/partnerAgreements/AdminPartnerAgreements"));
 const AdminPartnerAgreementEditor = lazy(() => import("./pages/admin/partnerAgreements/AdminPartnerAgreementEditor"));
 const AdminPartnerAgreementPreview = lazy(() => import("./pages/admin/partnerAgreements/AdminPartnerAgreementPreview"));
@@ -1908,6 +1909,7 @@ export default function App() {
                         <Route path="partners/attention" element={<AdminPartnerAttentionDeals />} />
                         <Route path="partners/:partnerId" element={<AdminPartnerDossier />} />
                         <Route path="partners" element={<AdminPartners />} />
+                        <Route path="demo-accounts" element={<AdminDemoAccounts />} />
                         <Route path="support-chat" element={<AdminSupportChat />} />
                         <Route path="privacy-requests" element={<AdminPrivacyRequests />} />
                         <Route path="affiliate-payouts" element={<AdminPayoutPage />} />

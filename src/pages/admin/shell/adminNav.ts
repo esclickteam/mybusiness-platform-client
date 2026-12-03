@@ -131,6 +131,7 @@ export const NAV_GROUPS: NavGroup[] = [
       { path: "/admin/global-partners", label: "שותפים גלובליים" },
       { path: "/admin/partner-center", label: "מרכז שותפים" },
       { path: "/admin/partners", label: "פרטנרים" },
+      { path: "/admin/demo-accounts", label: "חשבונות דמו" },
       { path: "/admin/affiliates", label: "אפיליאייטים" },
       { path: "/admin/partner-agreements", label: "הסכמים" },
       { path: "/admin/partners/referrals", label: "צירופים" },
