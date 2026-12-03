@@ -3,7 +3,9 @@ export type PartnerPlanKey =
   | "partner_pro"
   | "partner_premium"
   | "partner_percent"
-  | "partner_international";
+  | "partner_international"
+  | "partner_recurring_2535"
+  | "partner_net_50";
 
 export type PartnerStatus =
   | "pending_setup"
@@ -412,6 +414,38 @@ export type PartnerDashboardPayload = {
   recentClients?: PartnerClient[];
   recentActivity?: PartnerDashboardActivity[];
   attentionDeals?: PartnerDeal[];
+  commercialBooks?: {
+    currency: "USD" | string;
+    recurring: {
+      titleHe: string;
+      titleEn: string;
+      detailHe: string;
+      detailEn: string;
+      rateLabel: string;
+      activeClients: number;
+      monthlyCommission: number;
+      pending: number;
+      available: number;
+      paid: number;
+      customerRevenue: number;
+      partnerProfit?: number;
+    };
+    net: {
+      titleHe: string;
+      titleEn: string;
+      detailHe: string;
+      detailEn: string;
+      netMonthlyUsd: number;
+      activeClients: number;
+      monthlyCommission: number;
+      pending: number;
+      available: number;
+      paid: number;
+      customerRevenue: number;
+      wholesale: number;
+      partnerProfit: number;
+    };
+  } | null;
   referrals?: {
     qualifying?: Array<{
       _id: string;

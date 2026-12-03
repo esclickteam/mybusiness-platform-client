@@ -259,8 +259,15 @@ export default function FacebookStyleNotifications() {
   const apiPortal = isWhatsAppApiPortalUser(user);
   const pushDiscoverability = useMemo(() => {
     const state = getPushDiscoverabilityState(pushBillingStatus);
+    const demoAccount = Boolean(
+      (user as { demoTenant?: boolean; isShowcaseDemo?: boolean; isGuidedDemo?: boolean } | null)
+        ?.demoTenant ||
+        (user as { isShowcaseDemo?: boolean } | null)?.isShowcaseDemo ||
+        (user as { isGuidedDemo?: boolean } | null)?.isGuidedDemo
+    );
+    if (demoAccount) return { ...state, trialEligible: false, showUpsell: false };
     return apiPortal ? { ...state, showUpsell: false } : state;
-  }, [pushBillingStatus, apiPortal]);
+  }, [pushBillingStatus, apiPortal, user]);
 
   function openPushSettings() {
     setOpen(true);

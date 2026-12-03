@@ -3,6 +3,22 @@ import { getIntlLocale } from "../i18n/localeUtils";
 
 type TranslateFn = (key: string, options?: Record<string, unknown>) => string;
 
+export function formatUsd(value?: number, locale?: string) {
+  const n = Number(value || 0);
+  const resolved = locale || getIntlLocale(i18n.language);
+  return new Intl.NumberFormat(resolved, {
+    style: "currency",
+    currency: "USD",
+    maximumFractionDigits: Number.isInteger(n) ? 0 : 2,
+  }).format(n);
+}
+
+export function formatPartnerAmount(value?: number | null, currency?: string, locale?: string) {
+  if (value == null) return "—";
+  if (String(currency || "").toUpperCase() === "USD") return formatUsd(value, locale);
+  return formatIls(value, locale);
+}
+
 export function formatIls(value?: number, locale?: string) {
   const n = Number(value || 0);
   const fractionDigits = Number.isInteger(n) ? 0 : 3;
