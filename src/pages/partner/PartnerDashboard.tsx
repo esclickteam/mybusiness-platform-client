@@ -20,7 +20,7 @@ import type {
   PartnerSubscriptionSnapshot,
 } from "../../types/partner";
 import BizuplyLoader from "../../components/ui/BizuplyLoader";
-import { formatIls } from "../../lib/partnerMoney";
+import { formatIls, formatPartnerAmount } from "../../lib/partnerMoney";
 import { PARTNER_STATUS_TONE, partnerStatusLabel } from "../../lib/partnerLabels";
 import {
   PartnerCard,
@@ -56,8 +56,9 @@ const PRESETS = [
 
 type TranslateFn = (key: string, options?: Record<string, unknown>) => string;
 
-function ils(value: number | null | undefined) {
+function ils(value: number | null | undefined, currency?: string) {
   if (value == null) return "—";
+  if (currency) return formatPartnerAmount(value, currency);
   return formatIls(value);
 }
 
@@ -126,7 +127,8 @@ export default function PartnerDashboard() {
   const subscription = data?.partnerSubscription || null;
   const counts = data?.clients;
   const metrics = data?.metrics;
-  const tableRows = clients.length ? clients.slice(0, 8) : data?.recentClients || [];
+  const moneyCurrency = data?.commercialBooks?.currency;
+  const tableRows = clients.length ? clients.slice(0, 30) : data?.recentClients || [];
   const reminders = upcomingReminders(clients.length ? clients : tableRows, 4);
 
   return (
@@ -246,6 +248,36 @@ export default function PartnerDashboard() {
             </PartnerCard>
           ) : null}
 
+          {data?.commercialBooks ? (
+            <div className="grid gap-4 md:grid-cols-2">
+              {(["recurring", "net"] as const).map((key) => {
+                const book = data.commercialBooks?.[key];
+                if (!book) return null;
+                const hebrew = String(i18n.language || "").startsWith("he");
+                return (
+                  <PartnerCard key={key} className="p-5">
+                    <p className="text-[10px] font-black uppercase tracking-[0.16em] text-[#2541F5]">
+                      {hebrew ? book.titleHe : book.titleEn}
+                    </p>
+                    <p className="mt-2 text-sm font-bold text-slate-600">
+                      {hebrew ? book.detailHe : book.detailEn}
+                    </p>
+                    <p className="mt-3 text-2xl font-black text-slate-900">
+                      {key === "recurring"
+                        ? data.commercialBooks?.recurring.rateLabel
+                        : formatPartnerAmount(data.commercialBooks?.net.netMonthlyUsd, "USD", locale)}
+                    </p>
+                    <p className="mt-2 text-sm font-bold text-slate-700">
+                      {hebrew
+                        ? `${book.activeClients} לקוחות פעילים · רווח ${formatPartnerAmount(book.partnerProfit ?? book.monthlyCommission, "USD", locale)}`
+                        : `${book.activeClients} active clients · profit ${formatPartnerAmount(book.partnerProfit ?? book.monthlyCommission, "USD", locale)}`}
+                    </p>
+                  </PartnerCard>
+                );
+              })}
+            </div>
+          ) : null}
+
           <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_280px]">
             <div className="space-y-4">
               <div className="grid gap-4 sm:grid-cols-3">
@@ -278,7 +310,7 @@ export default function PartnerDashboard() {
                 <div className="grid gap-4 sm:grid-cols-3">
                   <PartnerMetricCard
                     label={t("partner.dashboard.pendingCommission")}
-                    value={ils(metrics?.pendingCommission)}
+                    value={ils(metrics?.pendingCommission, moneyCurrency)}
                     hint={t("partner.dashboard.pendingHint")}
                     href="/partner/dashboard/transactions"
                     icon={<Wallet className="h-5 w-5" />}
@@ -286,7 +318,7 @@ export default function PartnerDashboard() {
                   />
                   <PartnerMetricCard
                     label={t("partner.dashboard.eligibleCommission")}
-                    value={ils(metrics?.eligibleCommission)}
+                    value={ils(metrics?.eligibleCommission, moneyCurrency)}
                     hint={t("partner.dashboard.eligibleHint")}
                     href="/partner/dashboard/withdrawals"
                     icon={<Wallet className="h-5 w-5" />}
@@ -294,7 +326,7 @@ export default function PartnerDashboard() {
                   />
                   <PartnerMetricCard
                     label={t("partner.dashboard.paidCommission")}
-                    value={ils(metrics?.paidCommission)}
+                    value={ils(metrics?.paidCommission, moneyCurrency)}
                     hint={t("partner.dashboard.paidHint")}
                     href="/partner/dashboard/withdrawals"
                     icon={<Wallet className="h-5 w-5" />}
@@ -306,7 +338,7 @@ export default function PartnerDashboard() {
                 <div className="grid gap-4 sm:grid-cols-3">
                   <PartnerMetricCard
                     label={t("partner.dashboard.oneTimeCommission")}
-                    value={ils(metrics?.oneTimeCommission)}
+                    value={ils(metrics?.oneTimeCommission, moneyCurrency)}
                     hint={t("partner.dashboard.oneTimeHint")}
                     href="/partner/dashboard/transactions"
                     icon={<Wallet className="h-5 w-5" />}
@@ -314,7 +346,7 @@ export default function PartnerDashboard() {
                   />
                   <PartnerMetricCard
                     label={t("partner.dashboard.commissionMrr")}
-                    value={ils(metrics?.commissionMrr)}
+                    value={ils(metrics?.commissionMrr, moneyCurrency)}
                     hint={t("partner.dashboard.mrrHint")}
                     href="/partner/dashboard/transactions"
                     icon={<Wallet className="h-5 w-5" />}
@@ -322,7 +354,7 @@ export default function PartnerDashboard() {
                   />
                   <PartnerMetricCard
                     label={t("partner.dashboard.referralCommission")}
-                    value={ils(metrics?.referralCommission)}
+                    value={ils(metrics?.referralCommission, moneyCurrency)}
                     hint={t("partner.dashboard.referralHint")}
                     href="/partner/dashboard/referrals"
                     icon={<UserPlus className="h-5 w-5" />}
@@ -609,6 +641,10 @@ function MyPartnerSubscriptionCard({
     partner?.planKey ||
     t("partner.dashboard.partnerPlan");
   const monthly = subscription?.monthlyFeeIls ?? partner?.plan?.monthlyIls ?? null;
+  const planCurrency =
+    partner?.planKey === "partner_recurring_2535" || partner?.planKey === "partner_net_50"
+      ? "USD"
+      : undefined;
   const renewal = partner?.nextRenewalAt || partner?.currentPeriodEnd;
   return (
     <PartnerCard className="overflow-hidden p-5">
@@ -617,7 +653,7 @@ function MyPartnerSubscriptionCard({
       </p>
       <p className="mt-1 text-lg font-black text-slate-900">{planName}</p>
       <p className="text-sm font-black text-slate-700">
-        {monthly != null ? t("partner.dashboard.perMonthPlain", { amount: ils(monthly) }) : "—"}
+        {monthly != null ? t("partner.dashboard.perMonthPlain", { amount: ils(monthly, planCurrency) }) : "—"}
       </p>
       <p className="mt-2 text-xs font-bold text-slate-500">
         {statusLabel(subscription?.monthlyStatus, t)} / {paymentLabel(subscription?.currentMonthPayment, t)}
