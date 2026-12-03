@@ -199,13 +199,15 @@ export function installDesktopMediaStage(doc: Document = document) {
       }
     });
     active = best;
+    if (!dock.isConnected) doc.body.append(dock);
     if (best) {
-      const box = best.getBoundingClientRect();
-      const top = Math.min(Math.max(box.top + 8, 8), window.innerHeight - 52);
-      dock.style.top = `${top}px`;
-      dock.style.bottom = "auto";
-      dock.style.left = "auto";
-      dock.style.right = `${Math.max(8, window.innerWidth - box.right + 8)}px`;
+      if (dock.parentElement !== best) best.append(dock);
+      dock.style.top = "";
+      dock.style.bottom = "";
+      dock.style.left = "";
+      dock.style.right = "";
+    } else if (dock.parentElement !== doc.body) {
+      doc.body.append(dock);
     }
     syncChrome();
   };

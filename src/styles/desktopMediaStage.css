@@ -6,12 +6,17 @@
 
 @media (max-width: 1279px) {
   .hx-page,
+  .bz-world,
   .px,
   .crmx,
   .saas-market,
   .product-page {
     max-width: 100%;
     overflow-x: clip;
+  }
+
+  .hx-page {
+    padding-bottom: calc(6.5rem + var(--bizi-cookie, 0px));
   }
 
   .hx-hero-frame,
@@ -55,6 +60,8 @@
     scrollbar-width: thin;
     scrollbar-color: #5b21b6 rgba(26, 11, 51, 0.16);
     pointer-events: auto;
+    position: relative;
+    box-sizing: border-box;
   }
 
   .hx-hero-stage {
@@ -129,7 +136,6 @@
   .ip-shot video,
   .crmx-shot img,
   .crmx-video,
-  .product-film-stage:not(.about-shot) .product-film,
   .ht-device-desk .ht-device-screen img,
   .bz-shot img {
     display: block !important;
@@ -145,6 +151,24 @@
     object-position: center top !important;
     transform: none !important;
     animation: none !important;
+  }
+
+  .product-film-stage:not(.about-shot) {
+    overflow: visible !important;
+  }
+
+  .product-film-stage:not(.about-shot) .product-film {
+    display: block !important;
+    position: relative !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    height: auto !important;
+    max-height: 146px !important;
+    object-fit: contain !important;
+    object-position: center center !important;
+    transform: none !important;
+    animation: none !important;
+    background: #fff;
   }
 
   .hx-hero-frame .hx-hero-shot-2,
@@ -213,18 +237,19 @@
 }
 
 .biz-desk-dock {
-  position: fixed;
-  z-index: 70;
-  top: 0.75rem;
-  inset-inline-end: 0.75rem;
+  position: relative;
+  z-index: 2;
   display: flex;
   align-items: center;
-  gap: 0.3rem;
+  justify-content: center;
+  gap: 0.35rem;
   width: max-content;
-  padding: 0.3rem;
-  background: rgba(26, 11, 51, 0.92);
+  margin: 0.4rem auto 0;
+  padding: 0.28rem;
+  border-radius: 999px;
+  background: #111936;
   color: #fff;
-  box-shadow: 0 12px 30px rgba(26, 11, 51, 0.28);
+  box-shadow: 0 8px 18px rgba(17, 25, 54, 0.16);
 }
 
 .biz-desk-dock[hidden] {
@@ -244,12 +269,13 @@
 }
 
 .biz-desk-dock button {
-  width: 2.2rem;
-  height: 2.2rem;
+  width: 2.35rem;
+  height: 2.35rem;
   border: 0;
-  background: #efe4ff;
-  color: #1a0b33;
-  font-size: 1.25rem;
+  border-radius: 999px;
+  background: #fff;
+  color: #111936;
+  font-size: 1.05rem;
   font-weight: 800;
   line-height: 1;
   cursor: pointer;

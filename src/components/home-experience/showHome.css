@@ -481,12 +481,16 @@ body:has(.bz-world) .site-footer li { color: rgba(255,255,255,.88); }
 
 @media (max-width: 980px) {
   .sc { height: auto; }
-  .sc-pin { position: relative; height: auto; overflow: visible; padding: 3rem 0; }
-  .sc-wrap { width: calc(100% - 28px); }
+  .sc-pin { position: relative; height: auto; min-width: 0; overflow: visible; padding: 3rem 0; }
+  .sc-wrap { width: calc(100% - 28px); max-width: 100%; min-width: 0; }
   .plat, .crm, .wa, .flow, .meta, .cal, .editor, .ai, .part, .plans, .mag, .trip, .deck-body { grid-template-columns: 1fr; }
-  .deck { height: auto; }
-  .deck-tabs { display: flex; gap: 0.4rem; overflow-x: auto; margin-bottom: 0.6rem; padding-bottom: 0.2rem; }
-  .deck-tabs button { flex: 0 0 auto; border: 0; border-radius: 999px; min-height: 42px; padding: 0 0.9rem; font-weight: 750; }
+  .deck { height: auto; max-width: 100%; min-width: 0; }
+  .deck-head, .deck-tabs, .deck-card, .deck-body, .deck-copy, .deck-ui { min-width: 0; max-width: 100%; }
+  .deck-body { display: flex; flex-direction: column; }
+  .deck-ui { order: -1; }
+  .deck-tabs { display: flex; flex-wrap: wrap; gap: 0.4rem; overflow: visible; margin-bottom: 0.6rem; padding-bottom: 0.2rem; }
+  .deck-tabs button { flex: 1 1 30%; }
+  .deck-tabs button { flex: 1 1 30%; border: 0; border-radius: 999px; min-height: 42px; padding: 0 0.7rem; font-weight: 750; }
   .deck-tabs .tone-crm { background: #2541f5; color: #fff; }
   .deck-tabs .tone-wa { background: #ff42b3; }
   .deck-tabs .tone-auto { background: #65e5b5; }
@@ -502,9 +506,9 @@ body:has(.bz-world) .site-footer li { color: rgba(255,255,255,.88); }
   .link-lines, .end-blue, .ring-lines, .ring-spark, .ring-live { display: none; }
   .sc-site { height: 480vh; }
   .sc-site .sc-pin { position: sticky; top: 0; height: 100svh; padding: 20px 0 8px; }
-  .site-stage { height: calc(100svh - 250px); }
-  .site-frame { display: grid; grid-template-columns: minmax(0, 1fr) 108px; }
-  .site-frame .desk, .site-frame .mob { height: 100%; }
+  .site-stage { height: auto; }
+  .site-frame { display: grid; grid-template-columns: 1fr; }
+  .site-frame .desk, .site-frame .mob { height: auto; }
   .site-frame .mob { max-width: none; margin: 0; }
   .tool-ring { height: auto; aspect-ratio: auto; width: 100%; display: flex; flex-direction: column; align-items: center; gap: 14px; margin: 24px auto 40px; }
   .tool-orbit { position: static; display: contents; animation: none; }
@@ -525,7 +529,18 @@ body:has(.bz-world) .site-footer li { color: rgba(255,255,255,.88); }
   .orbit { height: auto; display: grid; gap: 0.5rem; }
   .hub, .sat { position: relative; inset: auto; width: auto; transform: none; }
   .exit, .arc, .plat-wash { display: none; }
-  .desk, .mob { position: relative; width: 100%; height: 240px; inset: auto; }
+  .desk, .mob { position: relative; width: 100%; height: auto; inset: auto; overflow: visible; }
+  .desk img, .desk video, .mob img, .mob video,
+  .stack-shot img, .stack-shot video,
+  .part-photo img, .part-photo video {
+    width: 100%;
+    height: auto;
+    max-height: none;
+    object-fit: contain;
+    transform: none;
+  }
+  .stack-shot, .part-photo { height: auto; overflow: visible; clip-path: none; }
+  .camp, .stack-card, .lead, .bubble, .node, .day, .step, .plan, .sat { transform: none; }
   .site-kind span { position: static; opacity: 1; display: none; }
   .site-kind span.is-on { display: block; }
   .tools { grid-template-columns: 1fr; }
