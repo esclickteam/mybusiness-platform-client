@@ -20,8 +20,6 @@ type Labels = {
   step: string;
 };
 
-const MOBILE_QUERY = "(max-width: 760px)";
-
 function useMedia(query: string) {
   const [match, setMatch] = useState(() =>
     typeof window !== "undefined" ? window.matchMedia(query).matches : false,
@@ -46,7 +44,7 @@ function chapterAt(film: TheaterFilm, time: number) {
 
 export default function ProductTheater({
   desktop,
-  mobile,
+  mobile: _mobileFilm,
   steps,
   labels,
   seekRequest,
@@ -58,9 +56,9 @@ export default function ProductTheater({
   /** Bumped by "watch this step" links elsewhere on the page. */
   seekRequest?: { index: number; nonce: number } | null;
 }) {
-  const narrow = useMedia(MOBILE_QUERY);
   const reduced = useMedia("(prefers-reduced-motion: reduce)");
-  const film = narrow ? mobile : desktop;
+  const film = desktop;
+  void _mobileFilm;
   const rootRef = useRef<HTMLDivElement | null>(null);
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const canvasRef = useRef<HTMLCanvasElement | null>(null);

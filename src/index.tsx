@@ -15,6 +15,8 @@ import { NotificationsProvider } from "./context/NotificationsContext";
 
 /* Styles */
 import "./styles/index.css";
+import "./styles/desktopMediaStage.css";
+import { installDesktopMediaStage } from "./lib/desktopMediaStage";
 import "./styles/brandWorld.css";
 import "./styles/redesignStage.css";
 import "./styles/workspaceTheme.css";
@@ -157,7 +159,8 @@ if (prerender) {
 
 void i18nReady.then(async () => {
   await preloadHomeCopy(i18n.language);
-ReactDOM.createRoot(rootElement).render(
+  installDesktopMediaStage();
+  ReactDOM.createRoot(rootElement).render(
   <React.StrictMode>
     <HelmetProvider>
       <QueryClientProvider client={queryClient}>
