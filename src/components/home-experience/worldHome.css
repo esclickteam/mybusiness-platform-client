@@ -376,22 +376,97 @@
 
 @media (max-width: 860px) {
   .bz-world .hx-hero,
-  .hx-hero[data-hx-first-paint] { height: calc(100svh + 560px); }
-
-  .bz-open__pin {
-    position: sticky;
+  .hx-hero[data-hx-first-paint] {
     height: auto;
-    min-height: 100svh;
-    padding: 72px 16px 12px;
     overflow: visible;
   }
 
-  .bz-spec__film { width: min(100%, calc((100svh - 460px) * 16 / 9)); }
+  .bz-open__pin {
+    position: relative;
+    height: auto;
+    min-height: 0;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 42px 16px 8px;
+    overflow: visible;
+  }
 
   .bz-spec__copy,
-  .bz-spec__film { opacity: 1; }
-  .bz-world .hx-display { font-size: clamp(36px, 10vw, 44px); }
-  .bz-world .hx-lead { font-size: 17px; }
+  .bz-spec__film {
+    width: 100%;
+    max-width: 100%;
+    opacity: 1;
+    transform: none;
+  }
+
+  .bz-spec__copy {
+    max-height: none;
+    overflow: visible;
+    clip-path: none;
+  }
+
+  .bz-spec__film {
+    order: -1;
+    width: 100%;
+    max-width: 100%;
+    margin: 0 0 0.75rem;
+  }
+
+  .bz-mark { display: none; }
+
+  .bz-world .hx-display,
+  .bz-world .hx-sub,
+  .bz-world .hx-lead,
+  .bz-world .hx-actions {
+    max-width: 100%;
+    overflow-wrap: anywhere;
+  }
+
+  .bz-world .ht-theater,
+  .bz-world .ht-bar,
+  .bz-world .ht-caption {
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+
+  .bz-world .ht-tabs {
+    flex-wrap: wrap;
+    max-width: 100%;
+    overflow: visible;
+  }
+
+  .bz-world .ht-tab {
+    flex: 1 1 31%;
+    min-height: 2.4rem;
+    padding-inline: 0.35rem;
+    font-size: 0.75rem;
+  }
+
+  .bz-world .ht-stage {
+    width: 100%;
+    max-width: 100%;
+    max-height: none;
+    aspect-ratio: 1440 / 900;
+    height: auto;
+    margin-inline: 0;
+    overflow: hidden;
+  }
+
+  .bz-world .ht-poster,
+  .bz-world .ht-video,
+  .bz-world .ht-freeze {
+    width: 100%;
+    height: 100%;
+    max-height: none;
+    object-fit: contain;
+    object-position: center center;
+  }
+  .bz-world .hx-display { font-size: clamp(30px, 8vw, 38px); }
+  .bz-world .hx-sub { margin-top: 0.35rem; font-size: 1rem; }
+  .bz-world .hx-lead { margin-top: 0.35rem; font-size: 15px; }
+  .bz-world .hx-actions { margin-top: 0.35rem; gap: 0.4rem; flex-flow: row nowrap; }
+  .bz-world .hx-actions .hx-btn { min-height: 44px; flex: 1 1 0; padding-inline: 0.55rem; font-size: 0.92rem; text-align: center; }
   .bz-orbit { height: auto; display: grid; gap: 0.7rem; }
   .bz-orbit__lines,
   .bz-orbit__dot { display: none; }

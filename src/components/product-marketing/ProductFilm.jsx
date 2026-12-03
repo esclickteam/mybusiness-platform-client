@@ -46,13 +46,6 @@ function localeFromPath() {
   return "";
 }
 
-function viewportOf() {
-  if (typeof window === "undefined") return "desktop";
-  if (window.matchMedia("(max-width: 760px)").matches) return "mobile";
-  if (window.matchMedia("(max-width: 1100px)").matches) return "tablet";
-  return "desktop";
-}
-
 export default function ProductFilm({
   id,
   alt = "",
@@ -64,26 +57,18 @@ export default function ProductFilm({
   const locale = filmLocale(localeFromPath() || i18n.language);
   const film = filmIdFor(id);
   const videoRef = useRef(null);
-  const [view, setView] = useState(viewportOf);
   const [reduced, setReduced] = useState(false);
 
   useEffect(() => {
-    const queries = [
-      window.matchMedia("(max-width: 760px)"),
-      window.matchMedia("(max-width: 1100px)"),
-      window.matchMedia("(prefers-reduced-motion: reduce)"),
-    ];
-    const apply = () => {
-      setView(viewportOf());
-      setReduced(queries[2].matches);
-    };
+    const query = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const apply = () => setReduced(query.matches);
     apply();
-    queries.forEach((query) => query.addEventListener("change", apply));
-    return () => queries.forEach((query) => query.removeEventListener("change", apply));
+    query.addEventListener("change", apply);
+    return () => query.removeEventListener("change", apply);
   }, []);
 
-  const src = `/demo-media/films/${locale}/${view}/${film}.mp4`;
-  const poster = `/demo-media/films/${locale}/${view}/${film}.jpg`;
+  const src = `/demo-media/films/${locale}/desktop/${film}.mp4`;
+  const poster = `/demo-media/films/${locale}/desktop/${film}.jpg`;
 
   useEffect(() => {
     const video = videoRef.current;
@@ -103,20 +88,22 @@ export default function ProductFilm({
   }, [reduced, src]);
 
   return (
-    <video
-      key={src}
-      ref={videoRef}
-      className={`product-film ${className}`.trim()}
-      muted
-      loop
-      playsInline
-      preload="metadata"
-      poster={poster}
-      width={width}
-      height={height}
-      aria-label={alt || undefined}
-    >
-      <source src={src} type="video/mp4" />
-    </video>
+    <div className={`product-film-stage ${className}`.trim()}>
+      <video
+        key={src}
+        ref={videoRef}
+        className="product-film"
+        muted
+        loop
+        playsInline
+        preload="metadata"
+        poster={poster}
+        width={width}
+        height={height}
+        aria-label={alt || undefined}
+      >
+        <source src={src} type="video/mp4" />
+      </video>
+    </div>
   );
 }
