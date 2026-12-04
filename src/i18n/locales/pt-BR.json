@@ -18157,7 +18157,7 @@
     "modeDemo": "Demo",
     "ownHint": "As ferramentas seguem as permissões, o plano e a cobrança do seu negócio.",
     "clientHint": "Escolha um cliente que concedeu acesso. Os demais continuam fechados.",
-    "demoHint": "A demo completa abre aqui. Mensagens não são enviadas e não há cobrança.",
+    "demoHint": "Esta demo é particular. Outro parceiro não a vê. Mensagens não são enviadas e não é preciso plano nem forma de pagamento.",
     "ownUnavailable": "Esta conta de parceiro ainda não tem um negócio próprio.",
     "demoUnavailable": "O ambiente de demo não está disponível agora.",
     "noGrant": "Este cliente não concedeu acesso.",
