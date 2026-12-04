@@ -883,6 +883,7 @@ export async function completeWhatsAppEmbeddedSignup(
     success: boolean;
     staged?: boolean;
     liveUnchanged?: boolean;
+    tokenReplaced?: boolean;
     pending?: WhatsAppPendingConnection | null;
     message?: string;
   } & WhatsAppConnection;
