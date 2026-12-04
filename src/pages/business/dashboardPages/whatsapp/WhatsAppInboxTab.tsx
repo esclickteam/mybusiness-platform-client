@@ -240,10 +240,10 @@ export default function WhatsAppInboxTab() {
                     : "hover:bg-slate-50",
                 ].join(" ")}
               >
-                <p className="text-sm font-black text-slate-900" dir={conv.recipientName ? undefined : "ltr"}>
+                <p className="text-sm font-black text-[#111932]" dir={conv.recipientName ? undefined : "ltr"}>
                   {conv.recipientName || conv.phone}
                 </p>
-                <p className="mt-0.5 truncate text-xs font-medium text-slate-500">
+                <p className="mt-0.5 truncate text-xs font-semibold text-[#334155]">
                   {conv.lastBody || "—"}
                 </p>
                 <p className="mt-1 text-[11px] font-semibold text-slate-400">
@@ -349,7 +349,7 @@ export default function WhatsAppInboxTab() {
                       {msg.filename || "document"}
                     </p>
                   ) : null}
-                  <p className="whitespace-pre-wrap font-medium">
+                  <p className="whitespace-pre-wrap font-semibold text-[#111932]">
                     {msg.body || msg.caption || (mediaUrl ? "" : "—")}
                   </p>
                   <div className="mt-1 flex flex-wrap items-center gap-2 text-[11px] font-semibold text-slate-500">

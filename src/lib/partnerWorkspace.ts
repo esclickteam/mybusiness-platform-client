@@ -19,7 +19,7 @@ const CHOICE_KEY = "partnerWorkspaceChoice";
 
 export const PARTNER_BUSINESS_TOOLS: PartnerBusinessTool[] = [
   { id: "meta", path: "meta-campaigns", labelKey: "businessNav.metaCampaigns" },
-  { id: "whatsapp", path: "whatsapp", labelKey: "businessNav.whatsapp" },
+  { id: "whatsapp", path: "whatsapp/inbox", labelKey: "businessNav.whatsapp" },
   { id: "crm", path: "crm", labelKey: "businessNav.crmSystem" },
   { id: "automations", path: "automations", labelKey: "businessNav.automations" },
   { id: "website", path: "website", labelKey: "businessNav.buildWebsite" },

@@ -96,6 +96,19 @@ export function canOperateManagedBusiness(
   return Boolean(managed && managed === String(businessId));
 }
 
+export function readWorkspaceModeFromToken(token?: string | null) {
+  try {
+    const raw = token || (typeof localStorage !== "undefined" ? localStorage.getItem("token") : "");
+    const part = String(raw || "").split(".")[1];
+    if (!part) return "";
+    const json = JSON.parse(atob(part.replace(/-/g, "+").replace(/_/g, "/")));
+    const mode = String(json.workspaceMode || "");
+    return mode === "own" || mode === "client" || mode === "demo" ? mode : "";
+  } catch {
+    return "";
+  }
+}
+
 export function applyManagedSessionToUser<T extends Record<string, unknown>>(
   user: T | null | undefined
 ): T | null {
@@ -122,6 +135,11 @@ export function applyManagedSessionToUser<T extends Record<string, unknown>>(
     partnerName: partnerName || null,
   });
 
+  const workspaceMode =
+    (typeof user.workspaceMode === "string" && user.workspaceMode) ||
+    readWorkspaceModeFromToken() ||
+    "";
+
   return {
     ...user,
     role: "partner",
@@ -129,5 +147,6 @@ export function applyManagedSessionToUser<T extends Record<string, unknown>>(
     managedBusinessName: managedBusinessName || user.managedBusinessName || null,
     partnerName: partnerName || user.partnerName || null,
     businessId: user.businessId || managedBusinessId,
+    ...(workspaceMode ? { workspaceMode } : {}),
   };
 }
