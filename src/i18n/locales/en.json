@@ -18121,7 +18121,7 @@
     "modeDemo": "Demo",
     "ownHint": "Tools follow your own business permissions, plan, and billing.",
     "clientHint": "Choose a client who granted you access. Other clients stay closed.",
-    "demoHint": "The full demo opens here. Messages are not sent and payments are not charged.",
+    "demoHint": "This private demo is only yours. Another partner cannot see it. Messages are not sent and no package or payment method is required.",
     "ownUnavailable": "This partner account does not have its own business yet.",
     "demoUnavailable": "The demo workspace is not available right now.",
     "noGrant": "This client has not granted access.",
