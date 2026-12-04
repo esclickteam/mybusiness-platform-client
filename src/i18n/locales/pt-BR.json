@@ -2313,6 +2313,7 @@
     "partnerImpersonationTitle": "Modo de parceiro gestão de clientes",
     "partnerImpersonationText": "Você está gerenciando: {{name}}",
     "partnerManagedPartnerLine": "Parceiro: {{name}}",
+    "partnerWorkspaceMode": "Modo: {{mode}}",
     "showcaseDemoSafeLine": "Conta de demonstração clique em tudo. As mensagens não são enviadas e o site publica ou fatura fica dentro da demonstração.",
     "backToAdmin": "Modo de gestão de saída",
     "backToMarketer": "Voltar para o painel do profissional de marketing",
@@ -18144,7 +18145,29 @@
     "clientFile": "Arquivo do cliente",
     "dealSummary": "Resumo do negócio",
     "signOut": "Sair",
-    "partnerFallback": "Parceiro"
+    "partnerFallback": "Parceiro",
+    "businessTools": "Ferramentas de negócio"
+  },
+  "partnerWorkspace": {
+    "title": "Ferramentas de negócio",
+    "subtitle": "Os mesmos módulos da Bizuply para o seu negócio, para um cliente que concedeu acesso, ou para a demo completa.",
+    "currentMode": "Ambiente de trabalho",
+    "modeOwn": "Meu negócio",
+    "modeClient": "Gerenciar um cliente",
+    "modeDemo": "Demo",
+    "ownHint": "As ferramentas seguem as permissões, o plano e a cobrança do seu negócio.",
+    "clientHint": "Escolha um cliente que concedeu acesso. Os demais continuam fechados.",
+    "demoHint": "A demo completa abre aqui. Mensagens não são enviadas e não há cobrança.",
+    "ownUnavailable": "Esta conta de parceiro ainda não tem um negócio próprio.",
+    "demoUnavailable": "O ambiente de demo não está disponível agora.",
+    "noGrant": "Este cliente não concedeu acesso.",
+    "clientInactive": "Ative o cliente antes de abrir o negócio.",
+    "openFailed": "Não foi possível abrir o ambiente de trabalho.",
+    "pickClient": "Escolher um cliente",
+    "noClients": "Nenhum cliente ativo concedeu acesso.",
+    "open": "Abrir o módulo existente",
+    "opening": "Abrindo...",
+    "pendingTool": "Escolha um ambiente acima antes de abrir uma ferramenta."
   },
   "partnerCenter": {
     "title": "Central de capacitação de parceiros",

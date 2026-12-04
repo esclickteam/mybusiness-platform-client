@@ -93,6 +93,7 @@ type AuthUser = {
   managedBusinessName?: string | null;
   partnerName?: string | null;
   partnerId?: string | null;
+  workspaceMode?: "own" | "client" | "demo" | null;
   enabledModules?: string[] | null;
   isShowcaseDemo?: boolean;
 };
@@ -576,6 +577,17 @@ export default function BusinessDashboardLayout() {
                     <span className="block text-xs font-bold text-amber-900/70">
                       {t("layout.partnerManagedPartnerLine", {
                         name: partnerDisplayName,
+                      })}
+                    </span>
+                    <span className="block text-xs font-bold text-amber-900/70">
+                      {t("layout.partnerWorkspaceMode", {
+                        mode: t(
+                          user?.workspaceMode === "own"
+                            ? "partnerWorkspace.modeOwn"
+                            : user?.workspaceMode === "demo"
+                              ? "partnerWorkspace.modeDemo"
+                              : "partnerWorkspace.modeClient"
+                        ),
                       })}
                     </span>
                     {user?.isShowcaseDemo ? (

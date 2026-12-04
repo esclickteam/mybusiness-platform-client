@@ -317,6 +317,7 @@ const PartnerRevenue = lazy(() => import("./pages/partner/PartnerRevenue"));
 const PartnerTransactions = lazy(() => import("./pages/partner/PartnerTransactions"));
 const PartnerTeam = lazy(() => import("./pages/partner/PartnerTeam"));
 const PartnerSettings = lazy(() => import("./pages/partner/PartnerSettings"));
+const PartnerBusinessTools = lazy(() => import("./pages/partner/PartnerBusinessTools"));
 const PartnerWithdrawals = lazy(() => import("./pages/partner/PartnerWithdrawals"));
 const PartnerWorkboard = lazy(() => import("./pages/partner/PartnerWorkboard"));
 const PartnerDealDetail = lazy(() => import("./pages/partner/PartnerDealDetail"));
@@ -1963,6 +1964,7 @@ export default function App() {
                           <Route path="revenue" element={<PartnerRevenue />} />
                           <Route path="team" element={<PartnerTeam />} />
                           <Route path="settings" element={<PartnerSettings />} />
+                          <Route path="tools" element={<PartnerBusinessTools />} />
                         </Route>
 
                         <Route path="*" element={<Navigate to="/" replace />} />

@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo, useState } from "react";
 import { NavLink, Outlet, useLocation, useNavigate } from "react-router-dom";
-import { Banknote, BadgePercent, Bell, BookOpen, CalendarCheck, Handshake, LayoutDashboard, LogOut, Menu, Settings, Store, UserPlus, Users, Wallet, X } from "lucide-react";
+import { Banknote, BadgePercent, Bell, BookOpen, Briefcase, CalendarCheck, Handshake, LayoutDashboard, LogOut, Menu, Settings, Store, UserPlus, Users, Wallet, X } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { useAuth } from "../../context/AuthContext";
 import { PARTNER_FONT } from "../../components/partner/partnerUi";
@@ -13,6 +13,8 @@ import {
 } from "../../lib/partnerManagedContext";
 import BizuplyLoader from "../../components/ui/BizuplyLoader";
 import { localizePartnerDemoName } from "../../i18n/partnerDemoCopy";
+import PartnerWorkspaceSwitcher from "../../components/partner/PartnerWorkspaceSwitcher";
+import { PARTNER_BUSINESS_TOOLS } from "../../lib/partnerWorkspace";
 
 type NavItem = {
   to: string;
@@ -51,6 +53,12 @@ const PILLS: NavItem[] = [
   { to: "/partner/dashboard/settings", labelKey: "partnerNav.settings", icon: Settings },
 ];
 
+const BUSINESS_TOOL_NAV = PARTNER_BUSINESS_TOOLS.map((tool) => ({
+  id: tool.id,
+  to: `/partner/dashboard/tools?tool=${tool.id}`,
+  labelKey: tool.labelKey,
+}));
+
 const TITLES: Array<{ test: (path: string) => boolean; titleKey: string }> = [
   { test: (path) => path.endsWith("/clients/new"), titleKey: "partnerNav.newClient" },
   { test: (path) => /\/crm\/[^/]+$/.test(path), titleKey: "partnerNav.clientFile" },
@@ -65,6 +73,7 @@ const TITLES: Array<{ test: (path: string) => boolean; titleKey: string }> = [
   { test: (path) => path.includes("/withdrawals"), titleKey: "partnerNav.commissions" },
   { test: (path) => path.includes("/revenue"), titleKey: "partnerNav.reports" },
   { test: (path) => path.includes("/team"), titleKey: "partnerNav.team" },
+  { test: (path) => path.includes("/tools"), titleKey: "partnerNav.businessTools" },
   { test: (path) => path.includes("/settings"), titleKey: "partnerNav.settings" },
   { test: (path) => path.includes("/deals/"), titleKey: "partnerNav.dealSummary" },
   { test: () => true, titleKey: "partnerNav.dashboard" },
@@ -191,6 +200,24 @@ export default function PartnerLayout() {
             </NavLink>
           );
         })}
+        <div className="px-3 pb-1 pt-4">
+          <p className="flex items-center gap-2 text-[10px] font-black uppercase tracking-[0.16em] text-[#2541F5]">
+            <Briefcase className="h-3.5 w-3.5" />
+            {t("partnerNav.businessTools")}
+          </p>
+        </div>
+        {BUSINESS_TOOL_NAV.map((item) => (
+          <NavLink
+            key={item.to}
+            to={item.to}
+            onClick={() => setOpen(false)}
+            className={() =>
+              navClass(location.search.includes(`tool=${item.id}`), "side")
+            }
+          >
+            {t(item.labelKey)}
+          </NavLink>
+        ))}
       </nav>
       <div className="px-3 pb-5">
         <button
@@ -281,6 +308,9 @@ export default function PartnerLayout() {
                   </span>
                 </div>
               </div>
+            </div>
+            <div className="mt-3">
+              <PartnerWorkspaceSwitcher />
             </div>
             <nav className="mt-3 flex gap-2 overflow-x-auto pb-1">
               {PILLS.map((item) => (
