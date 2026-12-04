@@ -11,7 +11,7 @@ describe("partner workspace choice", () => {
   });
 
   it("opens only known business modules", () => {
-    expect(toolById("whatsapp")?.path).toBe("whatsapp");
+    expect(toolById("whatsapp")?.path).toBe("whatsapp/inbox");
     expect(toolById("appointments")?.path).toBe("crm/appointments");
     expect(toolById("../admin")).toBeNull();
     expect(toolById("billing")?.path).toBe("billing");

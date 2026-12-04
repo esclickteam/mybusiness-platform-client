@@ -242,9 +242,18 @@
   text-transform: uppercase;
 }
 
+.biz-module,
+.biz-module h1,
+.biz-module h2,
+.biz-module h3,
+.biz-module .wa-title,
+.biz-module .wa-fact-value {
+  color: #111932;
+}
+
 .wa-title {
   margin: 2px 0 0;
-  color: var(--biz-ink) !important;
+  color: #111932 !important;
   font-size: 1.2rem;
   font-weight: 800;
   line-height: 1.3;
