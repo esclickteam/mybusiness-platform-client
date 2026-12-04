@@ -2310,6 +2310,7 @@
     "partnerImpersonationTitle": "Partner mode — client management",
     "partnerImpersonationText": "You are currently managing: {{name}}",
     "partnerManagedPartnerLine": "Partner: {{name}}",
+    "partnerWorkspaceMode": "Mode: {{mode}}",
     "showcaseDemoSafeLine": "Demo account — click everything. Messages are not sent, and site publish or billing stay inside the demo.",
     "backToAdmin": "Exit management mode",
     "backToMarketer": "Back to marketer dashboard",
@@ -18108,7 +18109,29 @@
     "clientFile": "Client file",
     "dealSummary": "Deal summary",
     "signOut": "Sign out",
-    "partnerFallback": "Partner"
+    "partnerFallback": "Partner",
+    "businessTools": "Business tools"
+  },
+  "partnerWorkspace": {
+    "title": "Business tools",
+    "subtitle": "Use the same Bizuply modules for your own business, for a client who granted access, or for the full demo.",
+    "currentMode": "Workspace",
+    "modeOwn": "My business",
+    "modeClient": "Manage a client",
+    "modeDemo": "Demo",
+    "ownHint": "Tools follow your own business permissions, plan, and billing.",
+    "clientHint": "Choose a client who granted you access. Other clients stay closed.",
+    "demoHint": "The full demo opens here. Messages are not sent and payments are not charged.",
+    "ownUnavailable": "This partner account does not have its own business yet.",
+    "demoUnavailable": "The demo workspace is not available right now.",
+    "noGrant": "This client has not granted access.",
+    "clientInactive": "Activate the client before opening the business.",
+    "openFailed": "The workspace could not be opened.",
+    "pickClient": "Choose a client",
+    "noClients": "No active client has granted access.",
+    "open": "Open the existing module",
+    "opening": "Opening...",
+    "pendingTool": "Choose a workspace above before opening a tool."
   },
   "partnerCenter": {
     "title": "Partner Enablement Center",

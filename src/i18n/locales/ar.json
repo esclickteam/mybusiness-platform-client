@@ -2313,6 +2313,7 @@
     "partnerImpersonationTitle": "وضع الشريك - إدارة العملاء",
     "partnerImpersonationText": "أنت حاليا تدير: {{name}}",
     "partnerManagedPartnerLine": "شريك: {{name}}",
+    "partnerWorkspaceMode": "الوضع: {{mode}}",
     "showcaseDemoSafeLine": "حساب تجريبي - انقر فوق كل شيء. لا يتم إرسال الرسائل، ونشر الموقع أو الفوترة البقاء داخل العرض.",
     "backToAdmin": "نمط إدارة الخروج",
     "backToMarketer": "العودة إلى لوحة تحكم المسوق",
@@ -18144,7 +18145,29 @@
     "clientFile": "ملف العميل",
     "dealSummary": "ملخص الصفقة",
     "signOut": "تسجيل الخروج",
-    "partnerFallback": "شريك"
+    "partnerFallback": "شريك",
+    "businessTools": "أدوات العمل"
+  },
+  "partnerWorkspace": {
+    "title": "أدوات العمل",
+    "subtitle": "نفس وحدات Bizuply لعملك، أو لعميل منح الوصول، أو للعرض التجريبي الكامل.",
+    "currentMode": "بيئة العمل",
+    "modeOwn": "عملي",
+    "modeClient": "إدارة عميل",
+    "modeDemo": "العرض التجريبي",
+    "ownHint": "تعمل الأدوات وفق صلاحيات عملك وخطته والفوترة.",
+    "clientHint": "اختر عميلاً منح الوصول. يبقى العميل بدون إذن مغلقاً.",
+    "demoHint": "يُفتح العرض التجريبي الكامل هنا. لا تُرسل رسائل ولا تُجرى عمليات دفع.",
+    "ownUnavailable": "حساب الشريك هذا لا يملك عملاً خاصاً بعد.",
+    "demoUnavailable": "بيئة العرض التجريبي غير متاحة الآن.",
+    "noGrant": "هذا العميل لم يمنح الوصول.",
+    "clientInactive": "فعّل العميل قبل فتح العمل.",
+    "openFailed": "تعذر فتح بيئة العمل.",
+    "pickClient": "اختيار عميل",
+    "noClients": "لا يوجد عميل نشط منح الوصول.",
+    "open": "فتح الوحدة الحالية",
+    "opening": "جارٍ الفتح...",
+    "pendingTool": "اختر بيئة العمل بالأعلى قبل فتح أداة."
   },
   "partnerCenter": {
     "title": "مركز تمكين الشركاء",

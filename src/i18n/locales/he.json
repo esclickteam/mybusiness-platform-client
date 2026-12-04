@@ -2310,6 +2310,7 @@
     "partnerImpersonationTitle": "מצב פרטנר — כניסה לניהול הלקוח",
     "partnerImpersonationText": "אתה מנהל כרגע את: {{name}}",
     "partnerManagedPartnerLine": "Partner: {{name}}",
+    "partnerWorkspaceMode": "מצב: {{mode}}",
     "showcaseDemoSafeLine": "חשבון דמו — אפשר ללחוץ על הכל. הודעות לא נשלחות החוצה, פרסום אתר וחיוב נשארים בדמו בלבד.",
     "backToAdmin": "יציאה ממצב ניהול",
     "backToMarketer": "חזרה ללוח המשווק",
@@ -18099,7 +18100,29 @@
     "clientFile": "תיק לקוח",
     "dealSummary": "סיכום עסקה",
     "signOut": "יציאה",
-    "partnerFallback": "פרטנר"
+    "partnerFallback": "פרטנר",
+    "businessTools": "כלים עסקיים"
+  },
+  "partnerWorkspace": {
+    "title": "כלים עסקיים",
+    "subtitle": "אותם מודולים של Bizuply לעסק של המשווק, ללקוח שהעניק הרשאה, או לסביבת הדמו המלאה.",
+    "currentMode": "סביבת עבודה",
+    "modeOwn": "העסק שלי",
+    "modeClient": "ניהול לקוח",
+    "modeDemo": "מצב הדגמה",
+    "ownHint": "הכלים פועלים לפי ההרשאות, החבילה והחיוב של העסק שלך.",
+    "clientHint": "בחרו לקוח שהעניק הרשאה. לקוח בלי הרשאה נשאר סגור.",
+    "demoHint": "סביבת הדמו המלאה נפתחת כאן. הודעות לא נשלחות ואין חיוב.",
+    "ownUnavailable": "לחשבון השותף הזה אין עדיין עסק בבעלותו.",
+    "demoUnavailable": "סביבת הדמו אינה זמינה כרגע.",
+    "noGrant": "הלקוח הזה לא העניק הרשאת גישה.",
+    "clientInactive": "יש להפעיל את הלקוח לפני פתיחת העסק.",
+    "openFailed": "לא ניתן לפתוח את סביבת העבודה.",
+    "pickClient": "בחירת לקוח",
+    "noClients": "אין לקוח פעיל שהעניק הרשאה.",
+    "open": "פתיחת המודול הקיים",
+    "opening": "פותח...",
+    "pendingTool": "בחרו סביבת עבודה למעלה לפני פתיחת כלי."
   },
   "partnerCenter": {
     "title": "מרכז ההכשרה לשותפים",

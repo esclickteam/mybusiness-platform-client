@@ -2313,6 +2313,7 @@
     "partnerImpersonationTitle": "Modo socio: gestión de clientes",
     "partnerImpersonationText": "Actualmente estás gestionando: {{name}}",
     "partnerManagedPartnerLine": "Socio: {{name}}",
+    "partnerWorkspaceMode": "Modo: {{mode}}",
     "showcaseDemoSafeLine": "Cuenta demo: haga clic en todo. Los mensajes no se envían, y el sitio de publicación o facturación permanecen dentro de la demostración.",
     "backToAdmin": "Modo de gestión de salida",
     "backToMarketer": "Volver a la página de inicio",
@@ -18144,7 +18145,29 @@
     "clientFile": "Archivo de cliente",
     "dealSummary": "Resumen de negocio",
     "signOut": "Cerrar sesión",
-    "partnerFallback": "Socio"
+    "partnerFallback": "Socio",
+    "businessTools": "Herramientas de negocio"
+  },
+  "partnerWorkspace": {
+    "title": "Herramientas de negocio",
+    "subtitle": "Los mismos módulos de Bizuply para tu negocio, para un cliente que te dio acceso, o para la demo completa.",
+    "currentMode": "Espacio de trabajo",
+    "modeOwn": "Mi negocio",
+    "modeClient": "Gestionar un cliente",
+    "modeDemo": "Demo",
+    "ownHint": "Las herramientas siguen los permisos, el plan y la facturación de tu negocio.",
+    "clientHint": "Elige un cliente que te haya dado acceso. Los demás siguen cerrados.",
+    "demoHint": "La demo completa se abre aquí. No se envían mensajes ni se realizan cobros.",
+    "ownUnavailable": "Esta cuenta de partner todavía no tiene un negocio propio.",
+    "demoUnavailable": "El espacio de demo no está disponible ahora.",
+    "noGrant": "Este cliente no ha concedido acceso.",
+    "clientInactive": "Activa el cliente antes de abrir el negocio.",
+    "openFailed": "No se pudo abrir el espacio de trabajo.",
+    "pickClient": "Elegir un cliente",
+    "noClients": "Ningún cliente activo ha concedido acceso.",
+    "open": "Abrir el módulo existente",
+    "opening": "Abriendo...",
+    "pendingTool": "Elige un espacio de trabajo arriba antes de abrir una herramienta."
   },
   "partnerCenter": {
     "title": "Centro de habilitación para partners",
