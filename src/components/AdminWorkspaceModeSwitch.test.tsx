@@ -2,6 +2,7 @@ import React from "react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
+import i18n from "../i18n/i18n";
 import AdminWorkspaceModeSwitch from "./AdminWorkspaceModeSwitch";
 
 const enterBizuplyWorkspace = vi.fn();
@@ -42,6 +43,17 @@ describe("AdminWorkspaceModeSwitch", () => {
     enterBizuplyWorkspace.mockReturnValue(new Promise(() => {}));
     renderSwitch();
     expect(screen.getByRole("button", { name: "סביבת העבודה של Bizuply" })).toBeInTheDocument();
+  });
+
+  it("translates the missing primary admin error into the interface language", async () => {
+    await i18n.changeLanguage("he");
+    const error = Object.assign(new Error("Primary admin was not found for the Bizuply workspace"), {
+      code: "BIZUPLY_WORKSPACE_OWNER_MISSING",
+    });
+    enterBizuplyWorkspace.mockRejectedValue(error);
+    renderSwitch();
+    fireEvent.click(screen.getByRole("button", { name: "סביבת העבודה של Bizuply" }));
+    expect(await screen.findByRole("alert")).toHaveTextContent("לא נמצא אדמין ראשי לסביבת העבודה של Bizuply");
   });
 
   it("shows the server error and stays on the admin screen when the workspace request is denied", async () => {

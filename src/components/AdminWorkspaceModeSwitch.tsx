@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
+import i18n from "../i18n/i18n";
 import { useAuth } from "../context/AuthContext";
 import {
   enterBizuplyWorkspace,
@@ -13,12 +14,57 @@ type Props = {
   variant?: "admin" | "business";
 };
 
+const WORKSPACE_ERRORS: Record<string, Record<string, string>> = {
+  he: {
+    BIZUPLY_WORKSPACE_OWNER_MISSING: "לא נמצא אדמין ראשי לסביבת העבודה של Bizuply",
+    BIZUPLY_WORKSPACE_FORBIDDEN: "אין הרשאה לסביבת העבודה של Bizuply",
+    BIZUPLY_WORKSPACE_ERROR: "לא ניתן לפתוח את סביבת העבודה של Bizuply",
+  },
+  en: {
+    BIZUPLY_WORKSPACE_OWNER_MISSING: "No primary admin was found for the Bizuply workspace",
+    BIZUPLY_WORKSPACE_FORBIDDEN: "You do not have permission to open the Bizuply workspace",
+    BIZUPLY_WORKSPACE_ERROR: "The Bizuply workspace could not be opened",
+  },
+  es: {
+    BIZUPLY_WORKSPACE_OWNER_MISSING: "No se encontró un administrador principal para el espacio de trabajo de Bizuply",
+    BIZUPLY_WORKSPACE_FORBIDDEN: "No tienes permiso para abrir el espacio de trabajo de Bizuply",
+    BIZUPLY_WORKSPACE_ERROR: "No se pudo abrir el espacio de trabajo de Bizuply",
+  },
+  pt: {
+    BIZUPLY_WORKSPACE_OWNER_MISSING: "Não foi encontrado um administrador principal para o ambiente de trabalho da Bizuply",
+    BIZUPLY_WORKSPACE_FORBIDDEN: "Você não tem permissão para abrir o ambiente de trabalho da Bizuply",
+    BIZUPLY_WORKSPACE_ERROR: "Não foi possível abrir o ambiente de trabalho da Bizuply",
+  },
+  ar: {
+    BIZUPLY_WORKSPACE_OWNER_MISSING: "لم يتم العثور على مدير رئيسي لمساحة عمل Bizuply",
+    BIZUPLY_WORKSPACE_FORBIDDEN: "ليست لديك صلاحية لفتح مساحة عمل Bizuply",
+    BIZUPLY_WORKSPACE_ERROR: "تعذر فتح مساحة عمل Bizuply",
+  },
+};
+
+function workspaceLanguage(language: string) {
+  const code = String(language || "he").toLowerCase();
+  if (code.startsWith("pt")) return "pt";
+  if (code.startsWith("he") || code.startsWith("iw")) return "he";
+  if (code.startsWith("es")) return "es";
+  if (code.startsWith("ar")) return "ar";
+  if (code.startsWith("en")) return "en";
+  return "he";
+}
+
 function workspaceErrorMessage(error: unknown) {
+  const language = workspaceLanguage(i18n.language);
+  const messages = WORKSPACE_ERRORS[language] || WORKSPACE_ERRORS.he;
+  const code =
+    error && typeof error === "object" && "code" in error
+      ? String((error as { code?: unknown }).code || "").trim()
+      : "";
+  if (code && messages[code]) return messages[code];
   if (error && typeof error === "object" && "message" in error) {
     const message = String((error as { message?: unknown }).message || "").trim();
-    if (message) return message;
+    if (message && message !== "Primary admin was not found for the Bizuply workspace") return message;
   }
-  return "לא ניתן לפתוח את סביבת העבודה של Bizuply";
+  return messages.BIZUPLY_WORKSPACE_ERROR;
 }
 
 export default function AdminWorkspaceModeSwitch({
