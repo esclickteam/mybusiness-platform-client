@@ -510,12 +510,14 @@ export default function BillingPage() {
                 <StatChip
                   label={t("billing.summary.planName")}
                   value={
-                    summary?.primaryPlanName
-                      ? chargeLabel({
-                          sku: overview?.primaryPlan?.sku,
-                          name: summary.primaryPlanName,
-                        })
-                      : t("billing.summary.noActivePlan")
+                    user?.internalBizuplyWorkspace
+                      ? "חשבון פנימי של Bizuply – גישה מלאה לכל המודולים ללא עלות מנוי"
+                      : summary?.primaryPlanName
+                        ? chargeLabel({
+                            sku: overview?.primaryPlan?.sku,
+                            name: summary.primaryPlanName,
+                          })
+                        : t("billing.summary.noActivePlan")
                   }
                 />
                 <StatChip
@@ -562,7 +564,7 @@ export default function BillingPage() {
             className="rounded-2xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm font-bold leading-6 text-emerald-950"
             data-testid="bizuply-workspace-billing-note"
           >
-            סביבת העבודה הפנימית של Bizuply פטורה ממנוי פלטפורמה. לא נוצר חיוב על השימוש הפנימי. עלויות ספקים חיצוניים, כולל Meta ו-WhatsApp, חלות כרגיל.
+            חשבון פנימי של Bizuply – גישה מלאה לכל המודולים ללא עלות מנוי
           </p>
         ) : null}
 
@@ -572,7 +574,14 @@ export default function BillingPage() {
           title={t("billing.primaryPlanTitle")}
           hint={t("billing.yourPlanHint")}
         >
-          {!primaryPlan ? (
+          {user?.internalBizuplyWorkspace ? (
+            <p
+              className="text-base font-black leading-7 text-slate-900"
+              data-testid="bizuply-workspace-internal-account"
+            >
+              חשבון פנימי של Bizuply – גישה מלאה לכל המודולים ללא עלות מנוי
+            </p>
+          ) : !primaryPlan ? (
             <div className="space-y-4">
               <EmptyBlock
                 title={t("billing.empty.noPlan")}
