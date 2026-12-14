@@ -198,6 +198,10 @@ export function englishAliasPath(pathname) {
 export function marketingLanguageRedirectPath(pathname, { cookie = "", acceptLanguage = "" } = {}) {
   const path = String(pathname || "/");
   if (englishAliasPath(path)) return null;
+  // Admin URLs stay unprefixed. The document boot script removes /he, /es,
+  // /ar, and /pt-br from /admin before the app starts. Sending the bare
+  // admin URL back to a locale prefix makes those two redirects repeat.
+  if (isAdminRoutePath(path)) return null;
   const { locale } = splitMarketingLocale(path);
   // An explicit /he, /es, /pt-br, or /ar link is the visitor's choice.
   // A saved cookie must not send that address to another language.
