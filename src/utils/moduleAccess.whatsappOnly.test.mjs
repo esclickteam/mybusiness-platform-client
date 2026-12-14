@@ -50,6 +50,20 @@ test("WhatsApp-only accounts cannot open the club route", () => {
   assert.equal(isDashboardPathAllowed(crm, modules), false);
 });
 
+test("Evently WhatsApp workspace keeps help and closes the scanner and campaigns", () => {
+  const base = `/business/${businessId}/dashboard`;
+  const modules = ["dashboard", "whatsapp"];
+  const options = { whatsappOnlyWorkspace: true };
+  assert.equal(isDashboardPathAllowed(`${base}/dashboard`, modules, options), true);
+  assert.equal(isDashboardPathAllowed(`${base}/whatsapp/templates`, modules, options), true);
+  assert.equal(isDashboardPathAllowed(`${base}/help-center`, modules, options), true);
+  assert.equal(isDashboardPathAllowed(`${base}/security`, modules, options), false);
+  assert.equal(isDashboardPathAllowed(`${base}/meta-campaigns/overview`, modules, options), false);
+  assert.equal(isDashboardPathAllowed(`${base}/crm/leads`, modules, options), false);
+  assert.equal(isDashboardPathAllowed(`${base}/automations`, modules, options), false);
+  assert.equal(isDashboardPathAllowed(`${base}/billing`, modules, options), false);
+});
+
 test("WhatsApp plus Meta campaigns stays off the club and other modules", () => {
   const modules = ["dashboard", "whatsapp", "meta-campaigns"];
   const base = `/business/${businessId}/dashboard`;

@@ -46,6 +46,7 @@ import BizuplyLoader from "@/components/ui/BizuplyLoader";
 import UpgradeOfferCard from "@/components/UpgradeOfferCard";
 import DashboardOverview from "@/components/dashboard/overview/DashboardOverview";
 import { useDashboardOverview } from "@/hooks/useDashboardOverview";
+import { isEvently360WhatsappWorkspace } from "@/lib/evently360Workspace";
 
 type AnyRecord = Record<string, any>;
 
@@ -64,6 +65,7 @@ type AuthUser = {
   isEarlyBirdActive?: boolean;
   earlyBirdModalSeenAt?: string | null;
   earlyBirdExpiresAt?: string | null;
+  whatsappOnlyWorkspace?: boolean;
 };
 
 type AuthContextValue = {
@@ -1375,8 +1377,10 @@ export default function DashboardPage() {
     }
   }, [businessId, refreshAccessToken, tx]);
 
+  const whatsappOnlyWorkspace = isEvently360WhatsappWorkspace(businessId, user);
+
   const refreshAppointmentsFromAPI = useCallback(async () => {
-    if (!businessId) return;
+    if (!businessId || whatsappOnlyWorkspace) return;
 
     try {
       const appts = await fetchAppointments(businessId, refreshAccessToken);
@@ -1389,10 +1393,10 @@ export default function DashboardPage() {
     } catch (err) {
       console.error("Error refreshing appointments from the API:", err);
     }
-  }, [businessId, refreshAccessToken]);
+  }, [businessId, refreshAccessToken, whatsappOnlyWorkspace]);
 
   const refreshCRMClientsFromAPI = useCallback(async () => {
-    if (!businessId) return;
+    if (!businessId || whatsappOnlyWorkspace) return;
 
     try {
       const clients = await fetchCRMClients(businessId, refreshAccessToken);
@@ -1408,7 +1412,7 @@ export default function DashboardPage() {
     } catch (err) {
       console.error("Error refreshing CRM clients from the API:", err);
     }
-  }, [businessId, refreshAccessToken]);
+  }, [businessId, refreshAccessToken, whatsappOnlyWorkspace]);
 
   useEffect(() => {
     if (!initialized || !businessId) return;
@@ -1654,6 +1658,7 @@ export default function DashboardPage() {
     refreshCRMClientsFromAPI,
     loadStats,
     bumpAnalyticsRefresh,
+    whatsappOnlyWorkspace,
   ]);
 
   useEffect(() => {
@@ -1863,7 +1868,7 @@ export default function DashboardPage() {
             businessName={
               user?.businessName || effectiveStats.businessName || user?.name
             }
-            calendarAppointments={enrichedAppointments}
+            calendarAppointments={whatsappOnlyWorkspace ? [] : enrichedAppointments}
             data={overviewData}
             loading={overviewLoading}
             error={overviewError}
@@ -1872,12 +1877,14 @@ export default function DashboardPage() {
             onRetry={refetchOverview}
           />
 
-          <section className="mt-5">
-            <AiRecommendationPanel
-              recommendations={recommendations}
-              onApprove={handleApproveRecommendation}
-            />
-          </section>
+          {whatsappOnlyWorkspace ? null : (
+            <section className="mt-5">
+              <AiRecommendationPanel
+                recommendations={recommendations}
+                onApprove={handleApproveRecommendation}
+              />
+            </section>
+          )}
         </main>
       </div>
     </div>

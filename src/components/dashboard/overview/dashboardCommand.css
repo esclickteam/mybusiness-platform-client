@@ -451,6 +451,10 @@ div.bx-lead {
   .bx-work {
     grid-template-columns: 1.45fr 0.85fr;
   }
+
+  .bx-work.is-single {
+    grid-template-columns: 1fr;
+  }
 }
 
 @media (max-width: 900px) {

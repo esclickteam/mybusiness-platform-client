@@ -106,10 +106,13 @@ export function getDashboardModuleFromPath(pathname) {
 export function isDashboardPathAllowed(
   pathname,
   enabledModules,
-  { automationsAccessible } = {}
+  { automationsAccessible, whatsappOnlyWorkspace } = {}
 ) {
   const segment = getDashboardModuleFromPath(pathname);
   // Guides, FAQs, and the help home are support content, not a paid module.
+  // The security scanner is a separate product and stays closed on the
+  // Evently 360 WhatsApp workspace.
+  if (segment === "security" && whatsappOnlyWorkspace) return false;
   if (segment && SUPPORT_DASHBOARD_SEGMENTS.has(segment)) return true;
 
   const moduleKey = segment ? NAV_PATH_MODULE_MAP[segment] || segment : null;

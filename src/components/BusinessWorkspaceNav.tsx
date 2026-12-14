@@ -3,6 +3,10 @@ import { NavLink, useParams } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { isRetiredBusinessNavKey } from "../lib/retiredBusinessModules";
 import {
+  EVENTLY_WHATSAPP_MODULES,
+  isEvently360WhatsappWorkspace,
+} from "../lib/evently360Workspace";
+import {
   LayoutDashboard,
   CircleUserRound,
   Handshake,
@@ -264,7 +268,10 @@ export default function BusinessWorkspaceNav({
   };
   const t = tProp || ((key: string) => tI18n(key));
   const dir = getTextDirection(i18n.language);
-  const enabledModules = normalizeEnabledModules(user?.enabledModules);
+  const eventlyWorkspace = isEvently360WhatsappWorkspace(businessId, user);
+  const enabledModules = eventlyWorkspace
+    ? EVENTLY_WHATSAPP_MODULES
+    : normalizeEnabledModules(user?.enabledModules);
   // Full business-system surface (monthly/yearly/etc.) — not CRM-only.
   // CRM alone must not unlock website upsell or public-profile chrome.
   const hasFullBusinessSurface =
@@ -517,7 +524,7 @@ export default function BusinessWorkspaceNav({
   const visibleItems = isWhatsAppApiPortalUser(user) ? apiPortalItems : items.filter((item) => {
     if (isRetiredBusinessNavKey(item.labelKey)) return false;
     if (item.labelKey === "businessNav.securityScanner") {
-      return canSeeSecurityScanner(user);
+      return !eventlyWorkspace && canSeeSecurityScanner(user);
     }
     if (accountKind === "saas_only") {
       return item.moduleKey === "saas" || item.labelKey === "businessNav.helpCenter";
@@ -606,11 +613,18 @@ export default function BusinessWorkspaceNav({
           const group = workspaceGroup(item.moduleKey);
           const previous = index > 0 ? workspaceGroup(visibleItems[index - 1].moduleKey) : "";
           const showGroup = !collapsed && group !== previous;
+          const channelsHaveCampaigns = visibleItems.some(
+            (entry) => entry.moduleKey === "meta-campaigns"
+          );
+          const groupLabelKey =
+            group === "channels" && !channelsHaveCampaigns
+              ? "businessNav.groups.whatsapp"
+              : `businessNav.groups.${group}`;
           return (
             <React.Fragment key={item.to || item.href || item.labelKey}>
               {showGroup ? (
                 <p className="px-2.5 pb-0.5 pt-3 text-[11px] font-semibold uppercase tracking-[0.12em] text-[#64748B]">
-                  {translate(t, `businessNav.groups.${group}`, group)}
+                  {translate(t, groupLabelKey, group === "channels" && !channelsHaveCampaigns ? "WhatsApp" : group)}
                 </p>
               ) : null}
               <NavItem

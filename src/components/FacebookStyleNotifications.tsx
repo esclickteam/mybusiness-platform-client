@@ -2,7 +2,7 @@ import React, { useEffect, useMemo, useRef, useState } from "react";
 import API from "@api";
 import { AnimatePresence, motion } from "framer-motion";
 import { useTranslation } from "react-i18next";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useParams } from "react-router-dom";
 import BizuplyLoader from "./ui/BizuplyLoader";
 import { useAuth } from "../context/AuthContext";
 import { useLocaleDir } from "../hooks/useLocaleDir";
@@ -35,6 +35,8 @@ import {
 } from "../api/pushBillingApi";
 import { getPushDiscoverabilityState } from "./notifications/pushDiscoverability";
 import { isWhatsAppApiPortalUser } from "../utils/whatsappApiPortal";
+import { isModuleEnabled } from "../utils/moduleAccess";
+import { isEvently360WhatsappWorkspace } from "../lib/evently360Workspace";
 import {
   PushBellDiscoverChip,
   PushCompactUpsellCard,
@@ -194,6 +196,17 @@ export default function FacebookStyleNotifications() {
   const dateLocale = getIntlLocale(i18n.language);
   const { user, socket } = useAuth();
   const navigate = useNavigate();
+  const { businessId: routeBusinessId } = useParams();
+  const eventlyWorkspace = isEvently360WhatsappWorkspace(
+    routeBusinessId,
+    user as { businessId?: string | null; whatsappOnlyWorkspace?: boolean; internalBizuplyWorkspace?: boolean } | null
+  );
+  const crmNotificationsEnabled =
+    !eventlyWorkspace &&
+    isModuleEnabled(
+      (user as { enabledModules?: string[] | null } | null)?.enabledModules,
+      "crm"
+    );
 
   const [tab, setTab] = useState<NotificationTab>("all");
   const [notifications, setNotifications] = useState<UnifiedNotification[]>([]);
@@ -280,6 +293,7 @@ export default function FacebookStyleNotifications() {
     if (!businessId) return;
 
     const markSyncedLeadsSeen = async () => {
+      if (!crmNotificationsEnabled) return;
       try {
         const res = await API.get("/crm/leads/my", {
           params: { businessId },
@@ -300,7 +314,7 @@ export default function FacebookStyleNotifications() {
     return () => {
       window.removeEventListener("bizuply:leads-synced", markSyncedLeadsSeen);
     };
-  }, [businessId, seenLeadsKey]);
+  }, [businessId, seenLeadsKey, crmNotificationsEnabled]);
 
   /* ============================
      Real-time notifications (Facebook style)
@@ -1023,6 +1037,7 @@ export default function FacebookStyleNotifications() {
   }
 
   async function fetchDueTaskNotifications(): Promise<UnifiedNotification[]> {
+    if (!crmNotificationsEnabled) return [];
     try {
       const res = await API.get("/crm/leads/reminders/due");
 
@@ -1061,6 +1076,7 @@ export default function FacebookStyleNotifications() {
   }
 
   async function fetchNewLeadNotifications(): Promise<UnifiedNotification[]> {
+    if (!crmNotificationsEnabled) return [];
     try {
       const res = await API.get("/crm/leads/my");
 
@@ -1355,6 +1371,7 @@ export default function FacebookStyleNotifications() {
       // reappear after refresh/polling.
       let allLeadIds = leadIdsFromPanel;
       try {
+        if (!crmNotificationsEnabled) throw new Error("crm notifications off");
         const res = await API.get("/crm/leads/my");
         if (res.data?.success) {
           const leads: Lead[] = Array.isArray(res.data.leads)

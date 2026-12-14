@@ -12,6 +12,7 @@ import BizuplyLoader from "../../components/ui/BizuplyLoader";
 import LazyRouteBoundary from "../../components/LazyRouteBoundary";
 import BusinessSetupGate from "../../components/auth/BusinessSetupGate";
 import RetiredBusinessModule from "../../components/RetiredBusinessModule";
+import { isEvently360WhatsappWorkspace } from "../../lib/evently360Workspace";
 import {
   getDefaultDashboardPath,
   isDashboardPathAllowed,
@@ -310,6 +311,7 @@ function ModuleAccessGuard({
   planLimited,
   apiPortal,
   automationsAccessible,
+  whatsappOnlyWorkspace,
   children,
 }) {
   const location = useLocation();
@@ -325,6 +327,7 @@ function ModuleAccessGuard({
   if (
     !isDashboardPathAllowed(location.pathname, limited || enabledModules, {
       automationsAccessible,
+      whatsappOnlyWorkspace,
     })
   ) {
     // Plan-limited accounts (e.g. website-only buyers) see an upgrade screen
@@ -333,6 +336,9 @@ function ModuleAccessGuard({
       Array.isArray(limited) && limited.length > 0 && limited.every((key) => key === "saas");
     if (saasOnlySurface) {
       return <Navigate to={`/business/${businessId}/dashboard/saas`} replace />;
+    }
+    if (whatsappOnlyWorkspace) {
+      return <Navigate to={`/business/${businessId}/dashboard/dashboard`} replace />;
     }
     if (planLimited || automationsAccessible === false) {
       // The workspace shell renders the upgrade card so the sidebar stays available.
@@ -364,13 +370,16 @@ const BusinessDashboardRoutes = () => {
   const queryClient = useQueryClient();
   const lastBusinessRedirectRef = useRef("");
   const isAdmin = user?.role === "admin";
-  const enabledModules = user?.enabledModules || null;
   const apiPortal = isWhatsAppApiPortalUser(user);
 
   // Admin uses URL tenant; business owners use their own businessId
   const businessId =
     normalizeBusinessId(urlBusinessId) ||
     normalizeBusinessId(user?.businessId);
+  const eventlyWorkspace = isEvently360WhatsappWorkspace(businessId, user);
+  const enabledModules = eventlyWorkspace
+    ? ["dashboard", "whatsapp"]
+    : user?.enabledModules || null;
 
   useEffect(() => {
     // Admins may open any /business/:id — never rewrite their URL
@@ -409,7 +418,7 @@ const BusinessDashboardRoutes = () => {
   ]);
 
   useEffect(() => {
-    if (!businessId || apiPortal) return;
+    if (!businessId || apiPortal || eventlyWorkspace) return;
 
     queryClient.prefetchQuery({
       queryKey: ["businessProfile", businessId],
@@ -426,7 +435,7 @@ const BusinessDashboardRoutes = () => {
       queryFn: async () =>
         (await API.get(`/appointments?businessId=${businessId}`)).data,
     });
-  }, [businessId, apiPortal, queryClient]);
+  }, [businessId, apiPortal, queryClient, eventlyWorkspace]);
 
   if (!businessId) {
     return <BizuplyLoader fullScreen label="Loading business info..." />;
@@ -442,6 +451,7 @@ const BusinessDashboardRoutes = () => {
           planLimited={Boolean(user?.planLimited)}
           apiPortal={apiPortal}
           automationsAccessible={user?.automationsAccessible}
+          whatsappOnlyWorkspace={eventlyWorkspace}
         >
         <Routes>
         <Route path="" element={<BusinessDashboardLayout />}>

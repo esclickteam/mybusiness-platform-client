@@ -23,7 +23,22 @@ export function resolveDashboardSurfaces(input: {
   whatsappInNav: boolean;
   metaInNav: boolean;
   automationsAccessible?: boolean;
+  whatsappOnlyWorkspace?: boolean;
 }): DashboardSurfaces {
+  if (input.whatsappOnlyWorkspace) {
+    return {
+      leads: false,
+      appointments: false,
+      website: false,
+      reviews: false,
+      collaborations: false,
+      whatsapp: true,
+      metaCampaigns: false,
+      automations: false,
+      advisor: false,
+    };
+  }
+
   const feature = (key: string) => isFeatureAccessible(input.entitlements, key);
   const moduleOn = (key: string) => isModuleEnabled(input.enabledModules, key);
   const leads = moduleOn("crm") && (feature("crm") || feature("leads"));
