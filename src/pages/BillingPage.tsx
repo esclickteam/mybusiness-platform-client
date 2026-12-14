@@ -8,6 +8,7 @@ import { useLocaleDir } from "../hooks/useLocaleDir";
 import BizuplyLoader from "../components/ui/BizuplyLoader";
 import {
   cancelSubscription,
+  openStripeBillingPortal,
   createWebsiteAddonCheckout,
   fetchBillingOverview,
   resumeSubscription,
@@ -320,6 +321,18 @@ export default function BillingPage() {
     const monthlyIds = new Set(monthlyServices.map((s) => s.id));
     return (overview?.serviceOrders || []).filter((s) => !monthlyIds.has(s.id));
   }, [overview?.serviceOrders, monthlyServices]);
+
+  const handlePortal = async () => {
+    setMessage({ type: null, text: "" });
+    try {
+      const data = await openStripeBillingPortal();
+      if (data?.url) window.location.assign(data.url);
+      else setMessage({ type: "error", text: t("billing.messages.cancelError") });
+    } catch (err) {
+      console.error(err);
+      setMessage({ type: "error", text: t("billing.messages.cancelError") });
+    }
+  };
 
   const handleCancel = async () => {
     if (!window.confirm(t("billing.cancelRenewalConfirm"))) return;
@@ -707,6 +720,13 @@ export default function BillingPage() {
               ) : null}
 
               <div className="flex flex-col gap-2 sm:flex-row sm:flex-wrap">
+                <button
+                  type="button"
+                  onClick={handlePortal}
+                  className="h-12 rounded-2xl border border-slate-200 bg-white px-5 text-sm font-black text-slate-800"
+                >
+                  {t("billing.manageInStripe", "Manage billing in Stripe")}
+                </button>
                 {primaryPlan.actions.canCancelRenewal ? (
                   <button
                     type="button"
