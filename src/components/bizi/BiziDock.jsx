@@ -33,18 +33,37 @@ export default function BiziDock() {
   }, []);
 
   useEffect(() => {
+    let watched = null;
     const sync = () => {
       const banner = document.querySelector(".cookie-banner--notice, .cookie-banner--manage");
-      const height = banner && window.innerWidth <= 720 ? Math.ceil(banner.getBoundingClientRect().height) : 0;
+      const height = banner ? Math.ceil(banner.getBoundingClientRect().height) : 0;
       document.documentElement.style.setProperty("--bizi-cookie", `${height}px`);
+      const compact = window.matchMedia("(max-width: 1100px)").matches;
+      const short = window.matchMedia("(max-height: 520px)").matches;
+      const headline = document.querySelector(".hx-display");
+      let dockTop = "";
+      if (compact && !short && banner?.classList.contains("cookie-banner--notice") && headline) {
+        const bannerTop = banner.getBoundingClientRect().top;
+        let place = Math.round(headline.getBoundingClientRect().top - 66);
+        if (place + 66 > bannerTop - 8) place = Math.round(bannerTop - 74);
+        if (place > 96) dockTop = `${place}px`;
+      }
+      if (dockTop) document.documentElement.style.setProperty("--bizi-dock-top", dockTop);
+      else document.documentElement.style.removeProperty("--bizi-dock-top");
+      if (banner !== watched) {
+        if (watched) observer.unobserve(watched);
+        watched = banner;
+        if (banner) observer.observe(banner);
+      }
     };
-    sync();
     const observer = new ResizeObserver(sync);
-    const banner = document.querySelector(".cookie-banner");
-    if (banner) observer.observe(banner);
+    const mutations = new MutationObserver(sync);
+    mutations.observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ["class"] });
+    sync();
     window.addEventListener("resize", sync);
     return () => {
       observer.disconnect();
+      mutations.disconnect();
       window.removeEventListener("resize", sync);
       document.documentElement.style.removeProperty("--bizi-cookie");
     };
