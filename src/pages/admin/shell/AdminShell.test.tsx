@@ -13,7 +13,7 @@ vi.mock("../../../api", () => ({
 
 vi.mock("../../../context/AuthContext", () => ({
   useAuth: () => ({
-    user: { name: "דנה כהן", email: "dana@bizuply.com" },
+    user: { name: "דנה כהן", email: "dana@bizuply.com", role: "admin" },
     logout: vi.fn(),
     socket: null,
   }),
@@ -48,6 +48,7 @@ describe("AdminShell", () => {
     expect(document.querySelector(".biz-admin")).toHaveAttribute("dir", "rtl");
     expect(screen.getByRole("searchbox", { name: "חיפוש במסכי הניהול" })).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "התראות" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "סביבת העבודה של Bizuply" })).toBeInTheDocument();
     expect(screen.getByRole("img", { name: "Bizuply" })).toBeInTheDocument();
     expect(screen.queryByRole("button", { name: "התנתקות" })).not.toBeInTheDocument();
     expect(screen.getAllByText("משתמשים").length).toBeGreaterThan(0);
