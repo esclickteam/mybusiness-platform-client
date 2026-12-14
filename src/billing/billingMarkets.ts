@@ -78,8 +78,8 @@ const LATAM_USD = new Set([
 
 const USD_PRICES: RegionalPriceTable = {
   websiteAnnual: 129,
-  crmMonthly: 49,
-  businessMonthly: 99,
+  crmMonthly: 39,
+  businessMonthly: 59,
   websiteStaffBuild: 399,
 };
 

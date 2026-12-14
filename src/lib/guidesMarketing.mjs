@@ -1,6 +1,6 @@
 /**
  * Knowledge-hub articles. Facts match the shipped product:
- * CRM $49, business plan $99/$990, WhatsApp $29 plus Meta fees, no WhatsApp trial,
+ * CRM $39, business plan $59/$590, WhatsApp $29 plus Meta fees, no WhatsApp trial,
  * six lead statuses, Meta Tech Provider for Lead Ads, no Business Partner claim.
  * Updated 2026-10-23.
  */
@@ -17,12 +17,12 @@ function guide(title, description, h1, sections, faq) {
 const EN = {
   "what-is-a-crm": guide(
     "What is a CRM for a small business? | Bizuply",
-    "A CRM keeps leads, customers, tasks and appointments in one pipeline. BizUply CRM only is $49 per month.",
+    "A CRM keeps leads, customers, tasks and appointments in one pipeline. BizUply CRM only is $39 per month.",
     "What is a CRM for a small business?",
     [
       ["The short answer", ["A CRM is the system of record for people who might buy and people who already did. In BizUply that record is a lead with one of six statuses — New, Contacted, Interested, Converted, Lost or Old lead — plus a client file and an appointment calendar."]],
       ["What BizUply actually stores", ["Each lead keeps its source. Automated sources today are Meta Lead Ads, Google Ads lead forms, and forms on a site built in BizUply. The client file can hold notes, calls, WhatsApp logs, tasks, meetings, files and agreements."]],
-      ["Price and how to start", ["CRM only is $49 per month and renews monthly. The business plan is $99 per month or $990 per year and adds appointments, collaborations and automations on top of the CRM. Start from the CRM page or the pricing page. There is no separate invented onboarding fee on this page."]],
+      ["Price and how to start", ["CRM only is $39 per month and renews monthly. The business plan is $59 per month or $590 per year and adds appointments, collaborations and automations on top of the CRM. Start from the CRM page or the pricing page. There is no separate invented onboarding fee on this page."]],
     ],
     [["Does a CRM replace WhatsApp?", "No. WhatsApp Cloud API is a separate subscription at $29 per month per connected number, plus Meta messaging fees."]],
   ),
@@ -35,7 +35,7 @@ const EN = {
       ["What arrives with the lead", ["The lead is stored with its source next to the contact details. The first status is the new-lead status. Staff can log a note, a call or a WhatsApp and open a dated task."]],
       ["What this does not do", ["Connecting Lead Ads does not pay for the ads. Media spend is billed by Meta. It also does not create a free trial of WhatsApp."]],
     ],
-    [["Which CRM price includes this?", "Lead Ads can feed the CRM. CRM only is $49 per month. Automations that continue the follow-up are on the business plan at $99 per month or $990 per year."]],
+    [["Which CRM price includes this?", "Lead Ads can feed the CRM. CRM only is $39 per month. Automations that continue the follow-up are on the business plan at $59 per month or $590 per year."]],
   ),
   "whatsapp-cloud-api-cost": guide(
     "How much does WhatsApp Cloud API cost? | Bizuply",
@@ -50,11 +50,11 @@ const EN = {
   ),
   "business-automation": guide(
     "What is a business automation in BizUply? | Bizuply",
-    "An automation starts with a trigger, such as a new lead, and can create a task, a reminder or a follow-up. It is part of the $99 business plan.",
+    "An automation starts with a trigger, such as a new lead, and can create a task, a reminder or a follow-up. It is part of the $59 business plan.",
     "Business automations that stay attached to the CRM",
     [
       ["The short answer", ["An automation is a background rule. A trigger such as a new lead or a status change can create a task, send a reminder or update the follow-up so fewer inquiries sit untouched."]],
-      ["Where it lives", ["Automations are part of the business plan at $99 per month or $990 per year, together with CRM, appointments and collaborations. CRM only, at $49, is the pipeline without that bundle."]],
+      ["Where it lives", ["Automations are part of the business plan at $59 per month or $590 per year, together with CRM, appointments and collaborations. CRM only, at $39, is the pipeline without that bundle."]],
       ["Limits", ["An automation does not approve a WhatsApp template and does not buy Meta ads. Those stay with Meta."]],
     ],
     [["Can an automation send any WhatsApp message?", "Only through the connected WhatsApp Cloud API, using templates Meta has approved, on a paid $29 number subscription."]],
@@ -66,7 +66,7 @@ const EN = {
     [
       ["The short answer", ["The website builder is a visual editor. You choose a template from the library, change the content, and publish to your address. This guide does not state a template count, because that count needs a fresh inventory before it is published."]],
       ["What happens to a form", ["A form on the published site can create a lead in the same CRM, with the website as the source, next to Meta and Google Ads leads."]],
-      ["Price", ["The website has its own annual price on the pricing page. It is not the $49 CRM product and it is not the $29 WhatsApp subscription."]],
+      ["Price", ["The website has its own annual price on the pricing page. It is not the $39 CRM product and it is not the $29 WhatsApp subscription."]],
     ],
     [["Do I need a developer to publish?", "Publishing from the editor does not require writing the page. A developer can still add custom head or body markup if the business wants that."]],
   ),
@@ -77,16 +77,16 @@ const EN = {
     [
       ["The short answer", ["Yes, for the workflow that is already in the product. After the business connects its own Meta ad account, the dashboard can create and edit campaigns, ad sets and ads, with a budget on the campaign or on the ad set, and it can show performance for the connected campaigns."]],
       ["Leads", ["Lead Ads forms can enter the CRM with a source and a status. Later follow-up is a CRM task, or an automation on the business plan."]],
-      ["What stays outside", ["Meta bills the media spend. This guide does not claim catalog ads, a partner badge, or a separate campaign price. CRM only is $49 per month. The business plan is $99 per month or $990 per year."]],
+      ["What stays outside", ["Meta bills the media spend. This guide does not claim catalog ads, a partner badge, or a separate campaign price. CRM only is $39 per month. The business plan is $59 per month or $590 per year."]],
     ],
     [["Does this replace Meta Ads Manager?", "It is a working path inside BizUply for the connected account. Meta remains the ads platform and the biller."]],
   ),
   "crm-and-business-platform": guide(
     "What is the difference between a CRM and a business platform? | Bizuply",
-    "CRM only is the pipeline, the client file and appointments intake at $49. The business plan adds appointments, collaborations and automations for $99 or $990 a year.",
+    "CRM only is the pipeline, the client file and appointments intake at $39. The business plan adds appointments, collaborations and automations for $59 or $590 a year.",
     "CRM only and the business plan",
     [
-      ["The short answer", ["A CRM tracks the relationship. A business platform also runs the surrounding work. In BizUply, CRM only is $49 per month. The business plan is $99 per month or $990 per year and includes CRM together with appointments, collaborations and automations."]],
+      ["The short answer", ["A CRM tracks the relationship. A business platform also runs the surrounding work. In BizUply, CRM only is $39 per month. The business plan is $59 per month or $590 per year and includes CRM together with appointments, collaborations and automations."]],
       ["What is not included in either label", ["WhatsApp is $29 per month per number plus Meta fees, with no free trial. The website has its own annual price. Meta ad spend is billed by Meta."]],
       ["How to choose", ["Choose CRM only when the job is leads, the client file and the calendar. Choose the business plan when you also need automations and collaborations."]],
     ],
@@ -108,12 +108,12 @@ const EN = {
 const ES = {
   "what-is-a-crm": guide(
     "¿Qué es un CRM para un negocio pequeño? | Bizuply",
-    "Un CRM guarda leads, clientes, tareas y citas en un pipeline. CRM solo de BizUply cuesta 49 dólares al mes.",
+    "Un CRM guarda leads, clientes, tareas y citas en un pipeline. CRM solo de BizUply cuesta 39 dólares al mes.",
     "¿Qué es un CRM para un negocio pequeño?",
     [
       ["La respuesta directa", ["Un CRM es el registro de quienes podrían comprar y de quienes ya compraron. En BizUply ese registro es un lead con uno de seis estados: nuevo, contactado, interesado, convertido, perdido o lead antiguo, más un expediente y un calendario."]],
       ["Qué guarda BizUply", ["Cada lead conserva su origen. Las fuentes automáticas actuales son Meta Lead Ads, formularios de Google Ads y formularios de un sitio creado en BizUply."]],
-      ["Precio y cómo empezar", ["CRM solo cuesta 49 dólares al mes. El plan de negocio cuesta 99 dólares al mes o 990 al año y añade citas, colaboraciones y automatizaciones. WhatsApp es aparte: 29 dólares al mes por número, sin prueba gratis."]],
+      ["Precio y cómo empezar", ["CRM solo cuesta 39 dólares al mes. El plan de negocio cuesta 59 dólares al mes o 590 al año y añade citas, colaboraciones y automatizaciones. WhatsApp es aparte: 29 dólares al mes por número, sin prueba gratis."]],
     ],
     [["¿El CRM reemplaza WhatsApp?", "No. WhatsApp Cloud API es una suscripción aparte de 29 dólares al mes por número, más las tarifas de Meta."]],
   ),
@@ -126,7 +126,7 @@ const ES = {
       ["Qué llega con el lead", ["El lead se guarda con su origen. El equipo puede anotar una nota, una llamada o un WhatsApp y abrir una tarea con fecha."]],
       ["Qué no hace", ["Conectar Lead Ads no paga los anuncios. El gasto lo cobra Meta."]],
     ],
-    [["¿Qué precio incluye esto?", "Los Lead Ads pueden alimentar el CRM. CRM solo cuesta 49 dólares al mes. Las automatizaciones de seguimiento están en el plan de 99 dólares al mes o 990 al año."]],
+    [["¿Qué precio incluye esto?", "Los Lead Ads pueden alimentar el CRM. CRM solo cuesta 39 dólares al mes. Las automatizaciones de seguimiento están en el plan de 59 dólares al mes o 590 al año."]],
   ),
   "whatsapp-cloud-api-cost": guide(
     "¿Cuánto cuesta WhatsApp Cloud API? | Bizuply",
@@ -145,7 +145,7 @@ const ES = {
     "Automatizaciones unidas al CRM",
     [
       ["La respuesta directa", ["Es una regla en segundo plano. Un lead nuevo o un cambio de estado puede crear una tarea, enviar un recordatorio o actualizar el seguimiento."]],
-      ["Dónde está", ["Forma parte del plan de negocio de 99 dólares al mes o 990 al año, junto con CRM, citas y colaboraciones."]],
+      ["Dónde está", ["Forma parte del plan de negocio de 59 dólares al mes o 590 al año, junto con CRM, citas y colaboraciones."]],
       ["Límites", ["No aprueba una plantilla de WhatsApp ni compra anuncios de Meta."]],
     ],
     [["¿Puede enviar cualquier WhatsApp?", "Solo por WhatsApp Cloud API, con plantillas que Meta ya aprobó, en un número de pago de 29 dólares."]],
@@ -174,10 +174,10 @@ const ES = {
   ),
   "crm-and-business-platform": guide(
     "¿Qué diferencia hay entre un CRM y una plataforma de negocio? | Bizuply",
-    "CRM solo es el pipeline y el expediente por 49 dólares. El plan de negocio añade citas, colaboraciones y automatizaciones por 99 o 990 al año.",
+    "CRM solo es el pipeline y el expediente por 49 dólares. El plan de negocio añade citas, colaboraciones y automatizaciones por 99 o 590 al año.",
     "CRM solo y el plan de negocio",
     [
-      ["La respuesta directa", ["Un CRM sigue la relación. Una plataforma también hace el trabajo de alrededor. CRM solo cuesta 49 dólares al mes. El plan de negocio cuesta 99 al mes o 990 al año e incluye CRM, citas, colaboraciones y automatizaciones."]],
+      ["La respuesta directa", ["Un CRM sigue la relación. Una plataforma también hace el trabajo de alrededor. CRM solo cuesta 39 dólares al mes. El plan de negocio cuesta 59 al mes o 590 al año e incluye CRM, citas, colaboraciones y automatizaciones."]],
       ["Qué no entra en esas dos etiquetas", ["WhatsApp cuesta 29 dólares al mes por número más tarifas de Meta, sin prueba gratis. El sitio tiene precio anual propio. El gasto publicitario lo cobra Meta."]],
       ["Cómo elegir", ["Elija CRM solo si el trabajo es leads, expediente y calendario. Elija el plan de negocio si también necesita automatizaciones y colaboraciones."]],
     ],
@@ -199,12 +199,12 @@ const ES = {
 const PT = {
   "what-is-a-crm": guide(
     "O que é um CRM para uma pequena empresa? | Bizuply",
-    "Um CRM guarda leads, clientes, tarefas e compromissos em um pipeline. O CRM sozinho da BizUply custa 49 dólares por mês.",
+    "Um CRM guarda leads, clientes, tarefas e compromissos em um pipeline. O CRM sozinho da BizUply custa 39 dólares por mês.",
     "O que é um CRM para uma pequena empresa?",
     [
       ["A resposta direta", ["Um CRM é o registro de quem pode comprar e de quem já comprou. Na BizUply esse registro é um lead com um de seis status: novo, contatado, interessado, convertido, perdido ou lead antigo, além de um arquivo e uma agenda."]],
       ["O que a BizUply guarda", ["Cada lead mantém a origem. As fontes automáticas atuais são Meta Lead Ads, formulários do Google Ads e formulários de um site feito na BizUply."]],
-      ["Preço e como começar", ["CRM sozinho custa 49 dólares por mês. O plano de negócios custa 99 dólares por mês ou 990 por ano e acrescenta agenda, colaborações e automações. WhatsApp é separado: 29 dólares por mês por número, sem teste grátis."]],
+      ["Preço e como começar", ["CRM sozinho custa 39 dólares por mês. O plano de negócios custa 59 dólares por mês ou 590 por ano e acrescenta agenda, colaborações e automações. WhatsApp é separado: 29 dólares por mês por número, sem teste grátis."]],
     ],
     [["O CRM substitui o WhatsApp?", "Não. A WhatsApp Cloud API é uma assinatura à parte de 29 dólares por mês por número, mais as tarifas da Meta."]],
   ),
@@ -217,7 +217,7 @@ const PT = {
       ["O que chega com o lead", ["O lead é salvo com a origem. A equipe pode registrar nota, ligação ou WhatsApp e abrir uma tarefa com data."]],
       ["O que isso não faz", ["Conectar Lead Ads não paga os anúncios. A mídia é cobrada pela Meta."]],
     ],
-    [["Qual preço inclui isso?", "Lead Ads podem alimentar o CRM. CRM sozinho custa 49 dólares por mês. As automações de acompanhamento estão no plano de 99 dólares por mês ou 990 por ano."]],
+    [["Qual preço inclui isso?", "Lead Ads podem alimentar o CRM. CRM sozinho custa 39 dólares por mês. As automações de acompanhamento estão no plano de 59 dólares por mês ou 590 por ano."]],
   ),
   "whatsapp-cloud-api-cost": guide(
     "Quanto custa a WhatsApp Cloud API? | Bizuply",
@@ -236,7 +236,7 @@ const PT = {
     "Automações ligadas ao CRM",
     [
       ["A resposta direta", ["É uma regra em segundo plano. Um lead novo ou uma mudança de status pode criar uma tarefa, enviar um lembrete ou atualizar o acompanhamento."]],
-      ["Onde fica", ["Faz parte do plano de negócios de 99 dólares por mês ou 990 por ano, junto com CRM, agenda e colaborações."]],
+      ["Onde fica", ["Faz parte do plano de negócios de 59 dólares por mês ou 590 por ano, junto com CRM, agenda e colaborações."]],
       ["Limites", ["Não aprova um modelo de WhatsApp e não compra anúncios da Meta."]],
     ],
     [["Pode enviar qualquer WhatsApp?", "Só pela WhatsApp Cloud API, com modelos que a Meta já aprovou, em um número pago de 29 dólares."]],
@@ -265,10 +265,10 @@ const PT = {
   ),
   "crm-and-business-platform": guide(
     "Qual é a diferença entre um CRM e uma plataforma de negócios? | Bizuply",
-    "CRM sozinho é o pipeline e o arquivo por 49 dólares. O plano de negócios acrescenta agenda, colaborações e automações por 99 ou 990 por ano.",
+    "CRM sozinho é o pipeline e o arquivo por 49 dólares. O plano de negócios acrescenta agenda, colaborações e automações por 99 ou 590 por ano.",
     "CRM sozinho e o plano de negócios",
     [
-      ["A resposta direta", ["Um CRM acompanha o relacionamento. Uma plataforma também executa o trabalho ao redor. CRM sozinho custa 49 dólares por mês. O plano de negócios custa 99 por mês ou 990 por ano e inclui CRM, agenda, colaborações e automações."]],
+      ["A resposta direta", ["Um CRM acompanha o relacionamento. Uma plataforma também executa o trabalho ao redor. CRM sozinho custa 39 dólares por mês. O plano de negócios custa 59 por mês ou 590 por ano e inclui CRM, agenda, colaborações e automações."]],
       ["O que não entra nesses dois nomes", ["WhatsApp custa 29 dólares por mês por número mais tarifas da Meta, sem teste grátis. O site tem preço anual próprio. A mídia é cobrada pela Meta."]],
       ["Como escolher", ["Escolha CRM sozinho se o trabalho é leads, arquivo e agenda. Escolha o plano de negócios se também precisa de automações e colaborações."]],
     ],
@@ -381,12 +381,12 @@ const AR = {
 const HE = {
   "what-is-a-crm": guide(
     "מהי מערכת CRM לעסק קטן? | ביזאפלי",
-    "CRM שומר לידים, לקוחות, משימות ותורים בצינור אחד. CRM בלבד בביזאפלי עולה 49 דולר לחודש.",
+    "CRM שומר לידים, לקוחות, משימות ותורים בצינור אחד. CRM בלבד בביזאפלי עולה 39 דולר לחודש.",
     "מהי מערכת CRM לעסק קטן?",
     [
       ["התשובה הקצרה", ["CRM הוא הרשומה של מי שעשוי לקנות ושל מי שכבר קנה. בביזאפלי הרשומה היא ליד עם אחד משישה סטטוסים: חדש, נוצר קשר, מעוניין, הומר, אבוד או ליד ישן, יחד עם תיק לקוח ויומן תורים."]],
       ["מה נשמר", ["לכל ליד נשמר המקור. המקורות האוטומטיים היום הם Meta Lead Ads, טפסי Google Ads, וטפסים באתר שנבנה בביזאפלי."]],
-      ["מחיר ואיך מתחילים", ["CRM בלבד עולה 49 דולר לחודש. החבילה העסקית עולה 99 דולר לחודש או 990 דולר לשנה ומוסיפה תורים, שיתופים ואוטומציות. WhatsApp נפרד: 29 דולר לחודש למספר, בלי ניסיון חינם."]],
+      ["מחיר ואיך מתחילים", ["CRM בלבד עולה 39 דולר לחודש. החבילה העסקית עולה 59 דולר לחודש או 590 דולר לשנה ומוסיפה תורים, שיתופים ואוטומציות. WhatsApp נפרד: 29 דולר לחודש למספר, בלי ניסיון חינם."]],
     ],
     [["האם CRM מחליף את וואטסאפ?", "לא. WhatsApp Cloud API הוא מנוי נפרד של 29 דולר לחודש למספר, ובנוסף חיובי Meta."]],
   ),
@@ -399,7 +399,7 @@ const HE = {
       ["מה מגיע עם הליד", ["הליד נשמר עם המקור. אפשר לתעד הערה, שיחה או וואטסאפ ולפתוח משימה עם תאריך."]],
       ["מה זה לא עושה", ["חיבור Lead Ads לא משלם על המודעות. את הוצאת המדיה גובה Meta."]],
     ],
-    [["איזה מחיר כולל את זה?", "Lead Ads יכולים להזין את ה־CRM. CRM בלבד עולה 49 דולר לחודש. אוטומציות המשך נמצאות בחבילה של 99 דולר לחודש או 990 לשנה."]],
+    [["איזה מחיר כולל את זה?", "Lead Ads יכולים להזין את ה־CRM. CRM בלבד עולה 39 דולר לחודש. אוטומציות המשך נמצאות בחבילה של 59 דולר לחודש או 590 לשנה."]],
   ),
   "whatsapp-cloud-api-cost": guide(
     "כמה עולה WhatsApp Cloud API? | ביזאפלי",
@@ -414,11 +414,11 @@ const HE = {
   ),
   "business-automation": guide(
     "מהי אוטומציה עסקית בביזאפלי? | ביזאפלי",
-    "אוטומציה מתחילה בטריגר, למשל ליד חדש, ויכולה ליצור משימה או תזכורת. היא חלק מהחבילה של 99 דולר.",
+    "אוטומציה מתחילה בטריגר, למשל ליד חדש, ויכולה ליצור משימה או תזכורת. היא חלק מהחבילה של 59 דולר.",
     "אוטומציות שמחוברות ל־CRM",
     [
       ["התשובה הקצרה", ["זו כלל שרץ ברקע. ליד חדש או שינוי סטטוס יכולים ליצור משימה, לשלוח תזכורת או לעדכן מעקב."]],
-      ["איפה זה נמצא", ["חלק מהחבילה העסקית ב־99 דולר לחודש או 990 לשנה, יחד עם CRM, תורים ושיתופים."]],
+      ["איפה זה נמצא", ["חלק מהחבילה העסקית ב־59 דולר לחודש או 590 לשנה, יחד עם CRM, תורים ושיתופים."]],
       ["מגבלות", ["אוטומציה לא מאשרת תבנית וואטסאפ ולא קונה מודעות ב־Meta."]],
     ],
     [["אפשר לשלוח כל הודעת וואטסאפ?", "רק דרך WhatsApp Cloud API, בתבניות ש־Meta אישרה, על מספר בתשלום של 29 דולר."]],
@@ -430,7 +430,7 @@ const HE = {
     [
       ["התשובה הקצרה", ["בונה האתרים הוא עורך ויזואלי. בוחרים תבנית, משנים תוכן ומפרסמים. המדריך הזה לא מציין מספר תבניות, כי את המספר צריך לספור מחדש לפני שמפרסמים אותו."]],
       ["מה קורה לטופס", ["טופס באתר שפורסם יכול ליצור ליד באותו CRM, עם האתר כמקור."]],
-      ["מחיר", ["לאתר יש מחיר שנתי בדף המחירים. זה לא CRM ב־49 דולר ולא וואטסאפ ב־29 דולר."]],
+      ["מחיר", ["לאתר יש מחיר שנתי בדף המחירים. זה לא CRM ב־39 דולר ולא וואטסאפ ב־29 דולר."]],
     ],
     [["צריך מפתח כדי לפרסם?", "פרסום מהעורך לא דורש לכתוב את העמוד. מפתח עדיין יכול להוסיף סימון מותאם אם העסק רוצה."]],
   ),
@@ -447,10 +447,10 @@ const HE = {
   ),
   "crm-and-business-platform": guide(
     "מה ההבדל בין CRM למערכת לניהול עסק? | ביזאפלי",
-    "CRM בלבד הוא הצינור והתיק ב־49 דולר. החבילה העסקית מוסיפה תורים, שיתופים ואוטומציות ב־99 או 990 לשנה.",
+    "CRM בלבד הוא הצינור והתיק ב־39 דולר. החבילה העסקית מוסיפה תורים, שיתופים ואוטומציות ב־59 או 590 לשנה.",
     "CRM בלבד והחבילה העסקית",
     [
-      ["התשובה הקצרה", ["CRM עוקב אחרי הקשר. מערכת לניהול עסק מריצה גם את העבודה מסביב. CRM בלבד עולה 49 דולר לחודש. החבילה העסקית עולה 99 לחודש או 990 לשנה וכוללת CRM יחד עם תורים, שיתופים ואוטומציות."]],
+      ["התשובה הקצרה", ["CRM עוקב אחרי הקשר. מערכת לניהול עסק מריצה גם את העבודה מסביב. CRM בלבד עולה 39 דולר לחודש. החבילה העסקית עולה 59 לחודש או 590 לשנה וכוללת CRM יחד עם תורים, שיתופים ואוטומציות."]],
       ["מה לא כלול בשני השמות", ["וואטסאפ עולה 29 דולר לחודש למספר בתוספת חיובי Meta, בלי ניסיון חינם. לאתר יש מחיר שנתי נפרד. הוצאת מודעות נגבית על ידי Meta."]],
       ["איך בוחרים", ["בוחרים CRM בלבד כשהעבודה היא לידים, תיק לקוח ויומן. בוחרים בחבילה העסקית כשצריך גם אוטומציות ושיתופים."]],
     ],

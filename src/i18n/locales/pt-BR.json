@@ -208,7 +208,7 @@
     "faq9q": "A Bizuply pode configurar e operar serviços para o meu negócio?",
     "faq9a": "Sim. O negócio pode usar as ferramentas compatíveis por conta própria ou pedir ajuda profissional em serviços selecionados, como configuração de site, fluxos de trabalho e configuração digital. Os serviços disponíveis e o custo dependem do escopo do trabalho e da oferta escolhida.",
     "faq10q": "Quanto custa a Bizuply?",
-    "faq10a": "A Bizuply oferece planos e serviços diferentes conforme as ferramentas de que o negócio precisa. O plano de CRM começa em US$ 49 por mês, e o plano Business custa US$ 99 por mês ou US$ 990 por ano. O WhatsApp Business API custa US$ 29 por mês por número conectado, e a Meta cobra as mensagens à parte. Visite a página de preços para ver os planos e serviços atuais.",
+    "faq10a": "A Bizuply oferece planos e serviços diferentes conforme as ferramentas de que o negócio precisa. O plano de CRM começa em US$ 39 por mês, e o plano Business custa US$ 59 por mês ou US$ 590 por ano. O WhatsApp Business API custa US$ 29 por mês por número conectado, e a Meta cobra as mensagens à parte. Visite a página de preços para ver os planos e serviços atuais.",
     "finalTitle": "Reúna o seu negócio com a Bizuply",
     "finalLead": "Descubra um jeito mais conectado de gerenciar clientes, marketing, comunicação e o trabalho do dia. Escolha as ferramentas que combinam com o negócio e comece a construir um espaço em torno da forma como você opera.",
     "finalPricing": "Explorar preços",
@@ -6760,12 +6760,12 @@
       "redirecting": "Levando você ao pagamento…",
       "badge": "Plano Business",
       "titleLead": "Faça upgrade para o Business",
-      "save": "$99/mês",
+      "save": "$59/mês",
       "endsIn": "A oferta termina em {{time}}",
       "timeLeft": "{{hours}} h {{minutes}} min",
       "body": "Liberar automações, CRM, mensagens e ferramentas de IA da BizUply.",
       "thenMonthly": "Cobrança mensal. Cancele quando quiser.",
-      "cta": "Upgrade por $99/mês",
+      "cta": "Upgrade por $59/mês",
       "checkoutBusy": "Redirecionando para o pagamento...",
       "closeAria": "Fechar oferta",
       "checkoutFailed": "Não foi possível abrir o pagamento agora. Tente de novo.",
@@ -13717,7 +13717,7 @@
   "crmPage": {
     "seo": {
       "title": "CRM e Meta Leads  Bizuply Desenvolvedores de Revisão de Aplicativos Meta",
-      "description": "A Bizuply é Meta Tech Provider e o aplicativo passou no Meta App Review para Lead Ads. Conecte o Facebook Lead Ads ao seu CRM e gerencie leads, clientes e compromissos em um só lugar. CRM sozinho: 49 dólares por mês."
+      "description": "A Bizuply é Meta Tech Provider e o aplicativo passou no Meta App Review para Lead Ads. Conecte o Facebook Lead Ads ao seu CRM e gerencie leads, clientes e compromissos em um só lugar. CRM sozinho: 39 dólares por mês."
     },
     "hero": {
       "ariaLabel": "CRM e Leads",
@@ -13988,7 +13988,7 @@
       },
       "price": {
         "q": "Quanto custa o CRM?",
-        "a": "O plano só de CRM custa US$ 49 por mês e renova mensalmente. O plano de negócios, que inclui CRM junto com agendamentos, colaborações e automações, custa US$ 99 por mês ou US$ 990 por ano."
+        "a": "O plano só de CRM custa US$ 39 por mês e renova mensalmente. O plano de negócios, que inclui CRM junto com agendamentos, colaborações e automações, custa US$ 59 por mês ou US$ 590 por ano."
       }
     },
     "finalCta": {
@@ -14060,8 +14060,8 @@
       },
       "pricingNote": {
         "eyebrow": "Preços",
-        "title": "Somente o CRM custa US$ 49 por mês",
-        "text": "O plano somente CRM custa US$ 49 por mês e renova todo mês. O plano empresarial, que inclui CRM junto com compromissos, colaborações e automações, custa US$ 99 por mês ou US$ 990 por ano.",
+        "title": "Somente o CRM custa US$ 39 por mês",
+        "text": "O plano somente CRM custa US$ 39 por mês e renova todo mês. O plano empresarial, que inclui CRM junto com compromissos, colaborações e automações, custa US$ 59 por mês ou US$ 590 por ano.",
         "plans": "Ver todos os planos",
         "crmOnly": "Começar somente com o CRM"
       },

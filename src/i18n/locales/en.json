@@ -204,7 +204,7 @@
     "faq9q": "Can Bizuply set up and manage services for my business?",
     "faq9a": "Yes. Businesses can use supported tools independently or request professional assistance with selected services, such as website setup, business workflows and digital configuration. The available setup services and their costs depend on the scope of work and the selected offering.",
     "faq10q": "How much does Bizuply cost?",
-    "faq10a": "Bizuply offers different plans and services depending on the tools a business needs. The CRM plan starts at $49 per month, while the Business plan is $99 per month or $990 per year. WhatsApp Business API is $29 per month per connected number, with Meta messaging charges billed separately. Visit the pricing page for current plans and service details.",
+    "faq10a": "Bizuply offers different plans and services depending on the tools a business needs. The CRM plan starts at $39 per month, while the Business plan is $59 per month or $590 per year. WhatsApp Business API is $29 per month per connected number, with Meta messaging charges billed separately. Visit the pricing page for current plans and service details.",
     "finalTitle": "Bring your business together with Bizuply",
     "finalLead": "Discover a more connected way to manage customers, marketing, communication and everyday work. Choose the tools that fit your business and start building a workspace around the way you operate.",
     "finalPricing": "Explore Pricing",
@@ -6744,12 +6744,12 @@
       "redirecting": "Taking you to checkout…",
       "badge": "Business plan",
       "titleLead": "Upgrade to Business",
-      "save": "$99/month",
+      "save": "$59/month",
       "endsIn": "Offer ends in {{time}}",
       "timeLeft": "{{hours}}h {{minutes}}m",
       "body": "Unlock BizUply automations, CRM, messaging and AI tools.",
       "thenMonthly": "Billed monthly. Cancel anytime.",
-      "cta": "Upgrade for $99/month",
+      "cta": "Upgrade for $59/month",
       "checkoutBusy": "Redirecting to checkout...",
       "closeAria": "Close offer",
       "checkoutFailed": "Could not open checkout right now. Please try again.",
@@ -8507,7 +8507,7 @@
     "stepsBadge": "How it works",
     "crm": {
       "seoTitle": "CRM Software with Meta Lead Ads Integration | Bizuply",
-      "seoDescription": "Manage leads and customers in one CRM. Meta Lead Ads, Google Ads, and your website feed one pipeline, with a client file and appointments. CRM only is $49/month.",
+      "seoDescription": "Manage leads and customers in one CRM. Meta Lead Ads, Google Ads, and your website feed one pipeline, with a client file and appointments. CRM only is $39/month.",
       "badge": "CRM & Meta Leads",
       "heroDisplayTitle": "CRM & Leads",
       "heroTitle": "Manage leads and clients",
@@ -13684,7 +13684,7 @@
   "crmPage": {
     "seo": {
       "title": "CRM Software with Meta Lead Ads Integration | Bizuply",
-      "description": "Manage leads and customers in one CRM. Meta Lead Ads, Google Ads, and your website feed one pipeline, with a client file and appointments. CRM only is $49/month."
+      "description": "Manage leads and customers in one CRM. Meta Lead Ads, Google Ads, and your website feed one pipeline, with a client file and appointments. CRM only is $39/month."
     },
     "hero": {
       "ariaLabel": "CRM & Leads",
@@ -13953,7 +13953,7 @@
       },
       "price": {
         "q": "What does the CRM cost?",
-        "a": "CRM only is $49 per month and renews monthly. The business plan, which includes CRM together with appointments, collaborations and automations, is $99 per month or $990 per year."
+        "a": "CRM only is $39 per month and renews monthly. The business plan, which includes CRM together with appointments, collaborations and automations, is $59 per month or $590 per year."
       }
     },
     "audiences": {
@@ -14018,8 +14018,8 @@
     },
     "pricingNote": {
       "eyebrow": "Pricing",
-      "title": "CRM only is $49 per month",
-      "text": "The CRM-only plan is $49 per month and renews monthly. The business plan, which includes CRM together with appointments, collaborations and automations, is $99 per month or $990 per year.",
+      "title": "CRM only is $39 per month",
+      "text": "The CRM-only plan is $39 per month and renews monthly. The business plan, which includes CRM together with appointments, collaborations and automations, is $59 per month or $590 per year.",
       "plans": "See all plans",
       "crmOnly": "Start CRM only"
     },

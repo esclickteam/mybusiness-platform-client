@@ -190,7 +190,7 @@ export const STORY = {
           ],
           [
                 "How do you get started with Bizuply, and what does it cost?",
-                "Create an account and open the lead list first. Connect a form, a WhatsApp number or an ads account when that channel is relevant. The business plan is $99 a month or $990 a year. WhatsApp Business API is $29 a month per connected number, with Meta’s message fees billed separately. The pricing page lists the current plans."
+                "Create an account and open the lead list first. Connect a form, a WhatsApp number or an ads account when that channel is relevant. The business plan is $59 a month or $590 a year. WhatsApp Business API is $29 a month per connected number, with Meta’s message fees billed separately. The pricing page lists the current plans."
           ]
     ],
     "finalTitle": "Bring your business together with Bizuply",
@@ -390,7 +390,7 @@ export const STORY = {
           ],
           [
                 "איך מתחילים לעבוד עם Bizuply וכמה זה עולה?",
-                "פותחים חשבון ומתחילים מרשימת הלידים. מחברים טופס, מספר WhatsApp או חשבון מודעות כשהערוץ רלוונטי. המסלול העסקי עולה 99$ לחודש או 990$ לשנה. WhatsApp Business API עולה 29$ לחודש לכל מספר מחובר, וחיובי ההודעות של Meta נפרדים. עמוד המחירים מציג את המסלולים העדכניים."
+                "פותחים חשבון ומתחילים מרשימת הלידים. מחברים טופס, מספר WhatsApp או חשבון מודעות כשהערוץ רלוונטי. המסלול העסקי עולה 59$ לחודש או 590$ לשנה. WhatsApp Business API עולה 29$ לחודש לכל מספר מחובר, וחיובי ההודעות של Meta נפרדים. עמוד המחירים מציג את המסלולים העדכניים."
           ]
     ],
     "finalTitle": "חברו את העסק עם Bizuply",
@@ -598,7 +598,7 @@ export const STORY = {
       ],
       [
         "¿Cuánto cuesta Bizuply?",
-        "Bizuply ofrece distintos planes y servicios según las herramientas que un negocio necesita. El plan de CRM empieza en 49 dólares al mes, y el plan Business cuesta 99 dólares al mes o 990 dólares al año. WhatsApp Business API cuesta 29 dólares al mes por número conectado, y Meta factura los mensajes por separado. Visite la página de precios para ver los planes y servicios actuales."
+        "Bizuply ofrece distintos planes y servicios según las herramientas que un negocio necesita. El plan de CRM empieza en 39 dólares al mes, y el plan Business cuesta 59 dólares al mes o 590 dólares al año. WhatsApp Business API cuesta 29 dólares al mes por número conectado, y Meta factura los mensajes por separado. Visite la página de precios para ver los planes y servicios actuales."
       ]
     ],
     "finalTitle": "Reúna su negocio con Bizuply",
@@ -806,7 +806,7 @@ export const STORY = {
       ],
       [
         "Quanto custa a Bizuply?",
-        "A Bizuply oferece planos e serviços diferentes conforme as ferramentas de que o negócio precisa. O plano de CRM começa em US$ 49 por mês, e o plano Business custa US$ 99 por mês ou US$ 990 por ano. O WhatsApp Business API custa US$ 29 por mês por número conectado, e a Meta cobra as mensagens à parte. Visite a página de preços para ver os planos e serviços atuais."
+        "A Bizuply oferece planos e serviços diferentes conforme as ferramentas de que o negócio precisa. O plano de CRM começa em US$ 39 por mês, e o plano Business custa US$ 59 por mês ou US$ 590 por ano. O WhatsApp Business API custa US$ 29 por mês por número conectado, e a Meta cobra as mensagens à parte. Visite a página de preços para ver os planos e serviços atuais."
       ]
     ],
     "finalTitle": "Reúna o seu negócio com a Bizuply",
@@ -1014,7 +1014,7 @@ export const STORY = {
       ],
       [
         "كم تكلف Bizuply؟",
-        "تقدّم Bizuply خططاً وخدمات مختلفة حسب الأدوات التي يحتاجها النشاط. تبدأ خطة CRM من 49 دولاراً في الشهر، وخطة Business بـ 99 دولاراً في الشهر أو 990 دولاراً في السنة. WhatsApp Business API بـ 29 دولاراً في الشهر لكل رقم متصل، وتُحسب رسوم رسائل Meta بشكل منفصل. زوروا صفحة الأسعار للاطلاع على الخطط والخدمات الحالية."
+        "تقدّم Bizuply خططاً وخدمات مختلفة حسب الأدوات التي يحتاجها النشاط. تبدأ خطة CRM من 39 دولاراً في الشهر، وخطة Business بـ 59 دولاراً في الشهر أو 590 دولاراً في السنة. WhatsApp Business API بـ 29 دولاراً في الشهر لكل رقم متصل، وتُحسب رسوم رسائل Meta بشكل منفصل. زوروا صفحة الأسعار للاطلاع على الخطط والخدمات الحالية."
       ]
     ],
     "finalTitle": "اجمعوا عملكم مع Bizuply",

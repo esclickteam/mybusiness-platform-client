@@ -1,7 +1,7 @@
 /**
  * Published product stories for the public site.
  * Facts are limited to behavior already described in the product:
- * six lead statuses, CRM $49, Business $99 or $990, WhatsApp $29 plus separate Meta fees,
+ * six lead statuses, CRM $39, Business $59 or $590, WhatsApp $29 plus separate Meta fees,
  * business-plan automations, Meta campaign editing after the business connects its own ad account,
  * website forms that can create a lead, appointment slots of 15 minutes on the business plan.
  */

@@ -7,7 +7,7 @@ const GROUPS = {
     groups: [
       ["general", "General", [
         ["What is BizUply?", "BizUply is the brand of the business platform at bizuply.com. The company is Bizuply LLC. The platform holds leads, customers, and the next task. Appointments, automations, and collaborations are on the business plan."],
-        ["Does one subscription include every product?", "No. CRM only is $49 a month. The business plan is $99 a month or $990 a year. WhatsApp is $29 a month per connected number, and Meta bills messages separately."],
+        ["Does one subscription include every product?", "No. CRM only is $39 a month. The business plan is $59 a month or $590 a year. WhatsApp is $29 a month per connected number, and Meta bills messages separately."],
       ]],
       ["crm", "CRM", [
         ["What is a lead?", "A person who enquired and is not yet marked as a customer. Statuses are new, contacted, interested, converted, lost, and old lead."],
@@ -26,7 +26,7 @@ const GROUPS = {
         ["Is the $399 build the same as the editor?", "No. $399 is the published expert setup service. Domain, hosting, and later maintenance are included only if the agreement says so."],
       ]],
       ["pricing", "Pricing", [
-        ["What is billed monthly and what is annual?", "CRM is $49 a month. The business plan is $99 a month or $990 a year. The live pricing page is the billing source."],
+        ["What is billed monthly and what is annual?", "CRM is $39 a month. The business plan is $59 a month or $590 a year. The live pricing page is the billing source."],
         ["Is WhatsApp included in the CRM price?", "No. WhatsApp is $29 a month per number, plus Meta's own message fees."],
       ]],
       ["account", "Account and access", [
@@ -67,7 +67,7 @@ const LOCALES = {
   he: pack("he", "שאלות על BizUply", "תשובות קצרות על הפלטפורמה, על החבילות, ועל מה שעמוד לא כולל.", [
     ["כללי", [
       ["מהי BizUply?", "BizUply הוא המותג של הפלטפורמה ב־bizuply.com. החברה היא Bizuply LLC. הפלטפורמה מחזיקה לידים, לקוחות ואת המשימה הבאה. תורים, אוטומציות ושיתופי פעולה נמצאים בחבילה העסקית."],
-      ["מנוי אחד כולל כל מוצר?", "לא. CRM בלבד עולה 49 דולר לחודש. החבילה העסקית עולה 99 דולר לחודש או 990 דולר לשנה. WhatsApp עולה 29 דולר לחודש למספר מחובר, ו־Meta מחייבת הודעות בנפרד."],
+      ["מנוי אחד כולל כל מוצר?", "לא. CRM בלבד עולה 39 דולר לחודש. החבילה העסקית עולה 59 דולר לחודש או 590 דולר לשנה. WhatsApp עולה 29 דולר לחודש למספר מחובר, ו־Meta מחייבת הודעות בנפרד."],
     ]],
     ["CRM", [
       ["מהו ליד?", "אדם שפנה ועדיין לא סומן כלקוח. הסטטוסים הם חדש, נוצר קשר, מעוניין, הומר, אבוד וליד ישן."],
@@ -86,7 +86,7 @@ const LOCALES = {
       ["הבנייה ב־399 דולר היא העורך?", "לא. 399 דולר הם שירות ההקמה שפורסם. דומיין, אחסון ותחזוקה אחר כך כלולים רק אם ההסכם אומר זאת."],
     ]],
     ["מחירים", [
-      ["מה חודשי ומה שנתי?", "CRM עולה 49 דולר לחודש. החבילה העסקית עולה 99 דולר לחודש או 990 דולר לשנה. עמוד המחירים החי הוא מקור החיוב."],
+      ["מה חודשי ומה שנתי?", "CRM עולה 39 דולר לחודש. החבילה העסקית עולה 59 דולר לחודש או 590 דולר לשנה. עמוד המחירים החי הוא מקור החיוב."],
       ["WhatsApp כלול במחיר ה־CRM?", "לא. WhatsApp עולה 29 דולר לחודש למספר, ועוד חיובי ההודעות של Meta."],
     ]],
     ["חשבון והרשאות", [
@@ -105,7 +105,7 @@ const LOCALES = {
   es: pack("es", "Preguntas sobre BizUply", "Respuestas cortas sobre la plataforma, los planes y lo que una página no incluye.", [
     ["General", [
       ["¿Qué es BizUply?", "BizUply es la marca de la plataforma en bizuply.com. La empresa es Bizuply LLC. La plataforma guarda leads, clientes y la tarea siguiente. Citas, automatizaciones y colaboraciones están en el plan de negocio."],
-      ["¿Una suscripción incluye todo?", "No. CRM solo cuesta 49 dólares al mes. El plan de negocio cuesta 99 al mes o 990 al año. WhatsApp cuesta 29 al mes por número conectado, y Meta cobra los mensajes aparte."],
+      ["¿Una suscripción incluye todo?", "No. CRM solo cuesta 39 dólares al mes. El plan de negocio cuesta 59 al mes o 590 al año. WhatsApp cuesta 29 al mes por número conectado, y Meta cobra los mensajes aparte."],
     ]],
     ["CRM", [
       ["¿Qué es un lead?", "Una persona que consultó y aún no está marcada como cliente. Los estados son nuevo, contactado, interesado, convertido, perdido y lead antiguo."],
@@ -124,7 +124,7 @@ const LOCALES = {
       ["¿Los 399 dólares son el editor?", "No. Son el servicio de puesta en marcha publicado. Dominio, alojamiento y mantenimiento posterior solo si el acuerdo lo dice."],
     ]],
     ["Precios", [
-      ["¿Qué es mensual y qué es anual?", "El CRM cuesta 49 dólares al mes. El plan de negocio cuesta 99 al mes o 990 al año. La página de precios viva es la fuente de cobro."],
+      ["¿Qué es mensual y qué es anual?", "El CRM cuesta 39 dólares al mes. El plan de negocio cuesta 59 al mes o 590 al año. La página de precios viva es la fuente de cobro."],
       ["¿WhatsApp está en el precio del CRM?", "No. WhatsApp cuesta 29 dólares al mes por número, más los cargos de Meta."],
     ]],
     ["Cuenta y acceso", [
@@ -143,7 +143,7 @@ const LOCALES = {
   "pt-BR": pack("pt-BR", "Perguntas sobre a BizUply", "Respostas curtas sobre a plataforma, os planos e o que uma página não inclui.", [
     ["Geral", [
       ["O que é a BizUply?", "BizUply é a marca da plataforma em bizuply.com. A empresa é Bizuply LLC. A plataforma guarda leads, clientes e a próxima tarefa. Agenda, automações e colaborações estão no plano de negócios."],
-      ["Uma assinatura inclui tudo?", "Não. O CRM sozinho custa 49 dólares por mês. O plano de negócios custa 99 por mês ou 990 por ano. O WhatsApp custa 29 por mês por número conectado, e a Meta cobra as mensagens à parte."],
+      ["Uma assinatura inclui tudo?", "Não. O CRM sozinho custa 39 dólares por mês. O plano de negócios custa 59 por mês ou 590 por ano. O WhatsApp custa 29 por mês por número conectado, e a Meta cobra as mensagens à parte."],
     ]],
     ["CRM", [
       ["O que é um lead?", "Uma pessoa que consultou e ainda não foi marcada como cliente. Os status são novo, contatado, interessado, convertido, perdido e lead antigo."],
@@ -162,7 +162,7 @@ const LOCALES = {
       ["Os 399 dólares são o editor?", "Não. São o serviço de implantação publicado. Domínio, hospedagem e manutenção posterior só se o acordo disser."],
     ]],
     ["Preços", [
-      ["O que é mensal e o que é anual?", "O CRM custa 49 dólares por mês. O plano de negócios custa 99 por mês ou 990 por ano. A página de preços viva é a fonte da cobrança."],
+      ["O que é mensal e o que é anual?", "O CRM custa 39 dólares por mês. O plano de negócios custa 59 por mês ou 590 por ano. A página de preços viva é a fonte da cobrança."],
       ["O WhatsApp entra no preço do CRM?", "Não. O WhatsApp custa 29 dólares por mês por número, mais as tarifas da Meta."],
     ]],
     ["Conta e acesso", [

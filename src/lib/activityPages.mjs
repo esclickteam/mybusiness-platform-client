@@ -27,7 +27,7 @@ const PAGES = {
         ["Fit for different kinds of work", ["The same login can include CRM, appointments, the website builder, automations on the business plan, Meta campaign editing after the business connects its own ad account, and WhatsApp as a separate number subscription."]],
         ["Processes that stay connected", ["A website form or a Meta lead form creates a lead with a source. A status and a timeline note record what happened. A dated task keeps the next step. On the business plan, an automation can create that task for a new lead."]],
         ["Information for decisions", ["The business dashboard shows views that already exist in the product, including new and untreated leads and upcoming appointments. BizUply does not publish growth percentages or savings claims."]],
-        ["Start with the tools you need", ["CRM only is $49 per month. The business plan, which includes CRM together with appointments, collaborations and automations, is $99 per month or $990 per year. WhatsApp is $29 per month per connected number, and Meta messaging fees are separate. Meta bills ad spend itself."]],
+        ["Start with the tools you need", ["CRM only is $39 per month. The business plan, which includes CRM together with appointments, collaborations and automations, is $59 per month or $590 per year. WhatsApp is $29 per month per connected number, and Meta messaging fees are separate. Meta bills ad spend itself."]],
       ],
       [["Does one login replace every tool?", "It covers the tools BizUply ships: CRM, appointments, the website builder, automations, Meta campaign editing and WhatsApp. It does not replace Meta's ad billing, and it does not include a hidden marketing-agency service."], ["Where do I see the price?", "Published software prices are on the pricing page. Setup services, when offered, are priced separately and are not included just because the software is on."]],
       [
@@ -57,7 +57,7 @@ const PAGES = {
         ["התאמה לצרכים עסקיים שונים", ["באותו חיבור אפשר לכלול CRM, תורים, בונה אתרים, אוטומציות בחבילה העסקית, עריכת קמפיינים של Meta אחרי שהעסק מחבר את חשבון המודעות שלו, ו־WhatsApp כמנוי נפרד למספר."]],
         ["תהליכים שמתחברים זה לזה", ["טופס באתר או טופס לידים של Meta יוצרים ליד עם מקור. סטטוס והערה בציר הזמן מתעדים מה קרה. משימה עם תאריך שומרת את הצעד הבא. בחבילה העסקית, אוטומציה יכולה ליצור את המשימה לליד חדש."]],
         ["נתונים שמאפשרים לקבל החלטות", ["לוח הבקרה מציג תצוגות שקיימות במוצר, כולל לידים חדשים, לידים שלא טופלו ופגישות קרובות. BizUply לא מפרסמת אחוזי צמיחה או חיסכון."]],
-        ["מתחילים בכלים שצריך", ["CRM בלבד עולה 49 דולר לחודש. החבילה העסקית, שכוללת CRM יחד עם תורים, שיתופים ואוטומציות, עולה 99 דולר לחודש או 990 דולר לשנה. WhatsApp עולה 29 דולר לחודש לכל מספר מחובר, וחיובי ההודעות של Meta נפרדים. את הוצאת המדיה גובה Meta."]],
+        ["מתחילים בכלים שצריך", ["CRM בלבד עולה 39 דולר לחודש. החבילה העסקית, שכוללת CRM יחד עם תורים, שיתופים ואוטומציות, עולה 59 דולר לחודש או 590 דולר לשנה. WhatsApp עולה 29 דולר לחודש לכל מספר מחובר, וחיובי ההודעות של Meta נפרדים. את הוצאת המדיה גובה Meta."]],
       ],
       [["התחברות אחת מחליפה כל כלי?", "היא מכסה את הכלים ש־BizUply מספקת: CRM, תורים, בונה אתרים, אוטומציות, עריכת קמפיינים של Meta ו־WhatsApp. היא לא מחליפה את החיוב של Meta על מודעות, ואין כאן שירות סוכנות שיווק מוסתר."], ["איפה רואים את המחיר?", "מחירי התוכנה שפורסמו נמצאים בעמוד המחירים. שירותי הקמה, כשהם מוצעים, מתומחרים בנפרד ואינם כלולים רק משום שהתוכנה פעילה."]],
       [
@@ -87,7 +87,7 @@ const PAGES = {
         ["Herramientas según el plan", ["La misma cuenta puede incluir CRM, citas, el constructor de sitios, automatizaciones en el plan de negocio, edición de campañas de Meta tras conectar la cuenta publicitaria, y WhatsApp como suscripción aparte por número."]],
         ["Un proceso que sigue unido", ["Un formulario del sitio o de Meta crea un lead con origen. Un estado y una nota registran lo ocurrido. Una tarea con fecha guarda el paso siguiente. En el plan de negocio, una automatización puede crear esa tarea."]],
         ["Datos para decidir", ["El panel muestra vistas que ya existen: leads nuevos, leads sin tratar y próximas citas. BizUply no publica porcentajes de crecimiento ni ahorros."]],
-        ["Empezar con lo necesario", ["El CRM solo cuesta 49 dólares al mes. El plan de negocio, con CRM, citas, colaboraciones y automatizaciones, cuesta 99 al mes o 990 al año. WhatsApp cuesta 29 al mes por número conectado, y Meta cobra los mensajes aparte. La inversión publicitaria la factura Meta."]],
+        ["Empezar con lo necesario", ["El CRM solo cuesta 39 dólares al mes. El plan de negocio, con CRM, citas, colaboraciones y automatizaciones, cuesta 59 al mes o 590 al año. WhatsApp cuesta 29 al mes por número conectado, y Meta cobra los mensajes aparte. La inversión publicitaria la factura Meta."]],
       ],
       [["¿Un acceso sustituye todas las herramientas?", "Cubre lo que BizUply publica: CRM, citas, constructor, automatizaciones, edición de campañas de Meta y WhatsApp. No sustituye el cobro de Meta ni incluye una agencia oculta."], ["¿Dónde está el precio?", "Los precios publicados están en la página de precios. La puesta en marcha, cuando se ofrece, se cobra aparte."]],
       [
@@ -117,7 +117,7 @@ const PAGES = {
         ["Ferramentas conforme o plano", ["A mesma conta pode incluir CRM, agenda, o construtor de sites, automações no plano de negócios, edição de campanhas da Meta depois de conectar a conta de anúncios, e WhatsApp como assinatura separada por número."]],
         ["Um processo que permanece ligado", ["Um formulário do site ou da Meta cria um lead com origem. Um status e uma nota registram o que aconteceu. Uma tarefa com data guarda o próximo passo. No plano de negócios, uma automação pode criar essa tarefa."]],
         ["Dados para decidir", ["O painel mostra visões que já existem: leads novos, leads sem tratamento e próximos compromissos. A BizUply não publica percentuais de crescimento nem economia."]],
-        ["Começar com o que é necessário", ["O CRM sozinho custa 49 dólares por mês. O plano de negócios, com CRM, agenda, colaborações e automações, custa 99 por mês ou 990 por ano. O WhatsApp custa 29 por mês por número conectado, e a Meta cobra as mensagens à parte. O investimento em mídia é faturado pela Meta."]],
+        ["Começar com o que é necessário", ["O CRM sozinho custa 39 dólares por mês. O plano de negócios, com CRM, agenda, colaborações e automações, custa 59 por mês ou 590 por ano. O WhatsApp custa 29 por mês por número conectado, e a Meta cobra as mensagens à parte. O investimento em mídia é faturado pela Meta."]],
       ],
       [["Um login substitui todas as ferramentas?", "Cobre o que a BizUply publica: CRM, agenda, construtor, automações, edição de campanhas da Meta e WhatsApp. Não substitui a cobrança da Meta nem inclui uma agência escondida."], ["Onde está o preço?", "Os preços publicados estão na página de preços. A implantação, quando é oferecida, é cobrada à parte."]],
       [
@@ -174,10 +174,10 @@ const PAGES = {
       "Work we do for the business",
       "These are the setup and human services printed on the pricing page. The CRM, the website builder and the automations editor remain something you can run yourself.",
       [
-        ["Published services", ["Expert website build is $399 once, for a site of up to five pages on an existing template, with your content, a lead form, a CRM connection and up to two revision rounds. Automation setup starts at $99 for one simple automation. CRM migration starts at $249. Human follow-up is listed separately."]],
+        ["Published services", ["Expert website build is $399 once, for a site of up to five pages on an existing template, with your content, a lead form, a CRM connection and up to two revision rounds. Automation setup starts at $59 for one simple automation. CRM migration starts at $249. Human follow-up is listed separately."]],
         ["Not on sale from this site", ["Paid campaign setup, content creation, a personal CRM manager and external customer support exist in the catalog as hidden. Their checkout stays closed. This page does not invent a price or a promise for them."]],
       ],
-      [["Does buying setup change the software price?", "No. CRM only stays $49 a month. The business plan stays $99 a month or $990 a year. WhatsApp stays $29 a month per number, plus Meta's own fees."]],
+      [["Does buying setup change the software price?", "No. CRM only stays $39 a month. The business plan stays $59 a month or $590 a year. WhatsApp stays $29 a month per number, plus Meta's own fees."]],
       [
         ["/services/website-build", "Expert website"],
         ["/services/automations-setup", "Automation setup"],
@@ -193,10 +193,10 @@ const PAGES = {
       "עבודה שאנחנו עושים עבור העסק",
       "אלה שירותי ההקמה והליווי האנושי שמופיעים במחירון. את ה־CRM, בונה האתרים ועורך האוטומציות אפשר עדיין להפעיל לבד.",
       [
-        ["שירותים שמפורסמים", ["בניית אתר על ידי מומחה עולה 399 דולר חד־פעמית, לאתר של עד חמישה עמודים על תבנית קיימת, עם התוכן שלכם, טופס לידים, חיבור ל־CRM ועד שני סבבי תיקונים. הקמת אוטומציה מתחילה ב־99 דולר לאוטומציה פשוטה אחת. מעבר CRM מתחיל ב־249 דולר. ליווי אנושי מפורט בנפרד."]],
+        ["שירותים שמפורסמים", ["בניית אתר על ידי מומחה עולה 399 דולר חד־פעמית, לאתר של עד חמישה עמודים על תבנית קיימת, עם התוכן שלכם, טופס לידים, חיבור ל־CRM ועד שני סבבי תיקונים. הקמת אוטומציה מתחילה ב־59 דולר לאוטומציה פשוטה אחת. מעבר CRM מתחיל ב־249 דולר. ליווי אנושי מפורט בנפרד."]],
         ["לא נמכר מהאתר הזה", ["הקמת קמפיין ממומן, יצירת תוכן, מנהל CRM אישי ותמיכת לקוחות חיצונית מסומנים כמוסתרים. הרכישה שלהם נשארת סגורה. העמוד לא ממציא להם מחיר או הבטחה."]],
       ],
-      [["קניית הקמה משנה את מחיר התוכנה?", "לא. CRM בלבד נשאר 49 דולר לחודש. החבילה העסקית נשארת 99 לחודש או 990 לשנה. WhatsApp נשאר 29 דולר לחודש למספר, בנוסף לחיובי Meta."]],
+      [["קניית הקמה משנה את מחיר התוכנה?", "לא. CRM בלבד נשאר 39 דולר לחודש. החבילה העסקית נשארת 59 לחודש או 590 לשנה. WhatsApp נשאר 29 דולר לחודש למספר, בנוסף לחיובי Meta."]],
       [
         ["/services/website-build", "אתר מומחה"],
         ["/services/automations-setup", "הקמת אוטומציות"],
@@ -215,7 +215,7 @@ const PAGES = {
         ["Servicios publicados", ["El sitio de experto cuesta 399 dólares una vez: hasta cinco páginas sobre una plantilla existente, con su contenido, formulario de leads, conexión al CRM y hasta dos rondas de cambios. La automatización empieza en 99 dólares por una automatización simple. La migración empieza en 249 dólares."]],
         ["No se vende desde aquí", ["La puesta en marcha de campañas de pago, la creación de contenido, un gestor personal de CRM y el soporte externo están ocultos. Su compra sigue cerrada."]],
       ],
-      [["¿Comprar la puesta en marcha cambia el precio del software?", "No. El CRM solo sigue en 49 dólares al mes. El plan de negocio sigue en 99 al mes o 990 al año. WhatsApp sigue en 29 dólares al mes por número, más las tarifas de Meta."]],
+      [["¿Comprar la puesta en marcha cambia el precio del software?", "No. El CRM solo sigue en 39 dólares al mes. El plan de negocio sigue en 59 al mes o 590 al año. WhatsApp sigue en 29 dólares al mes por número, más las tarifas de Meta."]],
       [
         ["/services/website-build", "Sitio de experto"],
         ["/services/automations-setup", "Automatizaciones"],
@@ -234,7 +234,7 @@ const PAGES = {
         ["Serviços publicados", ["O site de especialista custa 399 dólares uma vez: até cinco páginas em um modelo existente, com o seu conteúdo, formulário de leads, ligação ao CRM e até duas rodadas de ajustes. A automação começa em 99 dólares por uma automação simples. A migração começa em 249 dólares."]],
         ["Não está à venda aqui", ["Implantação de campanha paga, criação de conteúdo, um gestor pessoal de CRM e suporte externo estão ocultos. A compra deles continua fechada."]],
       ],
-      [["Comprar a implantação muda o preço do software?", "Não. O CRM sozinho continua 49 dólares por mês. O plano de negócios continua 99 por mês ou 990 por ano. O WhatsApp continua 29 dólares por mês por número, mais as tarifas da Meta."]],
+      [["Comprar a implantação muda o preço do software?", "Não. O CRM sozinho continua 39 dólares por mês. O plano de negócios continua 59 por mês ou 590 por ano. O WhatsApp continua 29 dólares por mês por número, mais as tarifas da Meta."]],
       [
         ["/services/website-build", "Site de especialista"],
         ["/services/automations-setup", "Automações"],
@@ -286,7 +286,7 @@ const WEBSITE = pack("split", "site", {
     "אתר שנבנה עבורכם, מתוך הכלים שכבר קיימים",
     "זה לא בונה האתרים בשירות עצמי. אתם מספקים טקסטים ותמונות. הבנייה משתמשת בתבנית קיימת, מותאמת לנייד, מוסיפה טופס לידים, מחברת CRM ודומיין, וכוללת עד שני סבבי תיקונים.",
     [
-      ["מה כלול", ["עד חמישה עמודים. עמוד נוסף עולה 49 דולר. כתיבת תוכן, אם רוצים, עולה 149 דולר. חנות בסיסית היא תוספת של 399 דולר. עיצוב אישי מתקדם הוא תוספת של 799 דולר. טופס באתר שפורסם יכול לפתוח ליד ב־CRM."]],
+      ["מה כלול", ["עד חמישה עמודים. עמוד נוסף עולה 39 דולר. כתיבת תוכן, אם רוצים, עולה 149 דולר. חנות בסיסית היא תוספת של 399 דולר. עיצוב אישי מתקדם הוא תוספת של 759 דולר. טופס באתר שפורסם יכול לפתוח ליד ב־CRM."]],
       ["מה עדיין עושים במוצר", ["אחרי העלייה אפשר לערוך בעורך הוויזואלי. אוטומציה שמגיבה לליד חדש שייכת לחבילה העסקית, לא לבנייה החד־פעמית הזו."]],
     ],
     [["זה אתר בקוד מותאם?", "לא. השירות המפורסם משתמש בתבניות ובכלים של הפלטפורמה. עיצוב מותאם לגמרי הוא התוספת של עיצוב מתקדם, לא קו מוצרים אחר."]],
@@ -343,7 +343,7 @@ PAGES["/services/automations-setup"] = pack("split", "automation", {
     "An automation built for the way the business already works",
     "You can build automations yourself on the business plan. This service is for when BizUply sets them up. The demo never sends real messages, and a live automation still respects WhatsApp template approval.",
     [
-      ["The published prices", ["One simple automation is $99. Three are $249. Six are $399. A complex process is a custom quote. The software subscription is separate: automations run on the business plan at $99 a month or $990 a year."]],
+      ["The published prices", ["One simple automation is $59. Three are $249. Six are $399. A complex process is a custom quote. The software subscription is separate: automations run on the business plan at $59 a month or $590 a year."]],
       ["A typical path", ["A new lead is the trigger. The action can create a task or send a reminder. A WhatsApp message still needs an approved template and a paid number at $29 a month, plus Meta's message fees."]],
     ],
     [["Will the setup send messages during a demo?", "No. In the guided demo the automation is saved without sending real messages."]],
@@ -356,7 +356,7 @@ PAGES["/services/automations-setup"] = pack("split", "automation", {
     "אוטומציה שנבנית לפי איך שהעסק כבר עובד",
     "אפשר לבנות אוטומציות לבד בחבילה העסקית. השירות הזה מיועד למצב שבו ביזאפלי מקימה אותן. בדמו לא נשלחות הודעות אמיתיות, ואוטומציה חיה עדיין תלויה באישור תבנית WhatsApp.",
     [
-      ["המחירים המפורסמים", ["אוטומציה פשוטה אחת: 99 דולר. שלוש: 249 דולר. שש: 399 דולר. תהליך מורכב: הצעה. מנוי התוכנה נפרד: אוטומציות רצות בחבילה העסקית ב־99 דולר לחודש או 990 לשנה."]],
+      ["המחירים המפורסמים", ["אוטומציה פשוטה אחת: 59 דולר. שלוש: 249 דולר. שש: 399 דולר. תהליך מורכב: הצעה. מנוי התוכנה נפרד: אוטומציות רצות בחבילה העסקית ב־59 דולר לחודש או 590 לשנה."]],
       ["מסלול אופייני", ["ליד חדש הוא הטריגר. הפעולה יכולה ליצור משימה או תזכורת. הודעת WhatsApp עדיין דורשת תבנית מאושרת ומספר בתשלום של 29 דולר לחודש, בנוסף לחיובי Meta."]],
     ],
     [["ההקמה שולחת הודעות בזמן דמו?", "לא. בדמו המונחה האוטומציה נשמרת בלי לשלוח הודעות אמיתיות."]],
@@ -369,7 +369,7 @@ PAGES["/services/automations-setup"] = pack("split", "automation", {
     "Una automatización montada según cómo ya trabaja el negocio",
     "Puede construir automatizaciones en el plan de negocio. Este servicio es cuando BizUply las configura. La demo no envía mensajes reales, y un envío de WhatsApp sigue exigiendo una plantilla aprobada.",
     [
-      ["Precios publicados", ["Una automatización simple: 99 dólares. Tres: 249. Seis: 399. Un proceso complejo: presupuesto. La suscripción es aparte: las automatizaciones corren en el plan de negocio a 99 dólares al mes o 990 al año."]],
+      ["Precios publicados", ["Una automatización simple: 99 dólares. Tres: 249. Seis: 399. Un proceso complejo: presupuesto. La suscripción es aparte: las automatizaciones corren en el plan de negocio a 59 dólares al mes o 590 al año."]],
       ["Un recorrido habitual", ["Un lead nuevo es el disparador. La acción puede crear una tarea o un recordatorio. WhatsApp sigue pidiendo plantilla aprobada y un número de 29 dólares al mes, más las tarifas de Meta."]],
     ],
     [["¿La puesta en marcha envía mensajes en la demo?", "No. En la demo guiada la automatización se guarda sin enviar mensajes reales."]],
@@ -382,7 +382,7 @@ PAGES["/services/automations-setup"] = pack("split", "automation", {
     "Uma automação montada do jeito que o negócio já trabalha",
     "Dá para montar automações no plano de negócios. Este serviço é quando a BizUply configura. A demo não envia mensagens reais, e um WhatsApp continua exigindo modelo aprovado.",
     [
-      ["Preços publicados", ["Uma automação simples: 99 dólares. Três: 249. Seis: 399. Processo complexo: orçamento. A assinatura é à parte: as automações rodam no plano de negócios a 99 dólares por mês ou 990 por ano."]],
+      ["Preços publicados", ["Uma automação simples: 99 dólares. Três: 249. Seis: 399. Processo complexo: orçamento. A assinatura é à parte: as automações rodam no plano de negócios a 59 dólares por mês ou 590 por ano."]],
       ["Um caminho comum", ["Um lead novo é o gatilho. A ação pode criar uma tarefa ou um lembrete. O WhatsApp continua pedindo modelo aprovado e um número de 29 dólares por mês, mais as tarifas da Meta."]],
     ],
     [["A implantação envia mensagens na demo?", "Não. Na demo guiada a automação é salva sem enviar mensagens reais."]],
@@ -409,7 +409,7 @@ PAGES["/services/crm-migration"] = pack("split", "crm", {
     "Move clients, leads and statuses into BizUply. Basic migration is $249 once. A large or complex move is quoted separately.",
     "CRM migration",
     "Bring the existing pipeline into BizUply",
-    "The service transfers clients and leads, carries statuses across, maps fields, checks the result and includes training after the move. It does not change the $49 CRM subscription.",
+    "The service transfers clients and leads, carries statuses across, maps fields, checks the result and includes training after the move. It does not change the $39 CRM subscription.",
     [
       ["What you prepare", ["An export from the current system and a decision about which statuses match BizUply's six: New, Contacted, Interested, Converted, Lost and Old lead."]],
       ["What happens after", ["The team works in the BizUply CRM. Appointments, automations and collaborations still depend on the business plan if you need them."]],
@@ -422,7 +422,7 @@ PAGES["/services/crm-migration"] = pack("split", "crm", {
     "מעבירים לקוחות, לידים וסטטוסים לביזאפלי. מעבר בסיסי עולה 249 דולר חד־פעמית. היקף גדול או מערכת מורכבת מקבלים הצעה נפרדת.",
     "מעבר CRM",
     "מביאים את הצינור הקיים אל ביזאפלי",
-    "השירות מעביר לקוחות ולידים, מעביר סטטוסים, מתאים שדות, בודק את התוצאה וכולל הדרכה אחרי המעבר. הוא לא משנה את מנוי ה־CRM ב־49 דולר.",
+    "השירות מעביר לקוחות ולידים, מעביר סטטוסים, מתאים שדות, בודק את התוצאה וכולל הדרכה אחרי המעבר. הוא לא משנה את מנוי ה־CRM ב־39 דולר.",
     [
       ["מה מכינים", ["ייצוא מהמערכת הנוכחית והחלטה אילו סטטוסים מתאימים לשישה של ביזאפלי: חדש, נוצר קשר, מעוניין, הומר, אבוד וליד ישן."]],
       ["מה קורה אחר כך", ["הצוות עובד ב־CRM של ביזאפלי. תורים, אוטומציות ושיתופים עדיין תלויים בחבילה העסקית אם צריך אותם."]],
@@ -824,7 +824,7 @@ PAGES["/solutions/service-businesses"] = industry({
     "A service business usually needs a page, a way to capture the request, a status, and a time on the calendar. That path is CRM plus the website builder plus appointments. Automations are optional and sit on the business plan.",
     [
       ["A concrete sequence", ["Publish a page, put a form on it, receive the lead with source Website, call the person, set Contacted or Interested, and book a 15-minute slot from the service catalog."]],
-      ["Price, without extras", ["CRM only is $49 a month. The business plan, which adds appointments, collaborations and automations, is $99 a month or $990 a year. The website-only yearly price is separate from the CRM and is listed on pricing."]],
+      ["Price, without extras", ["CRM only is $39 a month. The business plan, which adds appointments, collaborations and automations, is $59 a month or $590 a year. The website-only yearly price is separate from the CRM and is listed on pricing."]],
     ],
     [["Do I need the business plan to book?", "Appointments are part of the business plan, not of CRM only. CRM only is the pipeline, the client file and the record of the lead."]],
     [["/crm", "CRM"], ["/appointments", "Appointments"], ["/pricing", "Pricing"]],
@@ -837,7 +837,7 @@ PAGES["/solutions/service-businesses"] = industry({
     "עסק שירותים צריך בדרך כלל עמוד, דרך לקלוט את הבקשה, סטטוס, ושעה ביומן. המסלול הוא CRM יחד עם בונה האתרים והתורים. אוטומציות הן רשות ונמצאות בחבילה העסקית.",
     [
       ["רצף מוחשי", ["מפרסמים עמוד, שמים עליו טופס, מקבלים ליד עם מקור אתר, מתקשרים, מסמנים נוצר קשר או מעוניין, וקובעים חלון של 15 דקות מתוך קטלוג השירותים."]],
-      ["מחיר, בלי תוספות", ["CRM בלבד הוא 49 דולר לחודש. החבילה העסקית, שמוסיפה תורים, שיתופים ואוטומציות, היא 99 לחודש או 990 לשנה. מחיר אתר שנתי בלבד נפרד מה־CRM ומופיע במחירון."]],
+      ["מחיר, בלי תוספות", ["CRM בלבד הוא 39 דולר לחודש. החבילה העסקית, שמוסיפה תורים, שיתופים ואוטומציות, היא 59 לחודש או 590 לשנה. מחיר אתר שנתי בלבד נפרד מה־CRM ומופיע במחירון."]],
     ],
     [["צריך את החבילה העסקית כדי לקבוע תור?", "התורים הם חלק מהחבילה העסקית, לא מ־CRM בלבד. CRM בלבד הוא הצינור, תיק הלקוח ורשומת הליד."]],
     [["/crm", "CRM"], ["/appointments", "תורים"], ["/pricing", "מחירון"]],
@@ -850,7 +850,7 @@ PAGES["/solutions/service-businesses"] = industry({
     "Un negocio de servicios suele necesitar una página, una forma de recibir la solicitud, un estado y una hora. Esa ruta es CRM, constructor y citas. Las automatizaciones son opcionales y están en el plan de negocio.",
     [
       ["Una secuencia concreta", ["Publique una página, ponga un formulario, reciba el lead con origen Sitio, llame, marque Contactado o Interesado y reserve un hueco de 15 minutos."]],
-      ["Precio", ["CRM solo: 49 dólares al mes. Plan de negocio, con citas, colaboraciones y automatizaciones: 99 al mes o 990 al año. El sitio anual es un precio aparte."]],
+      ["Precio", ["CRM solo: 39 dólares al mes. Plan de negocio, con citas, colaboraciones y automatizaciones: 59 al mes o 590 al año. El sitio anual es un precio aparte."]],
     ],
     [["¿Hace falta el plan de negocio para reservar?", "Las citas forman parte del plan de negocio, no del CRM solo."]],
     [["/crm", "CRM"], ["/appointments", "Citas"], ["/pricing", "Precios"]],
@@ -863,7 +863,7 @@ PAGES["/solutions/service-businesses"] = industry({
     "Um negócio de serviço costuma precisar de uma página, um jeito de receber o pedido, um status e um horário. Esse caminho é CRM, construtor e agenda. Automações são opcionais e ficam no plano de negócios.",
     [
       ["Uma sequência concreta", ["Publique uma página, coloque um formulário, receba o lead com origem Site, ligue, marque Contatado ou Interessado e reserve um horário de 15 minutos."]],
-      ["Preço", ["CRM sozinho: 49 dólares por mês. Plano de negócios, com agenda, colaborações e automações: 99 por mês ou 990 por ano. O site anual é um preço à parte."]],
+      ["Preço", ["CRM sozinho: 39 dólares por mês. Plano de negócios, com agenda, colaborações e automações: 59 por mês ou 590 por ano. O site anual é um preço à parte."]],
     ],
     [["Preciso do plano de negócios para agendar?", "A agenda faz parte do plano de negócios, não do CRM sozinho."]],
     [["/crm", "CRM"], ["/appointments", "Agenda"], ["/pricing", "Preços"]],
@@ -960,7 +960,7 @@ PAGES["/solutions/lead-based"] = industry({
     "The business connects its own Facebook page. After the permissions, new Lead Ads arrive with a source and the new-lead status. A form on a BizUply site does the same with source Website. Google Ads lead forms are the third automated source.",
     [
       ["After the lead exists", ["Six statuses: New, Contacted, Interested, Converted, Lost, Old lead. A note, a call or a WhatsApp log sits on the timeline. A task with a date shows up in notifications when it is late."]],
-      ["Money", ["CRM only is $49 a month. Follow-up automations need the business plan at $99 a month or $990 a year. Ad spend is billed by Meta, not by this page."]],
+      ["Money", ["CRM only is $39 a month. Follow-up automations need the business plan at $59 a month or $590 a year. Ad spend is billed by Meta, not by this page."]],
     ],
     [["Is BizUply a Meta Business Partner?", "No. BizUply is a Meta Tech Provider and the app passed App Review for Lead Ads."]],
     [["/crm", "CRM"], ["/meta-campaigns", "Meta campaigns"], ["/guides/meta-lead-ads-to-crm", "Guide"]],
@@ -973,7 +973,7 @@ PAGES["/solutions/lead-based"] = industry({
     "העסק מחבר את דף הפייסבוק שלו. אחרי ההרשאות, לידים חדשים מגיעים עם מקור וסטטוס חדש. טופס באתר ביזאפלי עושה אותו דבר עם מקור אתר. טפסי Google Ads הם המקור האוטומטי השלישי.",
     [
       ["אחרי שהליד קיים", ["שישה סטטוסים: חדש, נוצר קשר, מעוניין, הומר, אבוד, ליד ישן. הערה, שיחה או רישום WhatsApp יושבים על ציר הזמן. משימה עם תאריך מופיעה בהתראות כשהיא מאחרת."]],
-      ["כסף", ["CRM בלבד הוא 49 דולר לחודש. אוטומציות מעקב דורשות את החבילה העסקית ב־99 לחודש או 990 לשנה. את הוצאת המודעות גובה Meta."]],
+      ["כסף", ["CRM בלבד הוא 39 דולר לחודש. אוטומציות מעקב דורשות את החבילה העסקית ב־59 לחודש או 590 לשנה. את הוצאת המודעות גובה Meta."]],
     ],
     [["ביזאפלי היא Meta Business Partner?", "לא. ביזאפלי היא Meta Tech Provider והאפליקציה עברה App Review ל־Lead Ads."]],
     [["/crm", "CRM"], ["/meta-campaigns", "קמפיינים"], ["/guides/meta-lead-ads-to-crm", "מדריך"]],
@@ -986,7 +986,7 @@ PAGES["/solutions/lead-based"] = industry({
     "El negocio conecta su página de Facebook. Tras los permisos, los Lead Ads llegan con origen y estado nuevo. Un formulario en un sitio de BizUply hace lo mismo con origen Sitio. Los formularios de Google Ads son la tercera fuente automática.",
     [
       ["Cuando el lead ya existe", ["Seis estados: Nuevo, Contactado, Interesado, Convertido, Perdido y Lead antiguo. Una nota, una llamada o un WhatsApp quedan en la línea de tiempo."]],
-      ["Dinero", ["CRM solo: 49 dólares al mes. Las automatizaciones piden el plan de negocio a 99 al mes o 990 al año. La inversión la cobra Meta."]],
+      ["Dinero", ["CRM solo: 39 dólares al mes. Las automatizaciones piden el plan de negocio a 59 al mes o 590 al año. La inversión la cobra Meta."]],
     ],
     [["¿BizUply es Meta Business Partner?", "No. Es Meta Tech Provider y la app pasó App Review para Lead Ads."]],
     [["/crm", "CRM"], ["/meta-campaigns", "Campañas"], ["/guides/meta-lead-ads-to-crm", "Guía"]],
@@ -999,7 +999,7 @@ PAGES["/solutions/lead-based"] = industry({
     "O negócio conecta a própria página do Facebook. Depois das permissões, os Lead Ads chegam com origem e status novo. Um formulário num site da BizUply faz o mesmo com origem Site. Os formulários do Google Ads são a terceira fonte automática.",
     [
       ["Quando o lead já existe", ["Seis status: Novo, Contatado, Interessado, Convertido, Perdido e Lead antigo. Uma nota, uma ligação ou um WhatsApp ficam na linha do tempo."]],
-      ["Dinheiro", ["CRM sozinho: 49 dólares por mês. As automações pedem o plano de negócios a 99 por mês ou 990 por ano. O investimento é cobrado pela Meta."]],
+      ["Dinheiro", ["CRM sozinho: 39 dólares por mês. As automações pedem o plano de negócios a 59 por mês ou 590 por ano. O investimento é cobrado pela Meta."]],
     ],
     [["A BizUply é Meta Business Partner?", "Não. É Meta Tech Provider e o app passou App Review para Lead Ads."]],
     [["/crm", "CRM"], ["/meta-campaigns", "Campanhas"], ["/guides/meta-lead-ads-to-crm", "Guia"]],

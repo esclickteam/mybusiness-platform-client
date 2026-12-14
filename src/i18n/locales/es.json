@@ -208,7 +208,7 @@
     "faq9q": "¿Bizuply puede configurar y gestionar servicios para mi negocio?",
     "faq9a": "Sí. Un negocio puede usar las herramientas compatibles por su cuenta o solicitar ayuda profesional con servicios seleccionados, como la puesta en marcha de un sitio, flujos de trabajo y la configuración digital. Los servicios disponibles y su coste dependen del alcance del trabajo y de la oferta elegida.",
     "faq10q": "¿Cuánto cuesta Bizuply?",
-    "faq10a": "Bizuply ofrece distintos planes y servicios según las herramientas que un negocio necesita. El plan de CRM empieza en 49 dólares al mes, y el plan Business cuesta 99 dólares al mes o 990 dólares al año. WhatsApp Business API cuesta 29 dólares al mes por número conectado, y Meta factura los mensajes por separado. Visite la página de precios para ver los planes y servicios actuales.",
+    "faq10a": "Bizuply ofrece distintos planes y servicios según las herramientas que un negocio necesita. El plan de CRM empieza en 39 dólares al mes, y el plan Business cuesta 59 dólares al mes o 590 dólares al año. WhatsApp Business API cuesta 29 dólares al mes por número conectado, y Meta factura los mensajes por separado. Visite la página de precios para ver los planes y servicios actuales.",
     "finalTitle": "Reúna su negocio con Bizuply",
     "finalLead": "Descubra una forma más conectada de gestionar clientes, marketing, comunicación y el trabajo diario. Elija las herramientas que encajan con su negocio y empiece a construir un espacio alrededor de su manera de operar.",
     "finalPricing": "Explorar precios",
@@ -6760,12 +6760,12 @@
       "redirecting": "Te llevamos al pago…",
       "badge": "Plan Business",
       "titleLead": "Mejora a Business",
-      "save": "$99/mes",
+      "save": "$59/mes",
       "endsIn": "La oferta termina en {{time}}",
       "timeLeft": "{{hours}} h {{minutes}} min",
       "body": "Activa automatizaciones, CRM, mensajería y herramientas de IA de BizUply.",
       "thenMonthly": "Facturación mensual. Cancela cuando quieras.",
-      "cta": "Mejora por $99/mes",
+      "cta": "Mejora por $59/mes",
       "checkoutBusy": "Redirigiendo al pago...",
       "closeAria": "Cerrar oferta",
       "checkoutFailed": "No se pudo abrir el pago ahora. Inténtalo de nuevo.",
@@ -13988,7 +13988,7 @@
       },
       "price": {
         "q": "¿Cuánto cuesta el CRM?",
-        "a": "El plan de solo CRM cuesta $49 al mes y se renueva cada mes. El plan de negocio, que incluye CRM junto con citas, colaboraciones y automatizaciones, cuesta $99 al mes o $990 al año."
+        "a": "El plan de solo CRM cuesta $39 al mes y se renueva cada mes. El plan de negocio, que incluye CRM junto con citas, colaboraciones y automatizaciones, cuesta $59 al mes o $590 al año."
       }
     },
     "finalCta": {
@@ -14060,8 +14060,8 @@
       },
       "pricingNote": {
         "eyebrow": "Precios",
-        "title": "Solo el CRM cuesta $49 al mes",
-        "text": "El plan solo de CRM cuesta $49 al mes y se renueva cada mes. El plan de negocio, que incluye el CRM junto con citas, colaboraciones y automatizaciones, cuesta $99 al mes o $990 al año.",
+        "title": "Solo el CRM cuesta $39 al mes",
+        "text": "El plan solo de CRM cuesta $39 al mes y se renueva cada mes. El plan de negocio, que incluye el CRM junto con citas, colaboraciones y automatizaciones, cuesta $59 al mes o $590 al año.",
         "plans": "Ver todos los planes",
         "crmOnly": "Empezar solo con el CRM"
       },

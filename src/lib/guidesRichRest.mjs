@@ -4,11 +4,11 @@ export function installRemainingGuides(add, t) {
   add("what-is-a-crm", {
     title: t("What is a CRM for a small business? | Bizuply", "מהו CRM לעסק קטן? | ביזאפלי", "Qué es un CRM para un negocio pequeño | Bizuply", "O que é um CRM para um pequeno negócio | Bizuply", "ما هو CRM لنشاط صغير؟ | Bizuply"),
     description: t(
-      "A CRM is the record of people who might buy and people who already did. In BizUply, CRM only is $49 a month.",
-      "CRM הוא הרשומה של מי שעשוי לקנות ושל מי שכבר קנה. בביזאפלי, CRM בלבד עולה 49 דולר לחודש.",
-      "Un CRM es el registro de quien podría comprar y de quien ya compró. En BizUply, el CRM solo cuesta 49 dólares al mes.",
-      "Um CRM é o registro de quem pode comprar e de quem já comprou. Na BizUply, o CRM sozinho custa US$ 49 por mês.",
-      "CRM هو سجل من قد يشتري ومن اشترى فعلاً. في BizUply، CRM وحده 49 دولاراً في الشهر.",
+      "A CRM is the record of people who might buy and people who already did. In BizUply, CRM only is $39 a month.",
+      "CRM הוא הרשומה של מי שעשוי לקנות ושל מי שכבר קנה. בביזאפלי, CRM בלבד עולה 39 דולר לחודש.",
+      "Un CRM es el registro de quien podría comprar y de quien ya compró. En BizUply, el CRM solo cuesta 39 dólares al mes.",
+      "Um CRM é o registro de quem pode comprar e de quem já comprou. Na BizUply, o CRM sozinho custa US$ 39 por mês.",
+      "CRM هو سجل من قد يشتري ومن اشترى فعلاً. في BizUply، CRM وحده 39 دولاراً في الشهر.",
     ),
     h1: t("What is a CRM for a small business?", "מהו CRM לעסק קטן?", "Qué es un CRM para un negocio pequeño", "O que é um CRM para um pequeno negócio", "ما هو CRM لنشاط صغير؟"),
     lede: t(
@@ -79,14 +79,14 @@ export function installRemainingGuides(add, t) {
       },
       {
         id: "price",
-        heading: t("What $49 includes, and what it does not", "מה כלול ב־49 דולר, ומה לא", "Qué incluyen los 49 dólares, y qué no", "O que os US$ 49 incluem, e o que não incluem", "ماذا يشمل مبلغ 49 دولاراً، وماذا لا يشمل"),
+        heading: t("What $39 includes, and what it does not", "מה כלול ב־39 דולר, ומה לא", "Qué incluyen los 39 dólares, y qué no", "O que os US$ 39 incluem, e o que não incluem", "ماذا يشمل مبلغ 39 دولاراً، وماذا لا يشمل"),
         paragraphs: [
           t(
-            "CRM only is $49 a month and renews monthly. It is the pipeline and the client file. The business plan is $99 a month or $990 a year and adds appointments, collaborations and automations. WhatsApp is not included in either plan: a connected number is $29 a month, and Meta bills messages separately. Meta messaging charges apply separately, based on usage and message category.",
-            "CRM בלבד עולה 49 דולר לחודש ומתחדש מדי חודש. זה הצינור ותיק הלקוח. החבילה העסקית עולה 99 דולר לחודש או 990 דולר לשנה ומוסיפה תורים, שיתופים ואוטומציות. וואטסאפ לא כלול באף מסלול: מספר מחובר עולה 29 דולר לחודש, ו־Meta מחייבת הודעות בנפרד. חיובי ההודעות של Meta מחושבים בנפרד, לפי השימוש וקטגוריית ההודעה.",
-            "El CRM solo cuesta 49 dólares al mes y se renueva cada mes. Es el pipeline y el expediente. El plan de negocio cuesta 99 dólares al mes o 990 al año y añade citas, colaboraciones y automatizaciones. WhatsApp no entra en ninguno: un número conectado cuesta 29 dólares al mes, y Meta cobra los mensajes aparte. Los cargos de mensajería de Meta se aplican aparte, según el uso y la categoría del mensaje.",
-            "O CRM sozinho custa US$ 49 por mês e renova todo mês. É o pipeline e o arquivo do cliente. O plano de negócios custa US$ 99 por mês ou US$ 990 por ano e acrescenta agenda, colaborações e automações. O WhatsApp não entra em nenhum: um número conectado custa US$ 29 por mês, e a Meta cobra as mensagens à parte. As cobranças de mensagens da Meta são à parte, conforme o uso e a categoria da mensagem.",
-            "CRM وحده 49 دولاراً في الشهر ويتجدد شهرياً. هو المسار وملف العميل. الخطة التجارية 99 دولاراً في الشهر أو 990 دولاراً في السنة وتضيف المواعيد والتعاون والأتمتة. واتساب ليس في أي خطة: الرقم المتصل 29 دولاراً في الشهر، وMeta تحصّل الرسائل بشكل منفصل. تُحسب رسوم رسائل Meta بشكل منفصل، حسب الاستخدام وفئة الرسالة.",
+            "CRM only is $39 a month and renews monthly. It is the pipeline and the client file. The business plan is $59 a month or $590 a year and adds appointments, collaborations and automations. WhatsApp is not included in either plan: a connected number is $29 a month, and Meta bills messages separately. Meta messaging charges apply separately, based on usage and message category.",
+            "CRM בלבד עולה 39 דולר לחודש ומתחדש מדי חודש. זה הצינור ותיק הלקוח. החבילה העסקית עולה 59 דולר לחודש או 590 דולר לשנה ומוסיפה תורים, שיתופים ואוטומציות. וואטסאפ לא כלול באף מסלול: מספר מחובר עולה 29 דולר לחודש, ו־Meta מחייבת הודעות בנפרד. חיובי ההודעות של Meta מחושבים בנפרד, לפי השימוש וקטגוריית ההודעה.",
+            "El CRM solo cuesta 39 dólares al mes y se renueva cada mes. Es el pipeline y el expediente. El plan de negocio cuesta 59 dólares al mes o 590 al año y añade citas, colaboraciones y automatizaciones. WhatsApp no entra en ninguno: un número conectado cuesta 29 dólares al mes, y Meta cobra los mensajes aparte. Los cargos de mensajería de Meta se aplican aparte, según el uso y la categoría del mensaje.",
+            "O CRM sozinho custa US$ 39 por mês e renova todo mês. É o pipeline e o arquivo do cliente. O plano de negócios custa US$ 59 por mês ou US$ 590 por ano e acrescenta agenda, colaborações e automações. O WhatsApp não entra em nenhum: um número conectado custa US$ 29 por mês, e a Meta cobra as mensagens à parte. As cobranças de mensagens da Meta são à parte, conforme o uso e a categoria da mensagem.",
+            "CRM وحده 39 دولاراً في الشهر ويتجدد شهرياً. هو المسار وملف العميل. الخطة التجارية 59 دولاراً في الشهر أو 590 دولاراً في السنة وتضيف المواعيد والتعاون والأتمتة. واتساب ليس في أي خطة: الرقم المتصل 29 دولاراً في الشهر، وMeta تحصّل الرسائل بشكل منفصل. تُحسب رسوم رسائل Meta بشكل منفصل، حسب الاستخدام وفئة الرسالة.",
           ),
         ],
         mistakes: [
@@ -104,7 +104,7 @@ export function installRemainingGuides(add, t) {
     faq: [
       [t("Does a CRM replace WhatsApp?", "האם CRM מחליף את וואטסאפ?", "¿Un CRM reemplaza a WhatsApp?", "Um CRM substitui o WhatsApp?", "هل يحل CRM محل واتساب؟"), t("No. WhatsApp is a separate subscription at $29 a month per connected number, plus Meta's message fees.", "לא. וואטסאפ הוא מנוי נפרד ב־29 דולר לחודש לכל מספר מחובר, ועוד חיובי ההודעות של Meta.", "No. WhatsApp es una suscripción aparte a 29 dólares al mes por número conectado, más las tarifas de mensaje de Meta.", "Não. O WhatsApp é uma assinatura à parte de US$ 29 por mês por número conectado, mais as tarifas de mensagem da Meta.", "لا. واتساب اشتراك منفصل بـ 29 دولاراً في الشهر لكل رقم متصل، إضافة إلى رسوم رسائل Meta.")],
       [t("How many lead statuses are there?", "כמה סטטוסים יש לליד?", "¿Cuántos estados de lead hay?", "Quantos status de lead existem?", "كم حالة للعميل المحتمل؟"), t("Six: New, Contacted, Interested, Converted, Lost and Old lead.", "שישה: חדש, נוצר קשר, מעוניין, הומר, אבוד וליד ישן.", "Seis: Nuevo, Contactado, Interesado, Convertido, Perdido y Lead antiguo.", "Seis: Novo, Contato feito, Interessado, Convertido, Perdido e Lead antigo.", "ست: جديد، وتم التواصل، ومهتم، وتم التحويل، وضائع، وعميل قديم.")],
-      [t("Can the $49 plan run an automation?", "האם מסלול 49 הדולר יכול להריץ אוטומציה?", "¿El plan de 49 dólares puede ejecutar una automatización?", "O plano de US$ 49 pode executar uma automação?", "هل تستطيع خطة 49 دولاراً تشغيل أتمتة؟"), t("No. Automations are on the business plan. The $49 plan keeps the record and the manual follow-up.", "לא. אוטומציות נמצאות בחבילה העסקית. מסלול 49 הדולר שומר את הרשומה ואת המעקב הידני.", "No. Las automatizaciones están en el plan de negocio. El plan de 49 dólares guarda el registro y el seguimiento manual.", "Não. As automações ficam no plano de negócios. O plano de US$ 49 guarda o registro e o acompanhamento manual.", "لا. الأتمتة في الخطة التجارية. خطة 49 دولاراً تحفظ السجل والمتابعة اليدوية.")],
+      [t("Can the $39 plan run an automation?", "האם מסלול 39 הדולר יכול להריץ אוטומציה?", "¿El plan de 39 dólares puede ejecutar una automatización?", "O plano de US$ 39 pode executar uma automação?", "هل تستطيع خطة 39 دولاراً تشغيل أتمتة؟"), t("No. Automations are on the business plan. The $49 plan keeps the record and the manual follow-up.", "לא. אוטומציות נמצאות בחבילה העסקית. מסלול 39 הדולר שומר את הרשומה ואת המעקב הידני.", "No. Las automatizaciones están en el plan de negocio. El plan de 39 dólares guarda el registro y el seguimiento manual.", "Não. As automações ficam no plano de negócios. O plano de US$ 39 guarda o registro e o acompanhamento manual.", "لا. الأتمتة في الخطة التجارية. خطة 39 دولاراً تحفظ السجل والمتابعة اليدوية.")],
     ],
   });
 }

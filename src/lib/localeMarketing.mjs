@@ -20,7 +20,7 @@ const CRM_FAQ = {
     ["¿Cómo funciona el calendario de citas?", "Se definen horarios por día y un catálogo de servicios con duración y precio. El sistema calcula huecos de 15 minutos. La cita guarda servicio, precio, estado de pago y una nota."],
     ["¿El cliente puede reservar solo?", "Sí. Hay una página de reserva donde elige servicio y fecha. Al reservar se envía un correo al cliente y al negocio, y la cita aparece en el calendario."],
     ["¿Puedo ver un resumen sin abrir el CRM?", "Sí. El panel del negocio muestra leads nuevos, leads sin tratar, el cambio frente al periodo anterior, una tabla de leads recientes y las próximas citas."],
-    ["¿Cuánto cuesta el CRM?", "CRM solo cuesta 49 dólares al mes, con renovación mensual. El plan de negocio, que incluye CRM junto con citas, colaboraciones y automatizaciones, cuesta 99 dólares al mes o 990 dólares al año."],
+    ["¿Cuánto cuesta el CRM?", "CRM solo cuesta 39 dólares al mes, con renovación mensual. El plan de negocio, que incluye CRM junto con citas, colaboraciones y automatizaciones, cuesta 59 dólares al mes o 590 dólares al año."],
   ],
   "pt-BR": [
     ["Quais status um lead pode ter?", "Seis: novo, contatado, interessado, convertido, perdido e lead antigo. Cada mudança fica na linha do tempo do lead."],
@@ -31,7 +31,7 @@ const CRM_FAQ = {
     ["Como funciona a agenda?", "Você define o horário de cada dia e um catálogo de serviços com duração e preço. O sistema calcula horários livres em passos de 15 minutos. O compromisso guarda serviço, preço, status de pagamento e uma nota."],
     ["O cliente pode agendar sozinho?", "Sim. Há uma página de agendamento. Na reserva, um e-mail vai para o cliente e para o negócio, e o compromisso entra na agenda."],
     ["Dá para ver um resumo sem abrir o CRM?", "Sim. O painel mostra leads novos, leads sem tratamento, a variação em relação ao período anterior, uma tabela dos leads recentes e os próximos compromissos."],
-    ["Quanto custa o CRM?", "CRM sozinho custa 49 dólares por mês, com renovação mensal. O plano de negócios, que inclui CRM junto com agenda, colaborações e automações, custa 99 dólares por mês ou 990 dólares por ano."],
+    ["Quanto custa o CRM?", "CRM sozinho custa 39 dólares por mês, com renovação mensal. O plano de negócios, que inclui CRM junto com agenda, colaborações e automações, custa 59 dólares por mês ou 990 dólares por ano."],
   ],
   ar: [
     ["ما حالات العميل المحتمل؟", "ست حالات: جديد، تم التواصل، مهتم، تم التحويل، مفقود، وعميل محتمل قديم. كل تغيير يُسجَّل في الخط الزمني."],
@@ -116,11 +116,11 @@ const PAGES = {
     ),
     "/pricing": page(
       "Precios | Bizuply",
-      "CRM solo: 49 dólares al mes. Plan de negocio: 99 dólares al mes o 990 al año. WhatsApp: 29 dólares al mes por número conectado, más las tarifas de Meta.",
+      "CRM solo: 39 dólares al mes. Plan de negocio: 59 dólares al mes o 590 al año. WhatsApp: 29 dólares al mes por número conectado, más las tarifas de Meta.",
       "Precios",
       "Precios",
       [
-        "CRM solo cuesta 49 dólares al mes. El plan de negocio cuesta 99 dólares al mes o 990 dólares al año e incluye CRM, citas, colaboraciones y automatizaciones.",
+        "CRM solo cuesta 39 dólares al mes. El plan de negocio cuesta 59 dólares al mes o 590 dólares al año e incluye CRM, citas, colaboraciones y automatizaciones.",
         "WhatsApp Cloud API cuesta 29 dólares al mes por número conectado. Las tarifas de mensajes de Meta se cobran aparte. Los cargos de mensajería de Meta se aplican aparte, según el uso y la categoría del mensaje.",
         "El sitio web tiene un precio anual propio en la página de precios. No forma parte del producto CRM.",
       ],
@@ -141,14 +141,14 @@ const PAGES = {
     ),
     "/crm": page(
       "Software CRM para empresas con anuncios de clientes potenciales | Bizuply",
-      "Gestione leads y clientes en un solo CRM. Meta Lead Ads, Google Ads y su sitio entran en un pipeline, con expediente y citas. CRM solo: 49 dólares al mes.",
+      "Gestione leads y clientes en un solo CRM. Meta Lead Ads, Google Ads y su sitio entran en un pipeline, con expediente y citas. CRM solo: 39 dólares al mes.",
       "CRM",
       "Cada lead, cada cliente y cada cita en un solo lugar",
       [
         "Las consultas de Facebook, Instagram, Google Ads y su sitio entran en un pipeline con estado, notas y tareas. Desde ahí se sigue al expediente, al calendario y al catálogo de servicios.",
         "Los estados son nuevo, contactado, interesado, convertido, perdido y lead antiguo. Cada cambio queda en la línea de tiempo.",
         "Sirve a negocios de servicios, a equipos que usan formularios de leads y a negocios cuyo sitio de Bizuply debe alimentar el mismo pipeline.",
-        "CRM solo cuesta 49 dólares al mes. El plan de negocio, con CRM, citas, colaboraciones y automatizaciones, cuesta 99 dólares al mes o 990 dólares al año.",
+        "CRM solo cuesta 39 dólares al mes. El plan de negocio, con CRM, citas, colaboraciones y automatizaciones, cuesta 59 dólares al mes o 590 dólares al año.",
       ],
       CRM_FAQ.es,
     ),
@@ -159,7 +159,7 @@ const PAGES = {
       "Automatizaciones para el negocio",
       [
         "Una automatización empieza con un disparador, por ejemplo un lead nuevo o un cambio de estado. Después puede crear una tarea, enviar un recordatorio o actualizar el seguimiento.",
-        "Las automatizaciones forman parte del plan de negocio, de 99 dólares al mes o 990 dólares al año, junto con CRM, citas y colaboraciones.",
+        "Las automatizaciones forman parte del plan de negocio, de 59 dólares al mes o 590 dólares al año, junto con CRM, citas y colaboraciones.",
         "No sustituyen la aprobación de plantillas de WhatsApp ni el gasto publicitario de Meta.",
       ],
     ),
@@ -224,7 +224,7 @@ const PAGES = {
         "Desde el panel se conecta la cuenta de anuncios de Meta del propio negocio. Se pueden crear y editar campañas, conjuntos de anuncios y anuncios, con presupuesto a nivel de campaña o de conjunto.",
         "El panel muestra resultados de las campañas conectadas. Los formularios de Lead Ads pueden entrar al CRM con origen y estado, el mismo flujo descrito en la página de CRM.",
         "El seguimiento posterior se hace con tareas del CRM y, en el plan de negocio, con automatizaciones. Bizuply no sustituye el pago del medio: Meta cobra el gasto publicitario.",
-        "No hay un precio aparte de campañas en esta página. CRM solo cuesta 49 dólares al mes. El plan de negocio cuesta 99 dólares al mes o 990 al año.",
+        "No hay un precio aparte de campañas en esta página. CRM solo cuesta 39 dólares al mes. El plan de negocio cuesta 59 dólares al mes o 590 al año.",
       ],
     ),
     "/guides": page(
@@ -271,11 +271,11 @@ cloneShape("pt-BR", {
   "/how-it-works": page("Como a BizUply funciona | Gestão conectada do negócio", "Veja como a BizUply liga marketing, leads, clientes, WhatsApp, vendas e automação num mesmo fluxo de trabalho.", "Como funciona", "Como a BizUply torna a gestão de um negócio mais simples", ["Da primeira consulta ao relacionamento com o cliente, o trabalho fica num mesmo espaço. O que entra depende do plano e das ligações."]),
   "/pricing": page(
     "Preços | Bizuply",
-    "CRM sozinho: 49 dólares por mês. Plano de negócios: 99 dólares por mês ou 990 por ano. WhatsApp: 29 dólares por mês por número, mais as tarifas da Meta.",
+    "CRM sozinho: 39 dólares por mês. Plano de negócios: 59 dólares por mês ou 590 por ano. WhatsApp: 29 dólares por mês por número, mais as tarifas da Meta.",
     "Preços",
     "Preços",
     [
-      "CRM sozinho custa 49 dólares por mês. O plano de negócios custa 99 dólares por mês ou 990 dólares por ano e inclui CRM, agenda, colaborações e automações.",
+      "CRM sozinho custa 39 dólares por mês. O plano de negócios custa 59 dólares por mês ou 990 dólares por ano e inclui CRM, agenda, colaborações e automações.",
       "WhatsApp Cloud API custa 29 dólares por mês por número conectado. As tarifas de mensagem da Meta são cobradas à parte. As cobranças de mensagens da Meta são à parte, conforme o uso e a categoria da mensagem.",
       "O site tem um preço anual próprio na página de preços. Ele não faz parte do produto de CRM.",
     ],
@@ -284,14 +284,14 @@ cloneShape("pt-BR", {
   "/solutions": page("Soluções para negócios | Bizuply", "Uma plataforma para negócios de serviço que recebem leads, marcam horários e respondem no WhatsApp.", "Soluções", "Soluções para negócios", ["A Bizuply serve a negócios que precisam de um pipeline, um arquivo de cliente e uma agenda. Ela não substitui o gerenciador de anúncios da Meta."]),
   "/crm": page(
     "CRM para pequenas empresas com anúncios de cadastro | Bizuply",
-    "Gerencie leads e clientes em um CRM. Meta Lead Ads, Google Ads e o seu site entram em um pipeline, com arquivo e agenda. CRM sozinho: 49 dólares por mês.",
+    "Gerencie leads e clientes em um CRM. Meta Lead Ads, Google Ads e o seu site entram em um pipeline, com arquivo e agenda. CRM sozinho: 39 dólares por mês.",
     "CRM",
     "Cada lead, cada cliente e cada compromisso em um só lugar",
     [
       "Consultas do Facebook, do Instagram, do Google Ads e do seu site entram em um pipeline com status, notas e tarefas. Dali seguem para o arquivo, a agenda e o catálogo de serviços.",
       "Os status são novo, contatado, interessado, convertido, perdido e lead antigo. Cada mudança fica na linha do tempo.",
       "Serve a negócios de serviço, a equipes que usam formulários de lead e a negócios cujo site da Bizuply precisa alimentar o mesmo pipeline.",
-      "CRM sozinho custa 49 dólares por mês. O plano de negócios, com CRM, agenda, colaborações e automações, custa 99 dólares por mês ou 990 dólares por ano.",
+      "CRM sozinho custa 39 dólares por mês. O plano de negócios, com CRM, agenda, colaborações e automações, custa 59 dólares por mês ou 990 dólares por ano.",
     ],
     CRM_FAQ["pt-BR"],
   ),
@@ -302,7 +302,7 @@ cloneShape("pt-BR", {
     "Automações para o negócio",
     [
       "Uma automação começa com um gatilho, por exemplo um lead novo ou uma mudança de status. Depois ela pode criar uma tarefa, enviar um lembrete ou atualizar o acompanhamento.",
-      "As automações fazem parte do plano de negócios, de 99 dólares por mês ou 990 dólares por ano, junto com CRM, agenda e colaborações.",
+      "As automações fazem parte do plano de negócios, de 59 dólares por mês ou 990 dólares por ano, junto com CRM, agenda e colaborações.",
       "Elas não substituem a aprovação de modelos do WhatsApp nem o investimento em mídia da Meta.",
     ],
   ),
@@ -343,7 +343,7 @@ cloneShape("pt-BR", {
       "No painel, o negócio conecta a própria conta de anúncios da Meta. Dá para criar e editar campanhas, conjuntos de anúncios e anúncios, com orçamento na campanha ou no conjunto.",
       "O painel mostra resultados das campanhas conectadas. Formulários de Lead Ads podem entrar no CRM com origem e status, o mesmo fluxo da página de CRM.",
       "O acompanhamento seguinte usa tarefas do CRM e, no plano de negócios, automações. A Bizuply não substitui o pagamento da mídia.",
-      "Não há um preço separado de campanhas nesta página. CRM sozinho custa 49 dólares por mês. O plano de negócios custa 99 dólares por mês ou 990 por ano.",
+      "Não há um preço separado de campanhas nesta página. CRM sozinho custa 39 dólares por mês. O plano de negócios custa 59 dólares por mês ou 590 por ano.",
     ],
   ),
   "/guides": page(

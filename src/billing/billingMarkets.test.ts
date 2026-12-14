@@ -17,8 +17,8 @@ describe("billing markets", () => {
       expect(market.stripeCurrency).toBe("usd");
       expect(market.prices).toEqual({
         websiteAnnual: 129,
-        crmMonthly: 49,
-        businessMonthly: 99,
+        crmMonthly: 39,
+        businessMonthly: 59,
         websiteStaffBuild: 399,
       });
     }
@@ -26,7 +26,7 @@ describe("billing markets", () => {
 
   it("maps countries to market ids", () => {
     expect(billingMarketFromCountry("IL").id).toBe("israel");
-    expect(billingMarketFromCountry("IL").prices.businessMonthly).toBe(99);
+    expect(billingMarketFromCountry("IL").prices.businessMonthly).toBe(59);
     expect(billingMarketFromCountry("US").id).toBe("usa");
     expect(billingMarketFromCountry("ES").id).toBe("europe");
     expect(billingMarketFromCountry("BR").id).toBe("brazil");
@@ -62,7 +62,7 @@ describe("billing markets", () => {
 
     expect(resolveBillingCountry({ language: "ar" })).toBe("AE");
     expect(resolveBillingMarket({ language: "ar" }).id).toBe("uae");
-    expect(resolveBillingMarket({ language: "en" }).prices.businessMonthly).toBe(99);
+    expect(resolveBillingMarket({ language: "en" }).prices.businessMonthly).toBe(59);
   });
 
   it("prefers locale default over geo for public pages without billingCountry", () => {
@@ -75,9 +75,9 @@ describe("billing markets", () => {
 
   it("builds lookup keys and yearly amounts from the USD list", () => {
     const usa = billingMarketFromCountry("US");
-    expect(stripeLookupKeyForPlan("monthly", usa)).toBe("bizuply_monthly_99_usd");
+    expect(stripeLookupKeyForPlan("monthly", usa)).toBe("bizuply_monthly_59_usd");
     expect(planAmount("website", usa)).toBe(129);
-    expect(planAmount("yearly", billingMarketFromCountry("IL"))).toBe(990);
+    expect(planAmount("yearly", billingMarketFromCountry("IL"))).toBe(590);
     expect(formatMarketMoney(99, "USD", "en-US")).toContain("99");
     expect(formatMarketMoney(99, "USD", "he-IL")).not.toMatch(/₪/);
   });
