@@ -78,6 +78,7 @@ type AccessUser = {
   isGuidedDemo?: boolean;
   isShowcaseDemo?: boolean;
   automationsAccessible?: boolean;
+  whatsappOnlyWorkspace?: boolean;
   role?: string | null;
   subscriptionPlan?: string | null;
   activeProducts?: unknown;
@@ -195,6 +196,7 @@ export default function DashboardOverview({
     whatsappInNav: navModuleVisible(user, businessId, "whatsapp"),
     metaInNav: navModuleVisible(user, businessId, "meta-campaigns"),
     automationsAccessible: user?.automationsAccessible,
+    whatsappOnlyWorkspace: user?.whatsappOnlyWorkspace === true,
   });
   const whatsappReads = useWhatsAppDashboardReads(
     typeof businessId === "string" ? businessId : undefined,
@@ -505,7 +507,8 @@ export default function DashboardOverview({
         ) : null}
       </section>
 
-      <section className="bx-work">
+      <section className={visiblePerformanceTabs.length ? "bx-work" : "bx-work is-single"}>
+        {visiblePerformanceTabs.length ? (
         <div className="bx-stage" data-demo-target="dashboard-performance-chart">
           {visiblePerformanceTabs.length ? (
             <>
@@ -600,6 +603,7 @@ export default function DashboardOverview({
             </div>
           ) : null}
         </div>
+        ) : null}
 
         <aside className="bx-side">
           {surfaces.leads ? (

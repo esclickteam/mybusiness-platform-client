@@ -310,6 +310,7 @@ function ModuleAccessGuard({
   planLimited,
   apiPortal,
   automationsAccessible,
+  whatsappOnlyWorkspace,
   children,
 }) {
   const location = useLocation();
@@ -325,6 +326,7 @@ function ModuleAccessGuard({
   if (
     !isDashboardPathAllowed(location.pathname, limited || enabledModules, {
       automationsAccessible,
+      whatsappOnlyWorkspace,
     })
   ) {
     // Plan-limited accounts (e.g. website-only buyers) see an upgrade screen
@@ -333,6 +335,9 @@ function ModuleAccessGuard({
       Array.isArray(limited) && limited.length > 0 && limited.every((key) => key === "saas");
     if (saasOnlySurface) {
       return <Navigate to={`/business/${businessId}/dashboard/saas`} replace />;
+    }
+    if (whatsappOnlyWorkspace) {
+      return <Navigate to={`/business/${businessId}/dashboard/dashboard`} replace />;
     }
     if (planLimited || automationsAccessible === false) {
       // The workspace shell renders the upgrade card so the sidebar stays available.
@@ -409,7 +414,7 @@ const BusinessDashboardRoutes = () => {
   ]);
 
   useEffect(() => {
-    if (!businessId || apiPortal) return;
+    if (!businessId || apiPortal || user?.whatsappOnlyWorkspace) return;
 
     queryClient.prefetchQuery({
       queryKey: ["businessProfile", businessId],
@@ -426,7 +431,7 @@ const BusinessDashboardRoutes = () => {
       queryFn: async () =>
         (await API.get(`/appointments?businessId=${businessId}`)).data,
     });
-  }, [businessId, apiPortal, queryClient]);
+  }, [businessId, apiPortal, queryClient, user?.whatsappOnlyWorkspace]);
 
   if (!businessId) {
     return <BizuplyLoader fullScreen label="Loading business info..." />;
@@ -442,6 +447,7 @@ const BusinessDashboardRoutes = () => {
           planLimited={Boolean(user?.planLimited)}
           apiPortal={apiPortal}
           automationsAccessible={user?.automationsAccessible}
+          whatsappOnlyWorkspace={Boolean(user?.whatsappOnlyWorkspace)}
         >
         <Routes>
         <Route path="" element={<BusinessDashboardLayout />}>

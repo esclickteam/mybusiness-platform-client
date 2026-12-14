@@ -287,6 +287,9 @@ export default function BusinessDashboardLayout() {
         automationsAccessible: (
           user as { automationsAccessible?: boolean } | null
         )?.automationsAccessible,
+        whatsappOnlyWorkspace: Boolean(
+          (user as { whatsappOnlyWorkspace?: boolean } | null)?.whatsappOnlyWorkspace
+        ),
       }
     );
 

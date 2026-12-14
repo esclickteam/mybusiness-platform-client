@@ -80,6 +80,29 @@ describe("resolveDashboardSurfaces", () => {
     expect(surfaces.whatsapp).toBe(false);
   });
 
+  it("shows only WhatsApp on the Evently workspace dashboard", () => {
+    const surfaces = resolveDashboardSurfaces({
+      enabledModules: ["dashboard", "whatsapp"],
+      entitlements: {
+        ...crmOnly,
+        ...whatsappOnly,
+        appointments: { enabled: true, includedInPlan: true },
+        campaignManagement: { enabled: true, includedInPlan: true },
+      },
+      whatsappInNav: true,
+      metaInNav: true,
+      whatsappOnlyWorkspace: true,
+    });
+
+    expect(surfaces.whatsapp).toBe(true);
+    expect(surfaces.leads).toBe(false);
+    expect(surfaces.appointments).toBe(false);
+    expect(surfaces.website).toBe(false);
+    expect(surfaces.metaCampaigns).toBe(false);
+    expect(surfaces.automations).toBe(false);
+    expect(surfaces.advisor).toBe(false);
+  });
+
   it("hides automations when the existing access flag is closed", () => {
     const surfaces = resolveDashboardSurfaces({
       enabledModules: ["dashboard", "crm", "automations"],

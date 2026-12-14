@@ -304,6 +304,32 @@ describe("BusinessWorkspaceNav restricted nav allowlist", () => {
     expect(navLink(OTHER_BUSINESS_ID, "help-center")).not.toBeNull();
   });
 
+  it("keeps dashboard, WhatsApp, and help for the Evently workspace", async () => {
+    await renderNav({
+      user: {
+        businessId: OTHER_BUSINESS_ID,
+        role: "business",
+        enabledModules: ["dashboard", "whatsapp"],
+        whatsappOnlyWorkspace: true,
+        securityScannerAccess: false,
+      },
+      urlBusinessId: OTHER_BUSINESS_ID,
+    });
+
+    expect(navLink(OTHER_BUSINESS_ID, "dashboard")).not.toBeNull();
+    expect(whatsappLink(OTHER_BUSINESS_ID)).not.toBeNull();
+    expect(navLink(OTHER_BUSINESS_ID, "help-center")).not.toBeNull();
+    expect(navLink(OTHER_BUSINESS_ID, "crm")).toBeNull();
+    expect(navLink(OTHER_BUSINESS_ID, "automations")).toBeNull();
+    expect(metaCampaignsLink(OTHER_BUSINESS_ID)).toBeNull();
+    expect(navLink(OTHER_BUSINESS_ID, "website")).toBeNull();
+    expect(navLink(OTHER_BUSINESS_ID, "billing")).toBeNull();
+    expect(navLink(OTHER_BUSINESS_ID, "security")).toBeNull();
+    expect(navLink(OTHER_BUSINESS_ID, "BizUply")).toBeNull();
+    expect(screen.getByText("WhatsApp")).toBeTruthy();
+    expect(screen.queryByText("WhatsApp and campaigns")).toBeNull();
+  });
+
   it("shows campaigns for a WhatsApp package that also includes Meta campaigns", async () => {
     const eventlyBusinessId = "6abcdba96130a8de386dfc86";
     await renderNav({
