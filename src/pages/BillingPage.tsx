@@ -133,7 +133,12 @@ export default function BillingPage() {
   const navigate = useNavigate();
   const { businessId: urlBusinessId } = useParams();
   const { user, refreshUser, setUser } = useAuth() as {
-    user: { _id?: string; businessId?: string; subscriptionCancelled?: boolean } | null;
+    user: {
+      _id?: string;
+      businessId?: string;
+      subscriptionCancelled?: boolean;
+      internalBizuplyWorkspace?: boolean;
+    } | null;
     refreshUser: (force?: boolean) => Promise<void>;
     setUser: React.Dispatch<React.SetStateAction<Record<string, unknown> | null>>;
   };
@@ -493,7 +498,6 @@ export default function BillingPage() {
               <p className="mt-3 max-w-2xl text-sm leading-6 text-slate-600">
                 {t("billing.subtitle")}
               </p>
-
               {summary?.trialAccess?.active ? (
                 <p className="mt-3 text-sm font-bold text-amber-700">
                   {t("billing.trialAccessNote", {
@@ -506,12 +510,14 @@ export default function BillingPage() {
                 <StatChip
                   label={t("billing.summary.planName")}
                   value={
-                    summary?.primaryPlanName
-                      ? chargeLabel({
-                          sku: overview?.primaryPlan?.sku,
-                          name: summary.primaryPlanName,
-                        })
-                      : t("billing.summary.noActivePlan")
+                    user?.internalBizuplyWorkspace
+                      ? "חשבון פנימי של Bizuply – גישה מלאה לכל המודולים ללא עלות מנוי"
+                      : summary?.primaryPlanName
+                        ? chargeLabel({
+                            sku: overview?.primaryPlan?.sku,
+                            name: summary.primaryPlanName,
+                          })
+                        : t("billing.summary.noActivePlan")
                   }
                 />
                 <StatChip
@@ -553,13 +559,29 @@ export default function BillingPage() {
           </div>
         </section>
 
+        {user?.internalBizuplyWorkspace ? (
+          <p
+            className="rounded-2xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm font-bold leading-6 text-emerald-950"
+            data-testid="bizuply-workspace-billing-note"
+          >
+            חשבון פנימי של Bizuply – גישה מלאה לכל המודולים ללא עלות מנוי
+          </p>
+        ) : null}
+
         {/* Primary plan */}
         <SectionCard
           badge={t("billing.subscription")}
           title={t("billing.primaryPlanTitle")}
           hint={t("billing.yourPlanHint")}
         >
-          {!primaryPlan ? (
+          {user?.internalBizuplyWorkspace ? (
+            <p
+              className="text-base font-black leading-7 text-slate-900"
+              data-testid="bizuply-workspace-internal-account"
+            >
+              חשבון פנימי של Bizuply – גישה מלאה לכל המודולים ללא עלות מנוי
+            </p>
+          ) : !primaryPlan ? (
             <div className="space-y-4">
               <EmptyBlock
                 title={t("billing.empty.noPlan")}

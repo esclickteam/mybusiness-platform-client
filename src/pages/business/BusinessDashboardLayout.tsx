@@ -29,6 +29,12 @@ import {
   clearAdminActiveBusinessId,
   setAdminActiveBusinessId,
 } from "../../utils/adminTenant";
+import AdminWorkspaceModeSwitch from "../../components/AdminWorkspaceModeSwitch";
+import {
+  fetchBizuplyWorkspace,
+  isBizuplyWorkspaceBusinessId,
+  setBizuplyWorkspaceMode,
+} from "../../utils/bizuplyWorkspace";
 import { ensurePushSubscription, listenForPushSubscriptionChange } from "../../utils/push";
 import { clearManagedBusinessContext } from "../../lib/partnerManagedContext";
 import { refreshAccessTokenOnce } from "../../utils/tokenRefresh";
@@ -288,6 +294,36 @@ export default function BusinessDashboardLayout() {
     if (isAdmin && businessId) {
       setAdminActiveBusinessId(businessId);
     }
+  }, [isAdmin, businessId]);
+
+  const [bizuplyWorkspaceActive, setBizuplyWorkspaceActive] = useState(() =>
+    Boolean(isAdmin && businessId && isBizuplyWorkspaceBusinessId(businessId))
+  );
+
+  useEffect(() => {
+    if (!isAdmin || !businessId) {
+      setBizuplyWorkspaceActive(false);
+      return;
+    }
+    if (isBizuplyWorkspaceBusinessId(businessId)) {
+      setBizuplyWorkspaceMode("workspace");
+      setBizuplyWorkspaceActive(true);
+      return;
+    }
+    let cancelled = false;
+    fetchBizuplyWorkspace()
+      .then((context) => {
+        if (cancelled) return;
+        const active = context.businessId === businessId;
+        if (active) setBizuplyWorkspaceMode("workspace");
+        setBizuplyWorkspaceActive(active);
+      })
+      .catch(() => {
+        if (!cancelled) setBizuplyWorkspaceActive(false);
+      });
+    return () => {
+      cancelled = true;
+    };
   }, [isAdmin, businessId]);
 
   // Re-bind Web Push to the active business when permission is already granted.
@@ -799,28 +835,39 @@ export default function BusinessDashboardLayout() {
 
           {!isWebsiteFullScreen && isAdmin && (
             <div
-              className="
-                fixed top-0 z-[35] flex h-10 items-center justify-between
+              className={`
+                fixed top-0 z-[35] flex items-center justify-between
                 gap-3 border-b border-[#E0E6F0] bg-white px-4 text-sm text-[#111932]
-              "
+                ${bizuplyWorkspaceActive ? "h-12" : "h-10"}
+              `}
               style={{
                 left: isMobile ? 0 : isRtl ? 0 : sidebarWidth,
                 right: isMobile ? 0 : isRtl ? sidebarWidth : 0,
               }}
             >
               <span className="truncate font-semibold">
-                {t("layout.adminBarTitle")}
+                {bizuplyWorkspaceActive
+                  ? "סביבת העבודה של Bizuply"
+                  : t("layout.adminBarTitle")}
               </span>
-              <button
-                type="button"
-                onClick={handleBackToAdmin}
-                className="
-                  shrink-0 rounded-[6px] border border-[#E0E6F0] bg-[#F5F7FB] px-3 py-1 text-xs font-semibold text-[#111932]
-                  transition hover:border-[#2541F5] hover:text-[#2541F5]
-                "
-              >
-                {t("layout.backToAdmin")}
-              </button>
+              {bizuplyWorkspaceActive ? (
+                <AdminWorkspaceModeSwitch
+                  variant="business"
+                  systemLabel="ניהול המערכת"
+                  workspaceLabel="סביבת העבודה של Bizuply"
+                />
+              ) : (
+                <button
+                  type="button"
+                  onClick={handleBackToAdmin}
+                  className="
+                    shrink-0 rounded-[6px] border border-[#E0E6F0] bg-[#F5F7FB] px-3 py-1 text-xs font-semibold text-[#111932]
+                    transition hover:border-[#2541F5] hover:text-[#2541F5]
+                  "
+                >
+                  {t("layout.backToAdmin")}
+                </button>
+              )}
             </div>
           )}
 
@@ -832,7 +879,7 @@ export default function BusinessDashboardLayout() {
                 transition-all duration-300 lg:px-6
               "
               style={{
-                top: showTopBanner ? 56 : isAdmin ? 40 : 0,
+                top: showTopBanner ? 56 : isAdmin ? (bizuplyWorkspaceActive ? 48 : 40) : 0,
                 insetInlineStart: isMobile ? 0 : sidebarWidth,
                 insetInlineEnd: 0,
               }}
@@ -915,7 +962,9 @@ export default function BusinessDashboardLayout() {
                   ? "pt-14"
                   : "pt-0"
                 : isAdmin
-                  ? "pt-24"
+                  ? bizuplyWorkspaceActive
+                    ? "pt-[104px]"
+                    : "pt-24"
                   : showTopBanner
                     ? "pt-[112px]"
                     : "pt-14",
