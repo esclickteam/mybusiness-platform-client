@@ -15,6 +15,7 @@ import {
 } from "lucide-react";
 import API from "../../../../api";
 import { useAuth } from "../../../../context/AuthContext";
+import { useDashboardBusinessId } from "../../../../hooks/useDashboardBusinessId";
 import { useLocaleDir } from "../../../../hooks/useLocaleDir";
 import { workHoursQueryKey } from "../../../../hooks/useBusinessWorkHours";
 import { isFeatureAccessible } from "../../../../utils/entitlementAccess";
@@ -116,7 +117,7 @@ export default function CRMMain() {
   const location = useLocation();
   const navigate = useNavigate();
   const { user } = useAuth();
-  const businessId = user?.businessId || null;
+  const businessId = useDashboardBusinessId() || user?.businessId || null;
   const entitlements = user?.entitlements ?? null;
   const canAppointments = isFeatureAccessible(entitlements, "appointments");
 

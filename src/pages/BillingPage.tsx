@@ -133,7 +133,12 @@ export default function BillingPage() {
   const navigate = useNavigate();
   const { businessId: urlBusinessId } = useParams();
   const { user, refreshUser, setUser } = useAuth() as {
-    user: { _id?: string; businessId?: string; subscriptionCancelled?: boolean } | null;
+    user: {
+      _id?: string;
+      businessId?: string;
+      subscriptionCancelled?: boolean;
+      internalBizuplyWorkspace?: boolean;
+    } | null;
     refreshUser: (force?: boolean) => Promise<void>;
     setUser: React.Dispatch<React.SetStateAction<Record<string, unknown> | null>>;
   };
@@ -493,7 +498,6 @@ export default function BillingPage() {
               <p className="mt-3 max-w-2xl text-sm leading-6 text-slate-600">
                 {t("billing.subtitle")}
               </p>
-
               {summary?.trialAccess?.active ? (
                 <p className="mt-3 text-sm font-bold text-amber-700">
                   {t("billing.trialAccessNote", {
@@ -552,6 +556,15 @@ export default function BillingPage() {
             </div>
           </div>
         </section>
+
+        {user?.internalBizuplyWorkspace ? (
+          <p
+            className="rounded-2xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm font-bold leading-6 text-emerald-950"
+            data-testid="bizuply-workspace-billing-note"
+          >
+            סביבת העבודה הפנימית של Bizuply פטורה ממנוי פלטפורמה. לא נוצר חיוב על השימוש הפנימי. עלויות ספקים חיצוניים, כולל Meta ו-WhatsApp, חלות כרגיל.
+          </p>
+        ) : null}
 
         {/* Primary plan */}
         <SectionCard

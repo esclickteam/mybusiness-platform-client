@@ -168,6 +168,8 @@ const HEBREW_CHROME = {
   navigation: "ניווט אדמין",
   location: "מיקום",
   adminCrumb: "אדמין",
+  systemManagement: "ניהול המערכת",
+  bizuplyWorkspace: "סביבת העבודה של Bizuply",
 };
 
 const ENGLISH_CHROME = {
@@ -185,6 +187,8 @@ const ENGLISH_CHROME = {
   navigation: "Admin navigation",
   location: "Location",
   adminCrumb: "Admin",
+  systemManagement: "System management",
+  bizuplyWorkspace: "Bizuply workspace",
 };
 
 const SPANISH_GROUPS: Record<string, string> = {
@@ -278,6 +282,8 @@ const SPANISH_CHROME = {
   navigation: "Navegación de administración",
   location: "Ubicación",
   adminCrumb: "Admin",
+  systemManagement: "Administración del sistema",
+  bizuplyWorkspace: "Espacio de trabajo de Bizuply",
 };
 
 const PORTUGUESE_GROUPS: Record<string, string> = {
@@ -371,6 +377,8 @@ const PORTUGUESE_CHROME = {
   navigation: "Navegação da administração",
   location: "Local",
   adminCrumb: "Admin",
+  systemManagement: "Gestão do sistema",
+  bizuplyWorkspace: "Ambiente de trabalho da Bizuply",
 };
 
 const ARABIC_GROUPS: Record<string, string> = {
@@ -464,6 +472,8 @@ const ARABIC_CHROME = {
   navigation: "تنقل الإدارة",
   location: "الموقع",
   adminCrumb: "الإدارة",
+  systemManagement: "إدارة النظام",
+  bizuplyWorkspace: "مساحة عمل Bizuply",
 };
 
 const SHELL_BY_LANGUAGE = {

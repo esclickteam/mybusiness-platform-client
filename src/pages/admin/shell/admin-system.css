@@ -149,6 +149,34 @@
   margin-inline-start: auto;
 }
 
+.biz-admin-mode-switch {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px;
+  border: 1px solid var(--bz-border);
+  border-radius: 8px;
+  background: #f8fafc;
+}
+
+.biz-admin-mode-switch button {
+  border: 0;
+  background: transparent;
+  color: var(--bz-muted);
+  font: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 6px 10px;
+  border-radius: 6px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.biz-admin-mode-switch button.is-active {
+  background: var(--bz-surface);
+  color: var(--bz-text);
+  box-shadow: var(--bz-shadow);
+}
+
 .biz-admin-topbar .site-header__icon-btn {
   width: 36px;
   height: 36px;

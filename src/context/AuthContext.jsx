@@ -34,6 +34,7 @@ import {
   openCredentialSession,
 } from "../utils/sessionGate";
 import { clearAdminActiveBusinessId } from "../utils/adminTenant";
+import { applyBizuplyWorkspaceOverlay } from "../utils/bizuplyWorkspace";
 import {
   applyManagedSessionToUser,
   clearManagedBusinessContext,
@@ -142,7 +143,7 @@ function normalizeUser(user) {
   const hasPaid =
     user?.paymentStatus === "paid" || user?.paymentStatus === "active";
 
-  return {
+  return applyBizuplyWorkspaceOverlay({
     ...user,
 
     trialEndsAt,
@@ -171,7 +172,7 @@ function normalizeUser(user) {
       user.subscriptionStatus || user.status || user.subscriptionPlan || "free",
 
     hasAccess: isTrialActive || hasPaid || isPendingActivation,
-  };
+  });
 }
 
 /* ===========================

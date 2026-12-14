@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { useAuth } from "../../../context/AuthContext";
+import { useDashboardBusinessId } from "../../../hooks/useDashboardBusinessId";
 import { useLocaleDir } from "../../../hooks/useLocaleDir";
 import API from "../../../api";
 import { useTranslation } from "react-i18next";
@@ -70,7 +71,8 @@ const BizUplyAdvisor: React.FC = () => {
     loading: boolean;
   };
 
-  const businessId = user?.businessId || null;
+  const dashboardBusinessId = useDashboardBusinessId();
+  const businessId = dashboardBusinessId || user?.businessId || null;
   const userId = user?._id || user?.id || null;
 
   useEffect(() => {

@@ -1,5 +1,6 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { useDashboardBusinessId } from "../../../../hooks/useDashboardBusinessId";
 import {
   CalendarDays,
   CheckCircle2,
@@ -600,7 +601,8 @@ export default function CRMAppointmentsTab() {
   const { t, i18n } = useTranslation();
   const dir = useLocaleDir();
   const { user, socket } = useAuth() as AuthValue;
-  const businessId = user?.businessId || user?.business?._id || "";
+  const dashboardBusinessId = useDashboardBusinessId();
+  const businessId = dashboardBusinessId || user?.businessId || user?.business?._id || "";
   const unnamedClient = t("crm.common.unnamedClient");
   const dateLocale = i18n.language || "en-US";
   const emDash = t("crm.common.emDash");

@@ -33,6 +33,7 @@ import {
   toggleSoftphoneOpen,
 } from "../../../utils/adminSoftphoneStore";
 import { ensureMicrophoneAccess } from "../../../utils/softphoneMicrophone";
+import AdminWorkspaceModeSwitch from "../../../components/AdminWorkspaceModeSwitch";
 import { NAV_GROUPS, findNavMatch, isNavItemActive, type NavItem } from "./adminNav";
 import { adminShellCopy } from "./adminShellCopy";
 import "./admin-system.css";
@@ -337,6 +338,10 @@ export default function AdminShell() {
         </div>
 
         <div className="biz-admin-tools">
+          <AdminWorkspaceModeSwitch
+            systemLabel={shell.chrome.systemManagement}
+            workspaceLabel={shell.chrome.bizuplyWorkspace}
+          />
           {liveCall ? (
             <button type="button" className="biz-call-chip" onClick={openSoftphone}>
               {softphone.activeCall?.status === "incoming"

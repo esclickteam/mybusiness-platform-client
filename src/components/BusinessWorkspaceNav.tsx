@@ -258,6 +258,7 @@ export default function BusinessWorkspaceNav({
       subscriptionPlan?: string | null;
       activeProducts?: Array<{ key?: string } | string> | null;
       securityScannerAccess?: boolean;
+      internalBizuplyWorkspace?: boolean;
     } | null;
   };
   const t = tProp || ((key: string) => tI18n(key));
@@ -289,7 +290,8 @@ export default function BusinessWorkspaceNav({
   // who carry no businessId of their own.
   const showRestrictedNav =
     (canSeeRestrictedNav(user?.businessId || businessId) ||
-      Boolean(user?.isShowcaseDemo)) &&
+      Boolean(user?.isShowcaseDemo) ||
+      Boolean(user?.internalBizuplyWorkspace)) &&
     !Boolean(user?.isGuidedDemo);
   // A limited package that explicitly includes WhatsApp (or campaigns) must
   // see that entry even when the business is outside the pilot allowlist.

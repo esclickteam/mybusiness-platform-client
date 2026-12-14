@@ -1,11 +1,13 @@
 import { Navigate, useParams } from "react-router-dom";
 import { useAuth } from "../../../../context/AuthContext";
+import { useDashboardBusinessId } from "../../../../hooks/useDashboardBusinessId";
 
 export default function CollabLegacyRedirect() {
   const { tab } = useParams();
   const { user } = useAuth() as { user?: { businessId?: string } | null };
+  const businessId = useDashboardBusinessId() || user?.businessId || "";
 
-  if (!user?.businessId) {
+  if (!businessId) {
     return <Navigate to="/login" replace />;
   }
 
@@ -13,7 +15,7 @@ export default function CollabLegacyRedirect() {
 
   return (
     <Navigate
-      to={`/business/${user.businessId}/dashboard/collab${suffix}`}
+      to={`/business/${businessId}/dashboard/collab${suffix}`}
       replace
     />
   );
