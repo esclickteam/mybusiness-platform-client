@@ -3014,7 +3014,7 @@
     "modalExamples": "Ejemplos",
     "platformBadge": "Paquetes de sistema",
     "platformTitle": "Paquetes de sistema",
-    "platformSubtitle": "CRM, citas, colaboraciones e IA. Añade el complemento de sitio web como suscripción anual aparte.",
+    "platformSubtitle": "CRM, citas, automatizaciones e IA. Añade el complemento de sitio web como suscripción anual aparte.",
     "choosePurchase": "Elegir compra",
     "categories": {
       "all": "Todo",
@@ -3051,7 +3051,7 @@
       "monthly": {
         "name": "Bizuply Business",
         "badge": "Flexible",
-        "description": "Acceso al sistema de negocio Bizuply — CRM, citas, colaboraciones, automatizaciones e IA. El sitio no está incluido.",
+        "description": "Acceso al sistema de negocio Bizuply — CRM, citas, automatizaciones e IA. El sitio no está incluido.",
         "note": "Facturación mensual renovable",
         "button": "Empezar mensual",
         "pricePeriod": "/mes",
@@ -3075,7 +3075,7 @@
       "yearly": {
         "name": "Bizuply Business anual",
         "badge": "Mejor valor",
-        "description": "El sistema de negocio a un mejor precio anual — CRM, citas, colaboraciones e IA. El sitio no está incluido.",
+        "description": "El sistema de negocio a un mejor precio anual — CRM, citas e IA. El sitio no está incluido.",
         "note": "Facturación anual renovable · ahorra {{savings}} frente al mensual",
         "button": "Empezar anual",
         "pricePeriod": "/año",
@@ -3083,7 +3083,7 @@
           "0": "Todo lo del paquete Business mensual",
           "1": "Ahorro anual significativo",
           "2": "Acceso completo a todos los módulos de negocio",
-          "3": "CRM + citas + colaboraciones + IA",
+          "3": "CRM + citas + IA",
           "4": "Automatizaciones y alertas sin límites",
           "5": "Panel de rendimiento y analítica",
           "6": "Opción de añadir el sitio por separado",
@@ -3094,7 +3094,7 @@
       "crm_only": {
         "name": "Solo CRM",
         "badge": "Leads y clientes",
-        "description": "Gestión de leads y clientes. Sin citas, automatizaciones, colaboraciones ni WhatsApp.",
+        "description": "Gestión de leads y clientes. Sin citas, automatizaciones ni WhatsApp.",
         "note": "Cobro mensual renovable",
         "button": "Elegir CRM",
         "pricePeriod": "/mes",
@@ -3103,7 +3103,7 @@
           "1": "Perfiles, notas e historial de actividad",
           "2": "Tareas de seguimiento con fecha y hora",
           "3": "Campos personalizados en el expediente",
-          "4": "Citas, automatizaciones, colaboraciones y WhatsApp no están incluidos"
+          "4": "Citas, automatizaciones y WhatsApp no están incluidos"
         }
       },
       "whatsapp_api": {

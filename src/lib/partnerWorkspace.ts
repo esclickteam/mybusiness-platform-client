@@ -23,12 +23,10 @@ export const PARTNER_BUSINESS_TOOLS: PartnerBusinessTool[] = [
   { id: "crm", path: "crm", labelKey: "businessNav.crmSystem" },
   { id: "automations", path: "automations", labelKey: "businessNav.automations" },
   { id: "website", path: "website", labelKey: "businessNav.buildWebsite" },
-  { id: "pages", path: "build", labelKey: "businessNav.editBusinessPage" },
   { id: "appointments", path: "crm/appointments", labelKey: "crm.nav.appointments" },
   { id: "advisor", path: "BizUply", labelKey: "businessNav.bizuplyAdvisor" },
   { id: "reports", path: "crm/reports", labelKey: "crm.nav.reports" },
   { id: "dashboard", path: "dashboard", labelKey: "businessNav.dashboard" },
-  { id: "collab", path: "collab", labelKey: "businessNav.collaborations" },
   { id: "billing", path: "billing", labelKey: "businessNav.billing" },
 ];
 

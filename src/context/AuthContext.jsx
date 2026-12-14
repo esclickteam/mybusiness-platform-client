@@ -958,6 +958,7 @@ export function AuthProvider({ children }) {
           !isImpersonating &&
           !location.pathname.startsWith("/admin") &&
           !location.pathname.startsWith("/business/") &&
+          !location.pathname.startsWith("/business-profile/") &&
           !location.pathname.startsWith("/partner-materials")
         ) {
           const adminSocket = await openSocket(

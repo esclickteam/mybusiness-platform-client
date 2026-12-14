@@ -33,8 +33,8 @@ export function resolveDashboardSurfaces(input: {
     leads,
     appointments: leads && feature("appointments"),
     website,
-    reviews: website || moduleOn("build"),
-    collaborations: moduleOn("collab") && feature("collaborations"),
+    reviews: website,
+    collaborations: false,
     whatsapp:
       input.whatsappInNav &&
       (feature("whatsapp") || feature("whatsappManaged") || feature("whatsappApi")),

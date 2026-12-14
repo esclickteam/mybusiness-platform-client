@@ -38,6 +38,10 @@ import {
   PRICING_PAGE_PACKAGES,
   WEBSITE_ADDON,
 } from "../../data/pricingPackagesData";
+import {
+  isRetiredBusinessPricingLine,
+  stripRetiredBusinessCopy,
+} from "../../lib/retiredBusinessModules";
 import { SIGN_UP_URL } from "../public/whatsapp/siteConfig";
 import ServiceDetailModal from "../../components/pricing/ServiceDetailModal";
 import ServicePurchasePanel from "../../components/pricing/ServicePurchasePanel";
@@ -366,7 +370,9 @@ export default function Plans() {
           currency: billingMarket.currency,
           name: tx("name", pkg.nameHe, pkg.nameEn),
           badge: tx("badge", pkg.badgeHe, pkg.badgeEn),
-          description: tx("description", pkg.descriptionHe, pkg.descriptionEn),
+          description: stripRetiredBusinessCopy(
+            tx("description", pkg.descriptionHe, pkg.descriptionEn)
+          ),
           note:
             pkg.type === "yearly"
               ? t("pricing.packages.yearly.note", {
@@ -378,11 +384,14 @@ export default function Plans() {
           pricePeriod: tx("pricePeriod", pkg.pricePeriodHe, pkg.pricePeriodEn),
           allowsWebsiteAddon:
             pkg.allowsWebsiteAddon && billingMarket.id === "israel",
-          features: pkg.featuresEn.map((item, index) =>
-            t(`pricing.packages.${pkg.type}.features.${index}`, {
-              defaultValue: item,
-            })
-          ),
+          features: pkg.featuresEn
+            .map((item, index) =>
+              t(`pricing.packages.${pkg.type}.features.${index}`, {
+                defaultValue: item,
+              })
+            )
+            .filter((line) => !isRetiredBusinessPricingLine(line))
+            .map((line) => stripRetiredBusinessCopy(line)),
         };
       }),
     [billingMarket, t, yearlySavings]
@@ -660,7 +669,7 @@ export default function Plans() {
               {t("pricing.platformTitle")}
             </h2>
             <p className="mx-auto mt-4 max-w-2xl text-base font-semibold leading-7 text-slate-600">
-              {t("pricing.platformSubtitle")}
+              {stripRetiredBusinessCopy(t("pricing.platformSubtitle"))}
             </p>
           </motion.div>
 

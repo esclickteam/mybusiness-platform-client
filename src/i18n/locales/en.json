@@ -3009,7 +3009,7 @@
     "modalExamples": "Examples",
     "platformBadge": "System packages",
     "platformTitle": "System packages",
-    "platformSubtitle": "CRM, appointments, collaborations, and AI. Add the website add-on as a separate yearly subscription.",
+    "platformSubtitle": "CRM, appointments, automations, and AI. Add the website add-on as a separate yearly subscription.",
     "choosePurchase": "Choose purchase",
     "categories": {
       "all": "All",
@@ -3046,7 +3046,7 @@
       "monthly": {
         "name": "Bizuply Business",
         "badge": "Flexible",
-        "description": "Access to the Bizuply business system — CRM, appointments, collaborations, automations, and AI. Website not included.",
+        "description": "Access to the Bizuply business system — CRM, appointments, automations, and AI. Website not included.",
         "note": "Renewing monthly billing",
         "button": "Start monthly",
         "pricePeriod": "/month",
@@ -3070,7 +3070,7 @@
       "yearly": {
         "name": "Bizuply Business yearly",
         "badge": "Best value",
-        "description": "The business system at a better yearly price — CRM, appointments, collaborations, and AI. Website not included.",
+        "description": "The business system at a better yearly price — CRM, appointments, and AI. Website not included.",
         "note": "Renewing yearly billing · save {{savings}} vs monthly",
         "button": "Start yearly",
         "pricePeriod": "/year",
@@ -3078,7 +3078,7 @@
           "0": "Everything in the Business monthly package",
           "1": "Meaningful yearly savings",
           "2": "Full access to all business modules",
-          "3": "CRM + appointments + collaborations + AI",
+          "3": "CRM + appointments + AI",
           "4": "Automations and alerts without limits",
           "5": "Performance dashboard and analytics",
           "6": "Option to add website building separately",
@@ -3089,7 +3089,7 @@
       "crm_only": {
         "name": "CRM only",
         "badge": "Leads and clients",
-        "description": "Lead and client management. Appointments, automations, collaborations, and WhatsApp are not included.",
+        "description": "Lead and client management. Appointments, automations, and WhatsApp are not included.",
         "note": "Renewing monthly billing",
         "button": "Choose CRM",
         "pricePeriod": "/month",
@@ -3098,7 +3098,7 @@
           "1": "Customer profiles, notes, and activity history",
           "2": "Follow-up tasks with a date and time",
           "3": "Custom fields on the customer record",
-          "4": "Appointments, automations, collaborations, and WhatsApp are not included"
+          "4": "Appointments, automations, and WhatsApp are not included"
         }
       },
       "whatsapp_api": {
