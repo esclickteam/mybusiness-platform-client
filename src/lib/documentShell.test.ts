@@ -199,7 +199,7 @@ describe("first paint document shell", () => {
     expect(visibleH1Count(crm.body)).toBe(0);
     expect(rootInner(crm.body)).not.toContain("<h1");
     expect(noscriptCrawl(crm.body)).toContain("<h2>Frequently asked questions about CRM software</h2>");
-    expect(noscriptCrawl(crm.body)).toContain("CRM only is $49 per month");
+    expect(noscriptCrawl(crm.body)).toContain("CRM only is $39 per month");
 
     const hebrewCrm = await documentFor("https://bizuply.com/he/crm", "bizuply.com");
     expect(hebrewCrm.body).toContain("<h1>מערכת CRM שמחברת בין הלידים, הלקוחות והעבודה היומיומית</h1>");

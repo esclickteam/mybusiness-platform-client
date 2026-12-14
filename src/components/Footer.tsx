@@ -27,22 +27,6 @@ const SCAN_LABEL: Record<string, string> = {
   ar: "فحص ذكي للموقع",
 };
 
-const SOLUTION_LABELS: Record<string, Record<string, string>> = {
-  clinics: { en: "Clinics", he: "קליניקות", es: "Clínicas", "pt-BR": "Clínicas", ar: "عيادات" },
-  beauty: { en: "Beauty", he: "מכוני יופי", es: "Belleza", "pt-BR": "Beleza", ar: "التجميل" },
-  realEstate: { en: "Real estate", he: "נדל״ן", es: "Inmuebles", "pt-BR": "Imóveis", ar: "العقارات" },
-  restaurants: { en: "Restaurants", he: "מסעדות", es: "Restaurantes", "pt-BR": "Restaurantes", ar: "المطاعم" },
-  service: { en: "Service businesses", he: "נותני שירות", es: "Servicios", "pt-BR": "Prestadores", ar: "مقدمو الخدمات" },
-  agencies: { en: "Agencies", he: "סוכנויות", es: "Agencias", "pt-BR": "Agências", ar: "الوكالات" },
-  leads: { en: "Lead-based businesses", he: "עסקים מבוססי לידים", es: "Negocios de leads", "pt-BR": "Negócios de leads", ar: "أعمال العملاء المحتملين" },
-  ready: { en: "Ready systems", he: "מערכות מוכנות", es: "Sistemas listos", "pt-BR": "Sistemas prontos", ar: "أنظمة جاهزة" },
-};
-
-function solutionLabel(locale: string, key: string) {
-  const row = SOLUTION_LABELS[key];
-  return row[locale] || row.en;
-}
-
 export default function Footer() {
   const { t, i18n } = useTranslation();
   const year = new Date().getFullYear();
@@ -69,19 +53,6 @@ export default function Footer() {
         { label: t("footer.automations"), to: "/automations" },
         { label: t("footer.website"), to: "/website-builder" },
         { label: t("footer.agents"), to: "/agents" },
-      ],
-    },
-    {
-      title: t("footer.solutions"),
-      links: [
-        { label: solutionLabel(region, "clinics"), to: "/solutions/clinics" },
-        { label: solutionLabel(region, "beauty"), to: "/solutions/beauty" },
-        { label: solutionLabel(region, "realEstate"), to: "/solutions/real-estate" },
-        { label: solutionLabel(region, "restaurants"), to: "/solutions/restaurants" },
-        { label: solutionLabel(region, "service"), to: "/solutions/service-businesses" },
-        { label: solutionLabel(region, "agencies"), to: "/solutions/agencies" },
-        { label: solutionLabel(region, "leads"), to: "/solutions/lead-based" },
-        { label: solutionLabel(region, "ready"), to: "/solutions/ready-systems" },
       ],
     },
     {

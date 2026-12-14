@@ -187,11 +187,11 @@ export function applyGuideDepth(articles) {
         "افتحوا قائمة العملاء قبل فتح دردشة. لكل صف مصدر: نموذج موقع، أو نموذج Meta، أو نموذج Google Ads، أو شخص كتب العميل. الحالة الأولى جديد. الملف خلف الصف يحفظ الهاتف والبريد والملاحظات.",
       ),
       text(
-        "CRM only is $49 a month and renews monthly. It is the pipeline and the client file. Appointments, collaborations and automations are on the business plan at $99 a month or $990 a year. WhatsApp Business API is separate: $29 a month per connected number. Meta messaging charges apply separately, based on usage and message category.",
-        "CRM בלבד עולה 49 דולר לחודש ומתחדש מדי חודש. זה הצינור ותיק הלקוח. תורים, שיתופים ואוטומציות נמצאים בחבילה העסקית ב־99 דולר לחודש או 990 דולר לשנה. WhatsApp Business API נפרד: 29 דולר לחודש לכל מספר מחובר. חיובי ההודעות של Meta מחושבים בנפרד, לפי השימוש וקטגוריית ההודעה.",
-        "El CRM solo cuesta 49 dólares al mes y se renueva cada mes. Es el pipeline y el expediente. Las citas, las colaboraciones y las automatizaciones están en el plan de negocio a 99 dólares al mes o 990 al año. WhatsApp no entra en ninguno: un número conectado cuesta 29 dólares al mes, y Meta cobra los mensajes aparte.",
-        "O CRM sozinho custa US$ 49 por mês e renova todo mês. É o pipeline e o arquivo do cliente. Agenda, colaborações e automações ficam no plano de negócios a US$ 99 por mês ou US$ 990 por ano. O WhatsApp não entra em nenhum: um número conectado custa US$ 29 por mês, e a Meta cobra as mensagens à parte.",
-        "CRM وحده 49 دولاراً في الشهر ويتجدد شهرياً. هو المسار وملف العميل. المواعيد والتعاون والأتمتة في الخطة التجارية بـ 99 دولاراً في الشهر أو 990 في السنة. واتساب ليس في أي خطة: الرقم المتصل 29 دولاراً في الشهر، وMeta تحصّل الرسائل بشكل منفصل.",
+        "CRM only is $39 a month and renews monthly. It is the pipeline and the client file. Appointments, collaborations and automations are on the business plan at $59 a month or $590 a year. WhatsApp Business API is separate: $29 a month per connected number. Meta messaging charges apply separately, based on usage and message category.",
+        "CRM בלבד עולה 39 דולר לחודש ומתחדש מדי חודש. זה הצינור ותיק הלקוח. תורים, שיתופים ואוטומציות נמצאים בחבילה העסקית ב־59 דולר לחודש או 590 דולר לשנה. WhatsApp Business API נפרד: 29 דולר לחודש לכל מספר מחובר. חיובי ההודעות של Meta מחושבים בנפרד, לפי השימוש וקטגוריית ההודעה.",
+        "El CRM solo cuesta 39 dólares al mes y se renueva cada mes. Es el pipeline y el expediente. Las citas, las colaboraciones y las automatizaciones están en el plan de negocio a 59 dólares al mes o 590 al año. WhatsApp no entra en ninguno: un número conectado cuesta 29 dólares al mes, y Meta cobra los mensajes aparte.",
+        "O CRM sozinho custa US$ 39 por mês e renova todo mês. É o pipeline e o arquivo do cliente. Agenda, colaborações e automações ficam no plano de negócios a US$ 59 por mês ou US$ 590 por ano. O WhatsApp não entra em nenhum: um número conectado custa US$ 29 por mês, e a Meta cobra as mensagens à parte.",
+        "CRM وحده 39 دولاراً في الشهر ويتجدد شهرياً. هو المسار وملف العميل. المواعيد والتعاون والأتمتة في الخطة التجارية بـ 59 دولاراً في الشهر أو 590 في السنة. واتساب ليس في أي خطة: الرقم المتصل 29 دولاراً في الشهر، وMeta تحصّل الرسائل بشكل منفصل.",
       ),
     ],
     steps: [
@@ -245,10 +245,10 @@ export function applyGuideDepth(articles) {
       ),
       text(
         "The $49 plan can store the lead. An automation that creates the next task when the status changes is on the business plan. Meta still bills the ads. BizUply is a Meta Tech Provider and the app passed Meta App Review for Lead Ads. That is not a Meta Business Partner badge, and connecting the page does not start spend.",
-        "מסלול 49 הדולר יכול לשמור את הליד. אוטומציה שיוצרת את המשימה הבאה כשהסטטוס משתנה נמצאת בחבילה העסקית. Meta עדיין מחייבת את המודעות. ביזאפלי היא Meta Tech Provider והאפליקציה עברה Meta App Review ללידים ממודעות. זה לא תג Meta Business Partner, וחיבור הדף לא מתחיל הוצאה.",
-        "El plan de 49 dólares puede guardar el lead. Una automatización que cree la siguiente tarea cuando cambia el estado está en el plan de negocio. Meta sigue cobrando los anuncios. BizUply es Meta Tech Provider y la app pasó Meta App Review para Lead Ads. No es una insignia de Meta Business Partner, y conectar la página no inicia el gasto.",
-        "O plano de US$ 49 pode guardar o lead. Uma automação que crie a próxima tarefa quando o status muda fica no plano de negócios. A Meta continua cobrando os anúncios. A BizUply é Meta Tech Provider e o app passou no Meta App Review para Lead Ads. Não é um selo de Meta Business Partner, e conectar a página não inicia o gasto.",
-        "خطة 49 دولاراً تستطيع حفظ العميل. أتمتة تنشئ المهمة التالية عند تغيّر الحالة موجودة في الخطة التجارية. ما زالت Meta تحصّل الإعلانات. BizUply هي Meta Tech Provider واجتاز التطبيق Meta App Review لإعلانات العملاء. هذا ليس شارة Meta Business Partner، وربط الصفحة لا يبدأ الإنفاق.",
+        "מסלול 39 הדולר יכול לשמור את הליד. אוטומציה שיוצרת את המשימה הבאה כשהסטטוס משתנה נמצאת בחבילה העסקית. Meta עדיין מחייבת את המודעות. ביזאפלי היא Meta Tech Provider והאפליקציה עברה Meta App Review ללידים ממודעות. זה לא תג Meta Business Partner, וחיבור הדף לא מתחיל הוצאה.",
+        "El plan de 39 dólares puede guardar el lead. Una automatización que cree la siguiente tarea cuando cambia el estado está en el plan de negocio. Meta sigue cobrando los anuncios. BizUply es Meta Tech Provider y la app pasó Meta App Review para Lead Ads. No es una insignia de Meta Business Partner, y conectar la página no inicia el gasto.",
+        "O plano de US$ 39 pode guardar o lead. Uma automação que crie a próxima tarefa quando o status muda fica no plano de negócios. A Meta continua cobrando os anúncios. A BizUply é Meta Tech Provider e o app passou no Meta App Review para Lead Ads. Não é um selo de Meta Business Partner, e conectar a página não inicia o gasto.",
+        "خطة 39 دولاراً تستطيع حفظ العميل. أتمتة تنشئ المهمة التالية عند تغيّر الحالة موجودة في الخطة التجارية. ما زالت Meta تحصّل الإعلانات. BizUply هي Meta Tech Provider واجتاز التطبيق Meta App Review لإعلانات العملاء. هذا ليس شارة Meta Business Partner، وربط الصفحة لا يبدأ الإنفاق.",
       ),
     ],
   });
@@ -327,11 +327,11 @@ export function applyGuideDepth(articles) {
         "سمّوا الخدمة ولمن هي. احفظوا ثم اقرأوا الجملة نفسها في معاينة الهاتف. إذا قُصّت، قصّروها. الحفظ يبقي المسودة. النشر هو ما يستطيع الزائر فتحه.",
       ),
       text(
-        "If you would rather not edit, the expert build is $399 once for up to five pages on an existing template, with your content, a lead form, a CRM connection and up to two revision rounds. An extra page is $49. Content writing, if you ask for it, is $149. A basic store is an extra $399. Advanced custom design is an extra $799. Those are setup prices. CRM only remains $49 a month.",
-        "אם מעדיפים לא לערוך, בניית המומחה עולה 399 דולר חד־פעמית לעד חמישה עמודים על תבנית קיימת, עם התוכן שלכם, טופס לידים, חיבור ל־CRM ועד שני סבבי תיקונים. עמוד נוסף עולה 49 דולר. כתיבת תוכן, אם מבקשים אותה, עולה 149 דולר. חנות בסיסית היא תוספת של 399 דולר. עיצוב אישי מתקדם הוא תוספת של 799 דולר. אלה מחירי הקמה. CRM בלבד נשאר 49 דולר לחודש.",
-        "Si prefiere no editar, la construcción de experto cuesta 399 dólares una vez por hasta cinco páginas sobre una plantilla existente, con su contenido, un formulario, conexión al CRM y hasta dos rondas de cambios. Una página extra cuesta 49 dólares. La redacción, si la pide, cuesta 149. Una tienda básica suma 399. El diseño avanzado suma 799. El CRM solo sigue a 49 dólares al mes.",
-        "Se preferir não editar, a construção de especialista custa 399 dólares uma vez para até cinco páginas em um modelo existente, com o seu conteúdo, um formulário, ligação ao CRM e até duas rodadas de ajustes. Uma página extra custa 49 dólares. A redação, se pedir, custa 149. Uma loja básica soma 399. O design avançado soma 799. O CRM sozinho continua a US$ 49 por mês.",
-        "إذا فضّلتم عدم التحرير، فبناء المختص 399 دولاراً مرة واحدة لما يصل إلى خمس صفحات على قالب موجود، بمحتواكم ونموذج وربط بـ CRM وحتى جولتي تعديل. الصفحة الإضافية 49 دولاراً. كتابة المحتوى، إن طُلبت، 149 دولاراً. متجر أساسي إضافة 399 دولاراً. تصميم متقدم إضافة 799 دولاراً. يبقى CRM وحده 49 دولاراً في الشهر.",
+        "If you would rather not edit, the expert build is $399 once for up to five pages on an existing template, with your content, a lead form, a CRM connection and up to two revision rounds. An extra page is $49. Content writing, if you ask for it, is $149. A basic store is an extra $399. Advanced custom design is an extra $799. Those are setup prices. CRM only remains $39 a month.",
+        "אם מעדיפים לא לערוך, בניית המומחה עולה 399 דולר חד־פעמית לעד חמישה עמודים על תבנית קיימת, עם התוכן שלכם, טופס לידים, חיבור ל־CRM ועד שני סבבי תיקונים. עמוד נוסף עולה 39 דולר. כתיבת תוכן, אם מבקשים אותה, עולה 149 דולר. חנות בסיסית היא תוספת של 399 דולר. עיצוב אישי מתקדם הוא תוספת של 759 דולר. אלה מחירי הקמה. CRM בלבד נשאר 39 דולר לחודש.",
+        "Si prefiere no editar, la construcción de experto cuesta 399 dólares una vez por hasta cinco páginas sobre una plantilla existente, con su contenido, un formulario, conexión al CRM y hasta dos rondas de cambios. Una página extra cuesta 49 dólares. La redacción, si la pide, cuesta 149. Una tienda básica suma 399. El diseño avanzado suma 799. El CRM solo sigue a 39 dólares al mes.",
+        "Se preferir não editar, a construção de especialista custa 399 dólares uma vez para até cinco páginas em um modelo existente, com o seu conteúdo, um formulário, ligação ao CRM e até duas rodadas de ajustes. Uma página extra custa 49 dólares. A redação, se pedir, custa 149. Uma loja básica soma 399. O design avançado soma 799. O CRM sozinho continua a US$ 39 por mês.",
+        "إذا فضّلتم عدم التحرير، فبناء المختص 399 دولاراً مرة واحدة لما يصل إلى خمس صفحات على قالب موجود، بمحتواكم ونموذج وربط بـ CRM وحتى جولتي تعديل. الصفحة الإضافية 49 دولاراً. كتابة المحتوى، إن طُلبت، 149 دولاراً. متجر أساسي إضافة 399 دولاراً. تصميم متقدم إضافة 799 دولاراً. يبقى CRM وحده 39 دولاراً في الشهر.",
       ),
     ],
   });
@@ -349,10 +349,10 @@ export function applyGuideDepth(articles) {
       ),
       text(
         "The same pipeline also accepts Meta Lead Ads and Google Ads lead forms, each with its own source. The $49 plan can store the lead. An automation that reacts to it needs the business plan. The website-only product has its own yearly price on the pricing page. The $399 expert build is the setup, not the subscription.",
-        "אותו צינור מקבל גם לידים ממודעות Meta וטפסי Google Ads, כל אחד עם המקור שלו. מסלול 49 הדולר יכול לשמור את הליד. אוטומציה שמגיבה לו צריכה את החבילה העסקית. למוצר האתר בלבד יש מחיר שנתי משלו בעמוד המחירים. בניית 399 הדולר היא ההקמה, לא המנוי.",
-        "El mismo pipeline también acepta Lead Ads de Meta y formularios de Google Ads, cada uno con su origen. El plan de 49 dólares puede guardar el lead. Una automatización que reaccione necesita el plan de negocio.",
-        "O mesmo pipeline também aceita Lead Ads da Meta e formulários do Google Ads, cada um com a própria origem. O plano de US$ 49 pode guardar o lead. Uma automação que reaja precisa do plano de negócios.",
-        "المسار نفسه يقبل أيضاً إعلانات Meta ونماذج Google Ads، لكل منها مصدره. خطة 49 دولاراً تستطيع حفظ العميل. أتمتة تتفاعل معه تحتاج إلى الخطة التجارية.",
+        "אותו צינור מקבל גם לידים ממודעות Meta וטפסי Google Ads, כל אחד עם המקור שלו. מסלול 39 הדולר יכול לשמור את הליד. אוטומציה שמגיבה לו צריכה את החבילה העסקית. למוצר האתר בלבד יש מחיר שנתי משלו בעמוד המחירים. בניית 399 הדולר היא ההקמה, לא המנוי.",
+        "El mismo pipeline también acepta Lead Ads de Meta y formularios de Google Ads, cada uno con su origen. El plan de 39 dólares puede guardar el lead. Una automatización que reaccione necesita el plan de negocio.",
+        "O mesmo pipeline também aceita Lead Ads da Meta e formulários do Google Ads, cada um com a própria origem. O plano de US$ 39 pode guardar o lead. Uma automação que reaja precisa do plano de negócios.",
+        "المسار نفسه يقبل أيضاً إعلانات Meta ونماذج Google Ads، لكل منها مصدره. خطة 39 دولاراً تستطيع حفظ العميل. أتمتة تتفاعل معه تحتاج إلى الخطة التجارية.",
       ),
     ],
   });
@@ -369,11 +369,11 @@ export function applyGuideDepth(articles) {
         "حدّدوا ساعات العمل قبل البحث عن خانة. اليوم المغلق لا يعرض وقتاً. للخدمة مدة وسعر، ويعرض التقويم بدايات بخطوات 15 دقيقة. يحجز الفريق من التقويم. يمكن للعميل الحجز في الصفحة العامة حين تكون مفعّلة.",
       ),
       text(
-        "Appointments are on the business plan, at $99 a month or $990 a year. CRM only, at $49 a month, keeps the pipeline and the client file and does not include the calendar. The appointment stores the service, the price, a payment status and a note, on top of the time. To change the time, open the booking, choose another open slot, and save.",
-        "תורים נמצאים בחבילה העסקית, ב־99 דולר לחודש או 990 דולר לשנה. CRM בלבד, ב־49 דולר לחודש, שומר את הצינור ואת תיק הלקוח ולא כולל את היומן. התור שומר את השירות, את המחיר, סטטוס תשלום והערה, מעל השעה. כדי לשנות שעה פותחים את התור, בוחרים חלון פנוי אחר, ושומרים.",
-        "Las citas están en el plan de negocio, a 99 dólares al mes o 990 al año. El CRM solo, a 49 dólares al mes, guarda el pipeline y el expediente y no incluye el calendario. Para cambiar la hora, abra la reserva, elija otro hueco libre y guarde.",
-        "Os agendamentos ficam no plano de negócios, a US$ 99 por mês ou US$ 990 por ano. O CRM sozinho, a US$ 49 por mês, guarda o pipeline e o arquivo e não inclui a agenda. Para mudar o horário, abra a reserva, escolha outra janela livre e salve.",
-        "المواعيد في الخطة التجارية، بـ 99 دولاراً في الشهر أو 990 في السنة. CRM وحده، بـ 49 دولاراً في الشهر، يحفظ المسار والملف ولا يشمل التقويم. لتغيير الوقت افتحوا الحجز، واختاروا خانة متاحة أخرى، واحفظوا.",
+        "Appointments are on the business plan, at $59 a month or $590 a year. CRM only, at $39 a month, keeps the pipeline and the client file and does not include the calendar. The appointment stores the service, the price, a payment status and a note, on top of the time. To change the time, open the booking, choose another open slot, and save.",
+        "תורים נמצאים בחבילה העסקית, ב־59 דולר לחודש או 590 דולר לשנה. CRM בלבד, ב־39 דולר לחודש, שומר את הצינור ואת תיק הלקוח ולא כולל את היומן. התור שומר את השירות, את המחיר, סטטוס תשלום והערה, מעל השעה. כדי לשנות שעה פותחים את התור, בוחרים חלון פנוי אחר, ושומרים.",
+        "Las citas están en el plan de negocio, a 59 dólares al mes o 590 al año. El CRM solo, a 39 dólares al mes, guarda el pipeline y el expediente y no incluye el calendario. Para cambiar la hora, abra la reserva, elija otro hueco libre y guarde.",
+        "Os agendamentos ficam no plano de negócios, a US$ 59 por mês ou US$ 590 por ano. O CRM sozinho, a US$ 39 por mês, guarda o pipeline e o arquivo e não inclui a agenda. Para mudar o horário, abra a reserva, escolha outra janela livre e salve.",
+        "المواعيد في الخطة التجارية، بـ 59 دولاراً في الشهر أو 590 في السنة. CRM وحده، بـ 39 دولاراً في الشهر، يحفظ المسار والملف ولا يشمل التقويم. لتغيير الوقت افتحوا الحجز، واختاروا خانة متاحة أخرى، واحفظوا.",
       ),
     ],
   });
@@ -428,21 +428,21 @@ export function applyGuideDepth(articles) {
     heading: text("Pick the plan from the work, not from the name", "בוחרים מסלול לפי העבודה, לא לפי השם", "Elija el plan por el trabajo, no por el nombre", "Escolha o plano pelo trabalho, não pelo nome", "اختاروا الخطة حسب العمل، لا حسب الاسم"),
     paragraphs: [
       text(
-        "If the team needs the pipeline and the client file, CRM only at $49 a month is the product. The day someone needs a calendar, a collaboration, or an automation that creates a task, the business plan at $99 a month or $990 a year is the upgrade. It includes the CRM. It does not include a WhatsApp number.",
-        "אם הצוות צריך את הצינור ואת תיק הלקוח, CRM בלבד ב־49 דולר לחודש הוא המוצר. ביום שבו מישהו צריך יומן, שיתוף, או אוטומציה שיוצרת משימה, החבילה העסקית ב־99 דולר לחודש או 990 דולר לשנה היא השדרוג. היא כוללת את ה־CRM. היא לא כוללת מספר וואטסאפ.",
-        "Si el equipo necesita el pipeline y el expediente, el CRM solo a 49 dólares al mes es el producto. El día en que alguien necesita un calendario, una colaboración o una automatización que cree una tarea, el plan de negocio a 99 dólares al mes o 990 al año es la mejora. Incluye el CRM. No incluye un número de WhatsApp.",
-        "Se a equipe precisa do pipeline e do arquivo do cliente, o CRM sozinho a US$ 49 por mês é o produto. No dia em que alguém precisa de uma agenda, de uma colaboração ou de uma automação que crie uma tarefa, o plano de negócios a US$ 99 por mês ou US$ 990 por ano é o upgrade. Ele inclui o CRM. Não inclui um número de WhatsApp.",
-        "إذا احتاج الفريق إلى المسار وملف العميل، فـ CRM وحده بـ 49 دولاراً في الشهر هو المنتج. في اليوم الذي يحتاج فيه أحد إلى تقويم أو تعاون أو أتمتة تنشئ مهمة، فالخطة التجارية بـ 99 دولاراً في الشهر أو 990 في السنة هي الترقية. تشمل CRM. ولا تشمل رقم واتساب.",
+        "If the team needs the pipeline and the client file, CRM only at $39 a month is the product. The day someone needs a calendar, a collaboration, or an automation that creates a task, the business plan at $59 a month or $590 a year is the upgrade. It includes the CRM. It does not include a WhatsApp number.",
+        "אם הצוות צריך את הצינור ואת תיק הלקוח, CRM בלבד ב־39 דולר לחודש הוא המוצר. ביום שבו מישהו צריך יומן, שיתוף, או אוטומציה שיוצרת משימה, החבילה העסקית ב־59 דולר לחודש או 590 דולר לשנה היא השדרוג. היא כוללת את ה־CRM. היא לא כוללת מספר וואטסאפ.",
+        "Si el equipo necesita el pipeline y el expediente, el CRM solo a 39 dólares al mes es el producto. El día en que alguien necesita un calendario, una colaboración o una automatización que cree una tarea, el plan de negocio a 59 dólares al mes o 590 al año es la mejora. Incluye el CRM. No incluye un número de WhatsApp.",
+        "Se a equipe precisa do pipeline e do arquivo do cliente, o CRM sozinho a US$ 39 por mês é o produto. No dia em que alguém precisa de uma agenda, de uma colaboração ou de uma automação que crie uma tarefa, o plano de negócios a US$ 59 por mês ou US$ 590 por ano é o upgrade. Ele inclui o CRM. Não inclui um número de WhatsApp.",
+        "إذا احتاج الفريق إلى المسار وملف العميل، فـ CRM وحده بـ 39 دولاراً في الشهر هو المنتج. في اليوم الذي يحتاج فيه أحد إلى تقويم أو تعاون أو أتمتة تنشئ مهمة، فالخطة التجارية بـ 59 دولاراً في الشهر أو 590 في السنة هي الترقية. تشمل CRM. ولا تشمل رقم واتساب.",
       ),
     ],
     example: {
       title: text("A plumber, then a calendar", "אינסטלטור, ואז יומן", "Un fontanero, y luego un calendario", "Um encanador, e depois uma agenda", "سبّاك، ثم تقويم"),
       body: text(
-        "Every call starts as a lead with a source and a task to call back. That fits the $49 plan. The day the same person needs a slot on a calendar, the business plan is the relevant upgrade, not a second CRM and not a WhatsApp number.",
-        "כל שיחה מתחילה כליד עם מקור ומשימה להתקשר בחזרה. זה מתאים למסלול 49 הדולר. ביום שבו אותו אדם צריך חלון ביומן, החבילה העסקית היא השדרוג הרלוונטי, לא CRM שני ולא מספר וואטסאפ.",
-        "Cada llamada empieza como un lead con origen y una tarea de devolver la llamada. Eso cabe en el plan de 49 dólares. El día en que esa persona necesita un hueco en el calendario, el plan de negocio es la mejora, no un segundo CRM.",
-        "Cada ligação começa como um lead com origem e uma tarefa de retornar. Isso cabe no plano de US$ 49. No dia em que essa pessoa precisa de um horário na agenda, o plano de negócios é o upgrade, não um segundo CRM.",
-        "كل مكالمة تبدأ كعميل بمصدر ومهمة للاتصال مرة أخرى. هذا يناسب خطة 49 دولاراً. في اليوم الذي يحتاج فيه الشخص نفسه إلى خانة في التقويم، الخطة التجارية هي الترقية، لا CRM ثانٍ.",
+        "Every call starts as a lead with a source and a task to call back. That fits the $39 plan. The day the same person needs a slot on a calendar, the business plan is the relevant upgrade, not a second CRM and not a WhatsApp number.",
+        "כל שיחה מתחילה כליד עם מקור ומשימה להתקשר בחזרה. זה מתאים למסלול 39 הדולר. ביום שבו אותו אדם צריך חלון ביומן, החבילה העסקית היא השדרוג הרלוונטי, לא CRM שני ולא מספר וואטסאפ.",
+        "Cada llamada empieza como un lead con origen y una tarea de devolver la llamada. Eso cabe en el plan de 39 dólares. El día en que esa persona necesita un hueco en el calendario, el plan de negocio es la mejora, no un segundo CRM.",
+        "Cada ligação começa como um lead com origem e uma tarefa de retornar. Isso cabe no plano de US$ 39. No dia em que essa pessoa precisa de um horário na agenda, o plano de negócios é o upgrade, não um segundo CRM.",
+        "كل مكالمة تبدأ كعميل بمصدر ومهمة للاتصال مرة أخرى. هذا يناسب خطة 39 دولاراً. في اليوم الذي يحتاج فيه الشخص نفسه إلى خانة في التقويم، الخطة التجارية هي الترقية، لا CRM ثانٍ.",
       ),
     },
   });
@@ -452,8 +452,8 @@ export function applyGuideDepth(articles) {
     heading: text("Keep the four steps in order", "שומרים על ארבעת הצעדים לפי הסדר", "Mantenga los cuatro pasos en orden", "Mantenha os quatro passos em ordem", "أبقوا الخطوات الأربع بالترتيب"),
     paragraphs: [
       text(
-        "The lead arrives with a source: Meta Lead Ads, a BizUply website form, or a Google Ads lead form. The first status is New. A person sets Contacted only after the contact, writes the note, and creates a task with a date. If that task should appear for every lead that reaches Contacted, publish the automation. That automation is the business plan, not the $49 plan.",
-        "הליד מגיע עם מקור: לידים ממודעות Meta, טופס באתר ביזאפלי, או טופס לידים של Google Ads. הסטטוס הראשון הוא חדש. אדם קובע נוצר קשר רק אחרי הקשר, כותב את ההערה, ויוצר משימה עם תאריך. אם המשימה הזאת צריכה להופיע לכל ליד שמגיע ל־נוצר קשר, מפרסמים את האוטומציה. האוטומציה הזו היא החבילה העסקית, לא מסלול 49 הדולר.",
+        "The lead arrives with a source: Meta Lead Ads, a BizUply website form, or a Google Ads lead form. The first status is New. A person sets Contacted only after the contact, writes the note, and creates a task with a date. If that task should appear for every lead that reaches Contacted, publish the automation. That automation is the business plan, not the $39 plan.",
+        "הליד מגיע עם מקור: לידים ממודעות Meta, טופס באתר ביזאפלי, או טופס לידים של Google Ads. הסטטוס הראשון הוא חדש. אדם קובע נוצר קשר רק אחרי הקשר, כותב את ההערה, ויוצר משימה עם תאריך. אם המשימה הזאת צריכה להופיע לכל ליד שמגיע ל־נוצר קשר, מפרסמים את האוטומציה. האוטומציה הזו היא החבילה העסקית, לא מסלול 39 הדולר.",
         "El lead llega con un origen: Lead Ads de Meta, un formulario del sitio de BizUply o un formulario de Google Ads. El primer estado es Nuevo. Una persona pone Contactado solo después del contacto, escribe la nota y crea una tarea con fecha. Si esa tarea debe aparecer para cada lead que llega a Contactado, publique la automatización.",
         "O lead chega com uma origem: Lead Ads da Meta, um formulário do site da BizUply ou um formulário do Google Ads. O primeiro status é Novo. Uma pessoa marca Contato feito só depois do contato, escreve a nota e cria uma tarefa com data. Se essa tarefa deve aparecer para cada lead que chega a Contato feito, publique a automação.",
         "يصل العميل بمصدر: إعلانات Meta، أو نموذج موقع BizUply، أو نموذج Google Ads. الحالة الأولى جديد. يضع شخص تم التواصل فقط بعد التواصل، ويكتب الملاحظة، وينشئ مهمة بتاريخ. إذا كان يجب أن تظهر هذه المهمة لكل عميل يصل إلى تم التواصل، انشروا الأتمتة.",

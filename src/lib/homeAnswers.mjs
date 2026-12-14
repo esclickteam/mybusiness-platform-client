@@ -13,7 +13,7 @@ export const HOME_ANSWERS = {
     ["איך אוטומציות עוזרות לעסקים?", "במסלול העסקי אפשר לבחור אירוע, למשל ליד חדש, ופעולה כמו משימת המשך. האוטומציה לא שולחת תבנית WhatsApp בעצמה ולא מוציאה תקציב פרסום."],
     ["האם Bizuply כוללת מערכת לקביעת פגישות?", "כן, במסלול העסקי. מגדירים שעות פעילות ושירותים, והלקוח יכול לקבוע מתוך החלונות הפנויים."],
     ["האם ניתן לבנות אתר באמצעות Bizuply?", "כן. בעורך משנים כותרת, צבע ועמודים, וטופס באתר יכול להיפתח כליד ב־CRM. מסלול אתר בלבד עולה 129 דולר לשנה."],
-    ["מהן החבילות הקיימות?", "CRM בלבד עולה 49 דולר לחודש. המסלול העסקי עולה 99 דולר לחודש או 990 דולר לשנה. WhatsApp Business API עולה 29 דולר לחודש לכל מספר, וחיובי Meta נפרדים. הרשימה המלאה נמצאת בעמוד המחירים."],
+    ["מהן החבילות הקיימות?", "CRM בלבד עולה 39 דולר לחודש. המסלול העסקי עולה 59 דולר לחודש או 590 דולר לשנה. WhatsApp Business API עולה 29 דולר לחודש לכל מספר, וחיובי Meta נפרדים. הרשימה המלאה נמצאת בעמוד המחירים."],
     ["איך מתחילים להשתמש במערכת?", "פותחים חשבון ומתחילים מרשימת הלידים. מחברים טופס, מספר WhatsApp או חשבון מודעות רק כשהערוץ רלוונטי לעסק."],
   ],
   en: [
@@ -26,7 +26,7 @@ export const HOME_ANSWERS = {
     ["How do automations help a business?", "On the business plan you choose an event, such as a new lead, and an action such as a follow-up task. An automation does not send a WhatsApp template by itself and does not spend an ad budget."],
     ["Does Bizuply include appointment booking?", "Yes, on the business plan. You set working hours and services, and a customer can book from the open windows."],
     ["Can you build a website with Bizuply?", "Yes. The editor changes the title, the color and the pages, and a form on the site can open as a lead in the CRM. The website-only plan is $129 a year."],
-    ["Which plans are available?", "CRM only is $49 a month. The business plan is $99 a month or $990 a year. WhatsApp Business API is $29 a month per number, and Meta’s charges are separate. The full list is on the pricing page."],
+    ["Which plans are available?", "CRM only is $39 a month. The business plan is $59 a month or $590 a year. WhatsApp Business API is $29 a month per number, and Meta’s charges are separate. The full list is on the pricing page."],
     ["How do you start using Bizuply?", "Open an account and start from the lead list. Connect a form, a WhatsApp number or an ads account only when that channel matters to the business."],
   ],
   es: [
@@ -39,7 +39,7 @@ export const HOME_ANSWERS = {
     ["¿Cómo ayudan las automatizaciones?", "En el plan de negocio se elige un evento, por ejemplo un lead nuevo, y una acción como una tarea de seguimiento. Una automatización no envía una plantilla de WhatsApp por sí sola ni gasta presupuesto publicitario."],
     ["¿Bizuply incluye citas?", "Sí, en el plan de negocio. Se definen horarios y servicios, y el cliente puede reservar entre los huecos libres."],
     ["¿Se puede crear un sitio con Bizuply?", "Sí. El editor cambia el título, el color y las páginas, y un formulario del sitio puede abrirse como lead en el CRM. El plan solo de sitio cuesta 129 dólares al año."],
-    ["¿Qué planes hay?", "CRM solo: 49 dólares al mes. Plan de negocio: 99 dólares al mes o 990 al año. WhatsApp Business API: 29 dólares al mes por número, y los cargos de Meta van aparte. La lista completa está en la página de precios."],
+    ["¿Qué planes hay?", "CRM solo: 39 dólares al mes. Plan de negocio: 59 dólares al mes o 590 al año. WhatsApp Business API: 29 dólares al mes por número, y los cargos de Meta van aparte. La lista completa está en la página de precios."],
     ["¿Cómo se empieza?", "Se abre una cuenta y se empieza por la lista de leads. Se conecta un formulario, un número de WhatsApp o una cuenta de anuncios solo cuando ese canal importa al negocio."],
   ],
   "pt-BR": [
@@ -52,7 +52,7 @@ export const HOME_ANSWERS = {
     ["Como as automações ajudam?", "No plano de negócios escolhe-se um evento, por exemplo um lead novo, e uma ação como uma tarefa de acompanhamento. Uma automação não envia um modelo de WhatsApp sozinha e não gasta verba de anúncio."],
     ["A Bizuply inclui agendamento?", "Sim, no plano de negócios. Definem-se horários e serviços, e o cliente pode marcar entre os horários livres."],
     ["Dá para criar um site com a Bizuply?", "Sim. O editor muda o título, a cor e as páginas, e um formulário do site pode abrir como lead no CRM. O plano só de site custa 129 dólares por ano."],
-    ["Quais são os planos?", "CRM sozinho: 49 dólares por mês. Plano de negócios: 99 dólares por mês ou 990 por ano. WhatsApp Business API: 29 dólares por mês por número, e as tarifas da Meta são à parte. A lista completa está na página de preços."],
+    ["Quais são os planos?", "CRM sozinho: 39 dólares por mês. Plano de negócios: 59 dólares por mês ou 590 por ano. WhatsApp Business API: 29 dólares por mês por número, e as tarifas da Meta são à parte. A lista completa está na página de preços."],
     ["Como começar?", "Abre-se uma conta e começa-se pela lista de leads. Conecta-se um formulário, um número de WhatsApp ou uma conta de anúncios só quando esse canal importa para o negócio."],
   ],
   ar: [
@@ -65,7 +65,7 @@ export const HOME_ANSWERS = {
     ["كيف تساعد الأتمتة؟", "في الخطة التجارية يُختار حدث، مثل عميل محتمل جديد، وإجراء مثل مهمة متابعة. لا ترسل الأتمتة قالب WhatsApp من تلقاء نفسها ولا تنفق ميزانية إعلان."],
     ["هل تشمل Bizuply حجز المواعيد؟", "نعم، في الخطة التجارية. تُحدَّد ساعات العمل والخدمات، ويمكن للعميل الحجز من الأوقات المتاحة."],
     ["هل يمكن بناء موقع بواسطة Bizuply؟", "نعم. يغيّر المحرر العنوان واللون والصفحات، ويمكن لنموذج في الموقع أن يُفتح كعميل محتمل في CRM. خطة الموقع وحده سعرها 129 دولاراً في السنة."],
-    ["ما الخطط المتوفرة؟", "CRM وحده 49 دولاراً شهرياً. الخطة التجارية 99 دولاراً شهرياً أو 990 سنوياً. WhatsApp Business API بسعر 29 دولاراً شهرياً لكل رقم، ورسوم Meta منفصلة. القائمة الكاملة في صفحة الأسعار."],
+    ["ما الخطط المتوفرة؟", "CRM وحده 39 دولاراً شهرياً. الخطة التجارية 59 دولاراً شهرياً أو 590 سنوياً. WhatsApp Business API بسعر 29 دولاراً شهرياً لكل رقم، ورسوم Meta منفصلة. القائمة الكاملة في صفحة الأسعار."],
     ["كيف يبدأ الاستخدام؟", "يُفتح حساب ويبدأ العمل من قائمة العملاء المحتملين. يُربط نموذج أو رقم WhatsApp أو حساب إعلانات فقط عندما تكون تلك القناة مهمة للعمل."],
   ],
 };

@@ -137,14 +137,14 @@ const PACKAGES = [
   {
     id: "monthly" as const,
     name: "חבילה חודשית",
-    price: "$99",
+    price: "$59",
     period: "לחודש",
     note: "גמישות מלאה, ביטול בכל עת",
   },
   {
     id: "yearly" as const,
     name: "חבילה שנתית",
-    price: "$990",
+    price: "$590",
     period: "לשנה",
     note: "חיסכון משמעותי לשנה מלאה",
   },

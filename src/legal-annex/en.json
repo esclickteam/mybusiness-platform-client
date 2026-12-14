@@ -60,7 +60,7 @@
     "subscriptions": {
       "title": "Subscriptions, Cancellation, and Refunds",
       "paragraphs": [
-        "The platform billing catalog prices these plans in US dollars: Business Monthly 99 a month, Business Yearly 990 a year, CRM Only 49 a month, and Website Only 129 a year. Some internal SKU names still contain the letters ILS. Those names are not a second price.",
+        "The platform billing catalog prices these plans in US dollars: Business Monthly 59 a month, Business Yearly 590 a year, CRM Only 39 a month, and Website Only 129 a year. Some internal SKU names still contain the letters ILS. Those names are not a second price.",
         "Lemon Squeezy is the checkout for these platform subscriptions. The notice shown before checkout says the subscription renews until it is cancelled in billing, cancellation stops the next charge, and access lasts until the end of the paid period. Refunds follow the terms of service, including the limit that a mandatory consumer law controls where it applies.",
         "Whether Lemon Squeezy is the merchant of record and the tax collector for this store was not verified from a signed agreement. Bank account numbers for a transfer are not in the catalog. The yearly plans above use a yearly billing interval. This page does not say that every separate license renews without a new charge.",
         "The international partner plan is stated on the partner terms page. Its catalog row does not turn on live card billing."

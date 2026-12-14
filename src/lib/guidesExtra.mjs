@@ -36,7 +36,7 @@ const EN = {
       ["The expert-build path", ["If you would rather not edit, the published expert build is $399 once for up to five pages, your content, a lead form and a CRM connection. That price is the setup service, not the CRM subscription."]],
       ["What happens next", ["Staff set one of six statuses and can add a note, a call or a WhatsApp log. A dated task is how the next step survives the day."]],
     ],
-    [["Does the form require the business plan?", "The lead can enter the CRM on the $49 plan. Automations that react to that lead need the business plan."]],
+    [["Does the form require the business plan?", "The lead can enter the CRM on the $39 plan. Automations that react to that lead need the business plan."]],
   ),
   "appointments-for-a-service-business": guide(
     "How appointments work for a service business | Bizuply",
@@ -45,7 +45,7 @@ const EN = {
     [
       ["What you configure", ["Hours for each day, and services with a duration and a price. The calendar offers openings in 15-minute steps. A booking stores the service, the price, a payment status and a note."]],
       ["Who can book", ["Staff book from the calendar. Clients can book on the public booking page when it is enabled, and both the client and the business can receive an email confirmation."]],
-      ["Which plan includes appointments", ["CRM only at $49 a month is the lead list and the client file. Appointments, collaborations and automations are on the business plan at $99 a month or $990 a year."]],
+      ["Which plan includes appointments", ["CRM only at $39 a month is the lead list and the client file. Appointments, collaborations and automations are on the business plan at $59 a month or $590 a year."]],
     ],
     [["Is this a clinical record?", "No. It is a calendar and a client file. Medical charts stay in a system built for them."]],
   ),
@@ -94,7 +94,7 @@ const HE = {
       ["מסלול המומחה", ["אם לא רוצים לערוך, הבנייה המפורסמת עולה 399 דולר חד־פעמית לעד חמישה עמודים, התוכן שלכם, טופס לידים וחיבור ל־CRM. זה מחיר ההקמה, לא מנוי ה־CRM."]],
       ["מה אחר כך", ["הצוות בוחר אחד משישה סטטוסים ויכול להוסיף הערה, שיחה או רישום WhatsApp. משימה עם תאריך היא איך הצעד הבא שורד את היום."]],
     ],
-    [["הטופס דורש את החבילה העסקית?", "הליד יכול להיכנס ל־CRM במסלול של 49 דולר. אוטומציה שמגיבה לו דורשת את החבילה העסקית."]],
+    [["הטופס דורש את החבילה העסקית?", "הליד יכול להיכנס ל־CRM במסלול של 39 דולר. אוטומציה שמגיבה לו דורשת את החבילה העסקית."]],
   ),
   "appointments-for-a-service-business": guide(
     "איך תורים עובדים לעסק שירותים | ביזאפלי",
@@ -103,7 +103,7 @@ const HE = {
     [
       ["מה מגדירים", ["שעות לכל יום, ושירותים עם משך ומחיר. היומן מציע פתיחות בקפיצות של 15 דקות. זימון שומר שירות, מחיר, סטטוס תשלום והערה."]],
       ["מי קובע", ["הצוות קובע מהיומן. לקוח יכול לקבוע בעמוד הזימון הציבורי כשהוא פעיל, והלקוח והעסק יכולים לקבל אישור במייל."]],
-      ["איזו חבילה כוללת תורים", ["CRM בלבד ב־49 דולר לחודש הוא רשימת הלידים ותיק הלקוח. תורים, שיתופי פעולה ואוטומציות נמצאים בחבילה העסקית ב־99 לחודש או 990 לשנה."]],
+      ["איזו חבילה כוללת תורים", ["CRM בלבד ב־39 דולר לחודש הוא רשימת הלידים ותיק הלקוח. תורים, שיתופי פעולה ואוטומציות נמצאים בחבילה העסקית ב־59 לחודש או 590 לשנה."]],
     ],
     [["זה רשומה רפואית?", "לא. זה יומן ותיק לקוח. תיק רפואי נשאר במערכת שנבנתה בשבילו."]],
   ),
@@ -161,7 +161,7 @@ const ES = {
     [
       ["Qué se configura", ["Horas por día y servicios con duración y precio. La agenda ofrece huecos de 15 minutos. La reserva guarda servicio, precio, estado de pago y nota."]],
       ["Quién reserva", ["El equipo reserva en el calendario. El cliente puede reservar en la página pública cuando está activa."]],
-      ["Qué plan incluye las citas", ["El CRM solo a 49 dólares es la lista de leads y el expediente. Las citas, las colaboraciones y las automatizaciones están en el plan de 99 al mes o 990 al año."]],
+      ["Qué plan incluye las citas", ["El CRM solo a 49 dólares es la lista de leads y el expediente. Las citas, las colaboraciones y las automatizaciones están en el plan de 59 al mes o 590 al año."]],
     ],
     [["¿Es una historia clínica?", "No. Es agenda y expediente. La historia clínica se queda en su sistema."]],
   ),
@@ -219,7 +219,7 @@ const PT = {
     [
       ["O que se configura", ["Horas por dia e serviços com duração e preço. A agenda oferece vagas de 15 minutos. A reserva guarda serviço, preço, status de pagamento e nota."]],
       ["Quem marca", ["A equipe marca no calendário. O cliente pode marcar na página pública quando ela está ativa."]],
-      ["Qual plano inclui a agenda", ["O CRM sozinho a 49 dólares é a lista de leads e o arquivo. Agenda, colaborações e automações ficam no plano de 99 por mês ou 990 por ano."]],
+      ["Qual plano inclui a agenda", ["O CRM sozinho a 49 dólares é a lista de leads e o arquivo. Agenda, colaborações e automações ficam no plano de 59 por mês ou 590 por ano."]],
     ],
     [["É um prontuário?", "Não. É agenda e arquivo. O prontuário fica no sistema feito para isso."]],
   ),

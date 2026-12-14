@@ -117,10 +117,10 @@ const NEXT = {
   },
   "business-automation": {
     body: text(
-      "Set a trigger, a condition, and an action, such as creating the next task when a status changes. A WhatsApp message goes out only when a template is approved and the WhatsApp subscription is active. Automations are on the business plan, not on the $49 CRM plan.",
-      "מגדירים טריגר, תנאי ופעולה, למשל יצירת המשימה הבאה כשסטטוס משתנה. הודעת וואטסאפ יוצאת רק כשתבנית מאושרת ומנוי הוואטסאפ פעיל. אוטומציות נמצאות בחבילה העסקית, לא במסלול ה־CRM של 49 דולר.",
+      "Set a trigger, a condition, and an action, such as creating the next task when a status changes. A WhatsApp message goes out only when a template is approved and the WhatsApp subscription is active. Automations are on the business plan, not on the $39 CRM plan.",
+      "מגדירים טריגר, תנאי ופעולה, למשל יצירת המשימה הבאה כשסטטוס משתנה. הודעת וואטסאפ יוצאת רק כשתבנית מאושרת ומנוי הוואטסאפ פעיל. אוטומציות נמצאות בחבילה העסקית, לא במסלול ה־CRM של 39 דולר.",
       "Defina un disparador, una condición y una acción, como crear la siguiente tarea cuando cambia un estado. Un WhatsApp sale solo cuando hay una plantilla aprobada y la suscripción de WhatsApp está activa. Las automatizaciones están en el plan de negocio, no en el CRM de 49 dólares.",
-      "Defina um gatilho, uma condição e uma ação, como criar a próxima tarefa quando um status muda. Um WhatsApp sai só quando há um modelo aprovado e a assinatura do WhatsApp está ativa. Automações ficam no plano de negócios, não no CRM de US$ 49.",
+      "Defina um gatilho, uma condição e uma ação, como criar a próxima tarefa quando um status muda. Um WhatsApp sai só quando há um modelo aprovado e a assinatura do WhatsApp está ativa. Automações ficam no plano de negócios, não no CRM de US$ 39.",
       "حدّدوا مشغّلاً وشرطاً وإجراءً، مثل إنشاء المهمة التالية حين تتغير حالة. تخرج رسالة واتساب فقط حين يكون القالب موافقاً عليه واشتراك واتساب فعّالاً. الأتمتة في الخطة التجارية، لا في CRM بـ 49 دولاراً.",
     ),
     links: [
@@ -159,10 +159,10 @@ const NEXT = {
   },
   "appointments-for-a-service-business": {
     body: text(
-      "Set hours and services, then let a client book a 15-minute opening. Appointments are on the business plan, not on the $49 CRM plan. A booking sits next to the follow-up task. It does not replace it.",
-      "מגדירים שעות ושירותים, ואז הלקוח יכול לקבוע חלון של 15 דקות. תורים נמצאים בחבילה העסקית, לא במסלול ה־CRM של 49 דולר. הזימון יושב ליד משימת המעקב. הוא לא מחליף אותה.",
+      "Set hours and services, then let a client book a 15-minute opening. Appointments are on the business plan, not on the $39 CRM plan. A booking sits next to the follow-up task. It does not replace it.",
+      "מגדירים שעות ושירותים, ואז הלקוח יכול לקבוע חלון של 15 דקות. תורים נמצאים בחבילה העסקית, לא במסלול ה־CRM של 39 דולר. הזימון יושב ליד משימת המעקב. הוא לא מחליף אותה.",
       "Defina el horario y los servicios, y deje que el cliente reserve un hueco de 15 minutos. Las citas están en el plan de negocio, no en el CRM de 49 dólares. La reserva queda junto a la tarea de seguimiento. No la sustituye.",
-      "Defina o horário e os serviços e deixe o cliente marcar uma vaga de 15 minutos. A agenda fica no plano de negócios, não no CRM de US$ 49. A reserva fica ao lado da tarefa de acompanhamento. Ela não a substitui.",
+      "Defina o horário e os serviços e deixe o cliente marcar uma vaga de 15 minutos. A agenda fica no plano de negócios, não no CRM de US$ 39. A reserva fica ao lado da tarefa de acompanhamento. Ela não a substitui.",
       "حدّدوا الساعات والخدمات، ثم اتركوا الزبون يحجز فتحة من 15 دقيقة. المواعيد في الخطة التجارية، لا في CRM بـ 49 دولاراً. الحجز يبقى بجانب مهمة المتابعة. لا يستبدلها.",
     ),
     links: [
@@ -173,11 +173,11 @@ const NEXT = {
   },
   "crm-and-business-platform": {
     body: text(
-      "Choose CRM only at $49 a month for the lead list and the client file. Choose the business plan at $99 a month or $990 a year when you also want appointments, collaborations, and automations. WhatsApp is $29 a month per connected number, on its own subscription.",
-      "בוחרים CRM בלבד ב־49 דולר לחודש לרשימת הלידים ולתיק הלקוח. בוחרים את החבילה העסקית ב־99 דולר לחודש או 990 לשנה כשרוצים גם תורים, שיתופי פעולה ואוטומציות. וואטסאפ הוא 29 דולר לחודש למספר מחובר, במנוי משלו.",
-      "Elija el CRM solo a 49 dólares al mes para la lista de leads y el expediente. Elija el plan de negocio a 99 dólares al mes o 990 al año cuando también quiera citas, colaboraciones y automatizaciones. WhatsApp cuesta 29 dólares al mes por número conectado, en su propia suscripción.",
-      "Escolha o CRM sozinho a US$ 49 por mês para a lista de leads e o arquivo do cliente. Escolha o plano de negócios a US$ 99 por mês ou US$ 990 por ano quando também quiser agenda, colaborações e automações. O WhatsApp custa US$ 29 por mês por número conectado, na própria assinatura.",
-      "اختاروا CRM وحده بـ 49 دولاراً في الشهر لقائمة العملاء وملف العميل. اختاروا الخطة التجارية بـ 99 دولاراً في الشهر أو 990 في السنة حين تريدون أيضاً المواعيد والتعاون والأتمتة. واتساب بـ 29 دولاراً في الشهر لكل رقم متصل، في اشتراكه.",
+      "Choose CRM only at $39 a month for the lead list and the client file. Choose the business plan at $59 a month or $590 a year when you also want appointments, collaborations, and automations. WhatsApp is $29 a month per connected number, on its own subscription.",
+      "בוחרים CRM בלבד ב־39 דולר לחודש לרשימת הלידים ולתיק הלקוח. בוחרים את החבילה העסקית ב־59 דולר לחודש או 590 לשנה כשרוצים גם תורים, שיתופי פעולה ואוטומציות. וואטסאפ הוא 29 דולר לחודש למספר מחובר, במנוי משלו.",
+      "Elija el CRM solo a 39 dólares al mes para la lista de leads y el expediente. Elija el plan de negocio a 59 dólares al mes o 590 al año cuando también quiera citas, colaboraciones y automatizaciones. WhatsApp cuesta 29 dólares al mes por número conectado, en su propia suscripción.",
+      "Escolha o CRM sozinho a US$ 39 por mês para a lista de leads e o arquivo do cliente. Escolha o plano de negócios a US$ 59 por mês ou US$ 590 por ano quando também quiser agenda, colaborações e automações. O WhatsApp custa US$ 29 por mês por número conectado, na própria assinatura.",
+      "اختاروا CRM وحده بـ 39 دولاراً في الشهر لقائمة العملاء وملف العميل. اختاروا الخطة التجارية بـ 59 دولاراً في الشهر أو 590 في السنة حين تريدون أيضاً المواعيد والتعاون والأتمتة. واتساب بـ 29 دولاراً في الشهر لكل رقم متصل، في اشتراكه.",
     ),
     links: [sheet, pricing, link("/platform", text("The platform", "הפלטפורמה", "La plataforma", "A plataforma", "المنصة"))],
   },

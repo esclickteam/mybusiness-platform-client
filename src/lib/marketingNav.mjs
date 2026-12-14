@@ -1,5 +1,5 @@
 /**
- * Public header. Six topics.
+ * Public header. Five topics. Solution pages stay published and out of the header.
  * Company stays in the footer (About, contact, partners).
  * Industry URLs stay under Solutions.
  * Missing pages are omitted rather than linked:
@@ -23,7 +23,6 @@ function text(row, locale) {
 const LABEL = {
   platform: pack("Platform", "פלטפורמה", "Plataforma", "Plataforma", "المنصة"),
   products: pack("Products", "מוצרים", "Productos", "Produtos", "المنتجات"),
-  solutions: pack("Solutions", "פתרונות", "Soluciones", "Soluções", "الحلول"),
   support: pack("Support", "תמיכה", "Soporte", "Suporte", "الدعم"),
   resources: pack("Resources", "משאבים", "Recursos", "Recursos", "الموارد"),
   pricing: pack("Pricing", "מחירים", "Precios", "Preços", "الأسعار"),
@@ -32,8 +31,6 @@ const LABEL = {
   marketingCol: pack("Marketing and communication", "שיווק ותקשורת", "Marketing y comunicación", "Marketing e comunicação", "التسويق والتواصل"),
   buildCol: pack("Websites and automations", "אתרים ואוטומציות", "Sitios y automatización", "Sites e automação", "المواقع والأتمتة"),
   saasCol: pack("SaaS systems", "מערכות SaaS", "Sistemas SaaS", "Sistemas SaaS", "أنظمة SaaS"),
-  needCol: pack("By business need", "לפי צורך עסקי", "Por necesidad", "Por necessidade", "حسب الحاجة"),
-  industryCol: pack("By industry", "לפי ענף", "Por sector", "Por setor", "حسب القطاع"),
   supportCol: pack("Support", "תמיכה", "Soporte", "Suporte", "الدعم"),
   libraryCol: pack("Library", "הספרייה", "Biblioteca", "Biblioteca", "المكتبة"),
   toolsCol: pack("Tools", "כלים", "Herramientas", "Ferramentas", "أدوات"),
@@ -425,14 +422,6 @@ export function marketingNav(locale) {
         column("marketing", LABEL.marketingCol, ["whatsapp", "campaigns"], language),
         column("build", LABEL.buildCol, ["websites", "automation", "agents"], language),
         column("saas", LABEL.saasCol, ["systems"], language),
-      ],
-    },
-    {
-      id: "solutions",
-      label: text(LABEL.solutions, language),
-      columns: [
-        column("needs", LABEL.needCol, ["leads", "service", "agencies"], language),
-        column("industries", LABEL.industryCol, ["clinics", "beauty", "realEstate", "restaurants"], language),
       ],
     },
     {

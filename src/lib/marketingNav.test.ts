@@ -35,19 +35,18 @@ const LIVE = new Set([
 ]);
 
 describe("marketingNav", () => {
-  it("uses six topics and keeps pricing as a direct link", () => {
+  it("uses five topics and keeps pricing as a direct link", () => {
     for (const locale of LOCALES) {
       const nav = marketingNav(locale);
       expect(nav.map((group) => group.id)).toEqual([
         "platform",
         "products",
-        "solutions",
         "support",
         "resources",
         "pricing",
       ]);
-      expect(nav[5].to).toBe("/pricing");
-      expect(nav[5].columns).toBeUndefined();
+      expect(nav[4].to).toBe("/pricing");
+      expect(nav[4].columns).toBeUndefined();
       for (const group of nav) {
         expect(group.label.trim().length).toBeGreaterThan(1);
         const links = (group.columns || []).flatMap((column) => column.links);
@@ -67,7 +66,7 @@ describe("marketingNav", () => {
     );
     expect(hrefs).not.toContain("/support");
     expect(hrefs).not.toContain("/integrations");
-    expect(hrefs).toContain("/solutions/agencies");
+    expect(hrefs.some((href) => href.startsWith("/solutions/"))).toBe(false);
     expect(hrefs).toContain("/saas");
     expect(hrefs.filter((href) => href === "/automations")).toHaveLength(1);
     expect(marketingNav("en").find((group) => group.id === "products").columns.map((column) => column.id)).toEqual([

@@ -171,9 +171,9 @@ describe("marketing crawl files", () => {
     expect(buildMarketingSitemapXml()).toContain("<loc>https://bizuply.com/he/whatsapp-api</loc>");
     expect(buildMarketingSitemapXml()).toContain("<loc>https://bizuply.com/he/about</loc>");
     expect(buildMarketingSitemapXml()).toContain("<loc>https://bizuply.com/he/terms</loc>");
-    expect(buildMarketingPrerender("/crm")?.inner).toContain("CRM only is $49 per month");
+    expect(buildMarketingPrerender("/crm")?.inner).toContain("CRM only is $39 per month");
     expect(buildMarketingPrerender("/crm")?.inner).toContain("<h1>A CRM that connects leads, customers and everyday work</h1>");
-    expect(buildMarketingPrerender("/he/crm")?.inner).toContain("49 דולר");
+    expect(buildMarketingPrerender("/he/crm")?.inner).toContain("39 דולר");
     expect(buildMarketingDocumentHead("/he/whatsapp-api") || "").toContain("מה כוללים 29 הדולר?");
     expect(buildMarketingDocumentHead("/crm") || "").toContain("How much does Bizuply CRM cost?");
     expect(buildMarketingDocumentHead("/about") || "").toContain("Our Mission, Approach");
@@ -186,7 +186,7 @@ describe("marketing crawl files", () => {
     expect(spanish).toContain('hreflang="es" href="https://bizuply.com/es/crm"');
     expect(spanish).toContain('hreflang="pt-BR" href="https://bizuply.com/pt-br/crm"');
     expect(spanish).toContain('hreflang="ar" href="https://bizuply.com/ar/crm"');
-    expect(spanish).toContain("49 dólares");
+    expect(spanish).toContain("39 dólares");
     expect(buildMarketingPrerender("/ar/crm")?.dir).toBe("rtl");
     expect(buildMarketingPrerender("/pt-br/whatsapp-api")?.inner).toContain("29 dólares");
     expect(buildMarketingDocumentHead("/meta-campaigns") || "").toContain("Meta Campaign Management");

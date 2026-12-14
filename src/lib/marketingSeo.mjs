@@ -243,7 +243,7 @@ export const MARKETING_PAGES = [
     path: "/crm",
     title: "CRM for leads and customers | Bizuply",
     description:
-      "BizUply CRM keeps leads, customers, statuses, notes and follow-up tasks in one place. The published CRM plan is $49 per month.",
+      "BizUply CRM keeps leads, customers, statuses, notes and follow-up tasks in one place. The published CRM plan is $39 per month.",
     crumb: "CRM",
     lastmod: "2026-08-01",
     changefreq: "monthly",
@@ -273,7 +273,7 @@ export const MARKETING_PAGES = [
     path: "/automations",
     title: "Business automations for customers and processes | Bizuply",
     description:
-      "BizUply automations run on the business plan. A supported event, such as a new lead, can create a follow-up task. The business plan is $99 per month or $990 per year.",
+      "BizUply automations run on the business plan. A supported event, such as a new lead, can create a follow-up task. The business plan is $59 per month or $590 per year.",
     crumb: "Automations",
     lastmod: "2026-10-23",
     changefreq: "monthly",
@@ -700,7 +700,7 @@ function faqItems(path, language) {
           ["איך עובד יומן התורים?", "מגדירים שעות פעילות לכל יום בשבוע וקטלוג שירותים עם משך ומחיר. המערכת מחשבת מהם את החלונות הפנויים בקפיצות של 15 דקות, והתור נשמר עם שירות, מחיר, סטטוס תשלום והערה."],
           ["הלקוח יכול לקבוע תור לבד?", "כן. יש עמוד זימון ללקוחות שבו בוחרים שירות ותאריך מתוך אותם חלונות פנויים. בעת קביעת התור נשלח אישור במייל ללקוח ולעסק, והתור מופיע מיד ביומן."],
           ["אפשר לראות תמונת מצב בלי להיכנס ל־CRM?", "כן. לוח הבקרה של העסק מציג לידים חדשים, לידים שלא טופלו, שינוי לעומת התקופה הקודמת, טבלת הלידים האחרונים עם מקור וסטטוס, והפגישות הקרובות."],
-          ["כמה עולה ה־CRM?", "CRM בלבד עולה 49 דולר לחודש, בחיוב חודשי מתחדש. החבילה העסקית, שכוללת CRM יחד עם תורים, שיתופים ואוטומציות, עולה 99 דולר לחודש או 990 דולר לשנה."],
+          ["כמה עולה ה־CRM?", "CRM בלבד עולה 39 דולר לחודש, בחיוב חודשי מתחדש. החבילה העסקית, שכוללת CRM יחד עם תורים, שיתופים ואוטומציות, עולה 59 דולר לחודש או 590 דולר לשנה."],
         ]
       : [
           ["What statuses can a lead have?", "Six: New, Contacted, Interested, Converted, Lost and Old lead. Every status change is logged automatically on the lead's timeline, so you can see when it moved and where to."],
@@ -711,7 +711,7 @@ function faqItems(path, language) {
           ["How does the appointment calendar work?", "You set business hours for each day of the week and a service catalog with duration and price. The system computes the available windows from them in 15-minute steps, and the appointment is saved with a service, price, payment status and a note."],
           ["Can the client book an appointment themselves?", "Yes. There's a customer booking page where they choose a service and date from those same available windows. When the appointment is booked, a confirmation email is sent to the client and the business, and the appointment appears on the calendar immediately."],
           ["Can I see a snapshot without opening the CRM?", "Yes. The business dashboard shows new leads, untreated leads, the change versus the previous period, a table of the most recent leads with source and status, and the upcoming appointments."],
-          ["What does the CRM cost?", "CRM only is $49 per month and renews monthly. The business plan, which includes CRM together with appointments, collaborations and automations, is $99 per month or $990 per year."],
+          ["What does the CRM cost?", "CRM only is $39 per month and renews monthly. The business plan, which includes CRM together with appointments, collaborations and automations, is $59 per month or $590 per year."],
         ];
   }
   return null;
@@ -1511,7 +1511,7 @@ export function buildMarketingPrerender(pathname) {
   const extra = path === "/partners"
     ? `<p>Submitting an application is free and waits for admin approval. This page does not start a live charge. Payment happens only after approval.</p><h2>Affiliate</h2><p>No membership fee on the percent track. Commission is currently 15% of eligible sales in the catalog.</p><h2>Business Partner</h2><p>Membership is $299 per month or $2,990 per year after approval. Recurring commission follows the partner agreement: 30% for 1–19 active paying customers, 35% for 20–39, and 40% for 40 or more. Eligible one-time deals earn 10%.</p><h2>What partners can sell</h2><p>Partners can introduce CRM, Meta campaigns for Facebook and Instagram ads, WhatsApp Business API, automations and websites available in Bizuply today. Meta campaign tools are included with the Bizuply Business plan after an authorized Meta ad account is connected. Meta bills media spend. Partners earn on eligible Bizuply subscription revenue under the signed agreement, not on Meta ad spend. BeautyFlow, Global Properties, Dinevo, TableFlow and Cliny are industry platforms in the Bizuply catalog. A partner introduces one only when the signed agreement allows that platform.</p><h2>Questions partners ask</h2>${faqBodyHtml(partnerFaqs)}<p><a href="/partners#apply">Apply for partnership</a> <a href="/partner/register?planKey=partner_international&billing=annual">Full registration (after approval)</a> <a href="/crm">CRM</a> <a href="/meta-campaigns">Meta campaigns</a> <a href="/whatsapp-api">WhatsApp Business API</a> <a href="/website-builder">Websites</a> <a href="/automations">Automations</a></p>`
     : path === "/crm"
-    ? `<h2>Who it is for</h2><p>Service businesses, teams running lead ads, and businesses whose Bizuply website form should enter the same pipeline.</p><h2>Pricing</h2><p>CRM only is $49 per month and renews monthly. The business plan, which includes CRM together with appointments, collaborations and automations, is $99 per month or $990 per year.</p><h2>FAQ</h2>${faqBodyHtml(crmFaqs)}`
+    ? `<h2>Who it is for</h2><p>Service businesses, teams running lead ads, and businesses whose Bizuply website form should enter the same pipeline.</p><h2>Pricing</h2><p>CRM only is $39 per month and renews monthly. The business plan, which includes CRM together with appointments, collaborations and automations, is $59 per month or $590 per year.</p><h2>FAQ</h2>${faqBodyHtml(crmFaqs)}`
     : path === "/about" && aboutFaqs
       ? `<p>Bizuply develops software for customers, communication, marketing, websites and day-to-day operations, together with professional services that help a business put that software to work.</p><p>Bizuply LLC is registered in the United States. Support is at support@bizuply.com.</p><h2>Business Platform</h2><p>A connected workspace for managing customers, communication, marketing, and everyday business operations.</p><h2>Ready-Made SaaS Solutions</h2><p>Industry-focused software solutions designed around specific business workflows.</p><h2>Professional Digital Services</h2><p>Practical assistance with websites, technology setup, and connected business solutions.</p><p><a href="/platform">Explore Bizuply</a> <a href="/contact">Contact Our Team</a></p><h2>Frequently asked questions about Bizuply</h2>${faqBodyHtml(aboutFaqs)}`
       : "";

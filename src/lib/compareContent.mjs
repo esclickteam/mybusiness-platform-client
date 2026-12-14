@@ -127,11 +127,11 @@ const CRM_SHEET = {
       heading: row("Where Bizuply fits, and where it does not", "איפה ביזאפלי מתאימה, ואיפה לא", "Dónde encaja Bizuply y dónde no", "Onde a Bizuply cabe e onde não cabe", "أين تناسب Bizuply وأين لا"),
       paragraphs: [
         row(
-          "Bizuply CRM only is $49 a month. A lead has one of six statuses: New, Contacted, Interested, Converted, Lost or Old lead. Automated sources today are Meta Lead Ads, Google Ads lead forms, and a form on a site built in Bizuply. The business plan, at $99 a month or $990 a year, adds appointments, collaborations and automations.",
-          "CRM בלבד של ביזאפלי עולה 49 דולר לחודש. לליד יש אחד משישה סטטוסים: חדש, נוצר קשר, מעוניין, הומר, אבוד או ליד ישן. המקורות האוטומטיים היום הם Meta Lead Ads, טפסי Google Ads, וטופס באתר שנבנה בביזאפלי. החבילה העסקית, ב־99 דולר לחודש או 990 לשנה, מוסיפה תורים, שיתופים ואוטומציות.",
-          "El CRM solo de Bizuply cuesta 49 dólares al mes. Un lead tiene uno de seis estados: Nuevo, Contactado, Interesado, Convertido, Perdido o Lead antiguo. Las fuentes automáticas de hoy son Meta Lead Ads, formularios de Google Ads y un formulario en un sitio hecho en Bizuply. El plan de negocio, a 99 dólares al mes o 990 al año, añade citas, colaboraciones y automatizaciones.",
-          "O CRM sozinho da Bizuply custa US$ 49 por mês. Um lead tem um de seis status: Novo, Contato feito, Interessado, Convertido, Perdido ou Lead antigo. As origens automáticas de hoje são Meta Lead Ads, formulários do Google Ads e um formulário num site feito na Bizuply. O plano de negócios, a US$ 99 por mês ou US$ 990 por ano, acrescenta agenda, colaborações e automações.",
-          "CRM وحده من Bizuply يكلف 49 دولاراً في الشهر. للعميل المحتمل واحدة من ست حالات: جديد، وتم التواصل، ومهتم، وتم التحويل، وضائع، أو عميل قديم. المصادر الآلية اليوم هي إعلانات العملاء في Meta ونماذج Google Ads ونموذج في موقع بُني في Bizuply. الخطة التجارية، بـ 99 دولاراً في الشهر أو 990 في السنة، تضيف المواعيد والتعاون والأتمتة.",
+          "Bizuply CRM only is $39 a month. A lead has one of six statuses: New, Contacted, Interested, Converted, Lost or Old lead. Automated sources today are Meta Lead Ads, Google Ads lead forms, and a form on a site built in Bizuply. The business plan, at $59 a month or $590 a year, adds appointments, collaborations and automations.",
+          "CRM בלבד של ביזאפלי עולה 39 דולר לחודש. לליד יש אחד משישה סטטוסים: חדש, נוצר קשר, מעוניין, הומר, אבוד או ליד ישן. המקורות האוטומטיים היום הם Meta Lead Ads, טפסי Google Ads, וטופס באתר שנבנה בביזאפלי. החבילה העסקית, ב־59 דולר לחודש או 590 לשנה, מוסיפה תורים, שיתופים ואוטומציות.",
+          "El CRM solo de Bizuply cuesta 39 dólares al mes. Un lead tiene uno de seis estados: Nuevo, Contactado, Interesado, Convertido, Perdido o Lead antiguo. Las fuentes automáticas de hoy son Meta Lead Ads, formularios de Google Ads y un formulario en un sitio hecho en Bizuply. El plan de negocio, a 59 dólares al mes o 590 al año, añade citas, colaboraciones y automatizaciones.",
+          "O CRM sozinho da Bizuply custa US$ 39 por mês. Um lead tem um de seis status: Novo, Contato feito, Interessado, Convertido, Perdido ou Lead antigo. As origens automáticas de hoje são Meta Lead Ads, formulários do Google Ads e um formulário num site feito na Bizuply. O plano de negócios, a US$ 59 por mês ou US$ 590 por ano, acrescenta agenda, colaborações e automações.",
+          "CRM وحده من Bizuply يكلف 39 دولاراً في الشهر. للعميل المحتمل واحدة من ست حالات: جديد، وتم التواصل، ومهتم، وتم التحويل، وضائع، أو عميل قديم. المصادر الآلية اليوم هي إعلانات العملاء في Meta ونماذج Google Ads ونموذج في موقع بُني في Bizuply. الخطة التجارية، بـ 59 دولاراً في الشهر أو 590 في السنة، تضيف المواعيد والتعاون والأتمتة.",
         ),
         row(
           "Stay on a spreadsheet if you do not need those doors, or if you want a general-purpose grid for budgets and inventory. Bizuply is not an accounting workbook and it does not replace Excel for analysis. WhatsApp is a separate subscription at $29 a month per connected number, plus Meta's own message charges.",
@@ -359,11 +359,11 @@ export function compareIndex(locale) {
       "CRM وحده أو منصة عمل",
     ), locale),
     description: loc(row(
-      "CRM only is $49 a month. The business plan is $99 a month or $990 a year and adds appointments, collaborations, and automations. WhatsApp is a separate subscription.",
-      "CRM בלבד עולה 49 דולר לחודש. החבילה העסקית עולה 99 דולר לחודש או 990 לשנה, ומוסיפה תורים, שיתופי פעולה ואוטומציות. וואטסאפ הוא מנוי נפרד.",
-      "El CRM solo cuesta 49 dólares al mes. El plan de negocio cuesta 99 dólares al mes o 990 al año y añade citas, colaboraciones y automatizaciones. WhatsApp es una suscripción aparte.",
-      "O CRM sozinho custa US$ 49 por mês. O plano de negócios custa US$ 99 por mês ou US$ 990 por ano e acrescenta agenda, colaborações e automações. O WhatsApp é uma assinatura à parte.",
-      "CRM وحده بـ 49 دولاراً في الشهر. الخطة التجارية بـ 99 دولاراً في الشهر أو 990 في السنة، وتضيف المواعيد والتعاون والأتمتة. واتساب اشتراك منفصل.",
+      "CRM only is $39 a month. The business plan is $59 a month or $590 a year and adds appointments, collaborations, and automations. WhatsApp is a separate subscription.",
+      "CRM בלבד עולה 39 דולר לחודש. החבילה העסקית עולה 59 דולר לחודש או 590 לשנה, ומוסיפה תורים, שיתופי פעולה ואוטומציות. וואטסאפ הוא מנוי נפרד.",
+      "El CRM solo cuesta 39 dólares al mes. El plan de negocio cuesta 59 dólares al mes o 590 al año y añade citas, colaboraciones y automatizaciones. WhatsApp es una suscripción aparte.",
+      "O CRM sozinho custa US$ 39 por mês. O plano de negócios custa US$ 59 por mês ou US$ 590 por ano e acrescenta agenda, colaborações e automações. O WhatsApp é uma assinatura à parte.",
+      "CRM وحده بـ 39 دولاراً في الشهر. الخطة التجارية بـ 59 دولاراً في الشهر أو 590 في السنة، وتضيف المواعيد والتعاون والأتمتة. واتساب اشتراك منفصل.",
     ), locale),
   };
   const pack = loc(row(
