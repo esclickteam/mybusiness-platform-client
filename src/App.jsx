@@ -254,6 +254,7 @@ const KeywordResearchDevPreview = import.meta.env.DEV
   ? lazy(() => import("./pages/admin/geoIntel/KeywordResearchDevPreview"))
   : null;
 const AdminPlans = lazy(() => import("./pages/admin/AdminPlans"));
+const AdminStripeBilling = lazy(() => import("./pages/admin/AdminStripeBilling"));
 const AdminSettings = lazy(() => import("./pages/admin/AdminSettings"));
 const AdminLegalProfile = lazy(() => import("./pages/admin/AdminLegalProfile"));
 const AdminSubPartnerPricing = lazy(() => import("./pages/admin/AdminSubPartnerPricing"));
@@ -1863,6 +1864,7 @@ export default function App() {
                         <Route path="geo-intel" element={<AdminGeoIntel />} />
                         <Route path="global-partners" element={<AdminGlobalPartners />} />
                         <Route path="plans" element={<AdminPlans />} />
+                        <Route path="stripe-billing" element={<AdminStripeBilling />} />
                         <Route path="settings/legal" element={<AdminLegalProfile />} />
                         <Route path="settings/partner-program" element={<AdminSubPartnerPricing />} />
                         <Route path="settings" element={<AdminSettings />} />

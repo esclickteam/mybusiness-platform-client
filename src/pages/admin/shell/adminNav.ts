@@ -120,6 +120,7 @@ export const NAV_GROUPS: NavGroup[] = [
     label: "חיוב",
     items: [
       { path: "/admin/plans", label: "חבילות ומחירים" },
+      { path: "/admin/stripe-billing", label: "חיוב Stripe" },
       { path: "/admin/withdrawals", label: "משיכות" },
       { path: "/admin/affiliate-payouts", label: "תשלומי שותפים" },
     ],

@@ -202,6 +202,11 @@ export async function createWebsiteAddonCheckout(
   return data || {};
 }
 
+export async function openStripeBillingPortal(): Promise<{ url?: string }> {
+  const { data } = await API.post<{ url?: string }>("/stripe/billing-portal", {});
+  return data || {};
+}
+
 export async function cancelSubscription(): Promise<void> {
   await API.post("/stripe/cancel-subscription", {});
 }
