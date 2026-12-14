@@ -453,3 +453,27 @@ describe("BusinessWorkspaceNav WhatsApp API portal", () => {
     expect(navLink(OTHER_BUSINESS_ID, "whatsapp/overview")).toBeNull();
   });
 });
+
+describe("BusinessWorkspaceNav retired modules", () => {
+  it("hides collaborations, the business page editor, and the public profile", async () => {
+    await renderNav({
+      user: {
+        businessId: OTHER_BUSINESS_ID,
+        role: "admin",
+        internalBizuplyWorkspace: true,
+      },
+      urlBusinessId: OTHER_BUSINESS_ID,
+    });
+
+    expect(navLink(OTHER_BUSINESS_ID, "collab")).toBeNull();
+    expect(navLink(OTHER_BUSINESS_ID, "build")).toBeNull();
+    expect(
+      document.querySelector(`a[href="/business/${OTHER_BUSINESS_ID}"]`)
+    ).toBeNull();
+    expect(navLink(OTHER_BUSINESS_ID, "website")).not.toBeNull();
+    expect(navLink(OTHER_BUSINESS_ID, "crm")).not.toBeNull();
+    expect(screen.queryByText("businessNav.collaborations")).toBeNull();
+    expect(screen.queryByText("businessNav.editBusinessPage")).toBeNull();
+    expect(screen.queryByText("businessNav.viewPublicProfile")).toBeNull();
+  });
+});

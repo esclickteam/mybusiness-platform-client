@@ -399,6 +399,7 @@ export const PRICING_ADDONS: PricingAddon[] = [
   /* ── נציגים ושירות אנושי ── */
   {
     key: "collab-manager",
+    hidden: true,
     name: "מנהל שיתופי פעולה אישי",
     nameEn: "Personal collaborations manager",
     description:

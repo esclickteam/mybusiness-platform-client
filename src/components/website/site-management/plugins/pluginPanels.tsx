@@ -177,14 +177,7 @@ export const SiteReviewsPanel = makePanel(
       </Field>
     </>
   ),
-  ({ businessId, t }) => (
-    <Link
-      to={`/business/${businessId}/dashboard/build`}
-      className={btnSecondary + " h-10 text-xs"}
-    >
-      {t("sitePlugins.reviews.manage")}
-    </Link>
-  )
+  () => null
 );
 
 export const SiteClubPanel = makePanel(

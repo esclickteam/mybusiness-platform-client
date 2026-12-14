@@ -11,6 +11,7 @@ import { lazyWithPreload } from "../../utils/lazyWithPreload";
 import BizuplyLoader from "../../components/ui/BizuplyLoader";
 import LazyRouteBoundary from "../../components/LazyRouteBoundary";
 import BusinessSetupGate from "../../components/auth/BusinessSetupGate";
+import RetiredBusinessModule from "../../components/RetiredBusinessModule";
 import {
   getDefaultDashboardPath,
   isDashboardPathAllowed,
@@ -22,7 +23,6 @@ import {
   whatsappApiPortalHome,
 } from "../../utils/whatsappApiPortal";
 /* Dashboard pages */
-const BuildBusinessPage = lazy(() => import("./dashboardPages/build/Build"));
 const MySaasSystems = lazy(() => import("./dashboardPages/saas/MySaasSystems"));
 const SaasOwnerConsole = lazy(() => import("./dashboardPages/saas/SaasOwnerConsole"));
 const SaasSystemBuilder = lazy(() => import("./dashboardPages/saas/SaasSystemBuilder"));
@@ -54,23 +54,6 @@ const DashboardPage = lazyWithPreload(() =>
   import("./dashboardPages/DashboardPage")
 );
 
-/* Collaborations */
-const Collab = lazy(() => import("./dashboardPages/Collab"));
-const CollabBusinessProfileTab = lazy(() =>
-  import("./dashboardPages/collabtabs/CollabBusinessProfileTab")
-);
-const CollabFindPartnerTab = lazy(() =>
-  import("./dashboardPages/collabtabs/CollabFindPartnerTab")
-);
-const CollabMessagesTab = lazy(() =>
-  import("./dashboardPages/collabtabs/CollabMessagesTab")
-);
-const CollabCollaborationsTab = lazy(() =>
-  import("./dashboardPages/collabtabs/CollabCollaborationsTab")
-);
-const CollabMarketTab = lazy(() =>
-  import("./dashboardPages/collabtabs/CollabMarketTab")
-);
 const GlobalBusinessClubPage = lazy(() =>
   import("./dashboardPages/global-club/GlobalBusinessClubPage")
 );
@@ -238,7 +221,6 @@ const MetaCampaignsCampaignsPage = lazy(() =>
 );
 
 /* Guide pages */
-const BuildBusinessGuidePage = lazy(() => import("../BuildBusinessPage"));
 const WebsiteBuildingGuidePage = lazy(() =>
   import("../WebsiteBuildingGuidePage")
 );
@@ -246,25 +228,17 @@ const DashboardGuidePage = lazy(() => import("../DashboardGuidePage"));
 const AppointmentCRMGuidePage = lazy(() =>
   import("../AppointmentCRMGuidePage")
 );
-const BusinessCollaborationGuidePage = lazy(() =>
-  import("../BusinessCollaborationGuidePage")
-);
 const AICompanionGuidePage = lazy(() => import("../AICompanionGuidePage"));
 const BillingPage = lazy(() => import("../BillingPage"));
 
 /* FAQ pages */
-import ProfileFAQ from "../ProfileFAQ";
 import DashboardFAQ from "../DashboardFAQ";
 import WebsiteBuildingFAQ from "../WebsiteBuildingFAQ";
-import CollaborationsFAQ from "../CollaborationsFAQ";
 import CrmFAQ from "../CrmFAQ";
 import BizUplyAdvisorFAQ from "../BizUplyAdvisorFAQ";
 import SystemSettings from "../SystemSettings";
 import TechnicalSupport from "../technicalSupportFAQs";
 import TroubleshootingFAQ from "../troubleshootingFAQs";
-
-/* Business profile */
-const BusinessProfilePage = lazy(() => import("../BusinessProfilePage"));
 
 function WebsiteStudioRoute({ businessId }) {
   const params = useParams();
@@ -487,24 +461,15 @@ const BusinessDashboardRoutes = () => {
           <Route path="saas/:tenantId/design" element={<SaasVisualStudio />} />
           <Route path="saas/:tenantId" element={<SaasOwnerConsole />} />
           <Route path="saas/:tenantId/builder" element={<SaasSystemBuilder />} />
-          <Route path="dashboard/profile" element={<BusinessProfilePage />} />
+          <Route path="dashboard/profile" element={<RetiredBusinessModule />} />
 
-          <Route path="collab" element={<Collab />}>
-            <Route index element={<Navigate to="profile" replace />} />
-            <Route path="profile" element={<CollabBusinessProfileTab />} />
-            <Route path="find-partner" element={<CollabFindPartnerTab />} />
-
-            <Route path="collaborations" element={<CollabCollaborationsTab />} />
-            <Route path="messages" element={<CollabMessagesTab />} />
-
-            <Route path="market" element={<CollabMarketTab />} />
-          </Route>
+          <Route path="collab/*" element={<RetiredBusinessModule />} />
 
           <Route path="global-club/*" element={<GlobalBusinessClubPage />} />
 
           {/* Business public profile builder */}
-          <Route path="edit" element={<BuildBusinessPage />} />
-          <Route path="build" element={<BuildBusinessPage />} />
+          <Route path="edit" element={<RetiredBusinessModule />} />
+          <Route path="build" element={<RetiredBusinessModule />} />
 
           {/* Website Templates */}
           <Route path="website/templates" element={<WebsiteTemplatesPage />} />
@@ -555,7 +520,7 @@ const BusinessDashboardRoutes = () => {
 
           <Route
             path="articles/build-business-page"
-            element={<BuildBusinessGuidePage />}
+            element={<RetiredBusinessModule />}
           />
 
           <Route
@@ -575,7 +540,7 @@ const BusinessDashboardRoutes = () => {
 
           <Route
             path="articles/business-collaboration"
-            element={<BusinessCollaborationGuidePage />}
+            element={<RetiredBusinessModule />}
           />
 
           <Route
@@ -583,10 +548,10 @@ const BusinessDashboardRoutes = () => {
             element={<AICompanionGuidePage />}
           />
 
-          <Route path="faq/profile" element={<ProfileFAQ />} />
+          <Route path="faq/profile" element={<RetiredBusinessModule />} />
           <Route path="faq/dashboard" element={<DashboardFAQ />} />
           <Route path="faq/website-building" element={<WebsiteBuildingFAQ />} />
-          <Route path="faq/collaborations" element={<CollaborationsFAQ />} />
+          <Route path="faq/collaborations" element={<RetiredBusinessModule />} />
           <Route path="faq/crm" element={<CrmFAQ />} />
           <Route path="faq/BizUply-advisor" element={<BizUplyAdvisorFAQ />} />
           <Route path="faq/system-settings" element={<SystemSettings />} />
@@ -600,7 +565,7 @@ const BusinessDashboardRoutes = () => {
           <Route path="messages" element={<BusinessChatPage />} />
           <Route
             path="business-messages"
-            element={<Navigate to="../collab/messages?tab=chat" replace />}
+            element={<Navigate to="../messages" replace />}
           />
           <Route path="affiliate" element={<AffiliatePage />} />
           <Route path="billing" element={<BillingPage />} />

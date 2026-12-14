@@ -91,7 +91,6 @@ export default function Footer() {
         { label: t("footer.pricing"), to: "/pricing" },
         { label: t("footer.contact"), to: "/contact" },
         { label: t("footer.partners"), to: "/partners" },
-        { label: t("footer.collaborations"), to: "/collaborations" },
       ],
     },
     {

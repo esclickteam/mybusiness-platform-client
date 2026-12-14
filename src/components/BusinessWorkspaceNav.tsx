@@ -1,6 +1,7 @@
 import React from "react";
 import { NavLink, useParams } from "react-router-dom";
 import { useTranslation } from "react-i18next";
+import { isRetiredBusinessNavKey } from "../lib/retiredBusinessModules";
 import {
   LayoutDashboard,
   CircleUserRound,
@@ -514,6 +515,7 @@ export default function BusinessWorkspaceNav({
   const showProductSwitcher = !isWhatsAppApiPortalUser(user) && activeProducts.length > 1;
 
   const visibleItems = isWhatsAppApiPortalUser(user) ? apiPortalItems : items.filter((item) => {
+    if (isRetiredBusinessNavKey(item.labelKey)) return false;
     if (item.labelKey === "businessNav.securityScanner") {
       return canSeeSecurityScanner(user);
     }

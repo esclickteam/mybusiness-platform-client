@@ -30,6 +30,7 @@ const SearchVisibilityAdminPage = lazy(() => import("./pages/admin/SearchVisibil
 const SecurityScannerMarketing = lazy(() => import("./pages/public/SecurityScannerMarketing"));
 const ComplianceAccountPage = lazy(() => import("./pages/public/WebsiteScanPage").then((mod) => ({ default: mod.ComplianceAccountPage })));
 import ProtectedRoute from "./components/ProtectedRoute";
+import RetiredBusinessModule from "./components/RetiredBusinessModule";
 import InvistimoAdminRedirect from "./components/InvistimoAdminRedirect";
 import { partnerHostAllowsPath } from "./lib/partnerHost.mjs";
 import { isBizuplyTravelHost } from "./lib/travelHost.mjs";
@@ -214,10 +215,6 @@ const ResetPassword = lazy(() => import("./pages/ResetPassword"));
 const ChangePassword = lazy(() => import("./pages/ChangePassword"));
 const StaffLogin = lazy(() => import("./pages/StaffLogin"));
 
-const BusinessProfileView = lazy(() =>
-  import("./components/shared/BusinessProfileView")
-);
-
 const ClientDashboard = lazy(() => import("./pages/client/ClientDashboard"));
 const OrdersPage = lazy(() => import("./pages/client/OrdersPage"));
 
@@ -339,11 +336,6 @@ const AffiliatePage = lazy(() =>
   import("./pages/business/dashboardPages/AffiliatePage")
 );
 
-const BusinessProfilePage = lazy(() => import("./pages/BusinessProfilePage"));
-const Collab = lazy(() => import("./pages/business/dashboardPages/Collab"));
-const CollabLegacyRedirect = lazy(
-  () => import("./pages/business/dashboardPages/collabtabs/CollabLegacyRedirect")
-);
 const Features = lazy(() => import("./pages/Features"));
 const Solutions = lazy(() => import("./pages/Solutions"));
 const ActivityPage = lazy(() => import("./pages/public/ActivityPage"));
@@ -1637,7 +1629,7 @@ export default function App() {
 
                         <Route
                           path="/business/:businessId"
-                          element={<BusinessProfileView />}
+                          element={<RetiredBusinessModule />}
                         />
 
                         <Route
@@ -1664,7 +1656,7 @@ export default function App() {
                           path="/business/collaborations/:tab?"
                           element={
                             <ProtectedRoute roles={["business", "admin"]}>
-                              <CollabLegacyRedirect />
+                              <RetiredBusinessModule />
                             </ProtectedRoute>
                           }
                         />
@@ -1681,7 +1673,7 @@ export default function App() {
                                 "admin",
                               ]}
                             >
-                              <BusinessProfilePage />
+                              <RetiredBusinessModule />
                             </ProtectedRoute>
                           }
                         />

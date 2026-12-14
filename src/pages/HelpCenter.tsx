@@ -5,10 +5,8 @@ import {
   ArrowLeft,
   BookOpen,
   Bot,
-  BriefcaseBusiness,
   CalendarDays,
   ChevronLeft,
-  Handshake,
   HelpCircle,
   LayoutDashboard,
   Mail,
@@ -172,18 +170,6 @@ export default function HelpCenter() {
   const popularArticles: ArticleItem[] = useMemo(
     () => [
       {
-        id: 1,
-        title: t("helpCenter.articles.buildBusinessPage.title"),
-        description: t("helpCenter.articles.buildBusinessPage.description"),
-        url: `${basePath}/articles/build-business-page`,
-        icon: BriefcaseBusiness,
-        keywords: asStringArray(
-          t("helpCenter.articles.buildBusinessPage.keywords", {
-            returnObjects: true,
-          })
-        ),
-      },
-      {
         id: 2,
         title: t("helpCenter.articles.websiteBuilding.title"),
         description: t("helpCenter.articles.websiteBuilding.description"),
@@ -227,34 +213,12 @@ export default function HelpCenter() {
           t("helpCenter.articles.aiCompanion.keywords", { returnObjects: true })
         ),
       },
-      {
-        id: 6,
-        title: t("helpCenter.articles.collaborations.title"),
-        description: t("helpCenter.articles.collaborations.description"),
-        url: `${basePath}/articles/business-collaboration`,
-        icon: Handshake,
-        keywords: asStringArray(
-          t("helpCenter.articles.collaborations.keywords", {
-            returnObjects: true,
-          })
-        ),
-      },
     ],
     [basePath, t]
   );
 
   const faqCategories: FaqCategoryItem[] = useMemo(
     () => [
-      {
-        id: 1,
-        title: t("helpCenter.faq.profile.title"),
-        description: t("helpCenter.faq.profile.description"),
-        path: `${basePath}/faq/profile`,
-        icon: BriefcaseBusiness,
-        keywords: asStringArray(
-          t("helpCenter.faq.profile.keywords", { returnObjects: true })
-        ),
-      },
       {
         id: 2,
         title: t("helpCenter.faq.dashboard.title"),
@@ -273,16 +237,6 @@ export default function HelpCenter() {
         icon: Globe,
         keywords: asStringArray(
           t("helpCenter.faq.websiteBuilding.keywords", { returnObjects: true })
-        ),
-      },
-      {
-        id: 4,
-        title: t("helpCenter.faq.collaborations.title"),
-        description: t("helpCenter.faq.collaborations.description"),
-        path: `${basePath}/faq/collaborations`,
-        icon: Handshake,
-        keywords: asStringArray(
-          t("helpCenter.faq.collaborations.keywords", { returnObjects: true })
         ),
       },
       {

@@ -657,7 +657,7 @@ export default function FacebookStyleNotifications() {
   }
 
   function getCollabMessagesPath(conversationId?: string) {
-    const base = `/business/${businessId}/dashboard/collab/messages?tab=chat`;
+    const base = `/business/${businessId}/dashboard/dashboard`;
 
     if (!conversationId) return base;
 
@@ -724,7 +724,7 @@ export default function FacebookStyleNotifications() {
       params.set("agreementId", agreementId);
     }
 
-    return `/business/${businessId}/dashboard/collab/messages?${params.toString()}`;
+    return `/business/${businessId}/dashboard/dashboard`;
   }
 
   function isCollaborationAgreementNotification(
