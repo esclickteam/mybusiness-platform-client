@@ -50,6 +50,7 @@ function formatPlanPrice(amount, currency, language) {
 export default function Plans() {
   const { t, i18n } = useTranslation();
   const { user, refreshUser } = useAuth();
+  const userId = user?._id || user?.userId || user?.id || null;
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
   const reduceMotion = useReducedMotion();

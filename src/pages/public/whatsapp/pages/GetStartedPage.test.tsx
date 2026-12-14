@@ -37,7 +37,7 @@ function renderPage() {
 
 /** Words that may stay in English inside Hebrew copy: brands, product and protocol names. */
 const ALLOWED_LATIN = new Set([
-  "WhatsApp", "API", "Meta", "Bizuply", "Google", "Microsoft", "Lemon", "Squeezy", "Embedded", "Signup",
+  "WhatsApp", "API", "Meta", "Bizuply", "Google", "Microsoft", "Stripe", "Embedded", "Signup",
   "Cloud", "Business", "Webhook", "Webhooks", "SMS", "OpenAPI", "support", "bizuply", "com",
 ]);
 

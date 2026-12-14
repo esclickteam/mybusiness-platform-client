@@ -14985,7 +14985,7 @@
       "title": "Continuar al pago",
       "subtitlePaid": "Verifica con Google, Microsoft o correo — luego paga. Los datos del negocio se completan después del pago.",
       "subtitleFree": "Crea tu cuenta de BizUply",
-      "checkoutNote": "Pago seguro con Lemon Squeezy. Sin contraseña antes del pago.",
+      "checkoutNote": "Pago seguro con Stripe. Sin contraseña antes del pago.",
       "continueEmail": "Continuar con correo",
       "sendCode": "Enviar código de verificación",
       "sendingCode": "Enviando código…",
@@ -21508,7 +21508,7 @@
       "sortNameAsc": "Nombre (A–Z)",
       "sortNameDesc": "Nombre (Z–A)",
       "sortPriceAsc": "Precio (menor a mayor)",
-      "billingNote": "Los plugins de pago se abren en Lemon Squeezy. Sin suscripción verás precio y Comprar. El área personal cuesta $29 / mes.",
+      "billingNote": "Los plugins de pago se abren en Stripe. Sin suscripción verás precio y Comprar. El área personal cuesta $29 / mes.",
       "empty": "No se encontraron plugins",
       "emptyHint": "Prueba otro buscador o filtro",
       "clearFilter": "Limpiar filtro",
@@ -25120,7 +25120,7 @@
   "billingNotice": {
     "month": "cada mes",
     "year": "cada año",
-    "subscription": "{{price}} {{interval}}, en dólares estadounidenses, a través de Lemon Squeezy. La suscripción se renueva automáticamente hasta que se cancele en facturación. La cancelación detiene el siguiente cargo, y el acceso continúa hasta el final del período pagado. Los reembolsos siguen las condiciones de uso publicadas."
+    "subscription": "{{price}} {{interval}}, en dólares estadounidenses, a través de Stripe. La suscripción se renueva automáticamente hasta que se cancele en facturación. La cancelación detiene el siguiente cargo, y el acceso continúa hasta el final del período pagado. Los reembolsos siguen las condiciones de uso publicadas."
   }
 ,
     "aiStudio": {

@@ -39,4 +39,21 @@ describe("pricing package locales", () => {
     expect(es.pricing.websiteAddon.label).not.toContain("₪550");
     expect(en.pricing.packages.yearly.note).toContain("{{savings}}");
   });
+
+  it("names Stripe on new checkout notices", () => {
+    for (const locale of Object.keys(catalogs) as Array<keyof typeof catalogs>) {
+      const catalog = catalogs[locale] as {
+        billingNotice: { subscription: string };
+        register: { identity: { checkoutNote: string }; stripeCheckoutNote?: string };
+      };
+      expect(catalog.billingNotice.subscription).toContain("Stripe");
+      expect(catalog.billingNotice.subscription).not.toContain("Lemon");
+      expect(catalog.register.identity.checkoutNote).toContain("Stripe");
+      expect(catalog.register.identity.checkoutNote).not.toContain("Lemon");
+      if (catalog.register.stripeCheckoutNote) {
+        expect(catalog.register.stripeCheckoutNote).toContain("Stripe");
+        expect(catalog.register.stripeCheckoutNote).not.toContain("Lemon");
+      }
+    }
+  });
 });

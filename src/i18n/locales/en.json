@@ -14926,7 +14926,7 @@
     "accountTypeHint": "Set automatically — no need to choose. Clients, CRM, appointments, website, and business tools",
     "selectedPlan": "Selected plan: {{plan}}",
     "websiteAddonNote": "Includes the yearly website add-on",
-    "stripeCheckoutNote": "After you verify, you will continue to secure Lemon checkout",
+    "stripeCheckoutNote": "After you verify, you will continue to secure Stripe checkout",
     "checkoutCancelled": "Payment was cancelled. Verify again and continue to checkout.",
     "namePlaceholder": "Your full name",
     "businessNamePlaceholder": "Business name",
@@ -14949,7 +14949,7 @@
       "title": "Continue to checkout",
       "subtitlePaid": "Verify with Google, Microsoft, or email — then pay. Business details come after payment.",
       "subtitleFree": "Create your BizUply account",
-      "checkoutNote": "Secure Lemon Squeezy checkout. No password before payment.",
+      "checkoutNote": "Secure Stripe checkout. No password before payment.",
       "continueEmail": "Continue with email",
       "sendCode": "Send verification code",
       "sendingCode": "Sending code…",
@@ -21470,7 +21470,7 @@
       "sortNameAsc": "Name (A–Z)",
       "sortNameDesc": "Name (Z–A)",
       "sortPriceAsc": "Price (low to high)",
-      "billingNote": "Paid plugins open in Lemon Squeezy. Without a subscription you will see a price and a Purchase button. Personal area is a $29 / month subscription.",
+      "billingNote": "Paid plugins open in Stripe. Without a subscription you will see a price and a Purchase button. Personal area is a $29 / month subscription.",
       "empty": "No plugins found",
       "emptyHint": "Try changing the search or filter",
       "clearFilter": "Clear filter",
@@ -25077,7 +25077,7 @@
   "billingNotice": {
     "month": "each month",
     "year": "each year",
-    "subscription": "{{price}} {{interval}}, in US dollars, through Lemon Squeezy. The subscription renews automatically until it is cancelled in billing. Cancellation stops the next charge, and access remains until the end of the paid period. Refunds follow the published terms of use."
+    "subscription": "{{price}} {{interval}}, in US dollars, through Stripe. The subscription renews automatically until it is cancelled in billing. Cancellation stops the next charge, and access remains until the end of the paid period. Refunds follow the published terms of use."
   }
 ,
     "aiStudio": {
