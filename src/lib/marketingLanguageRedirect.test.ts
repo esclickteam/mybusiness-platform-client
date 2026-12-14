@@ -44,4 +44,13 @@ describe("marketing language redirect", () => {
     expect(marketingLanguageRedirectPath("/pricing", { acceptLanguage: "pt-BR,pt;q=0.8" })).toBe("/pt-br/pricing");
     expect(marketingLanguageRedirectPath("/", { acceptLanguage: "it-IT,it;q=0.9" })).toBeNull();
   });
+
+  it("keeps admin URLs unprefixed so a Hebrew visit cannot bounce forever", () => {
+    expect(marketingLanguageRedirectPath("/admin/dashboard", { acceptLanguage: "he-IL,he;q=0.9" })).toBeNull();
+    expect(marketingLanguageRedirectPath("/admin/dashboard", { cookie: "he", acceptLanguage: "en-US" })).toBeNull();
+    expect(marketingLanguageRedirectPath("/admin", { cookie: "ar" })).toBeNull();
+    expect(marketingLanguageRedirectPath("/he/admin/dashboard", { cookie: "he", acceptLanguage: "he-IL" })).toBeNull();
+    expect(marketingLanguageRedirectPath("/business/dashboard", { acceptLanguage: "he-IL" })).toBe("/he/business/dashboard");
+    expect(marketingLanguageRedirectPath("/login", { cookie: "he" })).toBe("/he/login");
+  });
 });
