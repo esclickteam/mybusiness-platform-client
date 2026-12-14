@@ -46,6 +46,7 @@ import BizuplyLoader from "@/components/ui/BizuplyLoader";
 import UpgradeOfferCard from "@/components/UpgradeOfferCard";
 import DashboardOverview from "@/components/dashboard/overview/DashboardOverview";
 import { useDashboardOverview } from "@/hooks/useDashboardOverview";
+import { isEvently360WhatsappWorkspace } from "@/lib/evently360Workspace";
 
 type AnyRecord = Record<string, any>;
 
@@ -1376,7 +1377,7 @@ export default function DashboardPage() {
     }
   }, [businessId, refreshAccessToken, tx]);
 
-  const whatsappOnlyWorkspace = user?.whatsappOnlyWorkspace === true;
+  const whatsappOnlyWorkspace = isEvently360WhatsappWorkspace(businessId, user);
 
   const refreshAppointmentsFromAPI = useCallback(async () => {
     if (!businessId || whatsappOnlyWorkspace) return;

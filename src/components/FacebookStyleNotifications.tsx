@@ -2,7 +2,7 @@ import React, { useEffect, useMemo, useRef, useState } from "react";
 import API from "@api";
 import { AnimatePresence, motion } from "framer-motion";
 import { useTranslation } from "react-i18next";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useParams } from "react-router-dom";
 import BizuplyLoader from "./ui/BizuplyLoader";
 import { useAuth } from "../context/AuthContext";
 import { useLocaleDir } from "../hooks/useLocaleDir";
@@ -36,6 +36,7 @@ import {
 import { getPushDiscoverabilityState } from "./notifications/pushDiscoverability";
 import { isWhatsAppApiPortalUser } from "../utils/whatsappApiPortal";
 import { isModuleEnabled } from "../utils/moduleAccess";
+import { isEvently360WhatsappWorkspace } from "../lib/evently360Workspace";
 import {
   PushBellDiscoverChip,
   PushCompactUpsellCard,
@@ -195,10 +196,17 @@ export default function FacebookStyleNotifications() {
   const dateLocale = getIntlLocale(i18n.language);
   const { user, socket } = useAuth();
   const navigate = useNavigate();
-  const crmNotificationsEnabled = isModuleEnabled(
-    (user as { enabledModules?: string[] | null } | null)?.enabledModules,
-    "crm"
+  const { businessId: routeBusinessId } = useParams();
+  const eventlyWorkspace = isEvently360WhatsappWorkspace(
+    routeBusinessId,
+    user as { businessId?: string | null; whatsappOnlyWorkspace?: boolean; internalBizuplyWorkspace?: boolean } | null
   );
+  const crmNotificationsEnabled =
+    !eventlyWorkspace &&
+    isModuleEnabled(
+      (user as { enabledModules?: string[] | null } | null)?.enabledModules,
+      "crm"
+    );
 
   const [tab, setTab] = useState<NotificationTab>("all");
   const [notifications, setNotifications] = useState<UnifiedNotification[]>([]);

@@ -12,6 +12,7 @@ import BizuplyLoader from "../../components/ui/BizuplyLoader";
 import LazyRouteBoundary from "../../components/LazyRouteBoundary";
 import BusinessSetupGate from "../../components/auth/BusinessSetupGate";
 import RetiredBusinessModule from "../../components/RetiredBusinessModule";
+import { isEvently360WhatsappWorkspace } from "../../lib/evently360Workspace";
 import {
   getDefaultDashboardPath,
   isDashboardPathAllowed,
@@ -369,13 +370,16 @@ const BusinessDashboardRoutes = () => {
   const queryClient = useQueryClient();
   const lastBusinessRedirectRef = useRef("");
   const isAdmin = user?.role === "admin";
-  const enabledModules = user?.enabledModules || null;
   const apiPortal = isWhatsAppApiPortalUser(user);
 
   // Admin uses URL tenant; business owners use their own businessId
   const businessId =
     normalizeBusinessId(urlBusinessId) ||
     normalizeBusinessId(user?.businessId);
+  const eventlyWorkspace = isEvently360WhatsappWorkspace(businessId, user);
+  const enabledModules = eventlyWorkspace
+    ? ["dashboard", "whatsapp"]
+    : user?.enabledModules || null;
 
   useEffect(() => {
     // Admins may open any /business/:id — never rewrite their URL
@@ -414,7 +418,7 @@ const BusinessDashboardRoutes = () => {
   ]);
 
   useEffect(() => {
-    if (!businessId || apiPortal || user?.whatsappOnlyWorkspace) return;
+    if (!businessId || apiPortal || eventlyWorkspace) return;
 
     queryClient.prefetchQuery({
       queryKey: ["businessProfile", businessId],
@@ -431,7 +435,7 @@ const BusinessDashboardRoutes = () => {
       queryFn: async () =>
         (await API.get(`/appointments?businessId=${businessId}`)).data,
     });
-  }, [businessId, apiPortal, queryClient, user?.whatsappOnlyWorkspace]);
+  }, [businessId, apiPortal, queryClient, eventlyWorkspace]);
 
   if (!businessId) {
     return <BizuplyLoader fullScreen label="Loading business info..." />;
@@ -447,7 +451,7 @@ const BusinessDashboardRoutes = () => {
           planLimited={Boolean(user?.planLimited)}
           apiPortal={apiPortal}
           automationsAccessible={user?.automationsAccessible}
-          whatsappOnlyWorkspace={Boolean(user?.whatsappOnlyWorkspace)}
+          whatsappOnlyWorkspace={eventlyWorkspace}
         >
         <Routes>
         <Route path="" element={<BusinessDashboardLayout />}>

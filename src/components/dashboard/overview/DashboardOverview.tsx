@@ -26,6 +26,7 @@ import AiInsightsPanel from "@/components/AiInsightsPanel";
 import useAiInsights from "@/hooks/useAiInsights";
 import { useAuth } from "@/context/AuthContext";
 import { isModuleEnabled } from "@/utils/moduleAccess";
+import { isEvently360WhatsappWorkspace } from "@/lib/evently360Workspace";
 import { hasWhatsAppApiProduct } from "@/utils/whatsappApiPortal";
 import { isGuidedDemoActive } from "@/guidedDemo/sessionStore";
 import { DEMO_DASHBOARD_OVERLAY, getDemoActivityTimeline } from "@/guidedDemo/demoOverlayData";
@@ -196,7 +197,7 @@ export default function DashboardOverview({
     whatsappInNav: navModuleVisible(user, businessId, "whatsapp"),
     metaInNav: navModuleVisible(user, businessId, "meta-campaigns"),
     automationsAccessible: user?.automationsAccessible,
-    whatsappOnlyWorkspace: user?.whatsappOnlyWorkspace === true,
+    whatsappOnlyWorkspace: isEvently360WhatsappWorkspace(businessId, user),
   });
   const whatsappReads = useWhatsAppDashboardReads(
     typeof businessId === "string" ? businessId : undefined,

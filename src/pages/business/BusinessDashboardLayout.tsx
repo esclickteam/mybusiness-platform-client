@@ -55,6 +55,7 @@ import FacebookStyleNotifications from "../../components/FacebookStyleNotificati
 import BusinessWorkspaceNav from "../../components/BusinessWorkspaceNav";
 import { isWhatsAppApiPortalUser, loginPathForBrowser } from "../../utils/whatsappApiPortal";
 import { isDashboardPathAllowed } from "../../utils/moduleAccess";
+import { isEvently360WhatsappWorkspace } from "../../lib/evently360Workspace";
 import UpgradeRequired from "../../components/UpgradeRequired";
 import BizuplyLoader from "../../components/ui/BizuplyLoader";
 
@@ -287,9 +288,7 @@ export default function BusinessDashboardLayout() {
         automationsAccessible: (
           user as { automationsAccessible?: boolean } | null
         )?.automationsAccessible,
-        whatsappOnlyWorkspace: Boolean(
-          (user as { whatsappOnlyWorkspace?: boolean } | null)?.whatsappOnlyWorkspace
-        ),
+        whatsappOnlyWorkspace: isEvently360WhatsappWorkspace(businessId, user),
       }
     );
 

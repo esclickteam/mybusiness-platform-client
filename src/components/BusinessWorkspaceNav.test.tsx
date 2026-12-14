@@ -304,6 +304,26 @@ describe("BusinessWorkspaceNav restricted nav allowlist", () => {
     expect(navLink(OTHER_BUSINESS_ID, "help-center")).not.toBeNull();
   });
 
+  it("keeps dashboard, WhatsApp, and help for the Evently business id even with full modules", async () => {
+    const eventlyId = "6abcdba96130a8de386dfc86";
+    await renderNav({
+      user: {
+        businessId: eventlyId,
+        role: "business",
+        enabledModules: null,
+        securityScannerAccess: true,
+      },
+      urlBusinessId: eventlyId,
+    });
+
+    expect(navLink(eventlyId, "dashboard")).not.toBeNull();
+    expect(whatsappLink(eventlyId)).not.toBeNull();
+    expect(navLink(eventlyId, "help-center")).not.toBeNull();
+    expect(navLink(eventlyId, "crm")).toBeNull();
+    expect(metaCampaignsLink(eventlyId)).toBeNull();
+    expect(navLink(eventlyId, "security")).toBeNull();
+  });
+
   it("keeps dashboard, WhatsApp, and help for the Evently workspace", async () => {
     await renderNav({
       user: {
@@ -331,32 +351,32 @@ describe("BusinessWorkspaceNav restricted nav allowlist", () => {
   });
 
   it("shows campaigns for a WhatsApp package that also includes Meta campaigns", async () => {
-    const eventlyBusinessId = "6abcdba96130a8de386dfc86";
+    const whatsappMetaBusinessId = "6abcdba96130a8de386dfc87";
     await renderNav({
       user: {
-        businessId: eventlyBusinessId,
+        businessId: whatsappMetaBusinessId,
         role: "business",
         enabledModules: ["dashboard", "whatsapp", "meta-campaigns"],
       },
-      urlBusinessId: eventlyBusinessId,
+      urlBusinessId: whatsappMetaBusinessId,
     });
 
     const hrefs = Array.from(document.querySelectorAll("nav a")).map((a) =>
       a.getAttribute("href")
     );
-    expect(hrefs.indexOf(`/business/${eventlyBusinessId}/dashboard/whatsapp`)).toBeGreaterThan(
-      hrefs.indexOf(`/business/${eventlyBusinessId}/dashboard/dashboard`)
+    expect(hrefs.indexOf(`/business/${whatsappMetaBusinessId}/dashboard/whatsapp`)).toBeGreaterThan(
+      hrefs.indexOf(`/business/${whatsappMetaBusinessId}/dashboard/dashboard`)
     );
-    expect(hrefs.indexOf(`/business/${eventlyBusinessId}/dashboard/meta-campaigns`)).toBe(
-      hrefs.indexOf(`/business/${eventlyBusinessId}/dashboard/whatsapp`) + 1
+    expect(hrefs.indexOf(`/business/${whatsappMetaBusinessId}/dashboard/meta-campaigns`)).toBe(
+      hrefs.indexOf(`/business/${whatsappMetaBusinessId}/dashboard/whatsapp`) + 1
     );
-    expect(metaCampaignsLink(eventlyBusinessId)).toHaveTextContent("Meta Campaigns");
-    expect(whatsappLink(eventlyBusinessId)).not.toBeNull();
-    expect(navLink(eventlyBusinessId, "crm")).toBeNull();
-    expect(navLink(eventlyBusinessId, "automations")).toBeNull();
-    expect(navLink(eventlyBusinessId, "global-club")).toBeNull();
-    expect(navLink(eventlyBusinessId, "website")).toBeNull();
-    expect(navLink(eventlyBusinessId, "security")).toBeNull();
+    expect(metaCampaignsLink(whatsappMetaBusinessId)).toHaveTextContent("Meta Campaigns");
+    expect(whatsappLink(whatsappMetaBusinessId)).not.toBeNull();
+    expect(navLink(whatsappMetaBusinessId, "crm")).toBeNull();
+    expect(navLink(whatsappMetaBusinessId, "automations")).toBeNull();
+    expect(navLink(whatsappMetaBusinessId, "global-club")).toBeNull();
+    expect(navLink(whatsappMetaBusinessId, "website")).toBeNull();
+    expect(navLink(whatsappMetaBusinessId, "security")).toBeNull();
   });
 
   it("shows the security scanner only when the account purchased it", async () => {
