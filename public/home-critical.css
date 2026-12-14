@@ -1540,8 +1540,24 @@ html.hx-preview .site-header__bar {
   padding: 0;
   overflow: hidden;
 }
-@media (max-width: 860px) {
-  .bz-open__pin { padding: 72px 16px 0; }
+@media (max-width: 1100px) {
+  .hx-hero,
+  .hx-hero[data-hx-first-paint] {
+    height: auto;
+  }
+  .bz-open__pin {
+    position: relative;
+    height: auto;
+    padding: 24px 16px 20px;
+    overflow: visible;
+  }
+  .bz-spec__copy {
+    max-height: none;
+    overflow: visible;
+  }
+  .bz-spec__film { width: min(100%, calc(100vw - 32px)); }
+  .hx-hero .ht-tabs { flex-wrap: wrap; }
+  .hx-hero .ht-tab { flex: 1 1 30%; white-space: normal; }
 }
 .site-header__lang {
   display: inline-flex;

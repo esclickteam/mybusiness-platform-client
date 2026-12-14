@@ -149,10 +149,21 @@ body:has(.bizi-dock:not(.is-ltr)) .bizuply-a11y-trigger--left { bottom: 112px; }
   to { clip-path: inset(0 0 0 0); }
 }
 
-body:has(.cookie-banner--notice) .bizi-dock { bottom: 132px; }
-body:has(.cookie-banner--manage) .bizi-dock { bottom: calc(min(70dvh, 36rem) + 16px); }
+body:has(.cookie-banner) .bizi-dock:not(.is-open) {
+  bottom: calc(var(--bizi-cookie, 0px) + 12px + env(safe-area-inset-bottom));
+}
+body:has(.cookie-banner) .bizi-dock.is-open {
+  bottom: calc(var(--bizi-cookie, 0px) + 8px + env(safe-area-inset-bottom));
+}
+body:has(.cookie-banner) .bizi-dock.is-open .bizi-dock__shell {
+  max-height: calc(100dvh - var(--bizi-cookie, 0px) - 24px - env(safe-area-inset-bottom));
+}
 
-@media (max-width: 720px) {
+@media (max-width: 1100px) {
+  body:has(.bizi-dock) .site-footer {
+    padding-bottom: calc(5.25rem + env(safe-area-inset-bottom));
+  }
+
   .bizi-dock,
   .bizi-dock.is-in {
     left: 16px;
@@ -188,14 +199,40 @@ body:has(.cookie-banner--manage) .bizi-dock { bottom: calc(min(70dvh, 36rem) + 1
     max-height: calc(100dvh - 16px - env(safe-area-inset-bottom) - var(--bizi-kb, 0px));
   }
   .bizi-dock.is-open .bizi-dock__copy small { display: block; }
-  .bizi-dock:not(.is-open),
-  body:has(.cookie-banner--notice) .bizi-dock:not(.is-open),
-  body:has(.cookie-banner--manage) .bizi-dock:not(.is-open) {
+  .bizi-dock:not(.is-open) {
     bottom: calc(10px + env(safe-area-inset-bottom));
+  }
+  body:has(.cookie-banner) .bizi-dock:not(.is-open) {
+    top: var(--bizi-dock-top, calc(var(--hx-header, 4.5rem) + 10px));
+    bottom: auto;
+    z-index: 10050;
+  }
+  body:has(.cookie-banner--notice) .bizi-dock:not(.is-open) {
+    inset-inline-end: 16px;
+    inset-inline-start: auto;
+  }
+  body:has(.cookie-banner--manage) .bizi-dock:not(.is-open) {
+    top: 0.35rem;
+    left: 50%;
+    right: auto;
+    transform: translateX(-50%);
+  }
+  body:has(.cookie-banner) .bizi-dock.is-open {
+    top: auto;
+    bottom: calc(var(--bizi-cookie, 0px) + 8px + env(safe-area-inset-bottom));
   }
   body:has(.bizi-dock:not(.is-ltr)) .bizuply-a11y-trigger--left,
   body:has(.bizi-dock.is-ltr) .bizuply-a11y-trigger--right {
     bottom: calc(10px + env(safe-area-inset-bottom)) !important;
+  }
+}
+
+@media (max-width: 1100px) and (max-height: 520px) {
+  body:has(.cookie-banner) .bizi-dock:not(.is-open) {
+    top: 0.45rem;
+    inset-inline-start: 50%;
+    inset-inline-end: auto;
+    transform: translateX(-50%);
   }
 }
 
