@@ -348,6 +348,12 @@ function RingWires({ locale }: { locale: string }) {
   );
 }
 
+const COMPACT_QUERY = "(max-width: 1100px)";
+
+function isCompactViewport() {
+  return typeof window !== "undefined" && window.matchMedia(COMPACT_QUERY).matches;
+}
+
 function localeOf(language: string) {
   const value = language.toLowerCase();
   if (value.startsWith("he")) return "he";
@@ -376,13 +382,15 @@ export default function ShowHome({ language }: { language: string }) {
   function openLayer(index: number) {
     setFocus(index);
     const scene = document.querySelector<HTMLElement>(".sc-platform");
-    if (!scene || window.matchMedia("(max-width: 980px)").matches) return;
+    if (!scene || isCompactViewport()) return;
     const total = scene.offsetHeight - window.innerHeight;
     const top = scene.getBoundingClientRect().top + window.scrollY;
     window.scrollTo({ top: top + total * (index / 6), behavior: "smooth" });
   }
   const [focus, setFocus] = useState(0);
   const [siteAt, setSiteAt] = useState(0);
+  const siteDots = useRef<HTMLDivElement | null>(null);
+  const siteSwipe = useRef<{ x: number; y: number } | null>(null);
   const faqs = ((HOME_FAQ as Record<string, [string, string][]>)[locale] || HOME_FAQ.en);
   const guides = GUIDES.map((slug) => ({
     slug,
@@ -396,6 +404,10 @@ export default function ShowHome({ language }: { language: string }) {
     const tick = () => {
       frame = 0;
       root.querySelectorAll<HTMLElement>("[data-scene]").forEach((scene) => {
+        if (isCompactViewport()) {
+          scene.style.setProperty("--p", "1");
+          return;
+        }
         const rect = scene.getBoundingClientRect();
         const total = Math.max(1, scene.offsetHeight - window.innerHeight);
         const progress = Math.min(1, Math.max(0, -rect.top / total));
@@ -406,12 +418,11 @@ export default function ShowHome({ language }: { language: string }) {
           if (scene.dataset.tone !== tone) scene.dataset.tone = tone;
           setFocus((current) => (current === index ? current : index));
         }
-        if (scene.classList.contains("sc-site") && !window.matchMedia("(max-width: 980px)").matches) {
+        if (scene.classList.contains("sc-site")) {
           const span = progress * SITES.length;
-          const base = Math.min(SITES.length - 1, Math.floor(Math.min(span, SITES.length - 0.001)));
           const tone = Math.min(SITES.length - 1, Math.max(0, Math.round(Math.min(span, SITES.length - 0.001))));
           scene.style.backgroundColor = SITES[tone].color;
-          setSiteAt((current) => (current === base ? current : base));
+          setSiteAt((current) => (current === tone ? current : tone));
         }
       });
     };
@@ -427,6 +438,37 @@ export default function ShowHome({ language }: { language: string }) {
       window.removeEventListener("resize", request);
     };
   }, []);
+
+  useEffect(() => {
+    const row = siteDots.current;
+    const current = row?.querySelector<HTMLElement>("[aria-selected='true']");
+    if (!row || !current || !isCompactViewport()) return;
+    const rowBox = row.getBoundingClientRect();
+    const chip = current.getBoundingClientRect();
+    if (chip.left >= rowBox.left - 1 && chip.right <= rowBox.right + 1) return;
+    const delta = chip.left - rowBox.left - (rowBox.width - chip.width) / 2;
+    row.scrollBy({ left: delta, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+  }, [siteAt]);
+
+  useEffect(() => {
+    if (!isCompactViewport()) return;
+    const scene = document.querySelector<HTMLElement>(".sc-site");
+    if (scene) scene.style.backgroundColor = SITES[siteAt].color;
+  }, [siteAt]);
+
+  function chooseSite(index: number) {
+    setSiteAt(index);
+    if (isCompactViewport()) return;
+    const scene = document.querySelector<HTMLElement>(".sc-site");
+    if (!scene) return;
+    const total = scene.offsetHeight - window.innerHeight;
+    const top = scene.getBoundingClientRect().top + window.scrollY;
+    window.scrollTo({ top: top + total * ((index + 0.15) / SITES.length), behavior: "smooth" });
+  }
+
+  function stepSite(direction: 1 | -1) {
+    chooseSite((siteAt + direction + SITES.length) % SITES.length);
+  }
 
   const leads = he
     ? [
@@ -665,29 +707,61 @@ export default function ShowHome({ language }: { language: string }) {
                 <span className={index === siteAt ? "is-on" : ""} style={{ ["--i" as string]: index }} key={site.id}>{say(site)}</span>
               ))}
             </p>
-            <div className="site-stage">
+            <div
+              className="site-stage"
+              onPointerDown={(event) => {
+                if (!isCompactViewport()) return;
+                siteSwipe.current = { x: event.clientX, y: event.clientY };
+              }}
+              onPointerUp={(event) => {
+                const start = siteSwipe.current;
+                siteSwipe.current = null;
+                if (!start || !isCompactViewport()) return;
+                const dx = event.clientX - start.x;
+                const dy = event.clientY - start.y;
+                if (Math.abs(dx) < 48 || Math.abs(dx) < Math.abs(dy)) return;
+                const forward = rtl ? dx > 0 : dx < 0;
+                stepSite(forward ? 1 : -1);
+              }}
+              onPointerCancel={() => { siteSwipe.current = null; }}
+            >
               {SITES.map((site, index) => {
-                const near = Math.abs(index - siteAt) <= 1;
+                const compactNow = isCompactViewport();
+                const wrapped = compactNow && ((index === 0 && siteAt === SITES.length - 1) || (siteAt === 0 && index === SITES.length - 1));
+                const near = Math.abs(index - siteAt) <= 1 || wrapped;
                 if (!near) return null;
                 const lang = locale === "he" ? "he" : "en";
+                const active = index === siteAt;
                 return (
-                  <div className={`site-frame${index === siteAt ? " is-on" : ""}`} style={{ ["--i" as string]: index }} key={site.id}>
-                    <div className="desk"><img src={`/demo-media/home/sites/${site.id}-${lang}-desk.webp`} alt={`${say(site)} — ${site.id}`} width="1440" height="900" loading={index === 0 ? "eager" : "lazy"} decoding="async" /></div>
+                  <div
+                    className={`site-frame${active ? " is-on" : ""}`}
+                    style={{ ["--i" as string]: index }}
+                    key={site.id}
+                    id={active ? `site-panel-${site.id}` : undefined}
+                    role="tabpanel"
+                    aria-labelledby={`site-tab-${site.id}`}
+                  >
+                    <div className="desk"><img src={`/demo-media/home/sites/${site.id}-${lang}-desk.webp`} alt={`${say(site)} — ${site.id}`} width="1440" height="900" loading={active ? "eager" : "lazy"} decoding="async" /></div>
                     <div className="mob"><img src={`/demo-media/home/sites/${site.id}-${lang}-phone.webp`} alt="" width="390" height="844" loading="lazy" decoding="async" /></div>
                   </div>
                 );
               })}
             </div>
-            <div className="site-dots" role="tablist">
+            <div
+              className="site-dots"
+              role="tablist"
+              aria-label={t("תחום האתר", "Website field")}
+              aria-orientation="horizontal"
+              ref={siteDots}
+              onKeyDown={(event) => {
+                if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+                event.preventDefault();
+                const forward = rtl ? event.key === "ArrowLeft" : event.key === "ArrowRight";
+                stepSite(forward ? 1 : -1);
+              }}
+            >
               {SITES.map((site, index) => (
-                <button key={site.id} type="button" role="tab" aria-selected={index === siteAt} className={index === siteAt ? "is-on" : ""} onClick={() => {
-                  setSiteAt(index);
-                  const scene = document.querySelector<HTMLElement>(".sc-site");
-                  if (!scene) return;
-                  const total = scene.offsetHeight - window.innerHeight;
-                  const top = scene.getBoundingClientRect().top + window.scrollY;
-                  window.scrollTo({ top: top + total * ((index + 0.15) / SITES.length), behavior: "smooth" });
-                }}>{say(site)}</button>
+                <button key={site.id} type="button" role="tab" id={`site-tab-${site.id}`} aria-selected={index === siteAt} aria-controls={`site-panel-${site.id}`} className={index === siteAt ? "is-on" : ""} onClick={() => chooseSite(index)}>{say(site)}</button>
               ))}
             </div>
             <Link className="sh-go" to="/website-builder">{t("גלו את מערכת בניית האתרים", "Explore the website builder")}</Link>

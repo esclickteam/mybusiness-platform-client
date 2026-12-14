@@ -238,6 +238,13 @@ body:has(.bz-world) .site-footer__bar {
   }
 }
 
+@media (max-width: 420px) {
+  .site-footer__main {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .site-footer a {
     transition: none;

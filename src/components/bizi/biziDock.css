@@ -152,7 +152,11 @@ body:has(.bizi-dock:not(.is-ltr)) .bizuply-a11y-trigger--left { bottom: 112px; }
 body:has(.cookie-banner--notice) .bizi-dock { bottom: 132px; }
 body:has(.cookie-banner--manage) .bizi-dock { bottom: calc(min(70dvh, 36rem) + 16px); }
 
-@media (max-width: 720px) {
+@media (max-width: 1100px) {
+  body:has(.bizi-dock) .site-footer {
+    padding-bottom: calc(5.25rem + env(safe-area-inset-bottom));
+  }
+
   .bizi-dock,
   .bizi-dock.is-in {
     left: 16px;
