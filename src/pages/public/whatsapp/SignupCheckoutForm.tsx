@@ -26,7 +26,7 @@ function validate(form: FormState, text: GetStartedCopy["form"]): Errors {
   return errors;
 }
 
-/** New customer: a social provider or email + password, then the first month in Lemon Squeezy checkout. Business details come later, in the portal. */
+/** New customer: a social provider or email + password, then the first month in Stripe checkout. Business details come later, in the portal. */
 export default function SignupCheckoutForm({ config }: { config: WhatsAppApiAuthConfig }) {
   const id = useId();
   const { i18n } = useTranslation();

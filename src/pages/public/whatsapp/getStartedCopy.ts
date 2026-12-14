@@ -147,7 +147,7 @@ const EN: GetStartedCopy = {
       const list = names.length > 1 ? `${names.slice(0, -1).join(", ")} or ${names[names.length - 1]}` : names[0];
       return `Sign up with ${list}, or with your email and a password.`;
     },
-    pay: "Pay securely with Lemon Squeezy. Your WhatsApp API portal opens right away.",
+    pay: "Pay securely with Stripe. Your WhatsApp API portal opens right away.",
     details: "Add your business details and connect your number inside the portal.",
     requestTitle: "Request onboarding.",
     requestLead: `$${PRICE}/month per WhatsApp number. Meta messaging charges are additional. Send us your details and we'll reply by email with access and the next steps.`,
@@ -157,7 +157,7 @@ const EN: GetStartedCopy = {
     sub: `$${PRICE}/month per WhatsApp number. Cancel anytime.`,
     continue: "Continue",
     openingCheckout: "Opening checkout…",
-    note: `Next: secure $${PRICE}/month checkout with Lemon Squeezy.`,
+    note: `Next: secure $${PRICE}/month checkout with Stripe.`,
     haveAccount: "Already have an account?",
     login: "Log in",
     emailRequired: "Enter your email address.",
@@ -274,7 +274,7 @@ const HE: GetStartedCopy = {
       const list = names.length > 1 ? `${names.slice(0, -1).join(", ")} או ${names[names.length - 1]}` : names[0];
       return `הירשמו עם ${list}, או עם אימייל וסיסמה.`;
     },
-    pay: "תשלום מאובטח דרך Lemon Squeezy. פורטל ה-WhatsApp API נפתח מיד.",
+    pay: "תשלום מאובטח דרך Stripe. פורטל ה-WhatsApp API נפתח מיד.",
     details: "הוסיפו את פרטי העסק וחברו את המספר מתוך הפורטל.",
     requestTitle: "בקשת הצטרפות.",
     requestLead: `${P} לחודש לכל מספר WhatsApp. עלויות ההודעות של Meta בנוסף. שלחו לנו את הפרטים ונחזור אליכם במייל עם גישה והשלבים הבאים.`,
@@ -284,7 +284,7 @@ const HE: GetStartedCopy = {
     sub: `${P} לחודש לכל מספר WhatsApp. אפשר לבטל בכל עת.`,
     continue: "המשך",
     openingCheckout: "פותחים את התשלום…",
-    note: `השלב הבא: תשלום מאובטח של ${P} לחודש דרך Lemon Squeezy.`,
+    note: `השלב הבא: תשלום מאובטח של ${P} לחודש דרך Stripe.`,
     haveAccount: "כבר יש לכם חשבון?",
     login: "התחברות",
     emailRequired: "הזינו כתובת אימייל.",
