@@ -247,8 +247,19 @@ const EXTRA_PRICING_PACKAGES: PricingPackage[] = [
   },
 ];
 
-/** Pricing page only. Homepage consumers keep the original three packages. */
+/** Pricing page catalog. Homepage consumers keep the original three packages. */
 export const PRICING_PAGE_PACKAGES: PricingPackage[] = [
   ...PRICING_PACKAGES,
   ...EXTRA_PRICING_PACKAGES,
 ];
+
+/** Cards shown on the public pricing page. Website-only stays in the catalog for existing customers. */
+export const PRICING_PAGE_VISIBLE_TYPES = ["monthly", "yearly", "crm_only", "whatsapp_api"] as const;
+
+export function visiblePricingPagePackages(
+  packages: PricingPackage[] = PRICING_PAGE_PACKAGES
+): PricingPackage[] {
+  return packages.filter((item) =>
+    (PRICING_PAGE_VISIBLE_TYPES as readonly string[]).includes(item.type)
+  );
+}

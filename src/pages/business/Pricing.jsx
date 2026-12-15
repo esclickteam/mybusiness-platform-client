@@ -9,7 +9,7 @@ import { marketingPublicUrl } from "../../lib/localePath.mjs";
 import "../../styles/publicStage.css";
 import API from "../../api";
 import {
-  PRICING_PAGE_PACKAGES,
+  visiblePricingPagePackages,
   WEBSITE_ADDON,
 } from "../../data/pricingPackagesData";
 import {
@@ -26,7 +26,6 @@ import {
   planAmount,
 } from "../../billing/billingMarkets";
 import { billingCheckoutErrorMessage } from "../../components/billing/billingCopy";
-import SubscriptionTermsNotice from "../../components/billing/SubscriptionTermsNotice";
 import "../../components/product-marketing/marketingKit.css";
 import "../../styles/PricingServices.css";
 
@@ -86,10 +85,6 @@ export default function Plans() {
     price: formattedWebsiteAddonPrice,
     defaultValue: WEBSITE_ADDON.labelEn,
   });
-  const websiteAddonHint = t("pricing.websiteAddon.hint", {
-    defaultValue: WEBSITE_ADDON.hintEn,
-  });
-
   const toggleWebsiteAddon = (planType) => {
     setWebsiteAddonByPlan((prev) => ({
       ...prev,
@@ -213,7 +208,7 @@ export default function Plans() {
 
   const packages = useMemo(
     () =>
-      PRICING_PAGE_PACKAGES.map((pkg) => {
+      visiblePricingPagePackages().map((pkg) => {
         const tx = (suffix, _he, en) =>
           t(`pricing.packages.${pkg.type}.${suffix}`, {
             defaultValue: en,
@@ -285,8 +280,8 @@ export default function Plans() {
 
       <main className="relative mx-auto max-w-7xl px-5 pb-16 pt-16 sm:px-6 lg:px-8 lg:pt-20">
         {/* Compact title — no fluff hero */}
-        <motion.header
-          className="stage-hero mx-auto max-w-4xl text-center"
+          <motion.header
+          className="stage-hero mx-auto w-full max-w-4xl text-center"
           initial={reduceMotion ? false : { opacity: 0, y: 24 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
@@ -317,7 +312,7 @@ export default function Plans() {
             </p>
           </motion.div>
 
-          <div className="mt-12 grid gap-7 md:grid-cols-2 xl:grid-cols-3">
+          <div className="mx-auto mt-12 grid w-full max-w-6xl auto-rows-fr items-stretch gap-7 grid-cols-1 md:grid-cols-2">
             {packages.map((plan, index) => {
               const isLoading =
                 plan.checkoutPlan != null && loadingPlan === plan.checkoutPlan;
@@ -334,9 +329,9 @@ export default function Plans() {
                     delay: reduceMotion ? 0 : 0.06 + index * 0.07,
                     ease: [0.22, 1, 0.36, 1],
                   }}
-                  className={`relative overflow-hidden rounded-[2.25rem] border p-3 backdrop-blur-xl transition duration-300 hover:-translate-y-2 ${
+                  className={`relative flex h-full overflow-hidden rounded-[2.25rem] border p-3 backdrop-blur-xl transition duration-300 hover:-translate-y-2 ${
                     plan.highlighted
-                      ? "border-indigo-200 bg-gradient-to-br from-teal-100/80 via-violet-100 to-sky-100 shadow-[0_30px_100px_rgba(79,70,229,0.26)] lg:scale-[1.02]"
+                      ? "border-indigo-200 bg-gradient-to-br from-teal-100/80 via-violet-100 to-sky-100 shadow-[0_30px_100px_rgba(79,70,229,0.26)]"
                       : "border-white/80 bg-white/75 shadow-[0_24px_80px_rgba(79,70,229,0.12)]"
                   }`}
                 >
@@ -355,10 +350,6 @@ export default function Plans() {
                       <h3 className="text-2xl font-black tracking-[-0.03em] sm:text-3xl">
                         {plan.name}
                       </h3>
-
-                      <p className="mt-3 text-sm font-semibold leading-6 text-slate-600 sm:text-base">
-                        {plan.description}
-                      </p>
 
                       <div className="mt-7 flex items-end gap-2">
                         <span className="text-5xl font-black tracking-[-0.05em] sm:text-6xl">
@@ -387,9 +378,6 @@ export default function Plans() {
                         </p>
                       )}
 
-                      <div className="mt-4 rounded-2xl bg-indigo-50 px-4 py-3 text-sm font-black text-indigo-700">
-                        {plan.note}
-                      </div>
                       {plan.type === "whatsapp_api" ? (
                         <p className="mt-3 text-sm font-semibold leading-6 text-slate-700">
                           <a className="underline" href={META_WHATSAPP_PRICING_URL} target="_blank" rel="noopener noreferrer">
@@ -398,9 +386,7 @@ export default function Plans() {
                             })}
                           </a>
                         </p>
-                      ) : (
-                        <SubscriptionTermsNotice plan={plan.type} billingCountry={billingMarket.billingCountry} />
-                      )}
+                      ) : null}
 
                       <div className="mt-6 h-px bg-gradient-to-r from-transparent via-slate-200 to-transparent" />
 
@@ -434,9 +420,6 @@ export default function Plans() {
                           <span className="min-w-0">
                             <span className="block text-sm font-black leading-5 text-slate-900">
                               {websiteAddonLabel}
-                            </span>
-                            <span className="mt-1 block text-xs font-semibold leading-5 text-slate-500">
-                              {websiteAddonHint}
                             </span>
                           </span>
                         </label>
