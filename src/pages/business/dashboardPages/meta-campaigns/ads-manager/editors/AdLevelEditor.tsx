@@ -57,6 +57,7 @@ type Props = {
   formDrafts?: MetaLeadFormDraft[];
   formsLoading?: boolean;
   formsError?: string;
+  formsNotice?: string;
   pages: MetaAdsPage[];
   businessId: string | null;
   sessionMode?: "create" | "edit";
@@ -81,6 +82,7 @@ export default function AdLevelEditor({
   formDrafts = [],
   formsLoading = false,
   formsError = "",
+  formsNotice = "",
   pages,
   businessId,
   sessionMode = "create",
@@ -94,7 +96,13 @@ export default function AdLevelEditor({
   onFormReady,
   advancedCapabilities,
 }: Props) {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
+  const formDir =
+    typeof i18n.dir === "function"
+      ? i18n.dir(i18n.language)
+      : i18n.language?.startsWith("he") || i18n.language?.startsWith("ar")
+        ? "rtl"
+        : "ltr";
   const c = (key: string, opts?: Record<string, unknown>) =>
     t(`metaCampaigns.adsManager.chrome.${key}`, opts);
   const tabLabel = (tab: "active" | "archived") =>
@@ -231,6 +239,16 @@ export default function AdLevelEditor({
     } finally {
       setFormActionKey("");
     }
+  };
+
+  const openCreateForm = () => {
+    if (!ad.facebookPageId || ad.facebookPageId.startsWith("page_")) {
+      toast.error(t("metaCampaigns.adsToasts.selectPageFirst"));
+      return;
+    }
+    setEditorMode("create");
+    setDuplicateSeed(null);
+    setCreateFormOpen(true);
   };
 
   const filteredForms = visibleForms.filter((form) => {
@@ -437,28 +455,28 @@ export default function AdLevelEditor({
           </div>
 
           {usesInstantForms ? (
-          <div className="border-t border-[#E4E6EB] pt-5">
+          <div dir={formDir} className="border-t border-[#E4E6EB] pt-5">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <h3 className="text-[15px] font-bold text-[#050505]">
-                {c("instantForm")}
-              </h3>
-              {sessionMode === "create" ? (
+              <div>
+                <h3 className="text-[15px] font-bold text-[#050505]">
+                  {c("instantForm")}
+                </h3>
+                {ad.facebookPageName || ad.facebookPageId ? (
+                  <p className="mt-0.5 text-[12px] text-[#65676B]">
+                    {c("formsForPage", {
+                      page: ad.facebookPageName || ad.facebookPageId,
+                    })}
+                  </p>
+                ) : null}
+              </div>
               <button
                 type="button"
-                className={metaBtnPrimary}
-                onClick={() => {
-                  if (!ad.facebookPageId) {
-                    toast.error(t("metaCampaigns.adsToasts.selectPageFirst"));
-                    return;
-                  }
-                  setEditorMode("create");
-                  setDuplicateSeed(null);
-                  setCreateFormOpen(true);
-                }}
+                data-testid="open-create-instant-form"
+                className={`${metaBtnPrimary} min-h-10 px-4 text-[14px] font-bold`}
+                onClick={openCreateForm}
               >
                 {c("createForm")}
               </button>
-              ) : null}
             </div>
             {sessionMode === "edit" ? (
               <div className="mt-3 rounded-lg border border-[#E4E6EB] bg-[#F7F8FA] px-3 py-2 text-[13px] font-semibold text-[#050505]">
@@ -470,7 +488,6 @@ export default function AdLevelEditor({
                     c("notSelected")}
                 </p>
                 <p className="mt-1 text-[12px] text-[#65676B]">{c("leadFormReadOnly")}</p>
-                <p className="mt-2 text-[12px] font-black text-[#1877F2]">{c("chooseOtherForm")}</p>
               </div>
             ) : null}
 
@@ -502,6 +519,15 @@ export default function AdLevelEditor({
               ))}
             </div>
 
+            {formsNotice && !formsError && filteredForms.length > 0 ? (
+              <p
+                dir="auto"
+                data-testid="lead-forms-notice"
+                className="mt-3 text-[12px] font-semibold text-[#B45309]"
+              >
+                {formsNotice}
+              </p>
+            ) : null}
             {ad.instantFormId ? (
               <p className="mt-3 text-[12px] font-semibold text-[#65676B]">
                 {ad.formLinkedOnMeta ? c("formLinkedOnMeta") : c("formSavedInDraft")}
@@ -524,8 +550,11 @@ export default function AdLevelEditor({
                   {c("loadingInstantFormsFromMeta")}
                 </p>
               ) : formsError ? (
-                <div className="space-y-2 px-2 py-4 text-center">
-                  <p className="text-[13px] font-semibold text-[#D97706]">
+                <div
+                  data-testid="lead-forms-error"
+                  className="space-y-2 px-2 py-4 text-center"
+                >
+                  <p dir="auto" className="text-[13px] font-semibold text-[#B45309]">
                     {formsError}
                   </p>
                   <p className="text-[12px] text-[#65676B]">
@@ -540,13 +569,41 @@ export default function AdLevelEditor({
                       {c("refreshForms")}
                     </button>
                   ) : null}
+                  <button
+                    type="button"
+                    className={metaBtnPrimary}
+                    onClick={openCreateForm}
+                  >
+                    {c("createForm")}
+                  </button>
                 </div>
               ) : filteredForms.length === 0 ? (
-                <p className="px-2 py-6 text-center text-[13px] text-[#65676B]">
-                  {!ad.facebookPageId
-                    ? c("selectPageForForms")
-                    : c("noFormsOnPage", { tab: tabLabel(ad.formTab) })}
-                </p>
+                <div
+                  data-testid="lead-forms-empty"
+                  className="space-y-3 px-2 py-6 text-center"
+                >
+                  {formsNotice ? (
+                    <p dir="auto" className="text-[13px] font-semibold text-[#B45309]">
+                      {formsNotice}
+                    </p>
+                  ) : null}
+                  <p className="text-[13px] text-[#65676B]">
+                    {!ad.facebookPageId || ad.facebookPageId.startsWith("page_")
+                      ? c("selectPageForForms")
+                      : c("noFormsOnPage", {
+                          tab: tabLabel(ad.formTab),
+                          page: ad.facebookPageName || ad.facebookPageId,
+                        })}
+                  </p>
+                  <button
+                    type="button"
+                    data-testid="open-create-instant-form-empty"
+                    className={`${metaBtnPrimary} min-h-10 px-4 text-[14px] font-bold`}
+                    onClick={openCreateForm}
+                  >
+                    {c("createForm")}
+                  </button>
+                </div>
               ) : (
                 filteredForms.map((form) => {
                   const selected = ad.instantFormId === form.id;
@@ -556,7 +613,7 @@ export default function AdLevelEditor({
                       key={form.id}
                       data-testid={`lead-form-row-${form.id}`}
                       className={[
-                        "group flex w-full items-center justify-between gap-2 rounded-md border px-3 py-2.5 text-left transition",
+                        "group flex w-full items-center justify-between gap-2 rounded-md border px-3 py-2.5 text-start transition",
                         selected
                           ? "border-[#1877F2] bg-[#E7F3FF]"
                           : "border-transparent hover:bg-[#F0F2F5]",
@@ -564,7 +621,7 @@ export default function AdLevelEditor({
                     >
                       <button
                         type="button"
-                        className="min-w-0 flex-1 text-left"
+                        className="min-w-0 flex-1 text-start"
                         onClick={() =>
                           onChange({
                             instantFormId: form.id,
