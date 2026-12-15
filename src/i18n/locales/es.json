@@ -10246,7 +10246,7 @@
       "insufficientBalance": "Saldo insuficiente: no se pueden enviar mensajes.",
       "balanceLow": "Tu saldo es bajo.",
       "autoRecharge": "Financiación automática mensual",
-      "autoRechargeDesc": "Añade un importe fijo a tu saldo de WhatsApp cada mes con Lemon Squeezy. El umbral solo avisa cuando el saldo es bajo; no cobra tu tarjeta.",
+      "autoRechargeDesc": "Añade un importe fijo a tu saldo de WhatsApp cada mes con Stripe. El umbral solo avisa cuando el saldo es bajo; no cobra tu tarjeta.",
       "balanceThreshold": "Umbral de alerta de saldo bajo",
       "rechargeAmount": "Importe de recarga mensual",
       "saveThreshold": "Guardar umbral",
@@ -10256,7 +10256,7 @@
       "close": "Cerrar",
       "amountToAdd": "Importe a añadir",
       "balanceAfter": "Saldo tras la recarga: {{amount}}",
-      "minTopupHint": "Mínimo {{amount}}. El saldo se acredita solo tras la confirmación de Lemon Squeezy.",
+      "minTopupHint": "Mínimo {{amount}}. El saldo se acredita solo tras la confirmación de Stripe.",
       "continueCheckout": "Continuar al pago",
       "nextAutoTopup": "Próxima recarga automática programada para {{date}}",
       "nextAutoTopupLabel": "Próxima recarga automática",
@@ -14181,7 +14181,7 @@
     "p2": "Podemos compartir datos con proveedores de servicios externos cuidadosamente seleccionados que nos ayudan con:",
     "list": [
       "Alojamiento de la aplicación en Railway, el sitio público en Vercel, la base de datos de la aplicación en MongoDB y Redis para caché y colas. La región de almacenamiento no está registrada en el repositorio del producto.",
-      "El pago de las suscripciones de la plataforma se hace por Lemon Squeezy. Stripe se usa para algunos pagos de tienda del comerciante. PayPal se usa para algunas confirmaciones de pedidos de tienda.",
+      "El pago de las suscripciones de la plataforma se hace por Stripe. Stripe se usa para algunos pagos de tienda del comerciante. PayPal se usa para algunas confirmaciones de pedidos de tienda.",
       "Correo a través de Resend. Teléfono a través de Twilio cuando ese servicio está activado.",
       "Cloudflare Turnstile se carga solo en una pantalla que tiene una clave de sitio. Esta entrada no afirma un producto de analítica separado.",
       "Funciones de IA a través de OpenAI cuando hay una clave configurada. Esta entrada no dice si ese proveedor entrena con el contenido."
@@ -14423,7 +14423,7 @@
   "s7": {
     "h": "7. Pagos, precios y política de reembolso",
     "notice": "<strong>Aviso legal:</strong> Esta sección debe leerse junto con la Sección 13 “Renuncia a Reclamaciones, Reembolsos y Limitación de Acciones”, que aclara aún más la renuncia del Usuario a cualquier derecho a reclamar, disputar o solicitar reembolsos por cualquier motivo.",
-    "p1": "7.1. El acceso a un plan de pago de BizUply requiere una suscripción activa. Las suscripciones de la plataforma se pagan por Lemon Squeezy. Stripe se usa para algunos pagos de tienda del comerciante, y PayPal se usa para algunas confirmaciones de pedidos de tienda. Un pago está sujeto a las condiciones del procesador que lo gestiona.",
+    "p1": "7.1. El acceso a un plan de pago de BizUply requiere una suscripción activa. Las suscripciones de la plataforma se pagan por Stripe. Stripe se usa para algunos pagos de tienda del comerciante, y PayPal se usa para algunas confirmaciones de pedidos de tienda. Un pago está sujeto a las condiciones del procesador que lo gestiona.",
     "p2": "7.2. A menos que se indique lo contrario, <strong>Todos los pagos son finales y no reembolsables</strong>. Esto incluye cancelaciones anticipadas, períodos de servicio no utilizados, desactivación de la cuenta o insatisfacción con el servicio. Una vez que se compra una suscripción, permanecerá activa durante todo el período comprado y <strong>no se puede acortar, pausar o reembolsar</strong>, incluso si el Usuario decide dejar de usar la plataforma o cancela su cuenta.",
     "p3": "7.3. El Usuario reconoce y acepta que cualquier reembolso, crédito o ajuste se determinará únicamente en el momento de la <strong>La única discreción de la empresa</strong>. BizUply no tiene obligación legal o financiera de emitir reembolsos bajo ninguna circunstancia. El Usuario renuncia expresamente a cualquier derecho a solicitar devoluciones de cargo, abrir reclamaciones de reembolso a través de proveedores de pagos o exigir la restitución por cualquier medio.",
     "p4": "7.4. En casos de suspensión, restricción o eliminación de la cuenta debido a una violación de estos términos, uso indebido, conducta abusiva o actividad ilegal, la Compañía se reserva el derecho de: <strong>cancelar la suscripción del Usuario inmediatamente</strong> sin previo aviso. En tales casos, <strong>sin reembolso, crédito o compensación</strong> Se proporcionará por el resto del período de suscripción.",

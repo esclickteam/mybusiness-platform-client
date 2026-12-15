@@ -54,6 +54,13 @@ describe("pricing package locales", () => {
         expect(catalog.register.stripeCheckoutNote).toContain("Stripe");
         expect(catalog.register.stripeCheckoutNote).not.toContain("Lemon");
       }
+      const publicCheckout = JSON.stringify({
+        terms: (catalog as { termsPage?: { s7?: { p1?: string } } }).termsPage?.s7?.p1,
+        privacy: (catalog as { privacyPage?: { s6?: { list?: string[] } } }).privacyPage?.s6?.list?.[1],
+        wallet: (catalog as { whatsapp?: { funds?: { autoRechargeDesc?: string; minTopupHint?: string } } }).whatsapp?.funds,
+      });
+      expect(publicCheckout).toContain("Stripe");
+      expect(publicCheckout).not.toContain("Lemon");
     }
   });
 });

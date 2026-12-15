@@ -39,7 +39,7 @@ const PLAN_LABEL_KEYS: Record<PricingPlan, string> = {
 };
 
 function parsePlan(value: string | null): PricingPlan | null {
-  if (value === "monthly" || value === "yearly" || value === "website" || value === "crm_only") {
+  if (value === "monthly" || value === "yearly" || value === "crm_only") {
     return value;
   }
   return null;

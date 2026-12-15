@@ -2,7 +2,11 @@ import { describe, expect, it } from "vitest";
 import { BILLING_MARKETS, planAmount } from "../billing/billingMarkets";
 import { getCrmCopy } from "../lib/crmMarketingCopy.mjs";
 import { PRICE_PER_NUMBER_USD } from "../pages/public/whatsapp/siteConfig";
-import { PRICING_PACKAGES, PRICING_PAGE_PACKAGES } from "./pricingPackagesData";
+import {
+  PRICING_PACKAGES,
+  PRICING_PAGE_PACKAGES,
+  visiblePricingPagePackages,
+} from "./pricingPackagesData";
 
 describe("pricing page cards", () => {
   it("keeps the existing prices and adds CRM and WhatsApp only on the pricing page", () => {
@@ -23,6 +27,12 @@ describe("pricing page cards", () => {
     expect(planAmount("crm_only", BILLING_MARKETS.usa)).toBe(39);
     expect(planAmount("monthly", BILLING_MARKETS.usa)).toBe(59);
     expect(planAmount("yearly", BILLING_MARKETS.usa)).toBe(590);
+    expect(visiblePricingPagePackages().map((item) => [item.type, item.price])).toEqual([
+      ["monthly", 59],
+      ["yearly", 590],
+      ["crm_only", 39],
+      ["whatsapp_api", 29],
+    ]);
   });
 
   it("says the Business connection is included and the API subscription is separate", () => {
