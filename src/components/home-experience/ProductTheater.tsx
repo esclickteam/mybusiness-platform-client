@@ -64,11 +64,11 @@ export default function ProductTheater({
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const tabsRef = useRef<HTMLDivElement | null>(null);
   const userPaused = useRef(false);
-  const inView = useRef(false);
+  const inView = useRef(true);
   const [active, setActive] = useState(0);
   const [playing, setPlaying] = useState(false);
   const [ready, setReady] = useState(false);
-  const [near, setNear] = useState(false);
+  const [near, setNear] = useState(true);
   const activeRef = useRef(0);
 
   const paintProgress = useCallback(() => {
@@ -102,9 +102,23 @@ export default function ProductTheater({
 
   const play = useCallback(() => {
     const video = videoRef.current;
-    if (!video) return;
-    void video.play().catch(() => setPlaying(false));
-  }, []);
+    if (!video || reduced) return;
+    // iOS only treats the element as muted inline video when the attributes
+    // are present. The React muted prop does not set them reliably.
+    video.muted = true;
+    video.defaultMuted = true;
+    video.playsInline = true;
+    video.setAttribute("muted", "");
+    video.setAttribute("playsinline", "");
+    video.setAttribute("webkit-playsinline", "true");
+    const pending = video.play();
+    if (pending && typeof pending.catch === "function") {
+      pending.catch(() => {
+        if (!video.paused) return;
+        setPlaying(false);
+      });
+    }
+  }, [reduced]);
 
   useEffect(() => {
     setReady(false);
@@ -121,6 +135,8 @@ export default function ProductTheater({
     const onLoaded = () => {
       setReady(true);
       paintProgress();
+    };
+    const onCanPlay = () => {
       if (inView.current && !userPaused.current && !reduced) play();
     };
     const onEnded = () => {
@@ -130,6 +146,7 @@ export default function ProductTheater({
     video.addEventListener("play", onPlay);
     video.addEventListener("pause", onPause);
     video.addEventListener("loadeddata", onLoaded);
+    video.addEventListener("canplay", onCanPlay);
     video.addEventListener("ended", onEnded);
     video.addEventListener("timeupdate", paintProgress);
     if (video.readyState >= 2) onLoaded();
@@ -137,10 +154,16 @@ export default function ProductTheater({
       video.removeEventListener("play", onPlay);
       video.removeEventListener("pause", onPause);
       video.removeEventListener("loadeddata", onLoaded);
+      video.removeEventListener("canplay", onCanPlay);
       video.removeEventListener("ended", onEnded);
       video.removeEventListener("timeupdate", paintProgress);
     };
   }, [film.src, near, paintProgress, play, reduced]);
+
+  useEffect(() => {
+    if (!ready || reduced || userPaused.current || !inView.current) return;
+    play();
+  }, [ready, reduced, play]);
 
   useEffect(() => {
     const node = rootRef.current;
@@ -153,7 +176,7 @@ export default function ProductTheater({
         if (!inView.current) video.pause();
         else if (!userPaused.current && !reduced && video.readyState >= 2) play();
       },
-      { threshold: 0.4 },
+      { threshold: 0.15 },
     );
     observer.observe(node);
     return () => observer.disconnect();
@@ -315,16 +338,18 @@ export default function ProductTheater({
           key={film.src}
           ref={videoRef}
           className="ht-video"
+          autoPlay
           muted
+          defaultMuted
           playsInline
-          preload={near ? "metadata" : "none"}
+          preload="auto"
           poster={film.poster}
           width={film.width}
           height={film.height}
           aria-label={labels.region}
           onClick={toggle}
         >
-          {near ? <source src={film.src} type="video/mp4" /> : null}
+          <source src={film.src} type="video/mp4" />
         </video>
         <canvas ref={canvasRef} className="ht-freeze" aria-hidden="true" />
         {!playing && ready ? (
