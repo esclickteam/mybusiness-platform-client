@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { biziCopy } from "./biziPublic";
 import BiziCards from "./BiziCards";
+import { planDockClearance, readTranslate } from "./clearPurchaseButtons";
 import "./biziDock.css";
 
 const STORE = "bizi-transcript";
@@ -15,6 +16,7 @@ export default function BiziDock() {
   const [loading, setLoading] = useState(false);
   const [messages, setMessages] = useState([]);
   const listRef = useRef(null);
+  const dockRef = useRef(null);
 
   useEffect(() => {
     const frame = window.requestAnimationFrame(() => setEntered(true));
@@ -68,6 +70,97 @@ export default function BiziDock() {
       document.documentElement.style.removeProperty("--bizi-cookie");
     };
   }, []);
+
+  useEffect(() => {
+    const dock = dockRef.current;
+    if (!dock) return undefined;
+    delete dock.dataset.biziNatural;
+    let frame = 0;
+    let applying = false;
+    let watchedSection = null;
+
+    const shell = () => dock.querySelector(".bizi-dock__shell");
+    const apply = () => {
+      frame = 0;
+      applying = true;
+      const buttons = [...document.querySelectorAll("#platform-packages button")].map((el) => {
+        const rect = el.getBoundingClientRect();
+        return {
+          left: rect.left,
+          right: rect.right,
+          top: rect.top,
+          bottom: rect.bottom,
+          width: rect.width,
+          height: rect.height,
+        };
+      });
+      const shellEl = shell();
+      if (shellEl && !shellEl.style.maxHeight) {
+        dock.dataset.biziNatural = String(dock.getBoundingClientRect().height);
+      }
+      const translate = readTranslate(dock.style.translate);
+      const visual = dock.getBoundingClientRect();
+      const height = Number(dock.dataset.biziNatural || visual.height);
+      const bottom = visual.bottom - translate.y;
+      const left = visual.left - translate.x;
+      const plan = planDockClearance(
+        {
+          left,
+          top: bottom - height,
+          right: left + visual.width,
+          bottom,
+          width: visual.width,
+          height,
+        },
+        buttons,
+        { width: window.innerWidth, height: window.innerHeight }
+      );
+      const nextTranslate = plan.x || plan.y ? `${plan.x}px ${plan.y}px` : "";
+      const nextMax = plan.maxHeight ? `${plan.maxHeight}px` : "";
+      if (dock.style.translate !== nextTranslate) dock.style.translate = nextTranslate;
+      if (shellEl && shellEl.style.maxHeight !== nextMax) {
+        shellEl.style.maxHeight = nextMax;
+        shellEl.style.overflow = nextMax ? "hidden" : "";
+      }
+      const section = document.getElementById("platform-packages");
+      if (section && section !== watchedSection) {
+        if (watchedSection) observer.unobserve(watchedSection);
+        watchedSection = section;
+        observer.observe(section);
+      }
+      applying = false;
+    };
+    const schedule = () => {
+      if (applying || frame) return;
+      frame = window.requestAnimationFrame(apply);
+    };
+    const observer = new ResizeObserver(schedule);
+    observer.observe(dock);
+
+    schedule();
+    window.addEventListener("scroll", schedule, true);
+    window.addEventListener("resize", schedule);
+    const mutations = new MutationObserver(schedule);
+    mutations.observe(document.body, {
+      attributes: true,
+      attributeFilter: ["class"],
+      childList: true,
+      subtree: true,
+    });
+    return () => {
+      if (frame) window.cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", schedule, true);
+      window.removeEventListener("resize", schedule);
+      observer.disconnect();
+      mutations.disconnect();
+      dock.style.translate = "";
+      const shellEl = shell();
+      if (shellEl) {
+        shellEl.style.maxHeight = "";
+        shellEl.style.overflow = "";
+      }
+    };
+  }, [open, i18n.language]);
 
   useEffect(() => {
     if (!open || !window.visualViewport) return undefined;
@@ -143,6 +236,7 @@ export default function BiziDock() {
 
   return (
     <aside
+      ref={dockRef}
       className={`bizi-dock${entered ? " is-in" : ""}${open ? " is-open" : ""}${String(i18n.language || "").startsWith("he") || String(i18n.language || "").startsWith("ar") ? "" : " is-ltr"}`}
       dir={i18n.dir()}
     >
