@@ -124,8 +124,8 @@
 .xp-steps { display: flex; flex-wrap: wrap; gap: 0.4rem; }
 .xp-steps span { padding: 0.35rem 0.6rem; border-radius: 999px; background: #f1f4ff; }
 
-.xp-plans { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.8rem; padding-bottom: 3rem; }
-.xp-plan { padding: 1rem; border-radius: 16px; background: #f7f8ff; }
+.xp-plans { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.8rem; align-items: stretch; padding-bottom: 3rem; }
+.xp-plan { display: flex; flex-direction: column; height: 100%; padding: 1rem; border-radius: 16px; background: #f7f8ff; }
 .xp-plan b { display: block; font-size: 2rem; }
 .xp-guides { display: grid; grid-template-columns: 1.4fr 0.8fr; gap: 0.7rem; padding-bottom: 2rem; }
 .xp-guides a { display: block; min-height: 120px; padding: 1rem; border-radius: 18px; background: #111936; color: #fff; text-decoration: none; }

@@ -312,7 +312,7 @@ export default function Plans() {
             </p>
           </motion.div>
 
-          <div className="mx-auto mt-12 grid w-full auto-rows-fr items-stretch gap-7 grid-cols-1 md:grid-cols-2 xl:grid-cols-4">
+          <div className="mx-auto mt-12 grid w-full grid-cols-1 items-stretch gap-4 md:grid-cols-2 lg:grid-cols-4 lg:gap-5">
             {packages.map((plan, index) => {
               const isLoading =
                 plan.checkoutPlan != null && loadingPlan === plan.checkoutPlan;
@@ -329,14 +329,14 @@ export default function Plans() {
                     delay: reduceMotion ? 0 : 0.06 + index * 0.07,
                     ease: [0.22, 1, 0.36, 1],
                   }}
-                  className={`relative flex h-full min-w-0 overflow-hidden rounded-[2.25rem] border p-3 backdrop-blur-xl transition duration-300 hover:-translate-y-2 ${
+                  className={`relative flex min-w-0 flex-col self-stretch overflow-hidden rounded-[2.25rem] border p-3 backdrop-blur-xl transition duration-300 hover:-translate-y-2 ${
                     plan.highlighted
                       ? "border-indigo-200 bg-gradient-to-br from-teal-100/80 via-violet-100 to-sky-100 shadow-[0_30px_100px_rgba(79,70,229,0.26)]"
                       : "border-white/80 bg-white/75 shadow-[0_24px_80px_rgba(79,70,229,0.12)]"
                   }`}
                 >
                   <div
-                    className={`relative flex h-full flex-col rounded-[1.85rem] border p-6 sm:p-7 ${
+                    className={`relative flex h-full flex-1 flex-col rounded-[1.85rem] border p-5 lg:p-4 ${
                       plan.highlighted
                         ? "border-white/50 bg-white/55"
                         : "border-slate-100 bg-white"

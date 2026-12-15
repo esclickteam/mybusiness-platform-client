@@ -100,8 +100,8 @@
 .lv-words span:nth-child(2) { opacity: clamp(0.35, (var(--p, 0) - 0.3) * 2, 1); }
 .lv-words span:nth-child(3) { opacity: clamp(0.35, (var(--p, 0) - 0.6) * 2, 1); color: #111936; }
 
-.lv-plans { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.7rem; }
-.lv-plan { padding: 1rem; border-radius: 10px; background: #fff; color: #111936; }
+.lv-plans { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.7rem; align-items: stretch; }
+.lv-plan { display: flex; flex-direction: column; height: 100%; padding: 1rem; border-radius: 10px; background: #fff; color: #111936; }
 .lv-plan b { display: block; font-size: 1.8rem; }
 .lv-guides { display: grid; grid-template-columns: 1.3fr 0.7fr; gap: 0.7rem; }
 .lv-guides a { display: block; padding: 1rem; border-radius: 10px; background: #f1f4ff; color: #111936; text-decoration: none; }

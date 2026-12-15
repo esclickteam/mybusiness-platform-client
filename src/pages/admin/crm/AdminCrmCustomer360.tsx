@@ -362,8 +362,8 @@ export default function AdminCrmCustomer360() {
             </div>
             <p className="mt-2 text-sm font-bold text-slate-500">
               אחראי: {customer.assignedAdminName || "לא משויך"} · חבילה נוכחית{" "}
-              {PACKAGE_LABELS[customer.account?.subscriptionPlan] || "אין"} · MRR ₪
-              {Number(customer.mrr || 0).toLocaleString("he-IL")} · הצטרפות{" "}
+              {PACKAGE_LABELS[customer.account?.subscriptionPlan] || "אין"} · MRR $
+              {Number(customer.mrr || 0).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })} · הצטרפות{" "}
               {formatIsraelDate(customer.convertedAt || customer.createdAt)} · פעילות אחרונה{" "}
               {formatIsraelDate(customer.lastActivityAt, true)}
             </p>

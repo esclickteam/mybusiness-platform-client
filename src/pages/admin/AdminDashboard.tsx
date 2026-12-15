@@ -4,11 +4,14 @@ import API from "../../api";
 import { useAuth } from "../../context/AuthContext";
 import AdminPageHeader from "./shell/AdminPageHeader";
 
+type SalesByCurrency = { currency: string; total: number; count: number };
+
 type AdminStats = {
   totalUsers: number;
   totalBusinesses: number;
   totalClients: number;
   totalSales: number;
+  salesByCurrency: SalesByCurrency[];
   activeManagers: number;
   blockedUsers: number;
   earlyAccessCount: number;
@@ -19,6 +22,7 @@ const initialStats: AdminStats = {
   totalBusinesses: 0,
   totalClients: 0,
   totalSales: 0,
+  salesByCurrency: [],
   activeManagers: 0,
   blockedUsers: 0,
   earlyAccessCount: 0,
@@ -234,12 +238,20 @@ function formatNumber(value: number, locale: string) {
   return new Intl.NumberFormat(locale).format(Number(value || 0));
 }
 
-function formatMoney(value: number, locale: string) {
+function formatMoney(value: number, locale: string, currency = "USD") {
+  const code = /^[a-z]{3}$/i.test(currency) ? currency.toUpperCase() : "USD";
   return new Intl.NumberFormat(locale, {
     style: "currency",
-    currency: "ILS",
-    maximumFractionDigits: 0,
+    currency: code,
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2,
   }).format(Number(value || 0));
+}
+
+function formatSales(rows: SalesByCurrency[], locale: string) {
+  const paid = (rows || []).filter((row) => row.total);
+  if (!paid.length) return formatMoney(0, locale, "USD");
+  return paid.map((row) => formatMoney(row.total, locale, row.currency)).join(" · ");
 }
 
 function MetricCard({
@@ -300,6 +312,7 @@ function AdminDashboard() {
           totalBusinesses: Number(data?.totalBusinesses || 0),
           totalClients: Number(data?.totalClients || 0),
           totalSales: Number(data?.totalSales || 0),
+          salesByCurrency: Array.isArray(data?.salesByCurrency) ? data.salesByCurrency : [],
           activeManagers: Number(data?.activeManagers || 0),
           blockedUsers: Number(data?.blockedUsers || 0),
           earlyAccessCount: Number(data?.earlyAccessCount || 0),
@@ -374,7 +387,7 @@ function AdminDashboard() {
         />
         <MetricCard
           title={copy.sales}
-          value={loadingStats ? "…" : formatMoney(stats.totalSales, numberLocale)}
+          value={loadingStats ? "…" : formatSales(stats.salesByCurrency, numberLocale)}
           note={copy.salesNote}
         />
         <MetricCard
