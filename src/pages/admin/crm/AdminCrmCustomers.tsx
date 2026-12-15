@@ -311,7 +311,7 @@ export default function AdminCrmCustomers() {
         />
       );
     }
-    if (key === "mrr") return <AdminMoney amount={row.mrr || null} currency="ILS" />;
+    if (key === "mrr") return <AdminMoney amount={row.mrr || null} currency="USD" />;
     if (key === "addons") return <AdminEllipsis>{(row.addons || []).join(", ")}</AdminEllipsis>;
     if (key === "lastActivityAt" || key === "nextFollowUpAt" || key === "createdAt") {
       return formatIsraelDate((row as any)[key], key !== "createdAt");

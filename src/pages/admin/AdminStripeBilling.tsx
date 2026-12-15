@@ -9,6 +9,7 @@ type Snapshot = {
   mrrMinor?: number;
   arrMinor?: number;
   revenueMinor?: number;
+  figuresComplete?: boolean;
   failedPayments?: Array<{ id: string; status: string; amountDue: number }>;
   refunds?: Array<{ id: string; amount: number; status: string }>;
   invoices?: Array<{ id: string; status: string; amountPaid: number; billingReason: string }>;
@@ -60,8 +61,11 @@ export default function AdminStripeBilling() {
             {stripe.canceledSubscriptions || 0}
           </p>
           <p className="text-sm text-slate-600">
-            מנויי Lemon שעדיין לא הועברו: {migrationCount}. ההעברה לא מתבצעת בלי אמצעי תשלום שמור ב-Stripe ובלי אישור.
+            הסכומים בדולר מחשבון Stripe. MRR כולל מנויים פעילים, בתקופת ניסיון ובאיחור. מנויי Lemon שעדיין לא הועברו: {migrationCount}. ההעברה לא מתבצעת בלי אמצעי תשלום שמור ב-Stripe ובלי אישור.
           </p>
+          {stripe.figuresComplete === false ? (
+            <p className="text-sm font-bold text-amber-700">הנתונים חלקיים כי ל-Stripe יש יותר רשומות ממה שהמסך טוען.</p>
+          ) : null}
           <section>
             <h2 className="font-black">תשלומים שנכשלו</h2>
             <ul className="text-sm">

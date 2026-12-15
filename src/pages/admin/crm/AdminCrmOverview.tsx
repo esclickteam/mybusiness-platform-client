@@ -100,7 +100,7 @@ export default function AdminCrmOverview() {
               {card.key === "conversionRate"
                 ? `${metrics[card.key]}%`
                 : card.key === "mrr"
-                  ? `₪${Number(metrics[card.key] || 0).toLocaleString("he-IL")}`
+                  ? `$${Number(metrics[card.key] || 0).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`
                   : metrics[card.key]}
             </strong>
           </button>
