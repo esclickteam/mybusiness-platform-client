@@ -182,6 +182,7 @@ export default function MetaCampaignEditorPage() {
   const [campaign, setCampaign] = useState<MetaCampaign | null>(null);
   const [form, setForm] = useState<FormState>(EMPTY_FORM);
   const [leadForms, setLeadForms] = useState<MetaLeadForm[]>([]);
+  const [leadFormsError, setLeadFormsError] = useState("");
   const [previews, setPreviews] = useState<MetaAdPreview[]>([]);
   const [activePreview, setActivePreview] = useState(ALL_PREVIEW_FORMATS[0]);
   const [newFormName, setNewFormName] = useState("");
@@ -446,17 +447,25 @@ export default function MetaCampaignEditorPage() {
     if (!businessId || !pageId) return;
     try {
       setFormsBusy(true);
+      setLeadFormsError("");
       const data = await listMetaLeadForms(businessId, pageId);
       setLeadForms(data.forms || []);
+      const notice = [data.warning, data.metaError]
+        .map((part) => String(part || "").trim())
+        .filter(Boolean)
+        .join(" ");
+      if (notice) setLeadFormsError(notice);
       if (!form.leadFormId && data.forms?.[0]?.id) {
         setForm((prev) => ({ ...prev, leadFormId: data.forms[0].id }));
       }
     } catch (error: any) {
-      toast.error(
+      setLeadForms([]);
+      const message =
         error?.response?.data?.error ||
-          error?.response?.data?.message ||
-          t("metaCampaigns.errors.leadForms")
-      );
+        error?.response?.data?.message ||
+        t("metaCampaigns.errors.leadForms");
+      setLeadFormsError(message);
+      toast.error(message);
     } finally {
       setFormsBusy(false);
     }
@@ -1686,15 +1695,24 @@ export default function MetaCampaignEditorPage() {
             </div>
             {leadFormMode === "existing" ? (
               <>
-                <button
-                  type="button"
-                  className={btnSecondary}
-                  disabled={formsBusy}
-                  onClick={() => loadLeadForms()}
-                >
-                  {formsBusy ? <Loader2 className="h-4 w-4 animate-spin" /> : null}
-                  {t("metaCampaigns.form.refreshLeadForms")}
-                </button>
+                <div className="flex flex-wrap gap-2">
+                  <button
+                    type="button"
+                    className={btnPrimary}
+                    onClick={() => setLeadFormMode("create")}
+                  >
+                    {t("metaCampaigns.wizard.leadForm.createNew")}
+                  </button>
+                  <button
+                    type="button"
+                    className={btnSecondary}
+                    disabled={formsBusy}
+                    onClick={() => loadLeadForms()}
+                  >
+                    {formsBusy ? <Loader2 className="h-4 w-4 animate-spin" /> : null}
+                    {t("metaCampaigns.form.refreshLeadForms")}
+                  </button>
+                </div>
                 <div className="space-y-2">
                   {leadForms.map((item) => (
                     <button
@@ -1709,15 +1727,35 @@ export default function MetaCampaignEditorPage() {
                       ].join(" ")}
                     >
                       <p className="text-sm font-black text-slate-900">{item.name}</p>
-                      <p className="mt-1 text-xs font-semibold text-slate-500">
-                        {item.status} · {item.leadsCount || 0} leads · {item.id}
+                      <p className="mt-1 text-xs font-semibold text-slate-500" dir="auto">
+                        {item.status} · {t("metaCampaigns.form.leadCount", {
+                          count: item.leadsCount || 0,
+                        })} · {item.id}
                       </p>
                     </button>
                   ))}
-                  {!leadForms.length && !formsBusy ? (
-                    <p className="text-sm font-semibold text-slate-500">
-                      {t("metaCampaigns.form.noLeadForms")}
-                    </p>
+                  {leadFormsError ? (
+                    <div className="space-y-1 rounded-2xl border border-amber-200 bg-amber-50 p-4">
+                      <p dir="auto" className="text-sm font-semibold text-amber-800">
+                        {leadFormsError}
+                      </p>
+                      <p className="text-xs font-semibold text-slate-500">
+                        {t("metaCampaigns.adsManager.chrome.formsErrorHint")}
+                      </p>
+                    </div>
+                  ) : !leadForms.length && !formsBusy ? (
+                    <div className="space-y-3">
+                      <p className="text-sm font-semibold text-slate-500">
+                        {t("metaCampaigns.form.noLeadForms")}
+                      </p>
+                      <button
+                        type="button"
+                        className={btnPrimary}
+                        onClick={() => setLeadFormMode("create")}
+                      >
+                        {t("metaCampaigns.wizard.leadForm.createNew")}
+                      </button>
+                    </div>
                   ) : null}
                 </div>
                 {selectedForm?.questions?.length ? (

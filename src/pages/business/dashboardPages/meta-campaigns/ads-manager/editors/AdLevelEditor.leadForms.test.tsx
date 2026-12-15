@@ -250,4 +250,64 @@ describe("instant form duplicate and archive", () => {
     expect(onChange).toHaveBeenCalledWith({ formTab: "archived" });
     confirm.mockRestore();
   });
+
+  it("offers a new form while editing, including when the page has no forms", () => {
+    const onChange = vi.fn();
+    const ad = {
+      ...createDefaultAd("Leads"),
+      facebookPageId: "1222",
+      facebookPageName: "הדף שלנו",
+      instantFormId: "",
+      formTab: "active" as const,
+    };
+    const { rerender } = render(
+      <AdLevelEditor
+        ad={ad}
+        conversionLocation="Instant forms"
+        forms={[]}
+        formsError=""
+        pages={[]}
+        businessId="biz"
+        sessionMode="edit"
+        onChange={onChange}
+      />
+    );
+
+    expect(screen.getByTestId("open-create-instant-form")).toBeTruthy();
+    expect(screen.getByTestId("lead-forms-empty")).toBeTruthy();
+    expect(screen.getByTestId("open-create-instant-form-empty")).toBeTruthy();
+    expect(screen.queryByTestId("lead-forms-error")).toBeNull();
+
+    rerender(
+      <AdLevelEditor
+        ad={ad}
+        conversionLocation="Instant forms"
+        forms={[]}
+        formsError="(#200) Requires pages_manage_ads permission"
+        pages={[]}
+        businessId="biz"
+        sessionMode="edit"
+        onChange={onChange}
+      />
+    );
+    expect(screen.getByTestId("lead-forms-error").textContent).toContain(
+      "pages_manage_ads"
+    );
+    expect(screen.queryByTestId("lead-forms-empty")).toBeNull();
+    expect(screen.getByTestId("open-create-instant-form")).toBeTruthy();
+
+    rerender(
+      <AdLevelEditor
+        ad={{ ...ad, instantFormId: "form_live" }}
+        conversionLocation="Instant forms"
+        forms={[liveForm]}
+        pages={[]}
+        businessId="biz"
+        sessionMode="edit"
+        onChange={onChange}
+      />
+    );
+    expect(screen.getByTestId("open-create-instant-form")).toBeTruthy();
+    expect(screen.getByTestId("lead-form-row-form_live")).toBeTruthy();
+  });
 });

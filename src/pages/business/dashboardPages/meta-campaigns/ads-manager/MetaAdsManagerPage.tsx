@@ -86,6 +86,7 @@ import {
 } from "./metaAdCtas";
 import CtaCompatibilityDialog from "./CtaCompatibilityDialog";
 import { isWhatsAppConversionLocation } from "./pageWhatsAppNumber";
+import { leadFormListPageId } from "./leadFormPage";
 import { displayListStatus } from "../campaignLocalDraft";
 import { formatDateTimeHe, metaDeliveryStatusKey } from "../metaCampaignUtils";
 
@@ -128,6 +129,7 @@ export default function MetaAdsManagerPage() {
   const [leadFormDrafts, setLeadFormDrafts] = useState<MetaLeadFormDraft[]>([]);
   const [formsLoading, setFormsLoading] = useState(false);
   const [formsError, setFormsError] = useState("");
+  const [formsNotice, setFormsNotice] = useState("");
   const [metaReloadTick, setMetaReloadTick] = useState(0);
   const [estimateLoading, setEstimateLoading] = useState(true);
   const [estimateAttempt, setEstimateAttempt] = useState(0);
@@ -179,15 +181,21 @@ export default function MetaAdsManagerPage() {
       setLeadForms([]);
       setLeadFormDrafts([]);
       setFormsError("");
+      setFormsNotice("");
       return;
     }
     setFormsLoading(true);
     setFormsError("");
+    setFormsNotice("");
     try {
       const formsRes = await listMetaLeadForms(businessId, pageId);
       setLeadForms(formsRes?.forms || []);
       setLeadFormDrafts(formsRes?.drafts || []);
-      if (formsRes?.warning) toast.error(formsRes.warning);
+      const notice = [formsRes?.warning, formsRes?.metaError]
+        .map((part) => String(part || "").trim())
+        .filter(Boolean)
+        .join(" ");
+      setFormsNotice(notice);
     } catch (error: any) {
       setLeadForms([]);
       setLeadFormDrafts([]);
@@ -197,7 +205,7 @@ export default function MetaAdsManagerPage() {
         error?.message ||
         t("metaCampaigns.adsToasts.instantFormsFailed");
       setFormsError(message);
-      toast.error(message);
+      setFormsNotice("");
     } finally {
       setFormsLoading(false);
     }
@@ -405,14 +413,19 @@ export default function MetaAdsManagerPage() {
 
   // Reload Instant Forms when the selected Facebook Page changes.
   useEffect(() => {
-    const pageId =
-      selectedAdSet?.facebookPageId ||
-      selectedAd?.facebookPageId ||
-      connection?.selectedPage?.pageId;
+    const pageId = leadFormListPageId({
+      usesInstantForms: usesInstantFormDestination(
+        selectedAdSet?.conversionLocation
+      ),
+      adPageId: selectedAd?.facebookPageId,
+      adSetPageId: selectedAdSet?.facebookPageId,
+      connectedPageId: connection?.selectedPage?.pageId,
+    });
     loadLeadForms(pageId);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [
     businessId,
+    selectedAdSet?.conversionLocation,
     selectedAdSet?.facebookPageId,
     selectedAd?.facebookPageId,
     connection?.selectedPage?.pageId,
@@ -1688,6 +1701,7 @@ export default function MetaAdsManagerPage() {
               formDrafts={leadFormDrafts}
               formsLoading={formsLoading}
               formsError={formsError}
+              formsNotice={formsNotice}
               pages={connectedPages}
               businessId={businessId}
               sessionMode={isEditSession ? "edit" : "create"}
@@ -1699,7 +1713,16 @@ export default function MetaAdsManagerPage() {
               whatsappPhone={selectedAdSet?.whatsappPhone}
               whatsappDisplayNumber={selectedAdSet?.whatsappDisplayNumber}
               publishId={publishRecordIdRef.current || state.publishRecordId || ""}
-              onChange={(patch) => patchAd(selectedAd.id, patch)}
+              onChange={(patch) => {
+                patchAd(selectedAd.id, patch);
+                if (patch.facebookPageId && selectedAdSet) {
+                  patchAdSet(selectedAdSet.id, {
+                    facebookPageId: patch.facebookPageId,
+                    facebookPageName:
+                      patch.facebookPageName || selectedAdSet.facebookPageName,
+                  });
+                }
+              }}
               onFormReady={async (form) => {
                 if (!businessId) return;
                 const snapshot: AdsManagerState = {
@@ -1725,10 +1748,12 @@ export default function MetaAdsManagerPage() {
                 }
               }}
               onFormsRefresh={async () => {
-                const pageId =
-                  selectedAd.facebookPageId ||
-                  selectedAdSet?.facebookPageId ||
-                  connection?.selectedPage?.pageId;
+                const pageId = leadFormListPageId({
+                  usesInstantForms: true,
+                  adPageId: selectedAd.facebookPageId,
+                  adSetPageId: selectedAdSet?.facebookPageId,
+                  connectedPageId: connection?.selectedPage?.pageId,
+                });
                 await loadLeadForms(pageId);
               }}
             />

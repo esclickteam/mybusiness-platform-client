@@ -1351,7 +1351,10 @@ export async function listMetaLeadForms(
     drafts?: MetaLeadFormDraft[];
     questionTypes?: MetaLeadFormQuestionType[];
     warning?: string;
+    metaError?: string;
     metaUnavailable?: boolean;
+    listState?: "ok" | "empty" | "stale";
+    pageName?: string;
   }>("/meta-campaigns/lead-forms", withMetaTimeout(businessId, { pageId }));
   return data;
 }
