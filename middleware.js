@@ -1094,7 +1094,7 @@ async function handleMarketingDocument(request) {
           "</head>",
           [
             `<link rel="preload" as="image" href="${posterHref}" fetchpriority="high">`,
-            `<link rel="preload" as="video" href="${videoHref}" fetchpriority="high">`,
+            `<link rel="preload" as="video" href="${videoHref}" fetchpriority="high" media="(min-width: 761px)">`,
             '<link rel="preload" as="font" type="font/woff2" href="https://fonts.gstatic.com/s/assistant/v24/2sDcZGJYnIjSi6H75xkzaGW5.woff2" crossorigin="anonymous" media="(min-width: 761px)">',
             '<link rel="preload" as="font" type="font/woff2" href="https://fonts.gstatic.com/s/inter/v21/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7W0Q5nw.woff2" crossorigin="anonymous" media="(min-width: 761px)">',
             filmLocale === "he"
