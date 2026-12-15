@@ -1084,11 +1084,22 @@ async function handleMarketingDocument(request) {
         return `${deferred}<noscript><link rel="stylesheet" href="${hrefMatch[1]}"></noscript>`;
       });
       if (isHome) {
-        const theaterLang = locale.locale === "he" ? "he" : "en";
+        const filmLocale =
+          locale.locale === "he" || locale.locale === "es" || locale.locale === "ar" || locale.locale === "pt-BR"
+            ? locale.locale
+            : "en";
+        const posterHref = `/demo-media/home/theater/${filmLocale}-desktop.webp?v=t11`;
+        const videoHref = `/demo-media/home/theater/${filmLocale}-desktop.mp4?v=t11`;
         documentHtml = documentHtml.replace(
           "</head>",
           [
-            `<link rel="preload" as="image" href="/demo-media/home/theater/${theaterLang}-desktop.webp?v=t7" media="(min-width: 761px)" fetchpriority="high">`,
+            `<link rel="preload" as="image" href="${posterHref}" fetchpriority="high">`,
+            `<link rel="preload" as="video" href="${videoHref}" fetchpriority="high">`,
+            '<link rel="preload" as="font" type="font/woff2" href="https://fonts.gstatic.com/s/assistant/v24/2sDcZGJYnIjSi6H75xkzaGW5.woff2" crossorigin="anonymous" media="(min-width: 761px)">',
+            '<link rel="preload" as="font" type="font/woff2" href="https://fonts.gstatic.com/s/inter/v21/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7W0Q5nw.woff2" crossorigin="anonymous" media="(min-width: 761px)">',
+            filmLocale === "he"
+              ? '<link rel="preload" as="font" type="font/woff2" href="https://fonts.gstatic.com/s/assistant/v24/2sDcZGJYnIjSi6H75xkzamW5O7w.woff2" crossorigin="anonymous" media="(min-width: 761px)">'
+              : "",
             '<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;500;600;700;800&amp;display=swap">',
             '<script src="/home-css-promote.js" defer></script>',
             "</head>",

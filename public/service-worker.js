@@ -295,7 +295,7 @@ self.addEventListener("push", (event) => {
   const options = {
     body,
     icon: absoluteAsset(payload.icon || "/android-chrome-192x192.png"),
-    badge: absoluteAsset(payload.badge || "/favicon-v2.png"),
+    badge: absoluteAsset(payload.badge || "/brand/mark-icon-192.png"),
     tag: uniqueTag,
     renotify,
     requireInteraction: isSoftphone,

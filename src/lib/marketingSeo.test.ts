@@ -124,6 +124,9 @@ describe("marketing crawl files", () => {
     expect(buildMarketingDocumentHead("/") || "").not.toContain("facebook.com/bizuply");
     expect(buildMarketingDocumentHead("/") || "").not.toContain("instagram.com/bizuply");
     expect(buildMarketingDocumentHead("/") || "").toContain('sizes="192x192"');
+    expect(buildMarketingDocumentHead("/") || "").toContain("/brand/mark-icon-512.png?v=7");
+    expect(buildMarketingDocumentHead("/") || "").toContain('sizes="48x48"');
+    expect(buildMarketingDocumentHead("/") || "").not.toContain("favicon-v2");
     expect(buildMarketingDocumentHead("/") || "").toContain('content="Bizuply"');
     expect(marketingLegacyRedirectPath("/privacy-policy")).toBe("/privacy");
     expect(buildMarketingDocumentHead("/") || "").toContain("ביזאפלי");
