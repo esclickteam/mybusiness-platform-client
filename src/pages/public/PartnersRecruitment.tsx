@@ -869,7 +869,7 @@ export default function PartnersRecruitment() {
         description: copy.seoDescription,
         url: canonical,
         inLanguage: meta.htmlLang,
-        isPartOf: { "@type": "WebSite", name: "Bizuply", url: "https://bizuply.com/" },
+        isPartOf: { "@id": "https://bizuply.com/#website" },
       },
       {
         "@type": "FAQPage",

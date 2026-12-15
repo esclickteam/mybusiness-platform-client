@@ -117,7 +117,9 @@ describe("marketing crawl files", () => {
     expect(buildMarketingDocumentHead("/book/abc")).toBeNull();
     expect(buildMarketingDocumentHead("/") || "").toContain('"name":"Bizuply"');
     expect(buildMarketingDocumentHead("/") || "").toContain('"legalName":"Bizuply LLC"');
-    expect(buildMarketingDocumentHead("/") || "").toContain('"alternateName":["Bizuply LLC","ביזאפלי"]');
+    expect(buildMarketingDocumentHead("/") || "").toContain('"alternateName":["ביזאפלי"]');
+    expect(buildMarketingDocumentHead("/") || "").not.toContain('"alternateName":["Bizuply LLC","ביזאפלי"]');
+    expect(buildMarketingDocumentHead("/") || "").toContain('name="application-name" content="Bizuply"');
     expect(buildMarketingDocumentHead("/") || "").toContain('"alternateName":["ביזאפלי","bizuply.com"]');
     expect(buildMarketingDocumentHead("/") || "").toContain('"@id":"https://bizuply.com/#organization"');
     expect(buildMarketingDocumentHead("/") || "").toContain("https://www.linkedin.com/company/bizuply");

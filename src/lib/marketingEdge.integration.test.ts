@@ -86,7 +86,7 @@ describe("marketing edge integration", () => {
     expect(page.body).toContain('rel="canonical" href="https://bizuply.com/"');
     expect(page.body).toContain('"legalName":"Bizuply LLC"');
     expect(page.body).toContain('"name":"Bizuply"');
-    expect(page.body).toContain('"alternateName":["Bizuply LLC","ביזאפלי"]');
+    expect(page.body).toContain('"alternateName":["ביזאפלי"]');
     expect(page.body).toContain('class="hx-hero"');
     expect(page.body).toContain('data-home-design="sketch"');
     expect(page.body).toContain(">platform</span>");
