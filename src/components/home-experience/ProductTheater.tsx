@@ -34,6 +34,17 @@ function useMedia(query: string) {
   return match;
 }
 
+function markInlineMuted(video: HTMLVideoElement) {
+  // iOS only treats the element as muted inline video when the attributes
+  // are present. The React muted prop does not set them reliably.
+  video.muted = true;
+  video.defaultMuted = true;
+  video.playsInline = true;
+  video.setAttribute("muted", "");
+  video.setAttribute("playsinline", "");
+  video.setAttribute("webkit-playsinline", "true");
+}
+
 function chapterAt(film: TheaterFilm, time: number) {
   let index = 0;
   film.chapters.forEach((chapter, i) => {
@@ -100,17 +111,15 @@ export default function ProductTheater({
     return () => cancelAnimationFrame(frame);
   }, [paintProgress, playing]);
 
+  const bindVideo = useCallback((node: HTMLVideoElement | null) => {
+    videoRef.current = node;
+    if (node) markInlineMuted(node);
+  }, []);
+
   const play = useCallback(() => {
     const video = videoRef.current;
     if (!video || reduced) return;
-    // iOS only treats the element as muted inline video when the attributes
-    // are present. The React muted prop does not set them reliably.
-    video.muted = true;
-    video.defaultMuted = true;
-    video.playsInline = true;
-    video.setAttribute("muted", "");
-    video.setAttribute("playsinline", "");
-    video.setAttribute("webkit-playsinline", "true");
+    markInlineMuted(video);
     const pending = video.play();
     if (pending && typeof pending.catch === "function") {
       pending.catch(() => {
@@ -336,11 +345,10 @@ export default function ProductTheater({
         />
         <video
           key={film.src}
-          ref={videoRef}
+          ref={bindVideo}
           className="ht-video"
           autoPlay
           muted
-          defaultMuted
           playsInline
           preload="auto"
           poster={film.poster}
