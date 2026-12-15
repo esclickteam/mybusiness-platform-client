@@ -254,12 +254,14 @@ export const PRICING_PAGE_PACKAGES: PricingPackage[] = [
 ];
 
 /** Cards shown on the public pricing page. Website-only stays in the catalog for existing customers. */
-export const PRICING_PAGE_VISIBLE_TYPES = ["monthly", "yearly", "crm_only", "whatsapp_api"] as const;
+export const PRICING_PAGE_VISIBLE_TYPES = ["monthly", "yearly", "whatsapp_api", "crm_only"] as const;
 
 export function visiblePricingPagePackages(
   packages: PricingPackage[] = PRICING_PAGE_PACKAGES
 ): PricingPackage[] {
-  return packages.filter((item) =>
-    (PRICING_PAGE_VISIBLE_TYPES as readonly string[]).includes(item.type)
-  );
+  const byType = new Map(packages.map((item) => [item.type, item]));
+  return PRICING_PAGE_VISIBLE_TYPES.flatMap((type) => {
+    const item = byType.get(type);
+    return item ? [item] : [];
+  });
 }
