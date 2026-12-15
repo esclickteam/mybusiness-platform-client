@@ -292,6 +292,21 @@
   font-weight: 600;
 }
 
+.bizuply-a11y-statement {
+  display: block;
+  margin-top: 0.7rem;
+  text-align: center;
+  font-size: 0.85rem;
+  font-weight: 800;
+  color: var(--biz-a11y-primary-dark);
+  text-decoration: underline;
+}
+
+.bizuply-a11y-statement:focus-visible {
+  outline: 3px solid #c7d2fe;
+  outline-offset: 3px;
+}
+
 @media (max-width: 480px) {
   .bizuply-a11y-trigger {
     width: 50px;

@@ -6,9 +6,11 @@ import LegalDocumentLinks from "../components/legal/LegalDocumentLinks";
 import { TERMS_CHAPTER } from "../lib/complianceConsentCopy";
 import { marketingPublicUrl, normalizeMarketingLocale } from "../lib/localePath.mjs";
 import { MARKETING_LOCALE_PREFIXES } from "../lib/localePathCore.mjs";
+import { usePublicDictionaryReady } from "../i18n/publicDictionary";
 
 function Terms() {
   const { t, i18n } = useTranslation();
+  const dictionaryReady = usePublicDictionaryReady();
   const locale = normalizeMarketingLocale(i18n.language);
 
   const sectionBase =
@@ -44,6 +46,18 @@ function Terms() {
   const s8List = asArray("termsPage.s8.list");
   const s12List = asArray("termsPage.s12.list");
   const s15List = asArray("termsPage.s15.list");
+  const copyReady = dictionaryReady
+    && sections.length > 0
+    && s3List.length > 0
+    && s5List1.length > 0
+    && s6List.length > 0
+    && s8List.length > 0
+    && s12List.length > 0
+    && s15List.length > 0;
+
+  if (!copyReady) {
+    return <main aria-busy="true" className="min-h-screen bg-[#F7F4EE]" data-legal-loading="terms" />;
+  }
 
   return (
     <main

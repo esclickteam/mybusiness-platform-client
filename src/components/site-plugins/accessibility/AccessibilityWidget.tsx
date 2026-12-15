@@ -38,6 +38,7 @@ import {
   type SaturationLevel,
 } from "./accessibilityUtils";
 import { useTranslation } from "react-i18next";
+import { Link } from "react-router-dom";
 
 import { getTextDirection } from "../../../i18n/localeUtils";
 import "./AccessibilityWidget.css";
@@ -498,6 +499,9 @@ export default function AccessibilityWidget({
                 {t("publicWidgets.a11y.reset")}
               </button>
               <div className="bizuply-a11y-powered">{t("publicWidgets.a11y.powered")}</div>
+              <Link className="bizuply-a11y-statement" to="/accessibility">
+                {t("footer.accessibility")}
+              </Link>
             </footer>
           </div>
         </div>
