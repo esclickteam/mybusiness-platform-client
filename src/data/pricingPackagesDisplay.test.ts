@@ -30,8 +30,8 @@ describe("pricing page cards", () => {
     expect(visiblePricingPagePackages().map((item) => [item.type, item.price])).toEqual([
       ["monthly", 59],
       ["yearly", 590],
-      ["crm_only", 39],
       ["whatsapp_api", 29],
+      ["crm_only", 39],
     ]);
   });
 

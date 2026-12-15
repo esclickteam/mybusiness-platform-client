@@ -278,7 +278,7 @@ export default function Plans() {
         <div className="pricing-wow__grid" />
       </div>
 
-      <main className="relative mx-auto max-w-7xl px-5 pb-16 pt-16 sm:px-6 lg:px-8 lg:pt-20">
+      <main className="relative mx-auto w-full max-w-7xl px-5 pb-16 pt-16 sm:px-6 lg:px-8 lg:pt-20 xl:max-w-none">
         {/* Compact title — no fluff hero */}
           <motion.header
           className="stage-hero mx-auto w-full max-w-4xl text-center"
@@ -297,7 +297,7 @@ export default function Plans() {
         {/* 1) System / platform packages first */}
         <section
           id="platform-packages"
-          className="mx-auto mt-14 max-w-6xl scroll-mt-28 sm:mt-16"
+          className="mx-auto mt-14 w-full scroll-mt-28 sm:mt-16"
         >
           <motion.div className="mx-auto max-w-3xl text-center" {...fadeUp}>
             <div className="mx-auto inline-flex items-center gap-2 rounded-full border border-indigo-100 bg-white/85 px-4 py-1.5 text-sm font-black text-indigo-700 shadow-lg shadow-indigo-100/60">
@@ -312,7 +312,7 @@ export default function Plans() {
             </p>
           </motion.div>
 
-          <div className="mx-auto mt-12 grid w-full max-w-6xl auto-rows-fr items-stretch gap-7 grid-cols-1 md:grid-cols-2">
+          <div className="mx-auto mt-12 grid w-full auto-rows-fr items-stretch gap-7 grid-cols-1 md:grid-cols-2 xl:grid-cols-4">
             {packages.map((plan, index) => {
               const isLoading =
                 plan.checkoutPlan != null && loadingPlan === plan.checkoutPlan;
@@ -329,7 +329,7 @@ export default function Plans() {
                     delay: reduceMotion ? 0 : 0.06 + index * 0.07,
                     ease: [0.22, 1, 0.36, 1],
                   }}
-                  className={`relative flex h-full overflow-hidden rounded-[2.25rem] border p-3 backdrop-blur-xl transition duration-300 hover:-translate-y-2 ${
+                  className={`relative flex h-full min-w-0 overflow-hidden rounded-[2.25rem] border p-3 backdrop-blur-xl transition duration-300 hover:-translate-y-2 ${
                     plan.highlighted
                       ? "border-indigo-200 bg-gradient-to-br from-teal-100/80 via-violet-100 to-sky-100 shadow-[0_30px_100px_rgba(79,70,229,0.26)]"
                       : "border-white/80 bg-white/75 shadow-[0_24px_80px_rgba(79,70,229,0.12)]"
@@ -429,7 +429,7 @@ export default function Plans() {
                         type="button"
                         onClick={() => handleCheckout(plan)}
                         disabled={isLoading}
-                        className={`group mt-auto inline-flex min-h-12 w-full items-center justify-center rounded-[2px] px-6 py-3.5 text-sm font-black shadow-xl transition duration-300 hover:-translate-y-0.5 disabled:cursor-not-allowed disabled:opacity-70 sm:text-base ${
+                        className={`group mt-auto inline-flex min-h-12 w-full items-center justify-center whitespace-nowrap rounded-[2px] px-4 py-3.5 text-sm font-black shadow-xl transition duration-300 hover:-translate-y-0.5 disabled:cursor-not-allowed disabled:opacity-70 sm:px-6 sm:text-base ${
                           plan.allowsWebsiteAddon ? "mt-6" : "mt-8"
                         } ${
                           plan.highlighted
