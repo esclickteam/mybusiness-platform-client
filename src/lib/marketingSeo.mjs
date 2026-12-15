@@ -483,8 +483,7 @@ function organizationSchema() {
       availableLanguage: ["English", "Hebrew", "Spanish", "Portuguese", "Arabic"],
     },
     sameAs: [
-      "https://www.facebook.com/bizuply",
-      "https://www.instagram.com/bizuply",
+      "https://www.linkedin.com/company/bizuply",
     ],
   };
 }
@@ -764,6 +763,7 @@ function pageSchema(page, canonical, language = "en") {
     url: canonical,
     inLanguage: language,
     isPartOf: { "@id": `${MARKETING_ORIGIN}/#website` },
+    publisher: { "@id": `${MARKETING_ORIGIN}/#organization` },
   };
 }
 
@@ -1042,7 +1042,7 @@ export function buildMarketingDocumentHead(pathname) {
         name: copy.h1,
         description: copy.description,
         url: canonical,
-        provider: { "@type": "Organization", name: "Bizuply", url: "https://bizuply.com" },
+        provider: { "@id": `${MARKETING_ORIGIN}/#organization` },
       })}</script>`,
       faqSchemaTag(path, locale),
     ].filter(Boolean).join("\n");
@@ -1105,7 +1105,7 @@ export function buildMarketingDocumentHead(pathname) {
         name: locale === "he" ? SECURITY_SCANNER.he.h1 : SECURITY_SCANNER.en.h1,
         description: locale === "he" ? SECURITY_SCANNER.he.description : SECURITY_SCANNER.en.description,
         url: canonical,
-        provider: { "@type": "Organization", name: "Bizuply", url: "https://bizuply.com" },
+        provider: { "@id": `${MARKETING_ORIGIN}/#organization` },
       })}</script>` : "",
       faqSchemaTag(path, locale),
     ].filter(Boolean).join("\n");
@@ -1390,7 +1390,7 @@ function websiteSchema() {
     "@type": "WebSite",
     "@id": `${MARKETING_ORIGIN}/#website`,
     name: "Bizuply",
-    alternateName: ["ביזאפלי", "Bizuply LLC"],
+    alternateName: ["ביזאפלי", "bizuply.com"],
     url: `${MARKETING_ORIGIN}/`,
     description:
       "Bizuply (ביזאפלי) is the business platform at https://bizuply.com, published by Bizuply LLC.",

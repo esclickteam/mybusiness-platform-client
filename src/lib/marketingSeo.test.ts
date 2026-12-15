@@ -118,7 +118,11 @@ describe("marketing crawl files", () => {
     expect(buildMarketingDocumentHead("/") || "").toContain('"name":"Bizuply"');
     expect(buildMarketingDocumentHead("/") || "").toContain('"legalName":"Bizuply LLC"');
     expect(buildMarketingDocumentHead("/") || "").toContain('"alternateName":["Bizuply LLC","ביזאפלי"]');
-    expect(buildMarketingDocumentHead("/") || "").toContain('"alternateName":["ביזאפלי","Bizuply LLC"]');
+    expect(buildMarketingDocumentHead("/") || "").toContain('"alternateName":["ביזאפלי","bizuply.com"]');
+    expect(buildMarketingDocumentHead("/") || "").toContain('"@id":"https://bizuply.com/#organization"');
+    expect(buildMarketingDocumentHead("/") || "").toContain("https://www.linkedin.com/company/bizuply");
+    expect(buildMarketingDocumentHead("/") || "").not.toContain("facebook.com/bizuply");
+    expect(buildMarketingDocumentHead("/") || "").not.toContain("instagram.com/bizuply");
     expect(buildMarketingDocumentHead("/") || "").toContain('sizes="192x192"');
     expect(buildMarketingDocumentHead("/") || "").toContain('content="Bizuply"');
     expect(marketingLegacyRedirectPath("/privacy-policy")).toBe("/privacy");

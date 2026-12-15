@@ -77,8 +77,7 @@ export default function About() {
           logo: LOGO,
           description: t("about.whoP1"),
           sameAs: [
-            "https://www.facebook.com/bizuply",
-            "https://www.instagram.com/bizuply",
+            "https://www.linkedin.com/company/bizuply",
           ],
           contactPoint: [
             {
@@ -95,6 +94,7 @@ export default function About() {
           "@id": `${ORIGIN}/#website`,
           url: ORIGIN,
           name: "Bizuply",
+          alternateName: ["ביזאפלי", "bizuply.com"],
           publisher: { "@id": orgId },
           inLanguage: ["en", "he", "es", "pt-BR", "ar"],
         },
