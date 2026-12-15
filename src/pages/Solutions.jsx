@@ -71,7 +71,7 @@ function Solutions() {
         <title>{t("solutions.seoTitle")}</title>
         <meta name="description" content={t("solutions.seoDescription")} />
         <meta name="keywords" content={t("solutions.seoKeywords")} />
-        <meta name="author" content="BizUply" />
+        <meta name="author" content="Bizuply" />
         <meta property="og:title" content={t("solutions.ogTitle")} />
         <meta property="og:description" content={t("solutions.ogDescription")} />
         <meta property="og:type" content="website" />

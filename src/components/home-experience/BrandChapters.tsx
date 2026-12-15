@@ -151,8 +151,8 @@ function Platform({ language }: { language: string }) {
       </h2>
       <p className="bz-lead">
         {say(language, {
-          he: "ליד, לקוח, שיחה, משימה ואוטומציה יושבים באותו מקום. הגלילה הבאה מראה איך זה נראה בתוך BizUply.",
-          en: "A lead, a customer, a conversation, a task and an automation sit in one place. The next scroll shows that inside BizUply.",
+          he: "ליד, לקוח, שיחה, משימה ואוטומציה יושבים באותו מקום. הגלילה הבאה מראה איך זה נראה בתוך Bizuply.",
+          en: "A lead, a customer, a conversation, a task and an automation sit in one place. The next scroll shows that inside Bizuply.",
           es: "Un lead, un cliente, una conversación, una tarea y una automatización viven juntos.",
           pt: "Um lead, um cliente, uma conversa, uma tarefa e uma automação ficam no mesmo lugar.",
           ar: "العميل المحتمل والعميل والمحادثة والمهمة والأتمتة في مكان واحد.",

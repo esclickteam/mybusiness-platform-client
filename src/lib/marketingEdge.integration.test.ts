@@ -84,9 +84,9 @@ describe("marketing edge integration", () => {
     expect(page.headers.get("x-bizuply-seo-edge")).toBe("marketing");
     expect(page.body).toContain("<title>Bizuply | CRM, WhatsApp &amp; Business Automation Platform</title>");
     expect(page.body).toContain('rel="canonical" href="https://bizuply.com/"');
-    expect(page.body).toContain('"name":"Bizuply LLC"');
+    expect(page.body).toContain('"legalName":"Bizuply LLC"');
     expect(page.body).toContain('"name":"Bizuply"');
-    expect(page.body).toContain('"alternateName":["Bizuply","ביזאפלי","BizUply"]');
+    expect(page.body).toContain('"alternateName":["Bizuply LLC","ביזאפלי"]');
     expect(page.body).toContain('class="hx-hero"');
     expect(page.body).toContain('data-home-design="sketch"');
     expect(page.body).toContain(">platform</span>");

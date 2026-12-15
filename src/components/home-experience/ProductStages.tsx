@@ -27,7 +27,7 @@ function statusLabel(text: TextFn, status: StatusId) {
 function DemoBar({ text }: { text: TextFn }) {
   return (
     <p className="pv-bar">
-      <span>BizUply</span>
+      <span>Bizuply</span>
       <span>{text(DEMO_HE, DEMO_EN)}</span>
     </p>
   );
@@ -89,7 +89,7 @@ function JourneyStage({ onWatch }: { onWatch: (index: number) => void }) {
       label: text("שיווק ותוצאות", "Campaigns"),
       kicker: text("שלב 4 מתוך 6", "Step 4 of 6"),
       title: text("מהקמפיין אל הליד ב־CRM", "From the campaign to the lead in the CRM"),
-      body: text("עוברים בין קמפיינים ורואים את מדדי ההדגמה, ואת הליד שנכנס לכרטיס. אלה לא תוצאות אמיתיות של BizUply.", "Switch campaigns and see the demo metrics, and the lead that entered a record. These are not real BizUply results."),
+      body: text("עוברים בין קמפיינים ורואים את מדדי ההדגמה, ואת הליד שנכנס לכרטיס. אלה לא תוצאות אמיתיות של Bizuply.", "Switch campaigns and see the demo metrics, and the lead that entered a record. These are not real Bizuply results."),
       points: [
         text("הוצאה, לידים ועלות לליד", "Spend, leads and cost per lead"),
         text("גרף לידים לפי יום", "A leads-by-day chart"),
@@ -185,7 +185,7 @@ function MiniCrm({ text }: { text: TextFn }) {
   return (
     <div className="pv-mini pv-mini-crm">
       <aside>
-        <strong>BizUply</strong>
+        <strong>Bizuply</strong>
         <span className="is-on">CRM</span>
         <span>WhatsApp</span>
         <span>{text("יומן", "Calendar")}</span>
@@ -345,7 +345,7 @@ export function CrmStage() {
       <DemoBar text={text} />
       <div className="pv-crm-shell">
         <aside className="pv-rail">
-          <strong>BizUply</strong>
+          <strong>Bizuply</strong>
           <span className="is-on">CRM</span>
         </aside>
         <div className="pv-board" role="list" aria-label={text("שלבי הצינור", "Pipeline stages")}>

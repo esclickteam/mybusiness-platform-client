@@ -17,11 +17,11 @@ const MEDIA = {
 };
 
 const CTA = {
-  en: ["Start with BizUply", "See pricing"],
-  he: ["התחילו עם BizUply", "למחירים"],
-  es: ["Empezar con BizUply", "Ver precios"],
-  "pt-BR": ["Começar com a BizUply", "Ver preços"],
-  ar: ["ابدأوا مع BizUply", "الأسعار"],
+  en: ["Start with Bizuply", "See pricing"],
+  he: ["התחילו עם Bizuply", "למחירים"],
+  es: ["Empezar con Bizuply", "Ver precios"],
+  "pt-BR": ["Começar com a Bizuply", "Ver preços"],
+  ar: ["ابدأوا مع Bizuply", "الأسعار"],
 };
 
 export default function ProductStory({ path }) {
@@ -50,7 +50,7 @@ export default function ProductStory({ path }) {
         {
           "@type": "BreadcrumbList",
           itemListElement: [
-            { "@type": "ListItem", position: 1, name: "BizUply", item: "https://bizuply.com/" },
+            { "@type": "ListItem", position: 1, name: "Bizuply", item: "https://bizuply.com/" },
             { "@type": "ListItem", position: 2, name: page.crumb, item: canonical },
           ],
         },
@@ -86,7 +86,7 @@ export default function ProductStory({ path }) {
         <link rel="canonical" href={canonical} />
         <meta property="og:title" content={page.title} />
         <meta property="og:description" content={page.description} />
-        <meta property="og:site_name" content="BizUply" />
+        <meta property="og:site_name" content="Bizuply" />
         <script type="application/ld+json">{JSON.stringify(schema)}</script>
       </Helmet>
       <header className="act-hero">

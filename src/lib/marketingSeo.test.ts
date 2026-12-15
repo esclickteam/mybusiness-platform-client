@@ -78,7 +78,7 @@ describe("marketing crawl files", () => {
       expect(head).toContain(`content="${escapeHtml(page.description)}"`);
       expect(head).toContain('content="index, follow"');
       expect(head).toContain('"@type":"Organization"');
-      expect(head).toContain('"name":"Bizuply LLC"');
+      expect(head).toContain('"legalName":"Bizuply LLC"');
       expect(head).toContain('"name":"Bizuply"');
       expect(head).not.toContain("aggregateRating");
     }
@@ -110,10 +110,22 @@ describe("marketing crawl files", () => {
     expect(buildMarketingDocumentHead("/admin/dashboard")).toContain("noindex, nofollow");
     expect(buildMarketingDocumentHead("/business/123/dashboard")).toContain("noindex, nofollow");
     expect(isMarketingNoindexPath("/business")).toBe(false);
+    expect(isMarketingNoindexPath("/partners")).toBe(false);
+    expect(isMarketingNoindexPath("/partner")).toBe(true);
+    expect(isMarketingNoindexPath("/partner/register")).toBe(true);
+    expect(buildMarketingDocumentHead("/partner/register") || "").toContain("noindex, nofollow");
     expect(buildMarketingDocumentHead("/book/abc")).toBeNull();
-    expect(buildMarketingDocumentHead("/") || "").toContain('"alternateName":["Bizuply","ביזאפלי","BizUply"]');
     expect(buildMarketingDocumentHead("/") || "").toContain('"name":"Bizuply"');
-    expect(buildMarketingDocumentHead("/") || "").toContain('"alternateName":["ביזאפלי","BizUply"]');
+    expect(buildMarketingDocumentHead("/") || "").toContain('"legalName":"Bizuply LLC"');
+    expect(buildMarketingDocumentHead("/") || "").toContain('"alternateName":["Bizuply LLC","ביזאפלי"]');
+    expect(buildMarketingDocumentHead("/") || "").toContain('"alternateName":["ביזאפלי","bizuply.com"]');
+    expect(buildMarketingDocumentHead("/") || "").toContain('"@id":"https://bizuply.com/#organization"');
+    expect(buildMarketingDocumentHead("/") || "").toContain("https://www.linkedin.com/company/bizuply");
+    expect(buildMarketingDocumentHead("/") || "").not.toContain("facebook.com/bizuply");
+    expect(buildMarketingDocumentHead("/") || "").not.toContain("instagram.com/bizuply");
+    expect(buildMarketingDocumentHead("/") || "").toContain('sizes="192x192"');
+    expect(buildMarketingDocumentHead("/") || "").toContain('content="Bizuply"');
+    expect(marketingLegacyRedirectPath("/privacy-policy")).toBe("/privacy");
     expect(buildMarketingDocumentHead("/") || "").toContain("ביזאפלי");
     expect(buildMarketingDocumentHead("/he/") || "").toContain(
       "<title>ביזאפלי (Bizuply) | מערכת CRM, וואטסאפ עסקי ואוטומציות</title>",

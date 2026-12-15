@@ -108,10 +108,10 @@ const PAGES = {
       ["Las respuestas de producto, precios y límites están en cada página de producto y en el centro de guías."],
     ),
     "/how-it-works": page(
-      "Cómo funciona BizUply | Gestión conectada del negocio",
-      "Descubra cómo BizUply conecta marketing, leads, clientes, WhatsApp, ventas y automatización en un mismo flujo de trabajo.",
+      "Cómo funciona Bizuply | Gestión conectada del negocio",
+      "Descubra cómo Bizuply conecta marketing, leads, clientes, WhatsApp, ventas y automatización en un mismo flujo de trabajo.",
       "Cómo funciona",
-      "Cómo BizUply hace más simple gestionar un negocio",
+      "Cómo Bizuply hace más simple gestionar un negocio",
       ["Desde la primera consulta hasta la relación con el cliente, el trabajo permanece en un mismo espacio. Lo incluido depende del plan y de las conexiones."],
     ),
     "/pricing": page(
@@ -126,11 +126,11 @@ const PAGES = {
       ],
     ),
     "/features": page(
-      "Herramientas y soluciones digitales para negocios | BizUply",
-      "Conozca las capacidades de BizUply: CRM, marketing, WhatsApp API, automatizaciones, IA, sitios web y servicios de puesta en marcha.",
+      "Herramientas y soluciones digitales para negocios | Bizuply",
+      "Conozca las capacidades de Bizuply: CRM, marketing, WhatsApp API, automatizaciones, IA, sitios web y servicios de puesta en marcha.",
       "Funciones",
       "Todo lo necesario para gestionar, promocionar y hacer crecer el negocio",
-      ["BizUply conecta CRM, marketing, WhatsApp Business API, automatizaciones en el plan de negocio, sitios, tareas y citas. Los servicios de puesta en marcha se venden aparte. No hay un curso de programación a la venta."],
+      ["Bizuply conecta CRM, marketing, WhatsApp Business API, automatizaciones en el plan de negocio, sitios, tareas y citas. Los servicios de puesta en marcha se venden aparte. No hay un curso de programación a la venta."],
     ),
     "/solutions": page(
       "Soluciones para negocios | Bizuply",
@@ -268,7 +268,7 @@ cloneShape("pt-BR", {
   ),
   "/contact": page("Contato | Bizuply", "Fale com a equipe da Bizuply sobre suporte, cobrança e o produto.", "Contato", "Contato", ["Escreva para a equipe da Bizuply sobre suporte, cobrança ou uma dúvida do produto."]),
   "/faq": page("Perguntas frequentes | Bizuply", "Respostas sobre leads, Meta, sites, automações, preços e suporte.", "Perguntas", "Perguntas frequentes", ["As respostas de produto, preço e limite estão em cada página de produto e no centro de guias."]),
-  "/how-it-works": page("Como a BizUply funciona | Gestão conectada do negócio", "Veja como a BizUply liga marketing, leads, clientes, WhatsApp, vendas e automação num mesmo fluxo de trabalho.", "Como funciona", "Como a BizUply torna a gestão de um negócio mais simples", ["Da primeira consulta ao relacionamento com o cliente, o trabalho fica num mesmo espaço. O que entra depende do plano e das ligações."]),
+  "/how-it-works": page("Como a Bizuply funciona | Gestão conectada do negócio", "Veja como a Bizuply liga marketing, leads, clientes, WhatsApp, vendas e automação num mesmo fluxo de trabalho.", "Como funciona", "Como a Bizuply torna a gestão de um negócio mais simples", ["Da primeira consulta ao relacionamento com o cliente, o trabalho fica num mesmo espaço. O que entra depende do plano e das ligações."]),
   "/pricing": page(
     "Preços | Bizuply",
     "CRM sozinho: 39 dólares por mês. Plano de negócios: 59 dólares por mês ou 590 por ano. WhatsApp: 29 dólares por mês por número, mais as tarifas da Meta.",
@@ -280,7 +280,7 @@ cloneShape("pt-BR", {
       "O site tem um preço anual próprio na página de preços. Ele não faz parte do produto de CRM.",
     ],
   ),
-  "/features": page("Ferramentas e soluções digitais para negócios | BizUply", "Conheça as capacidades da BizUply: CRM, marketing, WhatsApp API, automações, IA, sites e serviços de implantação.", "Recursos", "Tudo o que é preciso para gerir, divulgar e fazer crescer o negócio", ["A BizUply liga CRM, marketing, WhatsApp Business API, automações no plano de negócios, sites, tarefas e reuniões. Os serviços de implantação são vendidos à parte. Não há um curso de programação à venda."]),
+  "/features": page("Ferramentas e soluções digitais para negócios | Bizuply", "Conheça as capacidades da Bizuply: CRM, marketing, WhatsApp API, automações, IA, sites e serviços de implantação.", "Recursos", "Tudo o que é preciso para gerir, divulgar e fazer crescer o negócio", ["A Bizuply liga CRM, marketing, WhatsApp Business API, automações no plano de negócios, sites, tarefas e reuniões. Os serviços de implantação são vendidos à parte. Não há um curso de programação à venda."]),
   "/solutions": page("Soluções para negócios | Bizuply", "Uma plataforma para negócios de serviço que recebem leads, marcam horários e respondem no WhatsApp.", "Soluções", "Soluções para negócios", ["A Bizuply serve a negócios que precisam de um pipeline, um arquivo de cliente e uma agenda. Ela não substitui o gerenciador de anúncios da Meta."]),
   "/crm": page(
     "CRM para pequenas empresas com anúncios de cadastro | Bizuply",
@@ -382,7 +382,7 @@ cloneShape("ar", {
   ),
   "/contact": page("اتصلوا بنا | Bizuply", "تواصلوا مع فريق Bizuply للدعم والأسئلة التجارية.", "اتصلوا بنا", "اتصلوا بنا", ["اكتبوا لفريق Bizuply بشأن الدعم أو الفوترة أو سؤال عن المنتج."]),
   "/faq": page("أسئلة شائعة | Bizuply", "إجابات عن العملاء المحتملين وMeta والمواقع والأتمتة والأسعار والدعم.", "أسئلة", "أسئلة شائعة", ["إجابات المنتج والسعر والحدود موجودة في صفحة كل منتج وفي مركز الأدلة."]),
-  "/how-it-works": page("كيف تعمل BizUply | إدارة أعمال متصلة", "اكتشفوا كيف تربط BizUply التسويق والعملاء المحتملين وإدارة العملاء وواتساب والمبيعات والأتمتة في مسار عمل واحد.", "آلية العمل", "كيف تجعل BizUply إدارة النشاط أبسط", ["من أول استفسار حتى العلاقة المستمرة مع العميل، يبقى العمل في مساحة واحدة. ما هو متاح يعتمد على الباقة والربط."]),
+  "/how-it-works": page("كيف تعمل Bizuply | إدارة أعمال متصلة", "اكتشفوا كيف تربط Bizuply التسويق والعملاء المحتملين وإدارة العملاء وواتساب والمبيعات والأتمتة في مسار عمل واحد.", "آلية العمل", "كيف تجعل Bizuply إدارة النشاط أبسط", ["من أول استفسار حتى العلاقة المستمرة مع العميل، يبقى العمل في مساحة واحدة. ما هو متاح يعتمد على الباقة والربط."]),
   "/pricing": page(
     "الأسعار | Bizuply",
     "CRM وحده 49 دولاراً شهرياً. الخطة التجارية 99 دولاراً شهرياً أو 990 سنوياً. واتساب 29 دولاراً شهرياً لكل رقم، إضافة إلى رسوم Meta.",
@@ -394,7 +394,7 @@ cloneShape("ar", {
       "للموقع سعر سنوي مستقل في صفحة الأسعار. وهو ليس منتج CRM.",
     ],
   ),
-  "/features": page("أدوات وحلول رقمية للأعمال | BizUply", "تعرّفوا على قدرات BizUply: إدارة العملاء، والتسويق، وواجهة واتساب، والأتمتة، والذكاء الاصطناعي، والمواقع، وخدمات الإطلاق.", "المزايا", "كل ما يلزم لإدارة النشاط وتسويقه وتنميته", ["تربط BizUply إدارة العملاء والتسويق وواجهة واتساب والأتمتة في الخطة التجارية والمواقع والمهام والمواعيد. خدمات الإطلاق تُباع بشكل منفصل. لا توجد دورة برمجة للبيع."]),
+  "/features": page("أدوات وحلول رقمية للأعمال | Bizuply", "تعرّفوا على قدرات Bizuply: إدارة العملاء، والتسويق، وواجهة واتساب، والأتمتة، والذكاء الاصطناعي، والمواقع، وخدمات الإطلاق.", "المزايا", "كل ما يلزم لإدارة النشاط وتسويقه وتنميته", ["تربط Bizuply إدارة العملاء والتسويق وواجهة واتساب والأتمتة في الخطة التجارية والمواقع والمهام والمواعيد. خدمات الإطلاق تُباع بشكل منفصل. لا توجد دورة برمجة للبيع."]),
   "/solutions": page("حلول لإدارة النشاط | Bizuply", "منصة لأنشطة الخدمات التي تستقبل عملاء محتملين وتحجز مواعيد وترد عبر واتساب.", "حلول", "حلول للنشاط", ["Bizuply مخصصة لمن يحتاج مساراً وملف عميل وتقويماً. هي لا تستبدل مدير إعلانات Meta."]),
   "/crm": page(
     "برنامج إدارة علاقات العملاء للشركات | Bizuply",

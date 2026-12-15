@@ -1,7 +1,7 @@
 const es = {
-  altCrm: "Lista de leads en BizUply",
-  altWa: "Pantalla de WhatsApp Business dentro de BizUply",
-  altCamp: "Pantalla de campañas de Meta dentro de BizUply",
+  altCrm: "Lista de leads en Bizuply",
+  altWa: "Pantalla de WhatsApp Business dentro de Bizuply",
+  altCamp: "Pantalla de campañas de Meta dentro de Bizuply",
   nav: [["crm", "CRM"], ["whatsapp", "WhatsApp"], ["marketing", "Marketing"], ["automations", "Automatización"], ["websites", "Sitios"], ["calendar", "Agenda"], ["services", "Servicios"], ["channels", "Conexiones"], ["fit", "Para quién"]],
   links: [
     "Conozca el CRM",
@@ -37,7 +37,7 @@ const es = {
     ["Meta", "Un formulario de leads puede abrir una ficha después de conectar la cuenta y los permisos.", "https://developers.facebook.com/docs/marketing-api/"],
     ["WhatsApp", "Hilos por la interfaz oficial, vinculados al cliente cuando la conexión está activa.", "/whatsapp-api"],
     ["Google Ads", "Los formularios compatibles entran con origen. El gasto de medios queda en Google.", "https://developers.google.com/google-ads/api/docs/start"],
-    ["Un sitio de BizUply", "Un formulario de un sitio creado aquí puede continuar como lead.", "/website-builder"],
+    ["Un sitio de Bizuply", "Un formulario de un sitio creado aquí puede continuar como lead.", "/website-builder"],
   ],
   fits: [
     ["Negocios de servicios", "Consultas, servicios y citas.", "/solutions/service-businesses"],
@@ -50,9 +50,9 @@ const es = {
 };
 
 const pt = {
-  altCrm: "Lista de leads na BizUply",
-  altWa: "Tela do WhatsApp Business dentro da BizUply",
-  altCamp: "Tela de campanhas da Meta dentro da BizUply",
+  altCrm: "Lista de leads na Bizuply",
+  altWa: "Tela do WhatsApp Business dentro da Bizuply",
+  altCamp: "Tela de campanhas da Meta dentro da Bizuply",
   nav: [["crm", "CRM"], ["whatsapp", "WhatsApp"], ["marketing", "Marketing"], ["automations", "Automações"], ["websites", "Sites"], ["calendar", "Agenda"], ["services", "Serviços"], ["channels", "Ligações"], ["fit", "Para quem"]],
   links: [
     "Conheça o CRM",
@@ -88,7 +88,7 @@ const pt = {
     ["Meta", "Um formulário de leads pode abrir uma ficha depois de ligar a conta e as permissões.", "https://developers.facebook.com/docs/marketing-api/"],
     ["WhatsApp", "Conversas pela interface oficial, ligadas ao cliente quando a ligação está ativa.", "/whatsapp-api"],
     ["Google Ads", "Os formulários compatíveis entram com origem. O gasto de mídia fica no Google.", "https://developers.google.com/google-ads/api/docs/start"],
-    ["Um site da BizUply", "Um formulário de um site criado aqui pode continuar como lead.", "/website-builder"],
+    ["Um site da Bizuply", "Um formulário de um site criado aqui pode continuar como lead.", "/website-builder"],
   ],
   fits: [
     ["Negócios de serviço", "Consultas, serviços e reuniões.", "/solutions/service-businesses"],
@@ -101,9 +101,9 @@ const pt = {
 };
 
 const ar = {
-  altCrm: "قائمة العملاء المحتملين في BizUply",
-  altWa: "شاشة WhatsApp Business داخل BizUply",
-  altCamp: "شاشة حملات Meta داخل BizUply",
+  altCrm: "قائمة العملاء المحتملين في Bizuply",
+  altWa: "شاشة WhatsApp Business داخل Bizuply",
+  altCamp: "شاشة حملات Meta داخل Bizuply",
   nav: [["crm", "CRM"], ["whatsapp", "واتساب"], ["marketing", "التسويق"], ["automations", "الأتمتة"], ["websites", "المواقع"], ["calendar", "التقويم"], ["services", "الخدمات"], ["channels", "الربط"], ["fit", "لمن"]],
   links: [
     "تعرّفوا على CRM",
@@ -139,7 +139,7 @@ const ar = {
     ["Meta", "يمكن لنموذج عملاء أن يفتح سجلاً بعد ربط الحساب والصلاحيات.", "https://developers.facebook.com/docs/marketing-api/"],
     ["WhatsApp", "محادثات عبر الواجهة الرسمية، مربوطة بالعميل عندما يكون الربط فعالاً.", "/whatsapp-api"],
     ["Google Ads", "تدخل النماذج المدعومة مع مصدر. يبقى إنفاق الوسائط لدى Google.", "https://developers.google.com/google-ads/api/docs/start"],
-    ["موقع BizUply", "يمكن لنموذج في موقع بُني هنا أن يتابع كعميل محتمل.", "/website-builder"],
+    ["موقع Bizuply", "يمكن لنموذج في موقع بُني هنا أن يتابع كعميل محتمل.", "/website-builder"],
   ],
   fits: [
     ["أعمال الخدمات", "استفسارات وخدمات ومواعيد.", "/solutions/service-businesses"],

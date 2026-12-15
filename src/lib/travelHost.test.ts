@@ -3,6 +3,7 @@ import {
   TRAVEL_SEO_DESCRIPTION,
   TRAVEL_SEO_TITLE,
   isBizuplyTravelHost,
+  travelCrawlHtml,
 } from "./travelHost.mjs";
 
 describe("travel host", () => {
@@ -23,5 +24,7 @@ describe("travel host", () => {
     expect(TRAVEL_SEO_TITLE).toBe("Bizuply Travel | Travel Technology Platform");
     expect(TRAVEL_SEO_DESCRIPTION).toContain("Bizuply LLC");
     expect(TRAVEL_SEO_DESCRIPTION).toContain("eSIM");
+    expect(travelCrawlHtml()).toContain("<h1>One Platform. Every Travel Experience.</h1>");
+    expect(travelCrawlHtml()).toContain("https://bizuply.com/");
   });
 });

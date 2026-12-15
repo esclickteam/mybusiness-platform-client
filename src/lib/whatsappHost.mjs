@@ -47,11 +47,7 @@ export const WHATSAPP_PRODUCT_SCHEMA = {
     priceCurrency: "USD",
     description: "Per connected WhatsApp number, per month. Meta messaging charges are billed separately.",
   },
-  provider: {
-    "@type": "Organization",
-    name: "Bizuply",
-    url: "https://bizuply.com",
-  },
+  provider: { "@id": "https://bizuply.com/#organization" },
 };
 
 /**
@@ -116,9 +112,23 @@ export function whatsappCanonicalUrl(pathname) {
   return path === "/" ? WHATSAPP_CANONICAL_URL : `https://${WHATSAPP_CANONICAL_HOST}${path}`;
 }
 
+function escapeWhatsAppHtml(value) {
+  return String(value)
+    .replace(/&/g, "&amp;")
+    .replace(/"/g, "&quot;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;");
+}
+
 export function whatsappHomepagePrerender(pathname) {
-  if (normalizeWhatsAppPath(pathname) !== "/") return "";
-  return `<main lang="en" dir="ltr"><h1>WhatsApp API. Built for Your Business.</h1><p>${WHATSAPP_SEO_DESCRIPTION}</p><p>$29 per month for one connected WhatsApp number. Meta messaging fees are billed separately. There is no free trial.</p><p><a href="https://bizuply.com/he/whatsapp-api">WhatsApp API בעברית</a> <a href="https://bizuply.com/es/whatsapp-api">WhatsApp API en español</a> <a href="https://bizuply.com/pt-br/whatsapp-api">API do WhatsApp em português</a> <a href="https://bizuply.com/ar/whatsapp-api">WhatsApp API بالعربية</a></p></main>`;
+  const path = normalizeWhatsAppPath(pathname);
+  const page = WHATSAPP_PAGES[path];
+  if (!page) return "";
+  if (path === "/") {
+    return `<main lang="en" dir="ltr"><h1>WhatsApp API. Built for Your Business.</h1><p>${WHATSAPP_SEO_DESCRIPTION}</p><p>$29 per month for one connected WhatsApp number. Meta messaging fees are billed separately. There is no free trial.</p><p><a href="https://bizuply.com/he/whatsapp-api">WhatsApp API בעברית</a> <a href="https://bizuply.com/es/whatsapp-api">WhatsApp API en español</a> <a href="https://bizuply.com/pt-br/whatsapp-api">API do WhatsApp em português</a> <a href="https://bizuply.com/ar/whatsapp-api">WhatsApp API بالعربية</a> <a href="https://bizuply.com/">Bizuply</a></p></main>`;
+  }
+  const heading = page.title.split("|")[0].trim() || "Bizuply";
+  return `<main lang="en" dir="ltr"><h1>${escapeWhatsAppHtml(heading)}</h1><p>${escapeWhatsAppHtml(page.description)}</p><p><a href="https://bizuply.com/">Bizuply</a></p></main>`;
 }
 
 export function buildWhatsAppSitemapXml() {
