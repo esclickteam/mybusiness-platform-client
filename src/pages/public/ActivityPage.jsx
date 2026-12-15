@@ -57,14 +57,14 @@ export default function ActivityPage() {
           {bare === "/platform" ? (
             <Link className="act-btn act-btn--primary" to="/contact">
               {locale === "he"
-                ? "גלו איך BizUply יכולה להתאים לעסק שלכם"
+                ? "גלו איך Bizuply יכולה להתאים לעסק שלכם"
                 : locale === "ar"
-                  ? "اكتشفوا كيف تناسب BizUply عملكم"
+                  ? "اكتشفوا كيف تناسب Bizuply عملكم"
                   : locale === "es"
-                    ? "Ved cómo BizUply puede encajar en el negocio"
+                    ? "Ved cómo Bizuply puede encajar en el negocio"
                     : locale === "pt-BR"
-                      ? "Veja como a BizUply pode servir ao negócio"
-                      : "See how BizUply can fit your business"}
+                      ? "Veja como a Bizuply pode servir ao negócio"
+                      : "See how Bizuply can fit your business"}
             </Link>
           ) : (
             <Link className="act-btn act-btn--primary" to="/pricing">

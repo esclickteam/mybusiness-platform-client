@@ -87,22 +87,22 @@ export default function CrmProductPage() {
         {
           "@type": "BreadcrumbList",
           itemListElement: [
-            { "@type": "ListItem", position: 1, name: htmlLang === "he" ? "ביזאפלי" : "BizUply", item: "https://bizuply.com/" },
+            { "@type": "ListItem", position: 1, name: htmlLang === "he" ? "ביזאפלי" : "Bizuply", item: "https://bizuply.com/" },
             { "@type": "ListItem", position: 2, name: copy.crumb, item: canonical },
           ],
         },
         {
           "@type": "SoftwareApplication",
-          name: "BizUply CRM",
+          name: "Bizuply CRM",
           alternateName: ["ביזאפלי CRM", "ביזאפלי"],
           applicationCategory: "BusinessApplication",
           operatingSystem: "Web",
           url: canonical,
           description: copy.description,
           offers: [
-            { "@type": "Offer", name: "CRM Only", price: "49", priceCurrency: "USD" },
-            { "@type": "Offer", name: "Bizuply Business", price: "99", priceCurrency: "USD" },
-            { "@type": "Offer", name: "Bizuply Business yearly", price: "990", priceCurrency: "USD" },
+            { "@type": "Offer", name: "CRM Only", price: "39", priceCurrency: "USD" },
+            { "@type": "Offer", name: "Bizuply Business", price: "59", priceCurrency: "USD" },
+            { "@type": "Offer", name: "Bizuply Business yearly", price: "590", priceCurrency: "USD" },
           ],
         },
         { "@type": "FAQPage", inLanguage: htmlLang, mainEntity: faqs },
@@ -123,7 +123,7 @@ export default function CrmProductPage() {
         <meta property="og:description" content={copy.description} />
         <meta property="og:type" content="website" />
         <meta property="og:url" content={canonical} />
-        <meta property="og:site_name" content="BizUply" />
+        <meta property="og:site_name" content="Bizuply" />
         <meta property="og:locale" content={og} />
         {LOCALES.filter((item) => item.og !== og).map((item) => (
           <meta key={item.og} property="og:locale:alternate" content={item.og} />

@@ -16,14 +16,14 @@ function FAQ() {
   return (
     <main className="co-faq" dir={dir}>
       <Helmet>
-        <title>{page.title} | BizUply</title>
+        <title>{page.title} | Bizuply</title>
         <meta name="description" content={page.lede} />
         <link rel="canonical" href={marketingPublicUrl("/faq", locale)} />
         <meta name="robots" content="index, follow" />
       </Helmet>
 
       <header className="co-faq-hero">
-        <p>BizUply</p>
+        <p>Bizuply</p>
         <h1>{page.title}</h1>
         <p>{page.lede}</p>
       </header>

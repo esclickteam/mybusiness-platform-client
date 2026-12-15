@@ -39,13 +39,13 @@ const en = {
   dir: "ltr",
   title: "CRM for leads and customers | Bizuply",
   description:
-    "BizUply CRM keeps leads, customers, statuses, notes and follow-up tasks in one place. The published CRM plan is $39 per month.",
+    "Bizuply CRM keeps leads, customers, statuses, notes and follow-up tasks in one place. The published CRM plan is $39 per month.",
   crumb: "CRM",
   hero: {
-    eyebrow: "BizUply CRM",
+    eyebrow: "Bizuply CRM",
     h1: "A CRM that connects leads, customers and everyday work",
     description:
-      "From the first enquiry to the ongoing customer relationship, BizUply CRM keeps the important record in one place: status, notes, tasks and follow-up.",
+      "From the first enquiry to the ongoing customer relationship, Bizuply CRM keeps the important record in one place: status, notes, tasks and follow-up.",
     primary: "Get Started with CRM",
     secondary: "See How It Works",
     points: [
@@ -254,11 +254,11 @@ const he = pack(
   "he",
   "rtl",
   "מערכת CRM לניהול לידים ולקוחות | Bizuply",
-  "מערכת CRM של BizUply לניהול לידים, לקוחות, סטטוסים, משימות ומעקבים. רכזו את המידע העסקי ושמרו על תהליך עבודה מסודר. המחיר המפורסם של CRM בלבד הוא 39 דולר לחודש.",
+  "מערכת CRM של Bizuply לניהול לידים, לקוחות, סטטוסים, משימות ומעקבים. רכזו את המידע העסקי ושמרו על תהליך עבודה מסודר. המחיר המפורסם של CRM בלבד הוא 39 דולר לחודש.",
   {
-    eyebrow: "BizUply CRM",
+    eyebrow: "Bizuply CRM",
     h1: "מערכת CRM שמחברת בין הלידים, הלקוחות והעבודה היומיומית",
-    description: "מהפנייה הראשונה ועד לניהול הקשר השוטף עם הלקוח, BizUply CRM מרכזת את המידע החשוב במקום אחד ומאפשרת לנהל סטטוסים, תיעוד, משימות ומעקבים בצורה מסודרת.",
+    description: "מהפנייה הראשונה ועד לניהול הקשר השוטף עם הלקוח, Bizuply CRM מרכזת את המידע החשוב במקום אחד ומאפשרת לנהל סטטוסים, תיעוד, משימות ומעקבים בצורה מסודרת.",
     primary: "מתחילים עם CRM",
     secondary: "כך זה עובד",
     points: ["ניהול לידים במקום אחד", "פרופיל לקוח והיסטוריית פעילות", "משימות המשך ותזכורות", "מקורות לידים מחוברים"],
@@ -267,7 +267,7 @@ const he = pack(
     crumb: "CRM",
     what: {
       h2: "כל ליד הוא הזדמנות שצריך לנהל",
-      p1: "פנייה של לקוח פוטנציאלי היא תחילתו של תהליך. כדי לטפל בה נכון, צריך לדעת מי פנה, מאיפה הגיע, מה ביקש, מי מטפל בו ומה השלב הבא. מערכת ה־CRM של BizUply מרכזת את פרטי הלידים ומסייעת לשמור על רצף טיפול מסודר.",
+      p1: "פנייה של לקוח פוטנציאלי היא תחילתו של תהליך. כדי לטפל בה נכון, צריך לדעת מי פנה, מאיפה הגיע, מה ביקש, מי מטפל בו ומה השלב הבא. מערכת ה־CRM של Bizuply מרכזת את פרטי הלידים ומסייעת לשמור על רצף טיפול מסודר.",
       p2: "במקום לפזר פרטי לקוחות בין גיליונות, הודעות ופתקים נפרדים, CRM נותן מקום מסודר להבין מי פנה לעסק, מה הוא צריך, ומה הצעד הבא.",
       h3: "איך Bizuply CRM עוזר לעסקים?",
       p3: "Bizuply מרכז פרטי ליד, רשומות לקוח, היסטוריית פעילות ומשימות המשך בסביבה אחת. הצוות יכול לעבור על פניות חדשות, לעדכן שלב, לתעד שיחה, ולהשאיר את המידע זמין לאורך הקשר.",

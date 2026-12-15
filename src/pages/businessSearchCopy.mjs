@@ -2,7 +2,7 @@
 
 export const BUSINESS_SEARCH_COPY = {
   en: {
-    title: "Find a business | BizUply",
+    title: "Find a business | Bizuply",
     description: "Search businesses that published a profile. A result is not a recommendation or a partnership.",
     crumb: "Business search",
     h1: "Find a business",
@@ -17,7 +17,7 @@ export const BUSINESS_SEARCH_COPY = {
     next: "Next",
   },
   he: {
-    title: "מציאת עסק | BizUply",
+    title: "מציאת עסק | Bizuply",
     description: "חיפוש עסקים שפרסמו פרופיל. תוצאה אינה המלצה ואינה שותפות.",
     crumb: "מציאת עסק",
     h1: "מציאת עסק",
@@ -32,7 +32,7 @@ export const BUSINESS_SEARCH_COPY = {
     next: "הבא",
   },
   es: {
-    title: "Encontrar un negocio | BizUply",
+    title: "Encontrar un negocio | Bizuply",
     description: "Busque negocios que publicaron un perfil. Un resultado no es una recomendación ni una alianza.",
     crumb: "Búsqueda de negocios",
     h1: "Encontrar un negocio",
@@ -47,7 +47,7 @@ export const BUSINESS_SEARCH_COPY = {
     next: "Siguiente",
   },
   "pt-BR": {
-    title: "Encontrar um negócio | BizUply",
+    title: "Encontrar um negócio | Bizuply",
     description: "Pesquise negócios que publicaram um perfil. Um resultado não é uma recomendação nem uma parceria.",
     crumb: "Busca de negócios",
     h1: "Encontrar um negócio",
@@ -62,7 +62,7 @@ export const BUSINESS_SEARCH_COPY = {
     next: "Seguinte",
   },
   ar: {
-    title: "العثور على عمل | BizUply",
+    title: "العثور على عمل | Bizuply",
     description: "ابحثوا عن أعمال نشرت ملفاً. النتيجة ليست توصية وليست شراكة.",
     crumb: "البحث عن عمل",
     h1: "العثور على عمل",

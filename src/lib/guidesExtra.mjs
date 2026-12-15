@@ -7,29 +7,29 @@ function guide(title, description, h1, sections, faq) {
 const EN = {
   "connect-a-meta-ad-account": guide(
     "How to connect a Meta ad account | Bizuply",
-    "The business connects its own Meta ad account in the BizUply dashboard. Campaigns, ad sets and ads can then be created there. Meta still bills the spend.",
+    "The business connects its own Meta ad account in the Bizuply dashboard. Campaigns, ad sets and ads can then be created there. Meta still bills the spend.",
     "Connect the Meta ad account you already own",
     [
-      ["Where the connection happens", ["Open the Meta campaigns area after you are in the business dashboard. The connection uses the business's own ad account. BizUply does not become the advertiser and does not take a separate campaign fee on the pricing page."]],
+      ["Where the connection happens", ["Open the Meta campaigns area after you are in the business dashboard. The connection uses the business's own ad account. Bizuply does not become the advertiser and does not take a separate campaign fee on the pricing page."]],
       ["What you can edit afterwards", ["Campaigns, ad sets and ads. The budget sits on the campaign or on the ad set. Performance for the connected campaigns is shown in the same area. Lead forms can enter the CRM with a source and a status."]],
-      ["Permissions", ["BizUply is a Meta Tech Provider and the app passed Meta App Review for Lead Ads. The business approves the permissions on its own Facebook page. This is not a Meta Business Partner badge, and the official Meta logo is not used on the marketing site."]],
+      ["Permissions", ["Bizuply is a Meta Tech Provider and the app passed Meta App Review for Lead Ads. The business approves the permissions on its own Facebook page. This is not a Meta Business Partner badge, and the official Meta logo is not used on the marketing site."]],
     ],
     [["Does connecting the account start spending?", "No. Spend starts when a campaign is published and Meta delivers it. Meta sends the bill for the media."]],
   ),
   "whatsapp-message-templates": guide(
-    "How WhatsApp templates work in BizUply | Bizuply",
+    "How WhatsApp templates work in Bizuply | Bizuply",
     "A business message that starts a conversation uses a template Meta has approved. The number itself is $29 a month, and Meta bills messages separately. There is no free trial.",
     "Templates, then a paid number, then a send",
     [
       ["What the $29 covers", ["One connected number: the connection, the API and webhooks, templates, the dashboard and the docs. A second number needs a second subscription."]],
-      ["What Meta still controls", ["Template approval, message category and the fee that depends on the recipient country. BizUply does not publish Meta's rate card. Meta's own documentation is the source for those rates."]],
+      ["What Meta still controls", ["Template approval, message category and the fee that depends on the recipient country. Bizuply does not publish Meta's rate card. Meta's own documentation is the source for those rates."]],
       ["One number, one subscription", ["Each connected number has its own subscription, key, and webhook. There is no single screen for several clients' numbers."]],
     ],
     [["Can an automation send WhatsApp by itself?", "Only through an approved template on a paid number. The business-plan automation can be the trigger. Trying the automation saves the rule and does not send a WhatsApp message."]],
   ),
   "website-form-to-crm": guide(
     "How a website form becomes a lead | Bizuply",
-    "A form on a site built in BizUply can create a lead whose source is the website. The same pipeline also accepts Meta Lead Ads and Google Ads lead forms.",
+    "A form on a site built in Bizuply can create a lead whose source is the website. The same pipeline also accepts Meta Lead Ads and Google Ads lead forms.",
     "Publish the page, then read the lead where the team already works",
     [
       ["The self-serve path", ["Choose a template in the visual editor, place a form, and publish. The inquiry is stored as a lead with source Website and the new-lead status."]],
@@ -54,11 +54,11 @@ const EN = {
     "A lead form can create the CRM record, a person or an automation can set the next task, and WhatsApp is optional and priced apart.",
     "Four steps from the ad to the next task",
     [
-      ["The lead arrives", ["Meta Lead Ads, a BizUply website form, or a Google Ads lead form. Each keeps its source. The first status is New."]],
+      ["The lead arrives", ["Meta Lead Ads, a Bizuply website form, or a Google Ads lead form. Each keeps its source. The first status is New."]],
       ["Someone owns the next step", ["A status change is logged on the timeline. A task with a date and time appears in notifications when it is overdue. On the business plan an automation can create that task for a new lead."]],
       ["If the reply is WhatsApp", ["The number is $29 a month and the template must be approved. Meta bills the message. The agents page, if you use it, is a human, not a bot."]],
     ],
-    [["Where is the campaign price?", "There isn't one on the BizUply price list. Meta bills the spend. BizUply's related prices are the CRM, the business plan and, separately, WhatsApp."]],
+    [["Where is the campaign price?", "There isn't one on the Bizuply price list. Meta bills the spend. Bizuply's related prices are the CRM, the business plan and, separately, WhatsApp."]],
   ),
   };
 
@@ -123,12 +123,12 @@ const HE = {
 const ES = {
   "connect-a-meta-ad-account": guide(
     "Cómo conectar una cuenta de anuncios de Meta | Bizuply",
-    "El negocio conecta su propia cuenta en el panel de BizUply. Después se pueden crear campañas, conjuntos y anuncios. El gasto lo cobra Meta.",
+    "El negocio conecta su propia cuenta en el panel de Bizuply. Después se pueden crear campañas, conjuntos y anuncios. El gasto lo cobra Meta.",
     "Conecte la cuenta de anuncios que ya es suya",
     [
-      ["Dónde ocurre", ["El área de campañas está en el panel del negocio. La conexión usa la cuenta del negocio. BizUply no se convierte en el anunciante y no hay una tarifa de campaña en precios."]],
+      ["Dónde ocurre", ["El área de campañas está en el panel del negocio. La conexión usa la cuenta del negocio. Bizuply no se convierte en el anunciante y no hay una tarifa de campaña en precios."]],
       ["Qué se edita después", ["Campañas, conjuntos y anuncios. El presupuesto va en la campaña o en el conjunto. El rendimiento de lo conectado se ve en la misma zona. Los formularios pueden entrar al CRM con origen y estado."]],
-      ["Permisos", ["BizUply es Meta Tech Provider y la app pasó App Review para Lead Ads. El negocio aprueba los permisos en su página. No es una insignia de Meta Business Partner."]],
+      ["Permisos", ["Bizuply es Meta Tech Provider y la app pasó App Review para Lead Ads. El negocio aprueba los permisos en su página. No es una insignia de Meta Business Partner."]],
     ],
     [["¿Conectar empieza a gastar?", "No. El gasto empieza cuando una campaña se publica y Meta la distribuye."]],
   ),
@@ -138,14 +138,14 @@ const ES = {
     "Plantilla, número de pago y después el envío",
     [
       ["Qué cubren los 29 dólares", ["Un número: conexión, API y webhooks, plantillas, panel y documentación. Un segundo número pide otra suscripción."]],
-      ["Qué sigue en Meta", ["La aprobación, la categoría y la tarifa según el país del destinatario. BizUply no publica la tarifa de Meta."]],
+      ["Qué sigue en Meta", ["La aprobación, la categoría y la tarifa según el país del destinatario. Bizuply no publica la tarifa de Meta."]],
       ["Un número, una suscripción", ["Cada número conectado tiene su suscripción, su clave y su webhook. No hay una sola pantalla para varios números de clientes."]],
     ],
     [["¿Una automatización envía WhatsApp sola?", "Solo con una plantilla aprobada y un número de pago. Probar la automatización guarda la regla y no envía un mensaje de WhatsApp."]],
   ),
   "website-form-to-crm": guide(
     "Cómo un formulario del sitio se vuelve un lead | Bizuply",
-    "Un formulario en un sitio de BizUply puede crear un lead con origen Sitio. Al mismo pipeline entran Lead Ads y formularios de Google Ads.",
+    "Un formulario en un sitio de Bizuply puede crear un lead con origen Sitio. Al mismo pipeline entran Lead Ads y formularios de Google Ads.",
     "Publique la página y lea el lead donde el equipo ya trabaja",
     [
       ["El camino propio", ["Elija una plantilla, coloque un formulario y publique. La consulta se guarda como lead con origen Sitio y estado nuevo."]],
@@ -170,23 +170,23 @@ const ES = {
     "Un formulario puede crear el registro, una persona o una automatización puede fijar la tarea, y WhatsApp sigue siendo opcional y de pago aparte.",
     "Cuatro pasos del anuncio a la tarea siguiente",
     [
-      ["Llega el lead", ["Lead Ads, un formulario de BizUply o un formulario de Google Ads. Cada uno guarda su origen. El primer estado es Nuevo."]],
+      ["Llega el lead", ["Lead Ads, un formulario de Bizuply o un formulario de Google Ads. Cada uno guarda su origen. El primer estado es Nuevo."]],
       ["Alguien tiene el siguiente paso", ["El cambio de estado queda en la línea de tiempo. Una tarea vencida aparece en las notificaciones. En el plan de negocio una automatización puede crear esa tarea."]],
       ["Si la respuesta es WhatsApp", ["El número cuesta 29 dólares y la plantilla debe estar aprobada. La página de agentes es una persona, no un bot."]],
     ],
-    [["¿Dónde está el precio de la campaña?", "No está en la lista de BizUply. Meta cobra el gasto."]],
+    [["¿Dónde está el precio de la campaña?", "No está en la lista de Bizuply. Meta cobra el gasto."]],
   ),
   };
 
 const PT = {
   "connect-a-meta-ad-account": guide(
     "Como conectar uma conta de anúncios da Meta | Bizuply",
-    "O negócio conecta a própria conta no painel da BizUply. Depois dá para criar campanhas, conjuntos e anúncios. O gasto continua com a Meta.",
+    "O negócio conecta a própria conta no painel da Bizuply. Depois dá para criar campanhas, conjuntos e anúncios. O gasto continua com a Meta.",
     "Conecte a conta de anúncios que já é sua",
     [
-      ["Onde acontece", ["A área de campanhas fica no painel do negócio. A conexão usa a conta do negócio. A BizUply não vira o anunciante e não há taxa de campanha na página de preços."]],
+      ["Onde acontece", ["A área de campanhas fica no painel do negócio. A conexão usa a conta do negócio. A Bizuply não vira o anunciante e não há taxa de campanha na página de preços."]],
       ["O que se edita depois", ["Campanhas, conjuntos e anúncios. O orçamento fica na campanha ou no conjunto. O desempenho do que está conectado aparece na mesma área. Formulários podem entrar no CRM com origem e status."]],
-      ["Permissões", ["A BizUply é Meta Tech Provider e o app passou App Review para Lead Ads. O negócio aprova as permissões na própria página. Não é um selo de Meta Business Partner."]],
+      ["Permissões", ["A Bizuply é Meta Tech Provider e o app passou App Review para Lead Ads. O negócio aprova as permissões na própria página. Não é um selo de Meta Business Partner."]],
     ],
     [["Conectar começa a gastar?", "Não. O gasto começa quando uma campanha é publicada e a Meta a distribui."]],
   ),
@@ -196,14 +196,14 @@ const PT = {
     "Modelo, número pago e só então o envio",
     [
       ["O que os 29 dólares cobrem", ["Um número: conexão, API e webhooks, modelos, painel e documentação. Um segundo número pede outra assinatura."]],
-      ["O que continua na Meta", ["A aprovação, a categoria e a tarifa conforme o país do destinatário. A BizUply não publica a tabela da Meta."]],
+      ["O que continua na Meta", ["A aprovação, a categoria e a tarifa conforme o país do destinatário. A Bizuply não publica a tabela da Meta."]],
       ["Um número, uma assinatura", ["Cada número conectado tem a própria assinatura, a própria chave e o próprio webhook. Não há uma única tela para vários números de clientes."]],
     ],
     [["Uma automação envia WhatsApp sozinha?", "Só com modelo aprovado e número pago. Testar a automação salva a regra e não envia uma mensagem de WhatsApp."]],
   ),
   "website-form-to-crm": guide(
     "Como um formulário do site vira um lead | Bizuply",
-    "Um formulário num site da BizUply pode criar um lead com origem Site. O mesmo pipeline recebe Lead Ads e formulários do Google Ads.",
+    "Um formulário num site da Bizuply pode criar um lead com origem Site. O mesmo pipeline recebe Lead Ads e formulários do Google Ads.",
     "Publique a página e leia o lead onde a equipe já trabalha",
     [
       ["O caminho próprio", ["Escolha um modelo, coloque um formulário e publique. O contato vira lead com origem Site e status novo."]],
@@ -228,23 +228,23 @@ const PT = {
     "Um formulário pode criar o registro, uma pessoa ou uma automação pode marcar a tarefa, e o WhatsApp continua opcional e com preço à parte.",
     "Quatro passos do anúncio à tarefa seguinte",
     [
-      ["O lead chega", ["Lead Ads, um formulário da BizUply ou um formulário do Google Ads. Cada um guarda a origem. O primeiro status é Novo."]],
+      ["O lead chega", ["Lead Ads, um formulário da Bizuply ou um formulário do Google Ads. Cada um guarda a origem. O primeiro status é Novo."]],
       ["Alguém fica com o próximo passo", ["A mudança de status fica na linha do tempo. Uma tarefa atrasada aparece nas notificações. No plano de negócios uma automação pode criar essa tarefa."]],
       ["Se a resposta é WhatsApp", ["O número custa 29 dólares e o modelo precisa estar aprovado. A página de agentes é uma pessoa, não um bot."]],
     ],
-    [["Onde está o preço da campanha?", "Não está na lista da BizUply. A Meta cobra o gasto."]],
+    [["Onde está o preço da campanha?", "Não está na lista da Bizuply. A Meta cobra o gasto."]],
   ),
   };
 
 const AR = {
   "connect-a-meta-ad-account": guide(
     "كيف يُربط حساب إعلانات Meta | Bizuply",
-    "يربط النشاط حسابه في لوحة BizUply. بعدها يمكن إنشاء حملات ومجموعات وإعلانات. يبقى الإنفاق على Meta.",
+    "يربط النشاط حسابه في لوحة Bizuply. بعدها يمكن إنشاء حملات ومجموعات وإعلانات. يبقى الإنفاق على Meta.",
     "اربطوا حساب الإعلانات الذي تملكونه",
     [
-      ["أين يحدث الربط", ["منطقة الحملات داخل لوحة النشاط. يستخدم الربط حساب النشاط. لا تصبح BizUply المعلن ولا توجد رسوم حملة في الأسعار."]],
+      ["أين يحدث الربط", ["منطقة الحملات داخل لوحة النشاط. يستخدم الربط حساب النشاط. لا تصبح Bizuply المعلن ولا توجد رسوم حملة في الأسعار."]],
       ["ماذا يُحرَّر بعد ذلك", ["حملات ومجموعات وإعلانات. الميزانية على الحملة أو المجموعة. يظهر أداء المتصل في المنطقة نفسها. يمكن للنماذج أن تدخل CRM مع مصدر وحالة."]],
-      ["الأذونات", ["BizUply هي Meta Tech Provider واجتاز التطبيق App Review لإعلانات العملاء المحتملين. يوافق النشاط على الأذونات في صفحته. هذا ليس شارة Meta Business Partner."]],
+      ["الأذونات", ["Bizuply هي Meta Tech Provider واجتاز التطبيق App Review لإعلانات العملاء المحتملين. يوافق النشاط على الأذونات في صفحته. هذا ليس شارة Meta Business Partner."]],
     ],
     [["هل يبدأ الربط الإنفاق؟", "لا. يبدأ الإنفاق حين تُنشر حملة وتوزّعها Meta."]],
   ),
@@ -254,14 +254,14 @@ const AR = {
     "قالب، ثم رقم مدفوع، ثم إرسال",
     [
       ["ماذا يغطي مبلغ 29 دولاراً", ["رقماً واحداً: الربط وواجهة البرمجة وwebhooks والقوالب واللوحة والتوثيق. الرقم الثاني يحتاج اشتراكاً آخر."]],
-      ["ماذا يبقى لدى Meta", ["الموافقة والفئة والرسوم حسب بلد المستلم. لا تنشر BizUply جدول Meta."]],
+      ["ماذا يبقى لدى Meta", ["الموافقة والفئة والرسوم حسب بلد المستلم. لا تنشر Bizuply جدول Meta."]],
       ["رقم واحد، اشتراك واحد", ["لكل رقم متصل اشتراكه ومفتاحه وwebhook الخاص به. لا توجد شاشة واحدة لأرقام عملاء عدة."]],
     ],
     [["هل ترسل الأتمتة واتساب وحدها؟", "فقط بقالب معتمد ورقم مدفوع. تجربة الأتمتة تحفظ القاعدة ولا ترسل رسالة واتساب."]],
   ),
   "website-form-to-crm": guide(
     "كيف يصبح نموذج الموقع عميلاً محتملاً | Bizuply",
-    "يمكن لنموذج في موقع BizUply أن ينشئ عميلاً محتملاً بمصدر الموقع. المسار نفسه يستقبل إعلانات Meta ونماذج Google Ads.",
+    "يمكن لنموذج في موقع Bizuply أن ينشئ عميلاً محتملاً بمصدر الموقع. المسار نفسه يستقبل إعلانات Meta ونماذج Google Ads.",
     "انشروا الصفحة واقرؤوا العميل حيث يعمل الفريق",
     [
       ["المسار الذاتي", ["اختاروا قالباً، ضعوا نموذجاً، وانشروا. يُحفظ الطلب كعميل محتمل بمصدر الموقع وحالة جديد."]],
@@ -286,11 +286,11 @@ const AR = {
     "يمكن للنموذج أن ينشئ السجل، ويمكن لشخص أو لأتمتة تحديد المهمة، ويبقى واتساب اختيارياً وبسعر منفصل.",
     "أربع خطوات من الإعلان إلى المهمة التالية",
     [
-      ["يصل العميل المحتمل", ["إعلانات Meta أو نموذج BizUply أو نموذج Google Ads. يحتفظ كل منها بمصدره. الحالة الأولى جديد."]],
+      ["يصل العميل المحتمل", ["إعلانات Meta أو نموذج Bizuply أو نموذج Google Ads. يحتفظ كل منها بمصدره. الحالة الأولى جديد."]],
       ["شخص يملك الخطوة التالية", ["يُسجَّل تغيير الحالة على الخط الزمني. تظهر المهمة المتأخرة في التنبيهات. في الخطة التجارية يمكن للأتمتة إنشاء هذه المهمة."]],
       ["إذا كان الرد واتساب", ["الرقم 29 دولاراً ويجب أن يكون القالب معتمداً. صفحة الوكلاء شخص وليست روبوتاً."]],
     ],
-    [["أين سعر الحملة؟", "ليس في قائمة BizUply. تحصّل Meta الإنفاق."]],
+    [["أين سعر الحملة؟", "ليس في قائمة Bizuply. تحصّل Meta الإنفاق."]],
   ),
   };
 

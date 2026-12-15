@@ -84,7 +84,7 @@ Sitemap: https://bizuply.com/sitemap.xml
 
 const OG_IMAGE = "https://bizuply.com/brand/logo.png";
 const ABOUT_OG_IMAGE = "https://bizuply.com/images/about/og.png";
-const ORGANIZATION_LOGO = "https://bizuply.com/brand/logo.png";
+const BRAND_ICON_URL = "https://bizuply.com/favicon-v2-512x512.png";
 const FACEBOOK_DOMAIN_VERIFICATION = "azd93f5jgru1b53xrjj0dqaco20viu";
 
 /**
@@ -182,9 +182,9 @@ export const MARKETING_PAGES = [
   },
   {
     path: "/how-it-works",
-    title: "How BizUply Works | Connected Business Management",
+    title: "How Bizuply Works | Connected Business Management",
     description:
-      "Discover how BizUply connects marketing, leads, customer management, WhatsApp, sales and automation into one connected business workflow.",
+      "Discover how Bizuply connects marketing, leads, customer management, WhatsApp, sales and automation into one connected business workflow.",
     crumb: "How it works",
     lastmod: "2025-07-01",
     changefreq: "monthly",
@@ -192,7 +192,7 @@ export const MARKETING_PAGES = [
   },
   {
     path: "/search",
-    title: "Find a business | BizUply",
+    title: "Find a business | Bizuply",
     description: "Search businesses that published a profile. A result is not a recommendation or a partnership.",
     crumb: "Business search",
     lastmod: "2025-07-09",
@@ -203,7 +203,7 @@ export const MARKETING_PAGES = [
     path: "/pricing",
     title: "Plans and prices for the business | Bizuply",
     description:
-      "Choose the BizUply tools and plan that fit how the business works. Published prices stay on this page, including monthly and yearly billing where a plan offers both.",
+      "Choose the Bizuply tools and plan that fit how the business works. Published prices stay on this page, including monthly and yearly billing where a plan offers both.",
     crumb: "Pricing",
     lastmod: "2026-08-01",
     changefreq: "monthly",
@@ -211,9 +211,9 @@ export const MARKETING_PAGES = [
   },
   {
     path: "/features",
-    title: "Business Tools & Digital Solutions | BizUply",
+    title: "Business Tools & Digital Solutions | Bizuply",
     description:
-      "Explore BizUply's business tools, CRM, marketing, WhatsApp API, automation, AI, websites and digital business development solutions.",
+      "Explore Bizuply's business tools, CRM, marketing, WhatsApp API, automation, AI, websites and digital business development solutions.",
     crumb: "Features",
     lastmod: "2026-08-01",
     changefreq: "monthly",
@@ -243,7 +243,7 @@ export const MARKETING_PAGES = [
     path: "/crm",
     title: "CRM for leads and customers | Bizuply",
     description:
-      "BizUply CRM keeps leads, customers, statuses, notes and follow-up tasks in one place. The published CRM plan is $39 per month.",
+      "Bizuply CRM keeps leads, customers, statuses, notes and follow-up tasks in one place. The published CRM plan is $39 per month.",
     crumb: "CRM",
     lastmod: "2026-08-01",
     changefreq: "monthly",
@@ -253,7 +253,7 @@ export const MARKETING_PAGES = [
     path: "/collaborations",
     title: "Business collaborations and opportunities | Bizuply",
     description:
-      "BizUply gives businesses a place to find other businesses, post an opportunity and exchange a proposal. Statuses are pending, approved or declined. BizUply does not guarantee a partner, a customer or revenue, and it does not set the commercial terms between the two businesses.",
+      "Bizuply gives businesses a place to find other businesses, post an opportunity and exchange a proposal. Statuses are pending, approved or declined. Bizuply does not guarantee a partner, a customer or revenue, and it does not set the commercial terms between the two businesses.",
     crumb: "Collaborations",
     lastmod: "2026-08-01",
     changefreq: "monthly",
@@ -263,7 +263,7 @@ export const MARKETING_PAGES = [
     path: "/website-builder",
     title: "Business websites and stores | Bizuply",
     description:
-      "Build a site in the BizUply visual editor and publish it to your address. A supported form on that site can create a lead in the CRM. The site has its own price on the pricing page.",
+      "Build a site in the Bizuply visual editor and publish it to your address. A supported form on that site can create a lead in the CRM. The site has its own price on the pricing page.",
     crumb: "Website builder",
     lastmod: "2026-08-01",
     changefreq: "monthly",
@@ -273,7 +273,7 @@ export const MARKETING_PAGES = [
     path: "/automations",
     title: "Business automations for customers and processes | Bizuply",
     description:
-      "BizUply automations run on the business plan. A supported event, such as a new lead, can create a follow-up task. The business plan is $59 per month or $590 per year.",
+      "Bizuply automations run on the business plan. A supported event, such as a new lead, can create a follow-up task. The business plan is $59 per month or $590 per year.",
     crumb: "Automations",
     lastmod: "2026-10-23",
     changefreq: "monthly",
@@ -283,7 +283,7 @@ export const MARKETING_PAGES = [
     path: "/meta-campaigns",
     title: "Meta Campaign Management for the work after the click | Bizuply",
     description:
-      "Edit Meta campaigns, ad sets and ads from the BizUply dashboard after the business connects its own ad account. Lead Ads can enter the CRM. Meta bills the spend. BizUply does not replace Ads Manager.",
+      "Edit Meta campaigns, ad sets and ads from the Bizuply dashboard after the business connects its own ad account. Lead Ads can enter the CRM. Meta bills the spend. Bizuply does not replace Ads Manager.",
     crumb: "Meta campaigns",
     lastmod: "2026-10-23",
     changefreq: "monthly",
@@ -303,7 +303,7 @@ export const MARKETING_PAGES = [
     path: "/agents",
     title: "Human agents for leads and follow-up | Bizuply",
     description:
-      "BizUply agents on this page are people, not a chatbot. They handle defined follow-up on leads according to the service that was purchased. No reply rate or sales rate is promised.",
+      "Bizuply agents on this page are people, not a chatbot. They handle defined follow-up on leads according to the service that was purchased. No reply rate or sales rate is promised.",
     crumb: "Agents",
     lastmod: "2026-08-01",
     changefreq: "monthly",
@@ -313,7 +313,7 @@ export const MARKETING_PAGES = [
     path: "/appointments",
     title: "Appointments and bookings for businesses | Bizuply",
     description:
-      "BizUply appointments set business hours, a service catalog with duration and price, and 15-minute openings. Appointments belong to the business plan, not to CRM only.",
+      "Bizuply appointments set business hours, a service catalog with duration and price, and 15-minute openings. Appointments belong to the business plan, not to CRM only.",
     crumb: "Appointments",
     lastmod: "2026-10-22",
     changefreq: "monthly",
@@ -350,6 +350,7 @@ const NOINDEX_PREFIXES = [
   "/manager",
   "/marketer",
   "/affiliate/dashboard",
+  "/partner",
   "/partner/dashboard",
   "/login",
   "/register",
@@ -401,6 +402,8 @@ export function marketingLegacyRedirectPath(pathname) {
   if (path === "/en/security-scanner") return "/security-scanner";
   if (path === "/blog") return "/guides";
   if (path === "/industries") return "/solutions";
+  const alias = findMarketingPage(path);
+  if (alias && alias.canonicalPath !== path) return alias.canonicalPath;
   return "";
 }
 
@@ -441,22 +444,34 @@ function jsonLd(data) {
   return JSON.stringify(data).replace(/</g, "\\u003c");
 }
 
+function organizationLogo() {
+  return {
+    "@type": "ImageObject",
+    "@id": `${MARKETING_ORIGIN}/#logo`,
+    url: BRAND_ICON_URL,
+    contentUrl: BRAND_ICON_URL,
+    width: 512,
+    height: 512,
+    caption: "Bizuply",
+  };
+}
+
 function organizationSchema() {
   return {
     "@context": "https://schema.org",
     "@type": "Organization",
     "@id": `${MARKETING_ORIGIN}/#organization`,
-    name: "Bizuply LLC",
+    name: "Bizuply",
     legalName: "Bizuply LLC",
-    alternateName: ["Bizuply", "ביזאפלי", "BizUply"],
+    alternateName: ["Bizuply LLC", "ביזאפלי"],
     url: `${MARKETING_ORIGIN}/`,
-    logo: ORGANIZATION_LOGO,
+    logo: organizationLogo(),
     brand: {
       "@type": "Brand",
       name: "Bizuply",
-      alternateName: ["ביזאפלי", "BizUply"],
+      alternateName: ["ביזאפלי"],
       url: `${MARKETING_ORIGIN}/`,
-      logo: ORGANIZATION_LOGO,
+      logo: BRAND_ICON_URL,
     },
     image: OG_IMAGE,
     description:
@@ -472,6 +487,10 @@ function organizationSchema() {
       "https://www.instagram.com/bizuply",
     ],
   };
+}
+
+export function marketingOrganizationJsonLd() {
+  return jsonLd(organizationSchema());
 }
 
 function localizedPage(path, locale) {
@@ -782,17 +801,22 @@ function sharedSocialTags(title, description, canonical, language = "en", image 
     `<meta property="og:title" content="${safeTitle}" />`,
     `<meta property="og:description" content="${safeDescription}" />`,
     `<meta property="og:type" content="website" />`,
-    `<meta property="og:site_name" content="BizUply" />`,
+    `<meta property="og:site_name" content="Bizuply" />`,
     `<meta property="og:url" content="${escapeHtml(canonical)}" />`,
     `<meta property="og:image" content="${safeImage}" />`,
+    `<meta property="og:image:alt" content="Bizuply" />`,
+    `<meta property="og:image:width" content="${image === ABOUT_OG_IMAGE ? "1200" : "1534"}" />`,
+    `<meta property="og:image:height" content="${image === ABOUT_OG_IMAGE ? "630" : "540"}" />`,
     `<meta property="og:locale" content="${ogLocale}" />`,
     `<meta property="og:locale:alternate" content="${ogAlternate}" />`,
     `<meta name="twitter:card" content="summary_large_image" />`,
     `<meta name="twitter:title" content="${safeTitle}" />`,
     `<meta name="twitter:description" content="${safeDescription}" />`,
     `<meta name="twitter:image" content="${safeImage}" />`,
-    `<link rel="icon" href="/favicon-v2.png?v=5" type="image/png" />`,
-    `<link rel="apple-touch-icon" href="/apple-touch-icon-v3.png?v=5" />`,
+    `<link rel="icon" href="/favicon.ico?v=6" sizes="any" />`,
+    `<link rel="icon" type="image/png" href="/favicon-v2-192x192.png?v=6" sizes="192x192" />`,
+    `<link rel="icon" type="image/png" href="/favicon-v2-512x512.png?v=6" sizes="512x512" />`,
+    `<link rel="apple-touch-icon" href="/apple-touch-icon-v3.png?v=6" />`,
     `<meta name="facebook-domain-verification" content="${FACEBOOK_DOMAIN_VERIFICATION}" />`,
   ];
 }
@@ -848,9 +872,9 @@ function crmDocumentHead(locale) {
     url: "https://bizuply.com/crm",
     description: copy.description,
     offers: [
-      { "@type": "Offer", name: "CRM Only", price: "49", priceCurrency: "USD", url: "https://bizuply.com/register?plan=crm_only" },
-      { "@type": "Offer", name: "Bizuply Business", price: "99", priceCurrency: "USD", url: "https://bizuply.com/pricing" },
-      { "@type": "Offer", name: "Bizuply Business yearly", price: "990", priceCurrency: "USD", url: "https://bizuply.com/pricing" },
+      { "@type": "Offer", name: "CRM Only", price: "39", priceCurrency: "USD", url: "https://bizuply.com/register?plan=crm_only" },
+      { "@type": "Offer", name: "Bizuply Business", price: "59", priceCurrency: "USD", url: "https://bizuply.com/pricing" },
+      { "@type": "Offer", name: "Bizuply Business yearly", price: "590", priceCurrency: "USD", url: "https://bizuply.com/pricing" },
     ],
   };
   return [
@@ -1366,7 +1390,7 @@ function websiteSchema() {
     "@type": "WebSite",
     "@id": `${MARKETING_ORIGIN}/#website`,
     name: "Bizuply",
-    alternateName: ["ביזאפלי", "BizUply"],
+    alternateName: ["ביזאפלי", "Bizuply LLC"],
     url: `${MARKETING_ORIGIN}/`,
     description:
       "Bizuply (ביזאפלי) is the business platform at https://bizuply.com, published by Bizuply LLC.",
@@ -1415,7 +1439,7 @@ function softwareSchema(description, canonical) {
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
     name: "Bizuply",
-    alternateName: ["ביזאפלי", "BizUply"],
+    alternateName: ["ביזאפלי", "Bizuply LLC"],
     applicationCategory: "BusinessApplication",
     operatingSystem: "Web",
     description,

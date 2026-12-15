@@ -16,6 +16,7 @@ import {
   TRAVEL_SEO_DESCRIPTION,
   TRAVEL_SEO_TITLE,
   isBizuplyTravelHost,
+  travelCrawlHtml,
 } from "./src/lib/travelHost.mjs";
 import { isGeoIntelHost } from "./src/lib/geoHost.mjs";
 import {
@@ -37,6 +38,7 @@ import {
   buildMarketingRobotsTxt,
   buildMarketingSitemapXml,
   buildNotFoundHtml,
+  marketingOrganizationJsonLd,
   isSeoDiscoveryPath,
   isUnknownMarketingPath,
   marketingPublicRedirect,
@@ -562,8 +564,27 @@ function travelHeadHtml() {
     `<meta property="og:title" content="${TRAVEL_SEO_TITLE}" />`,
     `<meta property="og:description" content="${TRAVEL_SEO_DESCRIPTION}" />`,
     `<meta property="og:type" content="website" />`,
+    `<meta property="og:site_name" content="Bizuply Travel" />`,
     `<meta property="og:url" content="https://travel.bizuply.com/" />`,
     `<meta property="og:locale" content="en_US" />`,
+    `<meta property="og:image" content="https://bizuply.com/favicon-v2-512x512.png" />`,
+    `<meta property="og:image:alt" content="Bizuply" />`,
+    `<meta property="og:image:width" content="512" />`,
+    `<meta property="og:image:height" content="512" />`,
+    `<link rel="icon" href="/favicon.ico?v=6" sizes="any" />`,
+    `<link rel="icon" type="image/png" href="/favicon-v2-192x192.png?v=6" sizes="192x192" />`,
+    `<link rel="icon" type="image/png" href="/favicon-v2-512x512.png?v=6" sizes="512x512" />`,
+    `<link rel="apple-touch-icon" href="/apple-touch-icon-v3.png?v=6" />`,
+    `<script type="application/ld+json">${marketingOrganizationJsonLd()}</script>`,
+    `<script type="application/ld+json">${JSON.stringify({
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      name: "Bizuply Travel",
+      url: "https://travel.bizuply.com/",
+      description: TRAVEL_SEO_DESCRIPTION,
+      inLanguage: "en",
+      publisher: { "@id": "https://bizuply.com/#organization" },
+    })}</script>`,
   ].join("\n");
 }
 
@@ -620,9 +641,11 @@ function whatsappHeadHtml(pathname) {
     `<meta name="twitter:title" content="${title}" />`,
     `<meta name="twitter:description" content="${description}" />`,
     `<meta name="twitter:image" content="${image}" />`,
-    `<link rel="icon" href="/favicon.ico?v=5" sizes="any" />`,
-    `<link rel="icon" type="image/png" href="/favicon-32x32.png?v=5" sizes="32x32" />`,
-    `<link rel="apple-touch-icon" href="/apple-touch-icon-v3.png?v=5" />`,
+    `<link rel="icon" href="/favicon.ico?v=6" sizes="any" />`,
+    `<link rel="icon" type="image/png" href="/favicon-v2-192x192.png?v=6" sizes="192x192" />`,
+    `<link rel="icon" type="image/png" href="/favicon-v2-512x512.png?v=6" sizes="512x512" />`,
+    `<link rel="apple-touch-icon" href="/apple-touch-icon-v3.png?v=6" />`,
+    `<script type="application/ld+json">${marketingOrganizationJsonLd()}</script>`,
     page
       ? `<script id="wa-product-schema" type="application/ld+json">${JSON.stringify(WHATSAPP_PRODUCT_SCHEMA).replace(/</g, "\\u003c")}</script>`
       : "",
@@ -717,7 +740,7 @@ async function handleTravelDocument(request) {
     if (!htmlRes.ok) return passThrough();
     const html = await htmlRes.text();
     if (!html || !/<html[\s>]/i.test(html)) return passThrough();
-    return new Response(injectSeoHead(html, travelHeadHtml()), {
+    return new Response(injectCrawlableDocument(injectSeoHead(html, travelHeadHtml()), travelCrawlHtml()), {
       status: 200,
       headers: {
         "content-type": "text/html; charset=utf-8",

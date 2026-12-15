@@ -268,7 +268,7 @@ export function learningPaths(locale) {
 
 const UI = {
   en: {
-    kicker: "BizUply",
+    kicker: "Bizuply",
     resourcesTitle: "Resource library | Bizuply",
     resourcesDescription: "Guides, a glossary, templates, calculators and comparisons for CRM, WhatsApp, automations and business websites.",
     resourcesCrumb: "Resources",
@@ -321,7 +321,7 @@ const UI = {
     pathsLede: "Each path is a short sequence of guides. Read them in order, then open the product page when you want to try the step.",
     next: "Then",
     compareTitle: "Comparisons | Bizuply",
-    home: "BizUply",
+    home: "Bizuply",
     library: "Resource library",
     onThisPage: "On this page",
     example: "Example",
@@ -334,7 +334,7 @@ const UI = {
     allGuides: "All guides",
   },
   he: {
-    kicker: "BizUply",
+    kicker: "Bizuply",
     resourcesTitle: "מרכז הידע | ביזאפלי",
     resourcesDescription: "מדריכים, מילון, תבניות, מחשבונים והשוואות על CRM, WhatsApp, אוטומציות ואתרים לעסק.",
     resourcesCrumb: "מרכז הידע",
@@ -403,7 +403,7 @@ const UI = {
 
 const EXTRA_UI = {
   es: {
-    kicker: "BizUply",
+    kicker: "Bizuply",
     resourcesTitle: "Biblioteca | Bizuply",
     resourcesDescription: "Guías, un glosario, plantillas, calculadoras y comparaciones sobre CRM, WhatsApp, automatizaciones y sitios.",
     resourcesCrumb: "Biblioteca",
@@ -454,7 +454,7 @@ const EXTRA_UI = {
     pathsH1: "Rutas de lectura por las guías",
     pathsLede: "Cada ruta es una secuencia corta de guías. Léalas en orden y abra la página del producto cuando quiera probar el paso.",
     next: "Después",
-    home: "BizUply",
+    home: "Bizuply",
     library: "Biblioteca",
     onThisPage: "En esta página",
     example: "Ejemplo",
@@ -467,7 +467,7 @@ const EXTRA_UI = {
     allGuides: "Todas las guías",
   },
   "pt-BR": {
-    kicker: "BizUply",
+    kicker: "Bizuply",
     resourcesTitle: "Biblioteca | Bizuply",
     resourcesDescription: "Guias, um glossário, modelos, calculadoras e comparações sobre CRM, WhatsApp, automações e sites.",
     resourcesCrumb: "Biblioteca",
@@ -518,7 +518,7 @@ const EXTRA_UI = {
     pathsH1: "Trilhas de leitura pelos guias",
     pathsLede: "Cada trilha é uma sequência curta de guias. Leia na ordem e abra a página do produto quando quiser experimentar o passo.",
     next: "Depois",
-    home: "BizUply",
+    home: "Bizuply",
     library: "Biblioteca",
     onThisPage: "Nesta página",
     example: "Exemplo",
@@ -531,7 +531,7 @@ const EXTRA_UI = {
     allGuides: "Todos os guias",
   },
   ar: {
-    kicker: "BizUply",
+    kicker: "Bizuply",
     resourcesTitle: "المكتبة | Bizuply",
     resourcesDescription: "أدلة ومعجم وقوالب وحاسبات ومقارنات حول CRM وواتساب والأتمتة والمواقع.",
     resourcesCrumb: "المكتبة",
@@ -582,7 +582,7 @@ const EXTRA_UI = {
     pathsH1: "مسارات قراءة داخل الأدلة",
     pathsLede: "كل مسار سلسلة قصيرة من الأدلة. اقرأوها بالترتيب، ثم افتحوا صفحة المنتج حين تريدون تجربة الخطوة.",
     next: "ثم",
-    home: "BizUply",
+    home: "Bizuply",
     library: "المكتبة",
     onThisPage: "في هذه الصفحة",
     example: "مثال",

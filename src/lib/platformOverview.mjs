@@ -11,18 +11,18 @@ function pick(locale, bag) {
 
 const T = {
   title: [
-    "מערכת לניהול עסקים, שיווק ומכירות | BizUply",
-    "All-in-One Business Management Platform | BizUply",
-    "Plataforma para clientes, marketing, ventas y automatización | BizUply",
-    "Plataforma para clientes, marketing, vendas e automação | BizUply",
-    "منصة لإدارة العملاء والتسويق والمبيعات والأتمتة | BizUply",
+    "מערכת לניהול עסקים, שיווק ומכירות | Bizuply",
+    "All-in-One Business Management Platform | Bizuply",
+    "Plataforma para clientes, marketing, ventas y automatización | Bizuply",
+    "Plataforma para clientes, marketing, vendas e automação | Bizuply",
+    "منصة لإدارة العملاء والتسويق والمبيعات والأتمتة | Bizuply",
   ],
   description: [
-    "BizUply מחברת CRM, ניהול לקוחות, שיווק, WhatsApp Business API, אוטומציות ואתרים בפלטפורמה עסקית אחת. הכירו את הכלים לניהול העסק.",
-    "Connect CRM, customer management, marketing, WhatsApp Business API, automation and websites in one business management platform with BizUply.",
-    "BizUply conecta CRM, clientes, marketing, WhatsApp Business API, automatizaciones y sitios en una plataforma. Lo disponible depende del plan y de las conexiones.",
-    "A BizUply liga CRM, clientes, marketing, WhatsApp Business API, automações e sites numa plataforma. O que está disponível depende do plano e das ligações.",
-    "تربط BizUply إدارة العملاء والتسويق وواجهة واتساب للأعمال والأتمتة والمواقع في منصة واحدة. ما هو متاح يعتمد على الباقة والربط.",
+    "Bizuply מחברת CRM, ניהול לקוחות, שיווק, WhatsApp Business API, אוטומציות ואתרים בפלטפורמה עסקית אחת. הכירו את הכלים לניהול העסק.",
+    "Connect CRM, customer management, marketing, WhatsApp Business API, automation and websites in one business management platform with Bizuply.",
+    "Bizuply conecta CRM, clientes, marketing, WhatsApp Business API, automatizaciones y sitios en una plataforma. Lo disponible depende del plan y de las conexiones.",
+    "A Bizuply liga CRM, clientes, marketing, WhatsApp Business API, automações e sites numa plataforma. O que está disponível depende do plano e das ligações.",
+    "تربط Bizuply إدارة العملاء والتسويق وواجهة واتساب للأعمال والأتمتة والمواقع في منصة واحدة. ما هو متاح يعتمد على الباقة والربط.",
   ],
   eyebrow: ["סביבת העבודה של Bizuply", "The Bizuply workspace", "El espacio de trabajo de Bizuply", "O espaço de trabalho da Bizuply", "مساحة عمل Bizuply"],
   h1: [
@@ -33,11 +33,11 @@ const T = {
     "منصة لإدارة العملاء والتسويق والمبيعات والأتمتة",
   ],
   lede: [
-    "BizUply היא פלטפורמת ניהול עסקים שמחברת בין הכלים הנדרשים לפעילות: CRM, לידים, לקוחות, שיווק דיגיטלי, WhatsApp Business API, אוטומציות, אתרים, משימות ופגישות. אפשר לבנות סביבת עבודה לפי צורכי העסק ולחבר תהליכים שקודם התנהלו במערכות נפרדות. היקף הכלים תלוי בחבילה ובחיבורים שהוגדרו.",
-    "BizUply is a business platform that connects the tools a company uses to operate: CRM, leads, customers, digital marketing, the WhatsApp Business API, automations, websites, tasks and appointments. A business can shape the workspace around its work and connect processes that used to live in separate systems. What is available depends on the plan and the connections that are set up.",
-    "BizUply es una plataforma de gestión que conecta CRM, leads, clientes, marketing, WhatsApp Business API, automatizaciones, sitios, tareas y citas. El alcance depende del plan y de las conexiones.",
-    "A BizUply é uma plataforma de gestão que liga CRM, leads, clientes, marketing, WhatsApp Business API, automações, sites, tarefas e reuniões. O alcance depende do plano e das ligações.",
-    "BizUply منصة إدارة تربط CRM والعملاء المحتملين والعملاء والتسويق وواجهة واتساب للأعمال والأتمتة والمواقع والمهام والمواعيد. النطاق يعتمد على الباقة والربط.",
+    "Bizuply היא פלטפורמת ניהול עסקים שמחברת בין הכלים הנדרשים לפעילות: CRM, לידים, לקוחות, שיווק דיגיטלי, WhatsApp Business API, אוטומציות, אתרים, משימות ופגישות. אפשר לבנות סביבת עבודה לפי צורכי העסק ולחבר תהליכים שקודם התנהלו במערכות נפרדות. היקף הכלים תלוי בחבילה ובחיבורים שהוגדרו.",
+    "Bizuply is a business platform that connects the tools a company uses to operate: CRM, leads, customers, digital marketing, the WhatsApp Business API, automations, websites, tasks and appointments. A business can shape the workspace around its work and connect processes that used to live in separate systems. What is available depends on the plan and the connections that are set up.",
+    "Bizuply es una plataforma de gestión que conecta CRM, leads, clientes, marketing, WhatsApp Business API, automatizaciones, sitios, tareas y citas. El alcance depende del plan y de las conexiones.",
+    "A Bizuply é uma plataforma de gestão que liga CRM, leads, clientes, marketing, WhatsApp Business API, automações, sites, tarefas e reuniões. O alcance depende do plano e das ligações.",
+    "Bizuply منصة إدارة تربط CRM والعملاء المحتملين والعملاء والتسويق وواجهة واتساب للأعمال والأتمتة والمواقع والمهام والمواعيد. النطاق يعتمد على الباقة والربط.",
   ],
   meet: ["הכירו את סביבת העבודה", "See the workspace", "Ver el espacio de trabajo", "Ver o espaço de trabalho", "تعرّفوا على مساحة العمل"],
   start: ["התחילו עכשיו", "Get Started", "Empieza ahora", "Comece agora", "ابدأ الآن"],
@@ -397,11 +397,11 @@ export function platformOverview(locale) {
   ];
   if (language === "he") {
     sections.splice(2, 0,
-      ["מה ההבדל בין BizUply למערכת CRM רגילה?", ["מערכת CRM מתמקדת בניהול קשרי לקוחות ובתהליכי מכירה. BizUply כוללת CRM כחלק מסביבה רחבה יותר, עם שיווק, תקשורת, אוטומציות וניהול פעילות, לפי החבילה והחיבורים."]],
+      ["מה ההבדל בין Bizuply למערכת CRM רגילה?", ["מערכת CRM מתמקדת בניהול קשרי לקוחות ובתהליכי מכירה. Bizuply כוללת CRM כחלק מסביבה רחבה יותר, עם שיווק, תקשורת, אוטומציות וניהול פעילות, לפי החבילה והחיבורים."]],
       ["כשהכלים עובדים יחד, גם העסק עובד בצורה מסודרת יותר", ["ריכוז מידע עסקי רלוונטי. המשכיות בין פנייה, תקשורת ומכירה. התאמת מודולים לצורכי העסק. אוטומציות מתוך האירועים שקיימים בעורך. עבודה לפי הרשאות. מעקב במסכים שהמערכת שומרת."]],
     );
     faq.push(
-      ["מהי פלטפורמה לניהול עסקים?", "סביבת תוכנה שמרכזת כלים ותהליכים כמו לקוחות, מכירות, שיווק, משימות ותקשורת. BizUply משלבת כלים כאלה לפי המודולים והחבילות."],
+      ["מהי פלטפורמה לניהול עסקים?", "סביבת תוכנה שמרכזת כלים ותהליכים כמו לקוחות, מכירות, שיווק, משימות ותקשורת. Bizuply משלבת כלים כאלה לפי המודולים והחבילות."],
       ["האם כל המוצרים כלולים בכל חבילה?", "לא בהכרח. זמינות המודולים נקבעת לפי החבילה ולפי השירותים שחוברו."],
       ["כיצד אפשר להכיר את המערכת לפני שמתחילים?", "אפשר לקרוא את עמודי המוצרים, לראות את ההדגמות באתר, לעבור לעמוד איך זה עובד או לתאם הדגמה."],
     );
@@ -409,15 +409,15 @@ export function platformOverview(locale) {
   if (language === "es" || language === "pt-BR" || language === "ar") {
     const extra = {
       es: [
-        ["¿En qué se diferencia BizUply de un CRM?", ["Un CRM suele centrarse en fichas y ventas. BizUply incluye el CRM dentro de un espacio más amplio de marketing, comunicación y automatización, según el plan."]],
+        ["¿En qué se diferencia Bizuply de un CRM?", ["Un CRM suele centrarse en fichas y ventas. Bizuply incluye el CRM dentro de un espacio más amplio de marketing, comunicación y automatización, según el plan."]],
         ["Cuando las herramientas trabajan juntas", ["La información relevante queda en un lugar. Una consulta, una conversación y una venta pueden seguir en el mismo registro."]],
       ],
       "pt-BR": [
-        ["Qual é a diferença entre a BizUply e um CRM?", ["Um CRM costuma focar fichas e vendas. A BizUply inclui o CRM num espaço mais amplo de marketing, comunicação e automação, conforme o plano."]],
+        ["Qual é a diferença entre a Bizuply e um CRM?", ["Um CRM costuma focar fichas e vendas. A Bizuply inclui o CRM num espaço mais amplo de marketing, comunicação e automação, conforme o plano."]],
         ["Quando as ferramentas trabalham juntas", ["A informação relevante fica num lugar. Um contato, uma conversa e uma venda podem continuar no mesmo registro."]],
       ],
       ar: [
-        ["ما الفرق بين BizUply ونظام CRM؟", ["يركز CRM عادة على السجلات والمبيعات. تضم BizUply إدارة العملاء داخل مساحة أوسع للتسويق والتواصل والأتمتة، وفق الباقة."]],
+        ["ما الفرق بين Bizuply ونظام CRM؟", ["يركز CRM عادة على السجلات والمبيعات. تضم Bizuply إدارة العملاء داخل مساحة أوسع للتسويق والتواصل والأتمتة، وفق الباقة."]],
         ["عندما تعمل الأدوات معاً", ["تبقى المعلومات ذات الصلة في مكان واحد. يمكن للطلب والمحادثة والبيع أن تتتابع في السجل نفسه."]],
       ],
     };
@@ -425,11 +425,11 @@ export function platformOverview(locale) {
   }
   if (language === "en") {
     sections.splice(2, 0,
-      ["How is BizUply different from a CRM?", ["A CRM usually focuses on customer records and sales. BizUply includes CRM inside a wider workspace for marketing, communication, automation and day-to-day work, according to the plan and the connections."]],
+      ["How is Bizuply different from a CRM?", ["A CRM usually focuses on customer records and sales. Bizuply includes CRM inside a wider workspace for marketing, communication, automation and day-to-day work, according to the plan and the connections."]],
       ["When the tools work together, the work stays easier to follow", ["Relevant business information in one place. Continuity from an inquiry to communication and sales. Modules matched to the business. Automations from events the editor supports. Team access by role. Activity visible in the screens the system keeps."]],
     );
     faq.push(
-      ["What is a business management platform?", "Software that brings business tools and processes together, such as customers, sales, marketing, tasks and communication. BizUply combines tools of this kind according to the modules and plans."],
+      ["What is a business management platform?", "Software that brings business tools and processes together, such as customers, sales, marketing, tasks and communication. Bizuply combines tools of this kind according to the modules and plans."],
       ["Is every product included in every plan?", "Not necessarily. Modules depend on the selected plan and on the services that are connected."],
       ["How can I see the system before starting?", "Read the product pages, look at the demos on the site, open How it works, or book a demo."],
     );

@@ -238,13 +238,13 @@ export default function PlatformExperience() {
       <section id="difference" className="pf-section">
           <div className="pf-wrap pf-split">
             <div>
-              <h2>{say("מה ההבדל בין BizUply למערכת CRM רגילה?", "How is BizUply different from a CRM?", "¿En qué se diferencia BizUply de un CRM?", "Qual é a diferença entre a BizUply e um CRM?", "ما الفرق بين BizUply ونظام CRM؟")}</h2>
+              <h2>{say("מה ההבדל בין Bizuply למערכת CRM רגילה?", "How is Bizuply different from a CRM?", "¿En qué se diferencia Bizuply de un CRM?", "Qual é a diferença entre a Bizuply e um CRM?", "ما الفرق بين Bizuply ونظام CRM؟")}</h2>
               <p>{say(
-                "מערכת CRM מתמקדת בניהול קשרי לקוחות ובתהליכי מכירה. BizUply כוללת את ה-CRM כחלק מסביבה רחבה יותר, עם שיווק, תקשורת, אוטומציות וניהול פעילות. היקף הכלים תלוי בחבילה ובחיבורים.",
-                "A CRM usually focuses on customer records and sales. BizUply includes CRM inside a wider workspace for marketing, communication, automation and day-to-day work. What is included depends on the plan and the connections.",
-                "Un CRM suele centrarse en fichas y ventas. BizUply incluye el CRM en un espacio más amplio de marketing, comunicación y automatización. Lo incluido depende del plan.",
-                "Um CRM costuma focar fichas e vendas. A BizUply inclui o CRM num espaço mais amplo de marketing, comunicação e automação. O que entra depende do plano.",
-                "يركز CRM عادة على السجلات والمبيعات. تضم BizUply ذلك داخل مساحة أوسع للتسويق والتواصل والأتمتة. ما هو مشمول يعتمد على الباقة.",
+                "מערכת CRM מתמקדת בניהול קשרי לקוחות ובתהליכי מכירה. Bizuply כוללת את ה-CRM כחלק מסביבה רחבה יותר, עם שיווק, תקשורת, אוטומציות וניהול פעילות. היקף הכלים תלוי בחבילה ובחיבורים.",
+                "A CRM usually focuses on customer records and sales. Bizuply includes CRM inside a wider workspace for marketing, communication, automation and day-to-day work. What is included depends on the plan and the connections.",
+                "Un CRM suele centrarse en fichas y ventas. Bizuply incluye el CRM en un espacio más amplio de marketing, comunicación y automatización. Lo incluido depende del plan.",
+                "Um CRM costuma focar fichas e vendas. A Bizuply inclui o CRM num espaço mais amplo de marketing, comunicação e automação. O que entra depende do plano.",
+                "يركز CRM عادة على السجلات والمبيعات. تضم Bizuply ذلك داخل مساحة أوسع للتسويق والتواصل والأتمتة. ما هو مشمول يعتمد على الباقة.",
               )}</p>
               <Link to={href("/how-it-works")}>{say("איך סביבת העבודה פועלת", "See how the workspace runs", "Cómo funciona el espacio de trabajo", "Como o espaço de trabalho funciona", "كيف تعمل مساحة العمل")}</Link>
             </div>

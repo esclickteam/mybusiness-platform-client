@@ -132,7 +132,7 @@ function Features() {
         <title>{t("features.seoTitle")}</title>
         <meta name="description" content={t("features.seoDescription")} />
         <meta name="keywords" content={t("features.seoKeywords")} />
-        <meta name="author" content="BizUply" />
+        <meta name="author" content="Bizuply" />
         <link rel="canonical" href={marketingPublicUrl("/features", locale)} />
       </Helmet>
 
