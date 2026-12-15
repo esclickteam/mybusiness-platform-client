@@ -52,6 +52,11 @@ export default function Register() {
   const [searchParams] = useSearchParams();
 
   const selectedPlan = parsePlan(searchParams.get("plan"));
+  useEffect(() => {
+    if (searchParams.get("plan") === "website") {
+      navigate("/pricing", { replace: true });
+    }
+  }, [navigate, searchParams]);
   const pendingPurchaseIntent = loadPendingPurchaseIntent();
   const pendingPurchaseSignup =
     searchParams.get("purchaseIntent") === "1" &&

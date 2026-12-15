@@ -10,9 +10,8 @@ import {
 
 describe("pricing page cards", () => {
   it("keeps the existing prices and adds CRM and WhatsApp only on the pricing page", () => {
-    expect(PRICING_PACKAGES.map((item) => item.price)).toEqual([129, 59, 590]);
+    expect(PRICING_PACKAGES.map((item) => item.price)).toEqual([59, 590]);
     expect(PRICING_PAGE_PACKAGES.map((item) => [item.type, item.price])).toEqual([
-      ["website", 129],
       ["monthly", 59],
       ["yearly", 590],
       ["crm_only", 39],
