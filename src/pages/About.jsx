@@ -73,6 +73,7 @@ export default function About() {
           "@id": orgId,
           name: "Bizuply",
           legalName: "Bizuply LLC",
+          alternateName: ["ביזאפלי"],
           url: ORIGIN,
           logo: LOGO,
           description: t("about.whoP1"),
