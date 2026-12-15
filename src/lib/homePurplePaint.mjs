@@ -133,9 +133,9 @@ function theaterShellHtml(hx, lang) {
   const metric = hebrew ? "לידים" : "Leads";
   const caption = hebrew ? "לוח בקרה" : "Dashboard";
   const row = `<div class="hx-mrow"><div class="hx-mrow-track"><div class="hx-mrow-card" style="width:48%;max-width:220px;padding:14px 12px;border:2px solid #2541F5;border-radius:2px;background:#fff;text-align:center"><b style="display:block;color:#2541F5;font-size:1.6rem">128</b><span style="color:#111936;font-size:.85rem;font-weight:700">${metric}</span></div></div><p class="hx-mrow-caption">${caption}</p></div>`;
-  return `<div class="ht-theater" aria-hidden="true"><div class="ht-bar"><div class="ht-tabs">${tabs}</div><div class="ht-controls">${controls}</div></div><div class="ht-stage"><picture><source media="(min-width: 761px)" srcset="${poster}" width="1920" height="1080"><img class="ht-poster" alt="${escapeHtml(
+  return `<div class="ht-theater" aria-hidden="true"><div class="ht-bar"><div class="ht-tabs">${tabs}</div><div class="ht-controls">${controls}</div></div><div class="ht-stage"><picture><source media="(min-width: 761px)" srcset="${poster}" width="1920" height="1080"><img class="ht-poster" src="${poster}" alt="${escapeHtml(
     hx.processLabel || hx.stageAlt,
-  )}" width="1920" height="1080" decoding="async"></picture></div><div class="ht-caption"><p class="ht-caption-step">${escapeText(
+  )}" width="1920" height="1080" fetchpriority="high" decoding="async"></picture></div><div class="ht-caption"><p class="ht-caption-step">${escapeText(
     stepOf,
   )}</p><h3>${escapeText(first[0])}</h3><p>${escapeText(first[1])}</p></div></div>${row}`;
 }

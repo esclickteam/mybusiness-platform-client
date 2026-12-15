@@ -84,7 +84,9 @@ Sitemap: https://bizuply.com/sitemap.xml
 
 const OG_IMAGE = "https://bizuply.com/brand/logo.png";
 const ABOUT_OG_IMAGE = "https://bizuply.com/images/about/og.png";
-const BRAND_ICON_URL = "https://bizuply.com/favicon-v2-512x512.png";
+const BRAND_ICON_URL = "https://bizuply.com/brand/mark-icon-512.png";
+/** Travel and WhatsApp keep the previous icon. Do not point those hosts at the new file. */
+const HOST_ICON_URL = "https://bizuply.com/favicon-v2-512x512.png";
 const FACEBOOK_DOMAIN_VERIFICATION = "azd93f5jgru1b53xrjj0dqaco20viu";
 
 /**
@@ -444,19 +446,19 @@ function jsonLd(data) {
   return JSON.stringify(data).replace(/</g, "\\u003c");
 }
 
-function organizationLogo() {
+function organizationLogo(logoUrl = BRAND_ICON_URL) {
   return {
     "@type": "ImageObject",
     "@id": `${MARKETING_ORIGIN}/#logo`,
-    url: BRAND_ICON_URL,
-    contentUrl: BRAND_ICON_URL,
+    url: logoUrl,
+    contentUrl: logoUrl,
     width: 512,
     height: 512,
     caption: "Bizuply",
   };
 }
 
-function organizationSchema() {
+function organizationSchema(logoUrl = BRAND_ICON_URL) {
   return {
     "@context": "https://schema.org",
     "@type": "Organization",
@@ -465,13 +467,13 @@ function organizationSchema() {
     legalName: "Bizuply LLC",
     alternateName: ["Bizuply LLC", "ביזאפלי"],
     url: `${MARKETING_ORIGIN}/`,
-    logo: organizationLogo(),
+    logo: organizationLogo(logoUrl),
     brand: {
       "@type": "Brand",
       name: "Bizuply",
       alternateName: ["ביזאפלי"],
       url: `${MARKETING_ORIGIN}/`,
-      logo: BRAND_ICON_URL,
+      logo: logoUrl,
     },
     image: OG_IMAGE,
     description:
@@ -489,7 +491,7 @@ function organizationSchema() {
 }
 
 export function marketingOrganizationJsonLd() {
-  return jsonLd(organizationSchema());
+  return jsonLd(organizationSchema(HOST_ICON_URL));
 }
 
 function localizedPage(path, locale) {
@@ -813,10 +815,11 @@ function sharedSocialTags(title, description, canonical, language = "en", image 
     `<meta name="twitter:title" content="${safeTitle}" />`,
     `<meta name="twitter:description" content="${safeDescription}" />`,
     `<meta name="twitter:image" content="${safeImage}" />`,
-    `<link rel="icon" href="/favicon.ico?v=6" sizes="any" />`,
-    `<link rel="icon" type="image/png" href="/favicon-v2-192x192.png?v=6" sizes="192x192" />`,
-    `<link rel="icon" type="image/png" href="/favicon-v2-512x512.png?v=6" sizes="512x512" />`,
-    `<link rel="apple-touch-icon" href="/apple-touch-icon-v3.png?v=6" />`,
+    `<link rel="icon" href="/favicon-mark.ico?v=7" sizes="any" />`,
+    `<link rel="icon" type="image/png" href="/brand/mark-icon-48.png?v=7" sizes="48x48" />`,
+    `<link rel="icon" type="image/png" href="/brand/mark-icon-192.png?v=7" sizes="192x192" />`,
+    `<link rel="icon" type="image/png" href="/brand/mark-icon-512.png?v=7" sizes="512x512" />`,
+    `<link rel="apple-touch-icon" href="/brand/mark-icon-180.png?v=7" sizes="180x180" />`,
     `<meta name="facebook-domain-verification" content="${FACEBOOK_DOMAIN_VERIFICATION}" />`,
   ];
 }

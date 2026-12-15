@@ -470,7 +470,7 @@ export async function showLocalNotification(options: {
     const payload = {
       body: options.body,
       icon: "/android-chrome-192x192.png",
-      badge: "/favicon-v2.png",
+      badge: "/brand/mark-icon-192.png",
       tag: options.tag || `bizuply-local-${Date.now()}`,
       renotify: true,
       vibrate: [200, 100, 200],

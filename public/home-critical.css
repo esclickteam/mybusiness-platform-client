@@ -13,9 +13,25 @@ html.bizuply-home #initial-bg,
 html.hx-preview #initial-bg {
   background: #ffffff !important;
 }
+@font-face {
+  font-family: "Assistant Fallback";
+  src: local("Arial"), local("Segoe UI");
+  size-adjust: 102%;
+  ascent-override: 98%;
+  descent-override: 22%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Inter Fallback";
+  src: local("Arial"), local("Segoe UI");
+  size-adjust: 107%;
+  ascent-override: 90%;
+  descent-override: 22%;
+  line-gap-override: 0%;
+}
 html.bizuply-home body,
 html.hx-preview body {
-  font-family: "Assistant", "Inter", "Segoe UI", system-ui, sans-serif;
+  font-family: "Assistant", "Assistant Fallback", "Inter", "Inter Fallback", "Segoe UI", system-ui, sans-serif;
 }
 /* Must survive hydration: React replaces .home-shell with .app-layout/.hx-page
    before deferred Vite CSS is promoted, so box-sizing cannot depend on .home-shell. */

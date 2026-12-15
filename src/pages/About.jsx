@@ -14,7 +14,7 @@ import "../styles/About.css";
 const ORIGIN = "https://bizuply.com";
 const PAGE_PATH = "/about";
 const OG_IMAGE = `${ORIGIN}/images/about/og.png`;
-const LOGO = `${ORIGIN}/android-chrome-512x512.png`;
+const LOGO = `${ORIGIN}/brand/mark-icon-512.png`;
 
 const LOCALES = [
   { code: "en", hrefLang: "en", og: "en_US" },
