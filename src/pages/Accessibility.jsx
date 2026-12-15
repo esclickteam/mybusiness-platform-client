@@ -6,9 +6,11 @@ import { getTextDirection } from "../i18n/localeUtils";
 import LegalDocumentLinks from "../components/legal/LegalDocumentLinks";
 import { marketingPublicUrl, normalizeMarketingLocale } from "../lib/localePath.mjs";
 import { MARKETING_LOCALE_PREFIXES } from "../lib/localePathCore.mjs";
+import { translationList, usePublicDictionaryReady } from "../i18n/publicDictionary";
 
 export default function Accessibility() {
   const { t, i18n } = useTranslation();
+  const dictionaryReady = usePublicDictionaryReady();
   const locale = normalizeMarketingLocale(i18n.language);
 
   const sectionBase =
@@ -22,12 +24,15 @@ export default function Accessibility() {
   const ulBase =
     "mt-5 max-w-3xl space-y-3 text-base leading-8 text-slate-700";
 
-  const chips = t("accessibilityPage.chips", { returnObjects: true });
-  const chipItems = Array.isArray(chips) ? chips : [];
-  const featuresList = t("accessibilityPage.featuresList", {
-    returnObjects: true,
-  });
-  const featureItems = Array.isArray(featuresList) ? featuresList : [];
+  const chipItems = translationList(t("accessibilityPage.chips", { returnObjects: true }));
+  const featureItems = translationList(t("accessibilityPage.featuresList", { returnObjects: true }));
+  const copyReady = Boolean(
+    dictionaryReady && chipItems && chipItems.length && featureItems && featureItems.length,
+  );
+
+  if (!copyReady) {
+    return <main aria-busy="true" className="min-h-screen bg-[#F7F4EE]" data-legal-loading="accessibility" />;
+  }
 
   return (
     <main

@@ -8,6 +8,7 @@ import {
   clearHomeDocumentPaint,
   isHomePaintPath,
 } from "./lib/clearHomeDocumentPaint";
+import { showPlatformAccessibilityWidget } from "./lib/platformAccessibility";
 
 import AdminPushPermissionBanner from "./components/AdminPushPermissionBanner";
 const PreLoginBot = lazy(() => import("./components/PreLoginBot"));
@@ -2032,22 +2033,25 @@ export default function App() {
           <Suspense fallback={null}><SupportChatWidget /></Suspense>
         )}
 
-      {/* Platform accessibility only — never dashboards, never customer public sites */}
-      {!isDashboardRoute &&
-        !isBusinessChatRoute &&
-        !isEarlyAccessLanding &&
-        !isSaasMarketplaceRoute && !isSaasPublicSite &&
-        !isDevVisualRoute &&
-        !isPrivateOwnerSurface &&
-        !isMiniSiteHost &&
-        !isPublicProposalRoute &&
-        !isPartnerSignRoute &&
-        !isPublicPartnerDeal &&
-        !isPublicPartnerSales &&
-        !isCinematicHome &&
-        !isBizuplyPublicBookingRoute &&
-        !isMobileDemoSketch &&
-        !scanFilm && (
+      {/* Platform accessibility on every public page, including the homepage.
+          Hidden on dashboards, customer sites, and private surfaces. */}
+      {showPlatformAccessibilityWidget({
+        dashboard: isDashboardRoute,
+        businessChat: isBusinessChatRoute,
+        earlyAccess: isEarlyAccessLanding,
+        saasMarketplace: isSaasMarketplaceRoute,
+        saasPublicSite: isSaasPublicSite,
+        devVisual: isDevVisualRoute,
+        privateOwner: isPrivateOwnerSurface,
+        miniSite: isMiniSiteHost,
+        publicProposal: isPublicProposalRoute,
+        partnerSign: isPartnerSignRoute,
+        publicPartnerDeal: isPublicPartnerDeal,
+        publicPartnerSales: isPublicPartnerSales,
+        publicBooking: isBizuplyPublicBookingRoute,
+        mobileDemo: isMobileDemoSketch,
+        scanFilm,
+      }) && (
           <Suspense fallback={null}><AccessibilityWidget siteKey="bizuply-platform" mode="live" /></Suspense>
         )}
 

@@ -10,10 +10,24 @@ import { openCookieSettings } from "../lib/trackingConsent";
 import { marketingPublicUrl, normalizeMarketingLocale } from "../lib/localePath.mjs";
 import { MARKETING_LOCALE_PREFIXES } from "../lib/localePathCore.mjs";
 import { SCOPE, TERMS_CHAPTER } from "../lib/complianceConsentCopy";
+import { translationList, usePublicDictionaryReady } from "../i18n/publicDictionary";
 
 function PrivacyPolicy() {
   const { t, i18n } = useTranslation();
+  const dictionaryReady = usePublicDictionaryReady();
   const locale = normalizeMarketingLocale(i18n.language);
+  const sections = translationList(t("privacyPage.sections", { returnObjects: true }));
+  const list4a = translationList(t("privacyPage.s4.list1", { returnObjects: true }));
+  const list4b = translationList(t("privacyPage.s4.list2", { returnObjects: true }));
+  const list4c = translationList(t("privacyPage.s4.list3", { returnObjects: true }));
+  const list5 = translationList(t("privacyPage.s5.list", { returnObjects: true }));
+  const list6 = translationList(t("privacyPage.s6.list", { returnObjects: true }));
+  const list8 = translationList(t("privacyPage.s8.list", { returnObjects: true }));
+  const list10 = translationList(t("privacyPage.s10.list", { returnObjects: true }));
+  const list11 = translationList(t("privacyPage.s11.list", { returnObjects: true }));
+  const copyReady = Boolean(
+    dictionaryReady && sections && list4a && list4b && list4c && list5 && list6 && list8 && list10 && list11,
+  );
 
   const sectionBase =
     "scroll-mt-28 rounded-sm border border-violet-100 bg-white p-5 text-slate-800 shadow-sm sm:p-8";
@@ -29,7 +43,9 @@ function PrivacyPolicy() {
   const ulBase =
     "mb-5 ms-5 max-w-3xl list-disc space-y-2 text-base leading-8 text-slate-700";
 
-  const sections = t("privacyPage.sections", { returnObjects: true });
+  if (!copyReady) {
+    return <main aria-busy="true" className="min-h-screen bg-[#F7F4EE]" data-legal-loading="privacy" />;
+  }
 
   return (
     <main
@@ -192,21 +208,21 @@ function PrivacyPolicy() {
 
             <h3 className={h3Base}>{t("privacyPage.s4.h1")}</h3>
             <ul className={ulBase}>
-              {t("privacyPage.s4.list1", { returnObjects: true }).map((item, i) => (
+              {list4a.map((item, i) => (
                 <li key={i}>{item}</li>
               ))}
             </ul>
 
             <h3 className={h3Base}>{t("privacyPage.s4.h2")}</h3>
             <ul className={ulBase}>
-              {t("privacyPage.s4.list2", { returnObjects: true }).map((item, i) => (
+              {list4b.map((item, i) => (
                 <li key={i}>{item}</li>
               ))}
             </ul>
 
             <h3 className={h3Base}>{t("privacyPage.s4.h3")}</h3>
             <ul className={ulBase}>
-              {t("privacyPage.s4.list3", { returnObjects: true }).map((item, i) => (
+              {list4c.map((item, i) => (
                 <li key={i}>{item}</li>
               ))}
             </ul>
@@ -218,7 +234,7 @@ function PrivacyPolicy() {
             <p className={pBase}>{t("privacyPage.s5.p1")}</p>
 
             <ul className={ulBase}>
-              {t("privacyPage.s5.list", { returnObjects: true }).map((item, i) => (
+              {list5.map((item, i) => (
                 <li key={i}>{item}</li>
               ))}
             </ul>
@@ -238,7 +254,7 @@ function PrivacyPolicy() {
             <p className={pBase}>{t("privacyPage.s6.p2")}</p>
 
             <ul className={ulBase}>
-              {t("privacyPage.s6.list", { returnObjects: true }).map((item, i) => (
+              {list6.map((item, i) => (
                 <li key={i}>{item}</li>
               ))}
             </ul>
@@ -269,7 +285,7 @@ function PrivacyPolicy() {
             <h3 className={h3Base}>{t("privacyPage.s8.h1")}</h3>
 
             <ul className={ulBase}>
-              {t("privacyPage.s8.list", { returnObjects: true }).map((item, i) => (
+              {list8.map((item, i) => (
                 <li key={i}>{item}</li>
               ))}
             </ul>
@@ -299,7 +315,7 @@ function PrivacyPolicy() {
             <p className={pBase}>{t("privacyPage.s10.p1")}</p>
 
             <ul className={ulBase}>
-              {t("privacyPage.s10.list", { returnObjects: true }).map((item, i) => (
+              {list10.map((item, i) => (
                 <li key={i}>{item}</li>
               ))}
             </ul>
@@ -317,7 +333,7 @@ function PrivacyPolicy() {
             <p className={pBase}>{t("privacyPage.s11.p2")}</p>
 
             <ul className={ulBase}>
-              {t("privacyPage.s11.list", { returnObjects: true }).map((item, i) => (
+              {list11.map((item, i) => (
                 <li key={i}>{item}</li>
               ))}
             </ul>

@@ -133,6 +133,16 @@ export async function ensureRouteLocale(code, pathname) {
   return ensureLocale(code);
 }
 
+/** Homepage can render from the slim marketing pack. Legal pages need the full dictionary. */
+export function routeLocaleReady(code, pathname) {
+  const language = supportedLocale(code);
+  const path = pathname || (typeof window !== "undefined" ? window.location.pathname : "/");
+  if (routeUsesMarketingCopy(path)) {
+    return fullLocales.has(language) || partialLocales.has(language);
+  }
+  return fullLocales.has(language);
+}
+
 const initialLanguage = bootLanguage();
 
 i18n
