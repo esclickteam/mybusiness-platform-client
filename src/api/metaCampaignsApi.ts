@@ -13,6 +13,7 @@ export type MetaAdsPage = {
   id: string;
   name: string;
   instagramBusinessAccountId?: string;
+  instagramUsername?: string;
 };
 
 export type MetaSelectedAdAccount = {
@@ -368,6 +369,7 @@ export type MetaAdsConnectionStatus = {
     pageName: string;
     selectedAt?: string | null;
     instagramBusinessAccountId?: string;
+    instagramUsername?: string;
   } | null;
   lastSyncAt?: string | null;
   lastError?: string;

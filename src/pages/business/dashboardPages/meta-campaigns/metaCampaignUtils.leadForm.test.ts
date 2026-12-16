@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
   buildMetaLeadFormQuestionsPayload,
+  connectedInstagramAccount,
   createLeadFormCustomQuestion,
 } from "./metaCampaignUtils";
 
@@ -37,5 +38,21 @@ describe("buildMetaLeadFormQuestionsPayload conditionals", () => {
       { name: "Hair", fieldKey: "style" },
     ]);
     expect(style.dependentConditionalQuestions).toBeUndefined();
+  });
+});
+
+describe("connectedInstagramAccount", () => {
+  it("uses the username stored for the selected page", () => {
+    const account = connectedInstagramAccount({
+      selectedPage: { pageId: "111111111111111", instagramBusinessAccountId: "" },
+      pages: [
+        {
+          id: "111111111111111",
+          instagramBusinessAccountId: "17841400000000000",
+          instagramUsername: "bizuply",
+        },
+      ],
+    });
+    expect(account).toEqual({ id: "17841400000000000", username: "bizuply" });
   });
 });

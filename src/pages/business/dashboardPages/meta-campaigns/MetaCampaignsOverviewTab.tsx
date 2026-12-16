@@ -52,6 +52,7 @@ import MetaAdsOnboarding from "./MetaAdsOnboarding";
 import MetaAdsConnectionHealth from "./MetaAdsConnectionHealth";
 import { metaAdsFriendlyMessage } from "./metaAdsFriendlyError";
 import {
+  connectedInstagramAccount,
   formatAdAccountLabel,
   formatCurrency,
   formatDateHe,
@@ -472,14 +473,12 @@ export default function MetaCampaignsOverviewTab() {
       data?.connection?.demoData
   );
   const connected = Boolean(data?.connection?.connected || demoSandbox);
-  const instagramAccountId = String(
-    data?.connection?.selectedPage?.instagramBusinessAccountId || ""
-  ).trim();
+  const instagramAccount = connectedInstagramAccount(data?.connection);
   const instagramMissing = Boolean(
     connected &&
       !demoSandbox &&
       data?.connection?.selectedPage?.pageId &&
-      !instagramAccountId
+      !instagramAccount.id
   );
   useEffect(() => {
     if (!lastUpdatedAt) return;
@@ -703,6 +702,7 @@ export default function MetaCampaignsOverviewTab() {
         accountName={selectedAccount?.name}
         pageName={data?.connection?.selectedPage?.pageName}
         instagramConnected={!instagramMissing}
+        instagramUsername={instagramAccount.username}
         tokenHealthy={tokenLinked}
         lastSync={
           lastUpdatedAt

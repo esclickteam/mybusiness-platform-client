@@ -9,6 +9,7 @@ type Props = {
   accountName?: string;
   pageName?: string;
   instagramConnected: boolean;
+  instagramUsername?: string;
   tokenHealthy: boolean;
   lastSync?: string;
   needsAction: boolean;
@@ -19,6 +20,7 @@ export default function MetaAdsConnectionHealth({
   accountName,
   pageName,
   instagramConnected,
+  instagramUsername = "",
   tokenHealthy: _tokenHealthy,
   lastSync,
   needsAction,
@@ -37,9 +39,11 @@ export default function MetaAdsConnectionHealth({
           </p>
           <p className="text-sm font-semibold text-slate-600" data-testid="meta-instagram-status">
             {t("metaCampaigns.ux.instagram")}:{" "}
-            {instagramConnected
-              ? t("metaCampaigns.ux.connected")
-              : t("metaCampaigns.overview.instagramNotConnected")}
+            {instagramUsername
+              ? `@${instagramUsername.replace(/^@/, "")}`
+              : instagramConnected
+                ? t("metaCampaigns.ux.connected")
+                : t("metaCampaigns.overview.instagramNotConnected")}
           </p>
           {!instagramConnected ? (
             <p className="mt-1 text-xs font-semibold text-amber-800">

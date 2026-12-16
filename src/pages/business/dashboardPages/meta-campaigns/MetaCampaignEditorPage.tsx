@@ -87,6 +87,7 @@ import {
 import {
   buildMetaLeadFormQuestionsPayload,
   defaultSelectedLeadContactTypes,
+  connectedInstagramAccount,
   formatCurrency,
   formatNumber,
   getLeadFormContactLabel,
@@ -365,11 +366,7 @@ export default function MetaCampaignEditorPage() {
     connection?.selectedPage?.pageName ||
     "—";
   const instagramConnected = Boolean(
-    String(
-      connection?.pages?.find((page) => page.id === form.pageId)?.instagramBusinessAccountId ||
-        connection?.selectedPage?.instagramBusinessAccountId ||
-        ""
-    ).trim()
+    connectedInstagramAccount(connection, form.pageId).id
   );
 
   const goToFlatIndex = useCallback(
