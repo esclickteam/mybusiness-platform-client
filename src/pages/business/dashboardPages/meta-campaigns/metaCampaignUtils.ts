@@ -673,3 +673,35 @@ export function humanizeMetaCustomerLabel(
   }
   return value;
 }
+
+export function connectedInstagramAccount(
+  connection?: {
+    pages?: Array<{
+      id?: string;
+      instagramBusinessAccountId?: string;
+      instagramUsername?: string;
+    }>;
+    selectedPage?: {
+      pageId?: string;
+      instagramBusinessAccountId?: string;
+      instagramUsername?: string;
+    } | null;
+  } | null,
+  pageId?: string
+) {
+  const selectedId = String(pageId || connection?.selectedPage?.pageId || "").trim();
+  const page =
+    (connection?.pages || []).find((row) => String(row?.id || "") === selectedId) ||
+    null;
+  const id = String(
+    page?.instagramBusinessAccountId ||
+      connection?.selectedPage?.instagramBusinessAccountId ||
+      ""
+  ).trim();
+  const username = String(
+    page?.instagramUsername || connection?.selectedPage?.instagramUsername || ""
+  )
+    .trim()
+    .replace(/^@/, "");
+  return { id, username };
+}

@@ -34,6 +34,7 @@ import {
   inputBase,
 } from "../../../../styles/bizuplyUi";
 import {
+  connectedInstagramAccount,
   formatAdAccountLabel,
   formatDateTimeHe,
   resolveMetaAccountStatus,
@@ -252,14 +253,8 @@ export default function MetaCampaignsSettingsTab() {
     { defaultValue: selectedAccountStatus.labelEn }
   );
   const showInternalDiagnostics = isAdminUser(user);
-  const instagramConnected = Boolean(
-    String(
-      status?.selectedPage?.instagramBusinessAccountId ||
-        status?.pages?.find((page) => page.id === status?.selectedPage?.pageId)
-          ?.instagramBusinessAccountId ||
-        ""
-    ).trim()
-  );
+  const instagramAccount = connectedInstagramAccount(status);
+  const instagramConnected = Boolean(instagramAccount.id);
 
   return (
     <div className="mx-auto max-w-3xl space-y-4" data-testid="meta-connection-page">
@@ -300,9 +295,11 @@ export default function MetaCampaignsSettingsTab() {
             <div className="flex flex-wrap justify-between gap-2">
               <dt>{t("metaCampaigns.ux.instagram")}</dt>
               <dd className="font-black text-slate-900">
-                {instagramConnected
-                  ? t("metaCampaigns.ux.connected")
-                  : t("metaCampaigns.overview.instagramNotConnected")}
+                {instagramAccount.username
+                  ? `@${instagramAccount.username}`
+                  : instagramConnected
+                    ? t("metaCampaigns.ux.connected")
+                    : t("metaCampaigns.overview.instagramNotConnected")}
               </dd>
             </div>
             {!instagramConnected ? (
@@ -402,12 +399,6 @@ export default function MetaCampaignsSettingsTab() {
         <pre className="overflow-auto rounded-xl border border-slate-200 bg-slate-50 p-3 text-[11px] text-slate-600">
           {status.lastError}
         </pre>
-      ) : null}
-
-      {showInternalDiagnostics && (status?.grantedScopes || []).length ? (
-        <p className="text-[11px] font-mono text-slate-400">
-          {(status?.grantedScopes || []).join(", ")}
-        </p>
       ) : null}
 
       {isLinked ? (
