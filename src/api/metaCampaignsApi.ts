@@ -94,6 +94,7 @@ export type MetaCampaign = {
   metrics: MetaCampaignMetrics;
   pageId?: string;
   instagramUserId?: string;
+  threadsUserId?: string;
   instagramActorId?: string;
   creativeId?: string;
   adId?: string;
@@ -200,6 +201,7 @@ export type MetaCampaignAd = {
   callToAction?: string;
   pageId?: string;
   instagramUserId?: string;
+  threadsUserId?: string;
   results?: number;
   issues?: MetaIssueInfo[];
   metrics?: MetaCampaignMetrics;
@@ -246,6 +248,7 @@ export type MetaCampaignAdSet = {
   gender?: string;
   advantageAudience?: boolean | null;
   pageId?: string;
+  whatsappPhone?: string;
   publisherPlatforms?: string[];
   facebookPositions?: string[];
   instagramPositions?: string[];
@@ -1288,6 +1291,78 @@ export type MetaPageWhatsAppResult = {
   settingsHelpUrl?: string;
   adsHelpUrl?: string;
 };
+
+export type MetaAdIdentityInstagram = {
+  id: string;
+  username?: string;
+  name?: string;
+  profilePictureUrl?: string;
+  source?: "page_connected" | "page_backed" | string;
+  useFacebookPage?: boolean;
+};
+
+export type MetaAdIdentityThreads = {
+  id: string;
+  instagramUserId?: string;
+  username?: string;
+  profilePictureUrl?: string;
+  source?: string;
+  useFacebookPage?: boolean;
+};
+
+export type MetaAdIdentityWhatsApp = {
+  id: string;
+  phone: string;
+  displayNumber?: string;
+  businessName?: string;
+  pictureUrl?: string;
+  linkedToPage?: boolean;
+};
+
+export type MetaAdIdentityAssets = {
+  success?: boolean;
+  demoSafe?: boolean;
+  page?: { id: string; name?: string; pictureUrl?: string };
+  instagramAccounts?: MetaAdIdentityInstagram[];
+  pageBackedInstagramAvailable?: boolean;
+  threadsProfiles?: MetaAdIdentityThreads[];
+  threadsConnected?: boolean;
+  whatsappNumbers?: MetaAdIdentityWhatsApp[];
+  whatsappMode?: "required" | "optional" | "hidden";
+  partialErrors?: Array<{ asset?: string; message?: string }>;
+  message?: string;
+};
+
+export async function listMetaAdIdentity(
+  businessId: string | undefined,
+  pageId: string,
+  query?: { objective?: string; conversionLocation?: string }
+) {
+  const { data } = await API.get<MetaAdIdentityAssets>(
+    "/meta-campaigns/identity",
+    withBusiness(businessId, {
+      pageId,
+      objective: query?.objective,
+      conversionLocation: query?.conversionLocation,
+    })
+  );
+  return data;
+}
+
+export async function createMetaPageBackedInstagram(
+  businessId: string | undefined,
+  pageId: string
+) {
+  const { data } = await API.post<{
+    success?: boolean;
+    account?: MetaAdIdentityInstagram;
+  }>(
+    "/meta-campaigns/identity/page-backed-instagram",
+    { businessId, pageId },
+    withBusiness(businessId, { pageId })
+  );
+  return data;
+}
 
 export async function listPageWhatsAppNumbers(
   businessId: string | undefined,

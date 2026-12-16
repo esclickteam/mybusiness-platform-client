@@ -1,3 +1,4 @@
+import { publishableMetaActorId } from "./adIdentity";
 import type { AdDraft, AdsManagerLevel, AdsManagerState, AdSetDraft, CampaignDraft } from "./adsManagerTypes";
 import { createDefaultAdsManagerState } from "./adsManagerDefaults";
 
@@ -9,7 +10,13 @@ export type EditorDraftAd = {
   formPageId?: string;
   facebookPageId?: string;
   facebookPageName?: string;
+  facebookPagePictureUrl?: string;
   instagramAccountId?: string;
+  instagramUsername?: string;
+  instagramProfilePictureUrl?: string;
+  instagramUseFacebookPage?: boolean;
+  threadsAccountId?: string;
+  useInstagramForThreads?: boolean;
   primaryText?: string;
   headline?: string;
   description?: string;
@@ -56,11 +63,14 @@ function text(value: unknown): string {
 export function workspaceFromState(state: AdsManagerState): EditorWorkspace {
   const ads = state.ads.map((ad) => {
     const preview = text(ad.imagePreviewUrl);
-    const instagram = text(ad.instagramAccountId);
+    const instagram = publishableMetaActorId(ad.instagramAccountId);
+    const threads = publishableMetaActorId(ad.threadsAccountId);
     return {
       ...ad,
       imagePreviewUrl: preview.startsWith("blob:") ? "" : preview,
-      instagramAccountId: instagram.startsWith("ig_") ? "" : instagram,
+      instagramAccountId: instagram,
+      threadsAccountId: threads,
+      useInstagramForThreads: Boolean(threads) && ad.useInstagramForThreads === true,
     };
   });
   return {
@@ -78,7 +88,8 @@ export function buildEditorDraft(state: AdsManagerState): EditorDraft {
     workspace,
     ads: workspace.ads?.map((ad) => {
       const preview = text(ad.imagePreviewUrl);
-      const instagram = text(ad.instagramAccountId);
+      const instagram = publishableMetaActorId(ad.instagramAccountId);
+      const threads = publishableMetaActorId(ad.threadsAccountId);
       return {
         id: ad.id,
         name: ad.name,
@@ -87,7 +98,13 @@ export function buildEditorDraft(state: AdsManagerState): EditorDraft {
         formPageId: text(ad.formPageId || ad.facebookPageId),
         facebookPageId: text(ad.facebookPageId),
         facebookPageName: text(ad.facebookPageName),
-        instagramAccountId: instagram.startsWith("ig_") ? "" : instagram,
+        facebookPagePictureUrl: text(ad.facebookPagePictureUrl),
+        instagramAccountId: instagram,
+        instagramUsername: text(ad.instagramUsername),
+        instagramProfilePictureUrl: text(ad.instagramProfilePictureUrl),
+        instagramUseFacebookPage: ad.instagramUseFacebookPage === true,
+        threadsAccountId: threads,
+        useInstagramForThreads: Boolean(threads) && ad.useInstagramForThreads === true,
         primaryText: ad.primaryText,
         headline: ad.headline,
         description: ad.description,
@@ -138,7 +155,26 @@ function mergeAd(
     formLinkedOnMeta: linked,
     facebookPageId: preferSaved(saved.facebookPageId, ad.facebookPageId),
     facebookPageName: preferSaved(saved.facebookPageName, ad.facebookPageName),
-    instagramAccountId: preferSaved(saved.instagramAccountId, ad.instagramAccountId),
+    facebookPagePictureUrl: preferSaved(saved.facebookPagePictureUrl, ad.facebookPagePictureUrl),
+    instagramAccountId: publishableMetaActorId(
+      preferSaved(saved.instagramAccountId, ad.instagramAccountId)
+    ),
+    instagramUsername: preferSaved(saved.instagramUsername, ad.instagramUsername),
+    instagramProfilePictureUrl: preferSaved(
+      saved.instagramProfilePictureUrl,
+      ad.instagramProfilePictureUrl
+    ),
+    instagramUseFacebookPage:
+      saved.instagramUseFacebookPage != null
+        ? saved.instagramUseFacebookPage === true
+        : ad.instagramUseFacebookPage,
+    threadsAccountId: publishableMetaActorId(
+      preferSaved(saved.threadsAccountId, ad.threadsAccountId)
+    ),
+    useInstagramForThreads:
+      saved.useInstagramForThreads != null
+        ? saved.useInstagramForThreads === true
+        : ad.useInstagramForThreads,
     primaryText: preferSaved(saved.primaryText, ad.primaryText),
     headline: preferSaved(saved.headline, ad.headline),
     description: preferSaved(saved.description, ad.description),

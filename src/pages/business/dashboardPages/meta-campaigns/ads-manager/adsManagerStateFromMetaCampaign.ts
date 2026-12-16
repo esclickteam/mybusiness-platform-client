@@ -193,8 +193,9 @@ function mapAdSet(
     id: adSet.id,
     name: adSet.name || fallback.name,
     facebookPageId: adSet.pageId || campaign.pageId || "",
-    whatsappPhone: fallback.whatsappPhone || "",
-    whatsappDisplayNumber: fallback.whatsappDisplayNumber || "",
+    whatsappPhone: adSet.whatsappPhone || fallback.whatsappPhone || "",
+    whatsappDisplayNumber:
+      adSet.whatsappPhone || fallback.whatsappDisplayNumber || "",
     facebookPageName: fallback.facebookPageName,
     locationsSummary: locations.map((loc) => loc.name).join(", "),
     locations,
@@ -288,6 +289,8 @@ function mapAd(
     creativeId: ad.creativeId || campaign.creativeId || "",
     facebookPageId: ad.pageId || adSet?.pageId || campaign.pageId || fallback.facebookPageId,
     instagramAccountId: ad.instagramUserId || campaign.instagramUserId || "",
+    threadsAccountId: ad.threadsUserId || campaign.threadsUserId || "",
+    useInstagramForThreads: Boolean(ad.threadsUserId || campaign.threadsUserId),
     websiteUrl: ad.link || campaign.link || "",
     displayLink: ad.displayLink || campaign.displayLink || "",
     instantFormId: usesInstantFormDestination(

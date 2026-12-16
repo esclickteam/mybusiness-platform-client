@@ -72,6 +72,7 @@ export function snapshotAdsManager(state: AdsManagerState) {
         .sort()
         .join(","),
       advantagePlacements: adSet.advantagePlacements,
+      whatsappPhone: adSet.whatsappPhone,
       customAudiences: (adSet.customAudiences || []).map((row) => row.name || row.id).join(", "),
       excludedAudiences: (adSet.excludedAudiences || []).map((row) => row.name || row.id).join(", "),
     })),
@@ -88,6 +89,7 @@ export function snapshotAdsManager(state: AdsManagerState) {
       instantFormId: ad.instantFormId,
       facebookPageId: ad.facebookPageId,
       instagramAccountId: ad.instagramAccountId,
+      threadsAccountId: ad.threadsAccountId,
       imageHash: ad.imageHash,
       videoId: ad.videoId,
       creativeFormat: ad.creativeFormat,
@@ -200,6 +202,14 @@ export function diffAdsManagerState(
       entityId: adSet.id,
     });
     pushChange(changes, {
+      labelKey: "changeWhatsApp",
+      oldValue: text(prev.whatsappPhone),
+      newValue: text(adSet.whatsappPhone),
+      spendImpact: false,
+      entity: "adset",
+      entityId: adSet.id,
+    });
+    pushChange(changes, {
       labelKey: "changeDetailedTargeting",
       oldValue: text(prev.interests || "—"),
       newValue: text(adSet.interests || "—"),
@@ -288,6 +298,14 @@ export function diffAdsManagerState(
       labelKey: "changeInstagram",
       oldValue: text(prev.instagramAccountId),
       newValue: text(ad.instagramAccountId),
+      spendImpact: false,
+      entity: "ad",
+      entityId: ad.id,
+    });
+    pushChange(changes, {
+      labelKey: "changeThreads",
+      oldValue: text(prev.threadsAccountId),
+      newValue: text(ad.threadsAccountId),
       spendImpact: false,
       entity: "ad",
       entityId: ad.id,

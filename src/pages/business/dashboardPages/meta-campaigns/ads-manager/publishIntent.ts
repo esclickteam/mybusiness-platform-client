@@ -14,6 +14,7 @@ export const CREATIVE_CHANGE_KEYS = new Set([
   "changeWebsite",
   "changeFacebookPage",
   "changeInstagram",
+  "changeThreads",
 ]);
 
 export function publishableAdsManagerChanges(changes: AdsManagerChange[]) {
