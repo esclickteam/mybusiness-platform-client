@@ -1709,17 +1709,30 @@ export default function MetaAdsManagerPage() {
               showLeadgenTos={String(selectedAdSet?.conversionLocation || "")
                 .toLowerCase()
                 .includes("instant")}
+              objective={state.campaign.objective}
               conversionLocation={selectedAdSet?.conversionLocation}
               whatsappPhone={selectedAdSet?.whatsappPhone}
               whatsappDisplayNumber={selectedAdSet?.whatsappDisplayNumber}
               publishId={publishRecordIdRef.current || state.publishRecordId || ""}
+              onWhatsAppSelect={(number) => {
+                if (!selectedAdSet) return;
+                patchAdSet(selectedAdSet.id, {
+                  whatsappPhone: number.phone,
+                  whatsappDisplayNumber: number.displayNumber,
+                });
+              }}
+              onConnectionRefresh={(status) => setConnection(status)}
               onChange={(patch) => {
                 patchAd(selectedAd.id, patch);
                 if (patch.facebookPageId && selectedAdSet) {
+                  const pageChanged = patch.facebookPageId !== selectedAdSet.facebookPageId;
                   patchAdSet(selectedAdSet.id, {
                     facebookPageId: patch.facebookPageId,
                     facebookPageName:
                       patch.facebookPageName || selectedAdSet.facebookPageName,
+                    ...(pageChanged
+                      ? { whatsappPhone: "", whatsappDisplayNumber: "" }
+                      : {}),
                   });
                 }
               }}

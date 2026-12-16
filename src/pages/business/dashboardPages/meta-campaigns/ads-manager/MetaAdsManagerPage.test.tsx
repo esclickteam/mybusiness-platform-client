@@ -35,6 +35,13 @@ vi.mock("../../../../../api/metaCampaignsApi", () => ({
   getMetaCampaignsStatus: vi.fn().mockResolvedValue({ connected: false }),
   getMetaCampaign: vi.fn().mockResolvedValue({ campaign: null }),
   listMetaLeadForms: vi.fn().mockResolvedValue({ forms: [] }),
+  listMetaAdIdentity: vi.fn().mockResolvedValue({
+    instagramAccounts: [],
+    threadsProfiles: [],
+    whatsappNumbers: [],
+  }),
+  createMetaPageBackedInstagram: vi.fn(),
+  refreshMetaAdAccounts: vi.fn(),
   getMetaLeadgenTos: vi.fn().mockResolvedValue({
     success: true,
     pageId: "",

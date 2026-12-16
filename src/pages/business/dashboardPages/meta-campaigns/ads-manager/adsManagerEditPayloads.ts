@@ -1,6 +1,7 @@
 import type { MetaCampaignPayload } from "../../../../../api/metaCampaignsApi";
 import type { AdsManagerChange } from "./adsManagerDiff";
 import type { AdsManagerState, AdDraft, AdSetDraft, MetaObjectIds } from "./adsManagerTypes";
+import { publishableMetaActorId } from "./adIdentity";
 import { isRealMetaObjectId } from "./editorDraft";
 
 function gendersForMeta(gender: AdSetDraft["gender"]) {
@@ -255,6 +256,15 @@ export function buildAdSetUpdateFromDiff(
     if (adSet.dailyBudget) payload.dailyBudget = Number(adSet.dailyBudget);
     if (adSet.lifetimeBudget) payload.lifetimeBudget = Number(adSet.lifetimeBudget);
   }
+  if (
+    relevant.some((row) => row.labelKey === "changeWhatsApp") &&
+    String(adSet.conversionLocation || "").toLowerCase().includes("whatsapp")
+  ) {
+    payload.whatsappPhone = adSet.whatsappPhone;
+    payload.pageId = adSet.facebookPageId;
+    payload.conversionLocation = adSet.conversionLocation;
+    payload.destinationType = "WHATSAPP";
+  }
   return Object.keys(payload).length ? payload : null;
 }
 
@@ -277,6 +287,7 @@ export function buildAdUpdateFromDiff(
       "changeWebsite",
       "changeFacebookPage",
       "changeInstagram",
+      "changeThreads",
     ].includes(row.labelKey)
   );
   if (creativeChanged) {
@@ -291,9 +302,10 @@ export function buildAdUpdateFromDiff(
     put("link", ad.websiteUrl);
     put("displayLink", ad.displayLink);
     put("pageId", ad.facebookPageId);
-    if (ad.instagramAccountId && !ad.instagramAccountId.startsWith("ig_")) {
-      put("instagramUserId", ad.instagramAccountId);
-    }
+    const instagramUserId = publishableMetaActorId(ad.instagramAccountId);
+    const threadsUserId = publishableMetaActorId(ad.threadsAccountId);
+    if (instagramUserId) payload.instagramUserId = instagramUserId;
+    if (instagramUserId && threadsUserId) payload.threadsUserId = threadsUserId;
     put("leadFormId", ad.instantFormId);
     put("imageHash", ad.imageHash);
     put("videoId", ad.videoId);

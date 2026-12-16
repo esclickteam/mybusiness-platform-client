@@ -192,8 +192,15 @@ export type AdDraft = {
   partnershipAd: boolean;
   facebookPageId: string;
   facebookPageName: string;
+  facebookPagePictureUrl: string;
   instagramAccountId: string;
+  instagramUsername: string;
+  instagramProfilePictureUrl: string;
+  /** True when the Instagram id is the Page-backed account (Use Facebook Page). */
+  instagramUseFacebookPage: boolean;
+  /** threads_user_id from connected_threads_user. Empty when Meta has none. */
   threadsAccountId: string;
+  /** True when that Threads id belongs to the selected Instagram account. */
   useInstagramForThreads: boolean;
   websiteUrl: string;
   displayLink: string;

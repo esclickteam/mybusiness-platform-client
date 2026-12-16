@@ -6,6 +6,7 @@ import {
   usesMessengerDestination,
   usesPhoneDestination,
 } from "./metaAdCtas";
+import { publishableMetaActorId } from "./adIdentity";
 import { isWhatsAppConversionLocation } from "./pageWhatsAppNumber";
 import {
   compatibilityIssueKeys,
@@ -164,6 +165,13 @@ export function buildPublishPayloadFromAdsManager(
     activateAfterPublish: options?.activate === true,
     specialAdCategories: [],
     pageId,
+    ...(publishableMetaActorId(ad.instagramAccountId)
+      ? { instagramUserId: publishableMetaActorId(ad.instagramAccountId) }
+      : {}),
+    ...(publishableMetaActorId(ad.instagramAccountId) &&
+    publishableMetaActorId(ad.threadsAccountId)
+      ? { threadsUserId: publishableMetaActorId(ad.threadsAccountId) }
+      : {}),
     adSetName: adSet.name.trim(),
     adName: ad.name.trim(),
     creativeName: `${ad.name.trim()} – Creative`,

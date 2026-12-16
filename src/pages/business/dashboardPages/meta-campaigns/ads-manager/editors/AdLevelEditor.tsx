@@ -37,7 +37,7 @@ import {
   usesMessengerDestination,
   usesPhoneDestination,
 } from "../metaAdCtas";
-import LeadgenTosCard from "../LeadgenTosCard";
+import AdIdentitySection from "./AdIdentitySection";
 import {
   MetaField,
   MetaLinkButton,
@@ -62,11 +62,14 @@ type Props = {
   businessId: string | null;
   sessionMode?: "create" | "edit";
   showLeadgenTos?: boolean;
+  objective?: string;
   conversionLocation?: string;
   whatsappPhone?: string;
   whatsappDisplayNumber?: string;
   publishId?: string;
   onChange: (patch: Partial<AdDraft>) => void;
+  onWhatsAppSelect?: (number: { phone: string; displayNumber: string }) => void;
+  onConnectionRefresh?: (status: import("../../../../../../api/metaCampaignsApi").MetaAdsConnectionStatus) => void;
   onFormsRefresh?: () => Promise<void> | void;
   onFormReady?: (form: { id: string; name: string; pageId: string }) => Promise<void> | void;
   advancedCapabilities?: {
@@ -87,11 +90,14 @@ export default function AdLevelEditor({
   businessId,
   sessionMode = "create",
   showLeadgenTos = false,
+  objective = "",
   conversionLocation = "",
   whatsappPhone = "",
   whatsappDisplayNumber = "",
   publishId,
   onChange,
+  onWhatsAppSelect,
+  onConnectionRefresh,
   onFormsRefresh,
   onFormReady,
   advancedCapabilities,
@@ -366,35 +372,20 @@ export default function AdLevelEditor({
         />
       </MetaSection>
 
-      <MetaSection title={c("identity")}>
-        <MetaField label={c("facebookPage")}>
-          <select
-            className={metaSelectClass}
-            value={ad.facebookPageId}
-            onChange={(e) => {
-              const pageId = e.target.value;
-              const page = pages.find((p) => p.id === pageId);
-              onChange({
-                facebookPageId: pageId,
-                facebookPageName: page?.name || "",
-              });
-            }}
-          >
-            <option value="">{c("selectFacebookPage")}</option>
-            {pages.map((page) => (
-              <option key={page.id} value={page.id}>
-                {page.name}
-              </option>
-            ))}
-          </select>
-        </MetaField>
-        {showLeadgenTos ? (
-          <LeadgenTosCard
-            businessId={businessId}
-            pageId={ad.facebookPageId}
-            pageName={ad.facebookPageName}
-          />
-        ) : null}
+      <MetaSection title={c("identity")} status={ad.facebookPageId ? "ok" : "warn"}>
+        <AdIdentitySection
+          ad={ad}
+          pages={pages}
+          businessId={businessId}
+          objective={objective}
+          conversionLocation={conversionLocation}
+          showLeadgenTos={showLeadgenTos}
+          whatsappPhone={whatsappPhone}
+          whatsappDisplayNumber={whatsappDisplayNumber}
+          onChange={onChange}
+          onWhatsAppSelect={onWhatsAppSelect}
+          onConnectionRefresh={onConnectionRefresh}
+        />
       </MetaSection>
 
       <MetaSection

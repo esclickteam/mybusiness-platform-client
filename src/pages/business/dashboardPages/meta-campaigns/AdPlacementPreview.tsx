@@ -5,6 +5,7 @@ import { ImagePlus, MoreHorizontal } from "lucide-react";
 export type AdPlacementPreviewProps = {
   adFormat: string;
   pageName: string;
+  avatarUrl?: string;
   primaryText: string;
   headline: string;
   description?: string;
@@ -32,6 +33,7 @@ function isInstagramFormat(adFormat: string) {
 export default function AdPlacementPreview({
   adFormat,
   pageName,
+  avatarUrl,
   primaryText,
   headline,
   description,
@@ -45,7 +47,12 @@ export default function AdPlacementPreview({
   const { t } = useTranslation();
   const story = isStoryFormat(adFormat);
   const instagram = isInstagramFormat(adFormat);
-  const pageInitial = (pageName || "P").trim().slice(0, 1).toUpperCase() || "P";
+  const pageInitial = (pageName || "P").trim().replace(/^@/, "").slice(0, 1).toUpperCase() || "P";
+  const avatar = avatarUrl ? (
+    <img src={avatarUrl} alt="" className="h-full w-full object-cover" />
+  ) : (
+    pageInitial
+  );
   const domain =
     displayLink ||
     String(link || "")
@@ -70,8 +77,8 @@ export default function AdPlacementPreview({
             <div className="h-0.5 flex-1 rounded-full bg-white/35" />
           </div>
           <div className="absolute inset-x-0 top-5 z-20 flex items-center gap-2 px-3">
-            <div className="flex h-8 w-8 items-center justify-center rounded-full bg-gradient-to-br from-fuchsia-500 to-amber-400 text-xs font-black text-white">
-              {pageInitial}
+            <div className="flex h-8 w-8 items-center justify-center overflow-hidden rounded-full bg-gradient-to-br from-fuchsia-500 to-amber-400 text-xs font-black text-white">
+              {avatar}
             </div>
             <div className="min-w-0 flex-1">
               <p className="truncate text-xs font-black text-white drop-shadow">
@@ -133,13 +140,13 @@ export default function AdPlacementPreview({
         <div className="flex items-center gap-3 px-3 py-2.5">
           <div
             className={[
-              "flex h-10 w-10 items-center justify-center text-sm font-black text-white",
+              "flex h-10 w-10 items-center justify-center overflow-hidden text-sm font-black text-white",
               instagram
                 ? "rounded-full bg-gradient-to-br from-fuchsia-500 via-rose-500 to-amber-400"
                 : "rounded-full bg-[#1877F2]",
             ].join(" ")}
           >
-            {pageInitial}
+            {avatar}
           </div>
           <div className="min-w-0 flex-1">
             <p className="truncate text-sm font-black text-slate-900">

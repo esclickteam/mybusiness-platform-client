@@ -5,6 +5,7 @@ import type { MetaLeadForm } from "../../../../../../api/metaCampaignsApi";
 import type { AdDraft, InstantFormItem } from "../adsManagerTypes";
 import AdPlacementPreview from "../../AdPlacementPreview";
 import InstantFormFlowPreview from "../InstantFormFlowPreview";
+import { previewIdentityForFormat, publishableMetaActorId } from "../adIdentity";
 import { metaCtaLabel, usesInstantFormDestination } from "../metaAdCtas";
 import {
   MetaSidebarCard,
@@ -194,7 +195,12 @@ export default function AdInsightsSidebar({
                   </p>
                   <AdPlacementPreview
                     adFormat="DESKTOP_FEED_STANDARD"
-                    pageName={ad.facebookPageName || cc("yourPage")}
+                    pageName={
+                      previewIdentityForFormat("DESKTOP_FEED_STANDARD", ad, cc("yourPage")).name
+                    }
+                    avatarUrl={
+                      previewIdentityForFormat("DESKTOP_FEED_STANDARD", ad, cc("yourPage")).avatarUrl
+                    }
                     primaryText={ad.primaryText}
                     headline={ad.headline}
                     description={ad.description}
@@ -206,6 +212,51 @@ export default function AdInsightsSidebar({
                       ad.creativeFormat === "video" ? "video" : "single"
                     }
                   />
+                  {publishableMetaActorId(ad.instagramAccountId) ? (
+                    <div className="mt-4">
+                      <p className="mb-2 text-[12px] font-bold text-[#65676B]">Instagram</p>
+                      <AdPlacementPreview
+                        adFormat="INSTAGRAM_STANDARD"
+                        pageName={
+                          previewIdentityForFormat("INSTAGRAM_STANDARD", ad, cc("yourPage")).name
+                        }
+                        avatarUrl={
+                          previewIdentityForFormat("INSTAGRAM_STANDARD", ad, cc("yourPage")).avatarUrl
+                        }
+                        primaryText={ad.primaryText}
+                        headline={ad.headline}
+                        description={ad.description}
+                        ctaLabel={ctaLabel}
+                        imageUrl={ad.imagePreviewUrl}
+                        displayLink={ad.displayLink}
+                        link={ad.websiteUrl}
+                        creativeFormat={ad.creativeFormat === "video" ? "video" : "single"}
+                      />
+                    </div>
+                  ) : null}
+                  {publishableMetaActorId(ad.threadsAccountId) &&
+                  publishableMetaActorId(ad.instagramAccountId) ? (
+                    <div className="mt-4">
+                      <p className="mb-2 text-[12px] font-bold text-[#65676B]">Threads</p>
+                      <AdPlacementPreview
+                        adFormat="THREADS_STREAM"
+                        pageName={
+                          previewIdentityForFormat("THREADS_STREAM", ad, cc("yourPage")).name
+                        }
+                        avatarUrl={
+                          previewIdentityForFormat("THREADS_STREAM", ad, cc("yourPage")).avatarUrl
+                        }
+                        primaryText={ad.primaryText}
+                        headline={ad.headline}
+                        description={ad.description}
+                        ctaLabel={ctaLabel}
+                        imageUrl={ad.imagePreviewUrl}
+                        displayLink={ad.displayLink}
+                        link={ad.websiteUrl}
+                        creativeFormat={ad.creativeFormat === "video" ? "video" : "single"}
+                      />
+                    </div>
+                  ) : null}
                 </div>
 
                 {usesInstantForms ? (
