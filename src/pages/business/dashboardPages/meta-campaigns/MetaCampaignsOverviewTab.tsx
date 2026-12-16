@@ -702,7 +702,7 @@ export default function MetaCampaignsOverviewTab() {
         accountName={selectedAccount?.name}
         pageName={data?.connection?.selectedPage?.pageName}
         instagramConnected={!instagramMissing}
-        instagramUsername={instagramAccount.username}
+        instagramUsername={instagramAccount.usernames.join(", ")}
         tokenHealthy={tokenLinked}
         lastSync={
           lastUpdatedAt

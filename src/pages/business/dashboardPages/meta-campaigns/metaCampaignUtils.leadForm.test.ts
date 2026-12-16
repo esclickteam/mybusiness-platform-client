@@ -53,6 +53,8 @@ describe("connectedInstagramAccount", () => {
         },
       ],
     });
-    expect(account).toEqual({ id: "17841400000000000", username: "bizuply" });
+    expect(account.id).toBe("17841400000000000");
+    expect(account.username).toBe("bizuply");
+    expect(account.usernames).toEqual(["bizuply"]);
   });
 });
