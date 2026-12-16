@@ -680,11 +680,13 @@ export function connectedInstagramAccount(
       id?: string;
       instagramBusinessAccountId?: string;
       instagramUsername?: string;
+      instagramAccounts?: Array<{ id?: string; username?: string }>;
     }>;
     selectedPage?: {
       pageId?: string;
       instagramBusinessAccountId?: string;
       instagramUsername?: string;
+      instagramAccounts?: Array<{ id?: string; username?: string }>;
     } | null;
   } | null,
   pageId?: string
@@ -693,15 +695,32 @@ export function connectedInstagramAccount(
   const page =
     (connection?.pages || []).find((row) => String(row?.id || "") === selectedId) ||
     null;
+  const accounts = (
+    page?.instagramAccounts ||
+    connection?.selectedPage?.instagramAccounts ||
+    []
+  ).filter((row) => String(row?.id || "").trim());
   const id = String(
     page?.instagramBusinessAccountId ||
       connection?.selectedPage?.instagramBusinessAccountId ||
+      accounts[0]?.id ||
       ""
   ).trim();
   const username = String(
-    page?.instagramUsername || connection?.selectedPage?.instagramUsername || ""
+    page?.instagramUsername ||
+      connection?.selectedPage?.instagramUsername ||
+      accounts.find((row) => row.id === id)?.username ||
+      accounts[0]?.username ||
+      ""
   )
     .trim()
     .replace(/^@/, "");
-  return { id, username };
+  const usernames = [
+    ...new Set(
+      [username, ...accounts.map((row) => String(row.username || "").replace(/^@/, ""))]
+        .map((row) => row.trim())
+        .filter(Boolean)
+    ),
+  ];
+  return { id, username, usernames };
 }

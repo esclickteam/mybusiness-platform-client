@@ -14,6 +14,7 @@ export type MetaAdsPage = {
   name: string;
   instagramBusinessAccountId?: string;
   instagramUsername?: string;
+  instagramAccounts?: Array<{ id: string; username?: string; source?: string }>;
 };
 
 export type MetaSelectedAdAccount = {

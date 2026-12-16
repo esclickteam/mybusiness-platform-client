@@ -295,8 +295,8 @@ export default function MetaCampaignsSettingsTab() {
             <div className="flex flex-wrap justify-between gap-2">
               <dt>{t("metaCampaigns.ux.instagram")}</dt>
               <dd className="font-black text-slate-900">
-                {instagramAccount.username
-                  ? `@${instagramAccount.username}`
+                {instagramAccount.usernames.length
+                  ? instagramAccount.usernames.map((name) => `@${name}`).join(", ")
                   : instagramConnected
                     ? t("metaCampaigns.ux.connected")
                     : t("metaCampaigns.overview.instagramNotConnected")}

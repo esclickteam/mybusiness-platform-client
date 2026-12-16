@@ -40,7 +40,11 @@ export default function MetaAdsConnectionHealth({
           <p className="text-sm font-semibold text-slate-600" data-testid="meta-instagram-status">
             {t("metaCampaigns.ux.instagram")}:{" "}
             {instagramUsername
-              ? `@${instagramUsername.replace(/^@/, "")}`
+              ? instagramUsername
+                  .split(",")
+                  .map((name) => `@${name.trim().replace(/^@/, "")}`)
+                  .filter((name) => name !== "@")
+                  .join(", ")
               : instagramConnected
                 ? t("metaCampaigns.ux.connected")
                 : t("metaCampaigns.overview.instagramNotConnected")}
