@@ -17,15 +17,16 @@ import { getApiErrorMessage } from "../../../../../utils/apiErrorMessage";
 import { downloadBlob, downloadText, periodChange, toCsv } from "../crmUi";
 import { useLocaleDir } from "../../../../../hooks/useLocaleDir";
 
-function isoDate(date: Date) {
-  return date.toISOString().slice(0, 10);
+function localIsoDate(date: Date) {
+  const pad = (value: number) => String(value).padStart(2, "0");
+  return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}`;
 }
 
 export default function CRMReportsPage() {
   const { t } = useTranslation();
   const dir = useLocaleDir();
-  const [to, setTo] = useState(isoDate(new Date()));
-  const [from, setFrom] = useState(isoDate(new Date(Date.now() - 29 * 86400000)));
+  const [to, setTo] = useState(localIsoDate(new Date()));
+  const [from, setFrom] = useState(localIsoDate(new Date(Date.now() - 29 * 86400000)));
   const [data, setData] = useState<any>(null);
   const [funnel, setFunnel] = useState<Array<{ key: string; label: string; count: number; amount: number }>>([]);
   const [error, setError] = useState("");
@@ -56,11 +57,11 @@ export default function CRMReportsPage() {
   const previous = data?.metrics?.previous || {};
   const series = data?.metrics?.series || [];
   const statusEntries = Object.entries(data?.metrics?.byStatus || {}).map(([name, count]) => ({
-    name,
+    name: t(`crm.leads.statuses.${name}`, { defaultValue: name }),
     count,
   }));
   const sourceEntries = Object.entries(data?.metrics?.bySource || {}).map(([name, count]) => ({
-    name,
+    name: t(`crm.workspace.sourceBuckets.${name}`, { defaultValue: name }),
     count,
   }));
 
@@ -156,6 +157,10 @@ export default function CRMReportsPage() {
                   <div className={`crm-delta ${delta.dir === "down" ? "text-rose-600" : delta.dir === "up" ? "text-emerald-600" : "text-slate-400"}`}>
                     {delta.label} {t("crm.workspace.vsPreviousPeriod")}
                   </div>
+                ) : prev != null && Number(prev) === 0 ? (
+                  <div className="crm-delta text-slate-400">
+                    {t("crm.workspace.previousCount", { count: 0 })}
+                  </div>
                 ) : null}
               </div>
             );
@@ -224,7 +229,7 @@ export default function CRMReportsPage() {
           <ul className="space-y-1 text-sm font-bold">
             {(data?.metrics?.byAgent || []).map((row: any) => (
               <li key={row.assignedToUserId || row.assignedToName}>
-                {row.assignedToName}: {row.leads} / {row.converted}
+                {row.assignedToUserId ? row.assignedToName : t("crm.leads.unassignedAgent")}: {row.leads} / {row.converted}
               </li>
             ))}
           </ul>

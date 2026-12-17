@@ -64,7 +64,7 @@ describe("CRMReportsPage", () => {
         byStatus: { new: 1 },
         bySource: { meta: 2 },
         dealsByMonth: [{ month: "2026-01", amount: 80 }],
-        byAgent: [{ assignedToName: "Dana", leads: 2, converted: 1 }],
+        byAgent: [{ assignedToUserId: "u1", assignedToName: "Dana", leads: 2, converted: 1 }],
       },
     });
   });

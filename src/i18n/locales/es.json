@@ -4345,7 +4345,10 @@
         "metaForm": "Formulario de anuncios de Meta Lead",
         "googleForm": "Formulario de leads de Google Ads",
         "websiteForm": "Formulario de sitio web",
-        "manualLead": "lead manual"
+        "manualLead": "lead manual",
+        "whatsapp": "WhatsApp",
+        "instagram": "Instagram",
+        "facebook": "Facebook"
       },
       "adNetworks": {
         "title": "Elige una red de anuncios",
@@ -5483,6 +5486,13 @@
           "funnel": "Embudo de ventas"
         },
         "vsPreviousPeriod": "frente al período anterior",
+      "previousCount": "{{count}} en el período anterior",
+      "sourceBuckets": {
+        "meta": "Meta",
+        "google": "Google",
+        "website": "Sitio web",
+        "other": "Otro"
+      },
         "metric": "Métrica",
         "value": "Valor"
       }

@@ -4345,7 +4345,10 @@
         "metaForm": "Formulário do Meta Lead Ads",
         "googleForm": "Formulário de lead do Google Ads",
         "websiteForm": "Formulário do site",
-        "manualLead": "Guia manual"
+        "manualLead": "Guia manual",
+        "whatsapp": "WhatsApp",
+        "instagram": "Instagram",
+        "facebook": "Facebook"
       },
       "adNetworks": {
         "title": "Escolha uma rede de anúncios",
@@ -5483,6 +5486,13 @@
           "funnel": "Funil de vendas"
         },
         "vsPreviousPeriod": "em relação ao período anterior",
+      "previousCount": "{{count}} no período anterior",
+      "sourceBuckets": {
+        "meta": "Meta",
+        "google": "Google",
+        "website": "Site",
+        "other": "Outro"
+      },
         "metric": "Métrica",
         "value": "Valor"
       }

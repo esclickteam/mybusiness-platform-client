@@ -798,7 +798,7 @@ export default function CRMLeadsWorkspace({
                         </p>
                       ) : null}
                       <p className="mt-1 text-[10px] font-semibold text-slate-400">
-                        {lead.assignedToName || t("crm.leads.unassignedAgent")} · {leadSourceLabel(lead) || "—"}
+                        {lead.assignedToName || t("crm.leads.unassignedAgent")} · {leadSourceLabel(lead, t) || "—"}
                       </p>
                     </article>
                   ))}
@@ -1007,7 +1007,7 @@ function renderCell(lead: WorkspaceLead, column: string, locale: string, t: (key
         ? formatDeal(lead.openDealAmount, lead.openDealCurrency, locale)
         : "";
     case "source":
-      return leadSourceLabel(lead) ? <span className="crm-source">{leadSourceLabel(lead)}</span> : "";
+      return leadSourceLabel(lead, t) ? <span className="crm-source">{leadSourceLabel(lead, t)}</span> : "";
     case "campaign":
       return lead.campaignName || lead.campaignId || "";
     case "form":
