@@ -154,10 +154,14 @@ describe("CRMLeadsWorkspace isolated UI", () => {
     fireEvent.change(screen.getByPlaceholderText("crm.leads.manualPhone"), {
       target: { value: "0503333333" },
     });
+    fireEvent.change(screen.getByPlaceholderText("crm.leads.manualCompany"), {
+      target: { value: "Northwind" },
+    });
     fireEvent.click(screen.getByText("crm.leads.manualSave"));
     await waitFor(() => {
       expect(createManualLead).toHaveBeenCalledWith({
         name: "Noa Levi",
+        company: "Northwind",
         phone: "0503333333",
         email: "",
         message: "",

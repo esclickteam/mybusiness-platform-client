@@ -21,6 +21,7 @@ describe("lead list state persistence", () => {
     expect(loaded.status).toBe("contacted");
     expect(loaded.assignedTo).toBe("unassigned");
     expect(loaded.viewMode).toBe("kanban");
+    expect(loaded.visibleColumns.indexOf("company")).toBe(loaded.visibleColumns.indexOf("name") + 1);
     expect(storageKey(businessId)).toContain("biz-1");
   });
 });

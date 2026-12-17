@@ -22,11 +22,12 @@ Status words mean different things:
 | Dashboard | Lead sources, tasks, activity, connections, widget visibility | Deployed, not verified | Client PR 1294 `d7f116ee` is on app.bizuply.com. Server PR 979 `bb79e7f4` checks were green. Not yet checked inside a signed-in business. |
 | CRM | Manual lead, deal value, resizable columns | Done | Client PRs 1289–1290, server PRs 976–977 |
 | CRM | Lead list summary, row call and WhatsApp, side record | Merged | Client PR 1297 `5b1f6cc9`. Not checked in a signed-in business. |
-| CRM | Client record opens beside the list | In progress | The list stays mounted. Escape and the scrim close the record. Not signed-in verified. |
-| CRM | Status, source, and owner filters stay visible | In progress | Extra filters stay behind the filter button. |
+| CRM | Client record opens beside the list | Deployed, not verified | Client PR 1298 `931dee26` has a Production deployment recorded at 20:21 (Asia/Jerusalem). Not checked in a signed-in business. |
+| CRM | Status, source, and owner filters stay visible | Merged | Included in PR 1298. Not signed-in verified. |
+| CRM | Company on the lead | In progress | Saved on the lead, including older leads with an empty company. Create, edit, search, import, export, and merge. |
 | Tests | Homepage headline rises only after the first paint | Merged | Client PR 1297. First paint has no rise class. The next frame adds it. Reduced motion never adds it. Not watched on www.bizuply.com. |
-| Deploy | Production builds from `main` only | In progress | `vercel.json` turns off every other branch. Parallel production builds stay available. On-demand concurrency is billed at $0.0035 per CPU minute after the Pro allowance. No extra subscription. |
-| Demo | Internal business with every module and fictional data | Blocked | This environment has no production database credential. The existing admin route `POST /api/admin/demo-accounts` was not called. |
+| Deploy | Production builds from `main` only | Merged, not confirmed in the Vercel account | `vercel.json` disables deployments for branches other than `main`, and `scripts/vercel-ignore-non-main.mjs` skips a build unless the branch is `main` or the target is production. PR 1298 merged while the only GitHub check still running was Bridge safety, and required checks were zero, so a missing preview did not block that merge. Parallel builds were not verified in the Vercel account. |
+| Demo | Internal business with every module and fictional data | Waiting on an admin session | Use `/admin/demo-accounts` while signed in as `role: admin`. This agent has no admin access token. |
 | Tests | Automation navigation map | Merged | PR 1295 keeps the map that the editor is required to show. The old test forbade the map. |
 | Automations | Editor undo, redo, minimap, version history, node errors | Done | Client PR 1291, server PR 978 |
 | Automations | Flatter management list | Done | Client PR 1292 |

@@ -4257,6 +4257,7 @@
       "manualPhone": "Teléfono",
       "manualEmail": "Correo",
       "manualNote": "Nota",
+      "manualCompany": "Empresa",
       "manualSave": "Guardar lead",
       "manualSaveAnyway": "Guardar de todos modos",
       "manualDuplicate": "Ya existe un lead con este teléfono o correo.",
@@ -5418,6 +5419,7 @@
         },
         "cols": {
           "name": "Nombre",
+          "company": "Empresa",
           "phone": "Teléfono",
           "email": "Correo",
           "status": "Estado",

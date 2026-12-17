@@ -36,6 +36,7 @@ export type WorkspaceLead = {
   fullName?: string;
   phone?: string;
   email?: string;
+  company?: string;
   status?: string;
   stageKey?: string;
   source?: string;
@@ -179,6 +180,7 @@ export async function exportLeadsJson(query: LeadListQuery) {
 
 export async function createManualLead(payload: {
   name: string;
+  company?: string;
   phone?: string;
   email?: string;
   message?: string;

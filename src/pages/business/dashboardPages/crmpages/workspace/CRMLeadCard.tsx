@@ -94,6 +94,7 @@ export default function CRMLeadCard({
   const [dealAmount, setDealAmount] = useState("");
   const [customValues, setCustomValues] = useState<Record<string, unknown>>({});
   const [status, setStatus] = useState("new");
+  const [company, setCompany] = useState("");
   const [reloadToken, setReloadToken] = useState(0);
   const seenLeadId = useRef("");
   const recordReady = Boolean(lead && String(lead._id) === String(leadId));
@@ -126,6 +127,7 @@ export default function CRMLeadCard({
       setDealName("");
       setDealAmount("");
       setCustomValues({});
+      setCompany("");
       setTimeline([]);
       setDeals([]);
     }
@@ -146,6 +148,7 @@ export default function CRMLeadCard({
           return;
         }
         setLead(next);
+        setCompany(next.company || "");
         setStatus(next.status || "new");
         setCustomValues(next.customValues || {});
         setFields(settings.leadCustomFields || []);
@@ -330,17 +333,35 @@ export default function CRMLeadCard({
                 <span aria-hidden="true">{name.trim().slice(0, 1).toUpperCase()}</span>
                 <div>
                   <strong>{name}</strong>
-                  <p>{lead.phone || lead.email || t("crm.common.noPhone")}</p>
+                  <p>{lead.company || lead.phone || lead.email || t("crm.common.noPhone")}</p>
                 </div>
               </div>
               <div className="crm-facts">
                 <Fact label={t("crm.common.name")} value={name} />
+                <Fact label={t("crm.leads.manualCompany")} value={lead.company} />
                 <Fact label={t("crm.common.phone")} value={lead.phone} ltr />
                 <Fact label={t("crm.common.email")} value={lead.email} />
                 <Fact label={t("crm.common.status")} value={statusLabel} />
                 <Fact label={t("crm.leads.table.agent")} value={lead.assignedToName || t("crm.leads.unassignedAgent")} />
                 <Fact label={t("crm.leads.table.source")} value={leadSourceLabel(lead)} />
               </div>
+              <label className="crm-field">
+                <span>{t("crm.leads.manualCompany")}</span>
+                <input
+                  value={company}
+                  maxLength={160}
+                  onChange={(event) => setCompany(event.target.value)}
+                  onBlur={() => {
+                    if (!recordReady || !lead || company.trim() === (lead.company || "")) return;
+                    void patchLead(lead._id, {
+                      company: company.trim(),
+                      expectedUpdatedAt: lead.updatedAt,
+                    })
+                      .then(() => flash(t("crm.workspace.saved")))
+                      .catch((err) => setError(getApiErrorMessage(err, t("crm.leads.errors.requestFailed"))));
+                  }}
+                />
+              </label>
               <label className="crm-field">
                 <span>{t("crm.leads.table.agent")}</span>
                 <select
