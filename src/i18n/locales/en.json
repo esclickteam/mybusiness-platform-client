@@ -911,6 +911,9 @@
       "unsupportedTrigger": "Old or unsupported trigger",
       "updatePublished": "Update the published version from the current draft",
       "publishAutomation": "Publish the automation",
+      "messageBody": "Message",
+      "buttonTitle": "Button {{n}}",
+      "replyTimeoutHours": "Hours to wait for a reply",
       "undo": "Undo",
       "redo": "Redo"
     },
@@ -954,7 +957,12 @@
         "ai_draft_email": "AI · Email draft",
         "ai_suggest_next_action": "AI · Suggest next action",
         "ai_daily_leads_digest": "AI · Daily leads digest",
-        "ai_daily_agenda_digest": "AI · Daily agenda digest"
+        "ai_daily_agenda_digest": "AI · Daily agenda digest",
+        "send_whatsapp_buttons": "WhatsApp message with buttons",
+        "wait_for_reply": "Wait for the customer's reply",
+        "create_product_demo_link": "Create a product demo link",
+        "prepare_rep_demo": "Schedule a demo with a rep",
+        "mark_whatsapp_opt_out": "Mark the lead as opted out of WhatsApp"
       },
       "actionShort": {
         "whatsapp_template": "WhatsApp",
@@ -980,7 +988,12 @@
         "ai_draft_email": "AI · Email draft",
         "ai_suggest_next_action": "AI · Suggest action",
         "ai_daily_leads_digest": "AI · Daily leads digest",
-        "ai_daily_agenda_digest": "AI · Daily agenda digest"
+        "ai_daily_agenda_digest": "AI · Daily agenda digest",
+        "send_whatsapp_buttons": "Buttons",
+        "wait_for_reply": "Wait for reply",
+        "create_product_demo_link": "Demo link",
+        "prepare_rep_demo": "Rep demo",
+        "mark_whatsapp_opt_out": "Opt out"
       },
       "actionDesc": {
         "whatsapp_template": "Sends a message template",
@@ -1006,7 +1019,12 @@
         "ai_draft_email": "Drafts an email to the client",
         "ai_suggest_next_action": "Suggests the next action for the rep",
         "ai_daily_leads_digest": "Summarizes new leads",
-        "ai_daily_agenda_digest": "Summarizes tasks and appointments"
+        "ai_daily_agenda_digest": "Summarizes tasks and appointments",
+        "send_whatsapp_buttons": "Sends a session message with reply buttons",
+        "wait_for_reply": "Waits for a button click or a free-text reply",
+        "create_product_demo_link": "Creates a real product demo link",
+        "prepare_rep_demo": "Books from the live calendar or creates a callback task",
+        "mark_whatsapp_opt_out": "Stops future WhatsApp messages to this lead"
       },
       "conditions": {
         "no_response": "No contact was made",

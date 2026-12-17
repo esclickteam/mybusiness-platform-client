@@ -913,6 +913,9 @@
       "unsupportedTrigger": "محفّز قديم أو غير مدعوم",
       "updatePublished": "تحديث النسخة المنشورة من المسودة الحالية",
       "publishAutomation": "نشر الأتمتة",
+      "messageBody": "الرسالة",
+      "buttonTitle": "زر {{n}}",
+      "replyTimeoutHours": "ساعات انتظار الرد",
       "undo": "تراجع",
       "redo": "إعادة"
     },
@@ -956,7 +959,12 @@
         "ai_draft_email": "ذكاء اصطناعي · مسودة بريد",
         "ai_suggest_next_action": "ذكاء اصطناعي · اقتراح الإجراء التالي",
         "ai_daily_leads_digest": "ذكاء اصطناعي · ملخص يومي للعملاء المحتملين",
-        "ai_daily_agenda_digest": "ذكاء اصطناعي · ملخص يومي للجدول"
+        "ai_daily_agenda_digest": "ذكاء اصطناعي · ملخص يومي للجدول",
+        "send_whatsapp_buttons": "رسالة واتساب مع أزرار",
+        "wait_for_reply": "انتظار رد العميل",
+        "create_product_demo_link": "إنشاء رابط عرض توضيحي",
+        "prepare_rep_demo": "جدولة عرض مع مندوب",
+        "mark_whatsapp_opt_out": "تعليم العميل كرافض لواتساب"
       },
       "actionShort": {
         "whatsapp_template": "واتساب",
@@ -982,7 +990,12 @@
         "ai_draft_email": "ذكاء اصطناعي · مسودة بريد",
         "ai_suggest_next_action": "ذكاء اصطناعي · اقتراح إجراء",
         "ai_daily_leads_digest": "ذكاء اصطناعي · ملخص يومي للعملاء المحتملين",
-        "ai_daily_agenda_digest": "ذكاء اصطناعي · ملخص يومي للجدول"
+        "ai_daily_agenda_digest": "ذكاء اصطناعي · ملخص يومي للجدول",
+        "send_whatsapp_buttons": "أزرار",
+        "wait_for_reply": "انتظار الرد",
+        "create_product_demo_link": "رابط العرض",
+        "prepare_rep_demo": "عرض مع مندوب",
+        "mark_whatsapp_opt_out": "إلغاء"
       },
       "actionDesc": {
         "whatsapp_template": "يرسل قالب رسالة",
@@ -1008,7 +1021,12 @@
         "ai_draft_email": "يصيغ بريدًا للعميل",
         "ai_suggest_next_action": "يقترح الإجراء التالي للمندوب",
         "ai_daily_leads_digest": "يلخص العملاء المحتملين الجدد",
-        "ai_daily_agenda_digest": "يلخص المهام والمواعيد"
+        "ai_daily_agenda_digest": "يلخص المهام والمواعيد",
+        "send_whatsapp_buttons": "يرسل رسالة جلسة مع أزرار",
+        "wait_for_reply": "ينتظر ضغط زر أو رداً حراً",
+        "create_product_demo_link": "ينشئ رابط عرض حقيقي",
+        "prepare_rep_demo": "يستخدم التقويم الفعلي أو ينشئ مهمة معاودة اتصال",
+        "mark_whatsapp_opt_out": "يوقف رسائل واتساب المستقبلية لهذا العميل"
       },
       "conditions": {
         "no_response": "لم يتم التواصل",
