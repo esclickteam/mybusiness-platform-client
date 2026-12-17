@@ -38,6 +38,7 @@ import {
   ADMIN_MANAGED_PAGE_SLOT,
   adminManagedSyncFinished,
   adminManagedWhatsAppCopy,
+  managedConnectionHeadline,
   embeddedSignupIsSendVerified,
   PENDING_ADMIN_EMBEDDED_SIGNUP_KEY,
   readPendingAdminEmbeddedSignup,
@@ -800,6 +801,8 @@ export default function AdminManagedWhatsApp() {
   );
   const usSummary = fixedConnections.find((c) => c.connectionId === US_CONNECTION_ID);
   const usReady = isManagedConnectionReady(usSummary);
+  const canSend = usSummary?.sendReady === true;
+  const sendBlocked = connectionReady && usSummary?.sendPermissionOk === false;
   const showIlCredentialForm = false;
   // Show USA detail + PIN whenever credentials exist or active status needs registration —
   // never hide the PIN form behind a misleading "Not connected" card state.
@@ -1118,13 +1121,15 @@ export default function AdminManagedWhatsApp() {
                       labelBad={copy.tokenMissing}
                     />
                     <StatusPill
-                      ok={connectionReady}
+                      ok={connectionReady && !sendBlocked}
                       labelOk={
-                        sendRegistered
-                          ? copy.connectionReadyLabel
-                          : copy.connectionConfiguredLabel
+                        canSend
+                          ? copy.ready
+                          : sendRegistered
+                            ? copy.connectionReadyLabel
+                            : copy.connectionConfiguredLabel
                       }
-                      labelBad={copy.connectionNotReady}
+                      labelBad={sendBlocked ? copy.noSendPermission : copy.connectionNotReady}
                     />
                     <StatusPill
                       ok={sendRegistered}
@@ -1270,11 +1275,15 @@ export default function AdminManagedWhatsApp() {
                       {copy.managedConnection}
                     </div>
                     <div style={{ fontSize: 16, fontWeight: 700 }}>
-                      {!connectionReady
-                        ? "NOT READY"
-                        : sendRegistered
-                          ? "READY TO SEND"
-                          : "CONFIGURED · PIN REQUIRED"}
+                      {managedConnectionHeadline({
+                        connectionReady,
+                        canSend,
+                        sendBlocked,
+                        sendRegistered,
+                        readyLabel: copy.ready,
+                        blockedLabel: copy.noSendPermission,
+                        configuredLabel: copy.connectionConfiguredLabel,
+                      })}
                     </div>
                   </div>
                   <div>

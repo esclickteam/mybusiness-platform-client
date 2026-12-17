@@ -327,6 +327,22 @@ const ENGLISH_COPY: typeof HEBREW_COPY = {
 
 export type AdminManagedWhatsAppCopy = typeof HEBREW_COPY;
 
+export function managedConnectionHeadline(input: {
+  connectionReady: boolean;
+  canSend: boolean;
+  sendBlocked: boolean;
+  sendRegistered: boolean;
+  readyLabel: string;
+  blockedLabel: string;
+  configuredLabel: string;
+}) {
+  if (!input.connectionReady) return "NOT READY";
+  if (input.canSend) return input.readyLabel;
+  if (input.sendBlocked) return input.blockedLabel;
+  if (input.sendRegistered) return input.configuredLabel;
+  return "CONFIGURED · PIN REQUIRED";
+}
+
 export function adminManagedWhatsAppCopy(language?: string): AdminManagedWhatsAppCopy {
   const english = String(language || "").toLowerCase().startsWith("en");
   return english ? ENGLISH_COPY : HEBREW_COPY;
