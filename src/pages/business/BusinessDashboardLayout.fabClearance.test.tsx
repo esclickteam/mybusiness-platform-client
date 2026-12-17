@@ -17,7 +17,17 @@ vi.mock("../../context/AiContext", () => ({ AiProvider: ({ children }: any) => <
 vi.mock("../../api", () => ({ default: { get: vi.fn(() => Promise.resolve({ data: {} })), post: vi.fn() } }));
 vi.mock("../../utils/push", () => ({ ensurePushSubscription: vi.fn(), listenForPushSubscriptionChange: () => () => undefined }));
 vi.mock("../../components/FacebookStyleNotifications", () => ({ default: () => null }));
-vi.mock("../../components/BusinessWorkspaceNav", () => ({ default: () => null }));
+vi.mock("../../components/BusinessWorkspaceNav", () => ({
+  default: () => null,
+  useWorkspaceDestinations: () => ({
+    visibleItems: [],
+    t: (key: string) => key,
+    dir: "rtl",
+    showProductSwitcher: false,
+    activeProducts: [],
+    businessId: "6ac4bf508f33d9c9db432a3f",
+  }),
+}));
 vi.mock("../../components/LanguageSwitcher", () => ({ default: () => null }));
 vi.mock("../../guidedDemo/GuidedDemoResetControl", () => ({ default: () => null }));
 

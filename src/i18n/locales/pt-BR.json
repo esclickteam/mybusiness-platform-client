@@ -653,6 +653,15 @@
     "partners": "Programa de parceiros",
     "logoAria": "BizUply casa"
   },
+  "workspaceChrome": {
+    "searchPlaceholder": "Pesquisar no espaço de trabalho",
+    "searchLabel": "Pesquisar",
+    "noResults": "Nenhum resultado",
+    "pages": "Telas",
+    "guides": "Guias",
+    "quickActions": "Ações rápidas",
+    "accountMenu": "Menu da conta"
+  },
   "businessNav": {
     "dashboard": "Painel",
     "crmSystem": "Sistema CRM",

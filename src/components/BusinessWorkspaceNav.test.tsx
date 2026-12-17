@@ -346,7 +346,8 @@ describe("BusinessWorkspaceNav restricted nav allowlist", () => {
     expect(navLink(OTHER_BUSINESS_ID, "billing")).toBeNull();
     expect(navLink(OTHER_BUSINESS_ID, "security")).toBeNull();
     expect(navLink(OTHER_BUSINESS_ID, "BizUply")).toBeNull();
-    expect(screen.getByText("WhatsApp")).toBeTruthy();
+    expect(whatsappLink(OTHER_BUSINESS_ID)).toHaveTextContent("WhatsApp API");
+    expect(screen.queryByText("WhatsApp")).toBeNull();
     expect(screen.queryByText("WhatsApp and campaigns")).toBeNull();
   });
 
@@ -522,5 +523,16 @@ describe("BusinessWorkspaceNav retired modules", () => {
     expect(screen.queryByText("businessNav.collaborations")).toBeNull();
     expect(screen.queryByText("businessNav.editBusinessPage")).toBeNull();
     expect(screen.queryByText("businessNav.viewPublicProfile")).toBeNull();
+  });
+
+  it("hides a category title that only repeats a single screen", async () => {
+    await renderNav({
+      user: { businessId: OTHER_BUSINESS_ID, role: "business", enabledModules: null },
+      urlBusinessId: OTHER_BUSINESS_ID,
+    });
+
+    expect(screen.queryByText("overview")).toBeNull();
+    expect(screen.getByText("crm")).toBeInTheDocument();
+    expect(screen.getByText("account")).toBeInTheDocument();
   });
 });

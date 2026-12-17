@@ -652,6 +652,15 @@
     "partners": "תוכנית שותפים",
     "logoAria": "BizUply — דף הבית"
   },
+  "workspaceChrome": {
+    "searchPlaceholder": "חיפוש במערכת",
+    "searchLabel": "חיפוש",
+    "noResults": "אין תוצאות",
+    "pages": "מסכים",
+    "guides": "מדריכים",
+    "quickActions": "פעולות מהירות",
+    "accountMenu": "תפריט החשבון"
+  },
   "businessNav": {
     "dashboard": "דשבורד",
     "crmSystem": "מערכת CRM",

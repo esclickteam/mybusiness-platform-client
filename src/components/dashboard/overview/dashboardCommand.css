@@ -10,14 +10,11 @@
   flex-direction: column;
   gap: 0.7rem;
   padding: 1rem 1.05rem 0.9rem;
-  background:
-    radial-gradient(28rem 9rem at 100% 0%, rgba(255, 41, 156, 0.1), transparent 68%),
-    radial-gradient(24rem 8rem at 0% 120%, rgba(101, 229, 181, 0.2), transparent 70%),
-    linear-gradient(180deg, #fff 0%, #f7f9ff 100%);
+  background: #fff;
   color: #111932;
   border: 1px solid #e0e6f0;
-  border-radius: 16px;
-  box-shadow: 0 1px 2px rgba(17, 25, 50, 0.04), 0 16px 40px rgba(37, 65, 245, 0.05);
+  border-radius: 8px;
+  box-shadow: 0 1px 2px rgba(17, 25, 50, 0.04);
 }
 
 .bx-hero-top {

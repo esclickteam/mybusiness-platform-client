@@ -123,13 +123,13 @@ export function canSeeSecurityScanner(user: { securityScannerAccess?: boolean } 
   return user?.securityScannerAccess === true;
 }
 
-function workspaceGroup(moduleKey?: string | null) {
-  if (!moduleKey || moduleKey === "dashboard") return "overview";
-  if (moduleKey === "crm" || moduleKey === "automations" || moduleKey === "integrations") {
+function workspaceGroup(item: { moduleKey?: string | null; labelKey?: string }) {
+  if (item.labelKey === "businessNav.helpCenter" || item.moduleKey === "billing") return "account";
+  if (!item.moduleKey || item.moduleKey === "dashboard") return "overview";
+  if (item.moduleKey === "crm" || item.moduleKey === "automations" || item.moduleKey === "integrations") {
     return "crm";
   }
-  if (moduleKey === "whatsapp" || moduleKey === "meta-campaigns") return "channels";
-  if (moduleKey === "billing" || moduleKey === "help-center") return "account";
+  if (item.moduleKey === "whatsapp" || item.moduleKey === "meta-campaigns") return "channels";
   return "work";
 }
 
@@ -197,7 +197,7 @@ function NavItem({
       data-demo-target={demoTarget || undefined}
       className={({ isActive }) =>
         `
-          group relative flex items-center rounded-[6px] transition-colors duration-200
+          bx-nav-link group relative flex items-center rounded-[6px] transition-colors duration-200
           ${
             collapsed
               ? "mx-auto h-10 w-10 justify-center"
@@ -206,7 +206,7 @@ function NavItem({
           text-[13.5px] font-medium tracking-[-0.01em]
           ${
             isActive
-              ? "bg-[#E7FBF3] text-[#111932]"
+              ? "bx-nav-active bg-[#EEF2FF] text-[#111932]"
               : "text-[#111932] hover:bg-[#F5F7FB]"
           }
         `
@@ -240,11 +240,7 @@ function NavItem({
    Component
 ========================= */
 
-export default function BusinessWorkspaceNav({
-  onNavigate,
-  t: tProp,
-  collapsed = false,
-}: BusinessWorkspaceNavProps) {
+export function useWorkspaceDestinations(tProp?: TFunction) {
   const { businessId } = useParams<{ businessId: string }>();
   const { t: tI18n, i18n } = useTranslation();
   const { user } = useAuth() as {
@@ -566,6 +562,23 @@ export default function BusinessWorkspaceNav({
     return isModuleEnabled(enabledModules, item.moduleKey);
   });
 
+  return { visibleItems, t, dir, showProductSwitcher, activeProducts, businessId };
+}
+
+export default function BusinessWorkspaceNav({
+  onNavigate,
+  t: tProp,
+  collapsed = false,
+}: BusinessWorkspaceNavProps) {
+  const { visibleItems, t, dir, showProductSwitcher, activeProducts, businessId } =
+    useWorkspaceDestinations(tProp);
+
+  const groupCount = new Map<string, number>();
+  for (const item of visibleItems) {
+    const group = workspaceGroup(item);
+    groupCount.set(group, (groupCount.get(group) || 0) + 1);
+  }
+
   return (
     <nav
       dir={dir}
@@ -610,9 +623,9 @@ export default function BusinessWorkspaceNav({
         className={`min-h-0 flex-1 space-y-0.5 overflow-x-hidden overflow-y-auto overscroll-contain pb-28 ${collapsed ? "px-1.5 py-1" : "px-2 py-1"}`}
       >
         {visibleItems.map((item, index) => {
-          const group = workspaceGroup(item.moduleKey);
-          const previous = index > 0 ? workspaceGroup(visibleItems[index - 1].moduleKey) : "";
-          const showGroup = !collapsed && group !== previous;
+          const group = workspaceGroup(item);
+          const previous = index > 0 ? workspaceGroup(visibleItems[index - 1]) : "";
+          const showGroup = !collapsed && group !== previous && (groupCount.get(group) || 0) > 1;
           const channelsHaveCampaigns = visibleItems.some(
             (entry) => entry.moduleKey === "meta-campaigns"
           );
