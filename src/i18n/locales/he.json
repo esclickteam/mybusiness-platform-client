@@ -1963,7 +1963,12 @@
       "statusFailed": "שגיאה",
       "statusArchived": "ארכיון",
       "resultNone": "אין עדיין",
-      "resultRunning": "רצה"
+      "resultRunning": "רצה",
+      "executions": "הרצות",
+      "successRate": "אחוז הצלחה",
+      "folder": "תיקייה",
+      "folderAll": "כל התיקיות",
+      "folderPlaceholder": "שם תיקייה"
     },
     "editorPage": {
       "unidentified": "לא הצלחנו לזהות את העסק. רעננו את העמוד.",

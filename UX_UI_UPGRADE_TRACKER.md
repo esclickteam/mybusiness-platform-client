@@ -33,13 +33,19 @@ Status words mean different things:
 | Tests | Automation navigation map | Merged | PR 1295 keeps the map that the editor is required to show. The old test forbade the map. |
 | Automations | Editor undo, redo, minimap, version history, node errors | Done | Client PR 1291, server PR 978 |
 | Automations | Flatter management list | Done | Client PR 1292 |
-| Automations | Success rate, quick pause, duplicate, folders, template catalog, node design, autosave, test runs | Not started | |
+| Automations | Success rate, quick pause, duplicate, folders, template catalog, node design, autosave, test runs | In progress | The list now shows executions, success rate, an inline pause switch, and a folder name saved on the workflow. Duplicate, the template catalog page, editor autosave, and dry-run already exist. Reference images are in `docs/ux-reference/`. |
 | WhatsApp | Inbox with CRM contact pane | Done | Client PR 1293 |
 | WhatsApp | Connection wizard, managed vs own number, overview metrics, templates, assignment, tags, delivery and conversation window, inner tabs | Not started | |
 | Meta campaigns | Overview redesign, compact performance, comparisons, campaign management, preview, filters, duplicate, budget vs spend, CRM link, creation wizard | Not started | Do not restore AI campaign creation. |
 | Websites | My Sites, template gallery, previews, editor, autosave, versions, undo, media, global styles, publish checks | Not started | Keep AI site building. |
 | Billing | Subscription center redesign | Not started | Do not change prices or plans. Keep Stripe and Lemon Squeezy. |
 | Help center | Rewrite 56 guides after the product UI is done | Not started | Five categories only. Fake demo data in screenshots. |
+
+Reference layouts live in `docs/ux-reference/`:
+
+- `dashboard-leads-automations.jpg`
+- `whatsapp-campaigns-sites-billing.jpg`
+- `help-center.jpg`
 
 ## This slice
 

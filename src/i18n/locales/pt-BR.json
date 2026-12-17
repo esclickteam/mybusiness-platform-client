@@ -1966,7 +1966,12 @@
       "statusFailed": "Erro",
       "statusArchived": "Arquivada",
       "resultNone": "Ainda não",
-      "resultRunning": "Em execução"
+      "resultRunning": "Em execução",
+      "executions": "Execuções",
+      "successRate": "Taxa de sucesso",
+      "folder": "Pasta",
+      "folderAll": "Todas as pastas",
+      "folderPlaceholder": "Nome da pasta"
     },
     "editorPage": {
       "unidentified": "Não foi possível identificar o negócio. Atualize a página.",

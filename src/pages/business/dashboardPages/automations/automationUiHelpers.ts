@@ -42,6 +42,14 @@ export function getStatusLabel(
   }
 }
 
+export function workflowSuccessRate(workflow: AutomationWorkflow): number | null {
+  const runs = Number(workflow.stats?.runs || 0);
+  if (!Number.isFinite(runs) || runs <= 0) return null;
+  const success = Number(workflow.stats?.success || 0);
+  if (!Number.isFinite(success) || success < 0) return null;
+  return Math.round((Math.min(success, runs) / runs) * 100);
+}
+
 export function getTriggerLabel(workflow: AutomationWorkflow): string {
   const trigger = (workflow.nodes || []).find((node) => node.type === "trigger");
   if (!trigger) return "—";

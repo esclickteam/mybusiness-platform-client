@@ -1966,7 +1966,12 @@
       "statusFailed": "خطأ",
       "statusArchived": "مؤرشفة",
       "resultNone": "لا يوجد بعد",
-      "resultRunning": "قيد التشغيل"
+      "resultRunning": "قيد التشغيل",
+      "executions": "عمليات التشغيل",
+      "successRate": "نسبة النجاح",
+      "folder": "مجلد",
+      "folderAll": "كل المجلدات",
+      "folderPlaceholder": "اسم المجلد"
     },
     "editorPage": {
       "unidentified": "تعذّر التعرف على العمل. حدّث الصفحة.",
