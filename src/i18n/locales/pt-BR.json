@@ -10742,6 +10742,13 @@
       "delivered": "Entregue",
       "read": "Ler",
       "failed": "Fracassado",
+      "metrics": {
+        "sent": "Enviadas",
+        "delivered": "Entregues",
+        "read": "Lidas",
+        "failed": "Falhas",
+        "vsPrevious": "em relação aos 7 dias anteriores"
+      },
       "neverSynced": "Nunca",
       "syncHint": "Armazenado em cache localmente. Use Sync with Meta para uma nova atualização.",
       "profileTitle": "Perfil comercial",

@@ -9263,6 +9263,13 @@
       "delivered": "נמסרו",
       "read": "נקראו",
       "failed": "נכשלו",
+      "metrics": {
+        "sent": "נשלחו",
+        "delivered": "נמסרו",
+        "read": "נקראו",
+        "failed": "נכשלו",
+        "vsPrevious": "מול 7 הימים הקודמים"
+      },
       "neverSynced": "מעולם לא",
       "syncHint": "נשמר במטמון. לסנכרון טרי לחצו על סנכרון עם Meta.",
       "profileTitle": "פרופיל עסקי",

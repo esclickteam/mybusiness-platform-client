@@ -2,7 +2,7 @@
 
 Production verified on 17 Dec 2026 (Asia/Jerusalem) before this continuation:
 
-- Client `main`: `448bb978` (PR 1293, WhatsApp inbox contact pane)
+- Client `main`: `25132d419` (PR 1308, WhatsApp inbox height and compact connection bar)
 - Server `main`: `a900cbba` (PR 978, automation version list)
 - Live hosts checked by commit, not by replaying older work: www.bizuply.com, app.bizuply.com, api.bizuply.com
 
@@ -34,8 +34,9 @@ Status words mean different things:
 | Automations | Editor undo, redo, minimap, version history, node errors | Done | Client PR 1291, server PR 978 |
 | Automations | Flatter management list | Done | Client PR 1292 |
 | Automations | Success rate, quick pause, duplicate, folders, template catalog, node design, autosave, test runs | In progress | Nodes follow the reference: blue trigger, purple condition, white actions, green yes and red no branches. List metrics, folders, templates, autosave, and test runs are already in the product. |
-| WhatsApp | Inbox with CRM contact pane | In progress | The inbox is one workspace: search, All / Leads / Customers, initials, message bubbles, and a contact pane. Connection wizard and overview metrics are still open. |
-| WhatsApp | Connection wizard, managed vs own number, overview metrics, templates, assignment, tags, delivery and conversation window, inner tabs | Not started | |
+| WhatsApp | Inbox with CRM contact pane | Merged, live check open | PR 1308. Inbox uses a compact connection and phone bar. The eight account cards stay on the other tabs, including overview. The list and the thread scroll separately, the composer stays at the bottom, and the contact card shows unread, status, a lead or customer tag, and call or open-lead actions. Not rechecked on the demo after deploy. |
+| WhatsApp | Overview message metrics | In progress | The overview body shows sent, delivered, read, and failed for the last 7 days, with a comparison only when the previous window has messages. Connection, quality, and limit stay on the account cards above. |
+| WhatsApp | Connection wizard, managed vs own number, templates, assignment, tags, delivery and conversation window, inner tabs | Not started | |
 | Meta campaigns | Overview redesign, compact performance, comparisons, campaign management, preview, filters, duplicate, budget vs spend, CRM link, creation wizard | Not started | Do not restore AI campaign creation. |
 | Websites | My Sites, template gallery, previews, editor, autosave, versions, undo, media, global styles, publish checks | Not started | Keep AI site building. |
 | Billing | Subscription center redesign | Not started | Do not change prices or plans. Keep Stripe and Lemon Squeezy. |
@@ -49,5 +50,5 @@ Reference layouts live in `docs/ux-reference/`:
 
 ## This slice
 
-- Hebrew signed-in check of the demo business: dashboard widgets, lead list, lead drawer, company save and search, client drawer, and conversion report.
-- CRM reports were counting meetings only from lead activity, so the appointment KPI stayed at 0. Calendar rows in the selected range are now included, with the previous period for comparison.
+- WhatsApp inbox (PR 1308, merged): compact connection bar, full-height split pane, pinned composer, unread counts from inbound messages that are not marked read (server PR 989).
+- WhatsApp overview: four message metrics replace the duplicate status cards in the overview body.

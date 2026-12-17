@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { Loader2, PlugZap, RefreshCw } from "lucide-react";
@@ -10,14 +10,8 @@ import {
 } from "../../../../api/whatsappApi";
 import { getIntlLocale, getTextDirection } from "../../../../i18n/localeUtils";
 import { btnPrimary, btnSecondary, cardBase } from "../../../../styles/bizuplyUi";
-import {
-  connectionReadyLabel,
-  formatMessagingLimit,
-  formatQualityRating,
-  isUnsetQualityRating,
-  qualityBadgeClass,
-  toneBadgeClass,
-} from "./hubFormat";
+import { messageWindowDelta } from "./whatsappOverviewView";
+import "./whatsappOverview.css";
 import { useWhatsAppVisualQaOverride } from "../../../dev/whatsappVisualQaContext";
 import { useWhatsAppHubContext } from "../../../dev/useWhatsAppHubContext";
 import WhatsAppStatusAlerts from "./WhatsAppStatusAlerts";
@@ -30,23 +24,6 @@ import { whatsappBasePath } from "./hubNavigation";
 import { useAuth } from "../../../../context/AuthContext";
 import { isWhatsAppApiPortalUser } from "../../../../utils/whatsappApiPortal";
 import WhatsAppApiPortalOverview from "./portal/WhatsAppApiPortalOverview";
-
-function StatCard({
-  label,
-  children,
-}: {
-  label: string;
-  children: React.ReactNode;
-}) {
-  return (
-    <article className={`${cardBase} px-3 py-2.5`}>
-      <p className="text-[10px] font-black uppercase tracking-wide text-slate-400">
-        {label}
-      </p>
-      <div className="mt-1.5">{children}</div>
-    </article>
-  );
-}
 
 export default function WhatsAppOverviewTab() {
   const { t, i18n } = useTranslation();
@@ -158,25 +135,23 @@ export default function WhatsAppOverviewTab() {
   }, [health]);
 
   const msgStats = useMemo(() => {
-    const c = health?.comparison?.current || {};
+    const count = (row: Record<string, unknown> | undefined, key: string) =>
+      Number(row?.[key] ?? 0);
+    const current = health?.comparison?.current;
+    const previous = health?.comparison?.previous;
     return {
-      sent: Number(c.sent ?? 0),
-      delivered: Number(c.delivered ?? 0),
-      read: Number(c.read ?? 0),
-      failed: Number(c.failed ?? 0),
+      sent: count(current, "sent"),
+      delivered: count(current, "delivered"),
+      read: count(current, "read"),
+      failed: count(current, "failed"),
+      previous: {
+        sent: count(previous, "sent"),
+        delivered: count(previous, "delivered"),
+        read: count(previous, "read"),
+        failed: count(previous, "failed"),
+      },
     };
   }, [health]);
-
-  const quality = formatQualityRating(
-    connection?.qualityRating || health?.connection?.qualityRating,
-    t
-  );
-  const limit = formatMessagingLimit(
-    connection?.messagingLimitTier ||
-      health?.messagingLimits?.raw ||
-      health?.connection?.messagingLimitTier,
-    t
-  );
 
   const busy = (connectionLoading && !connection) || loading;
   const statusAlerts = visibleWhatsAppAlerts(connection);
@@ -255,108 +230,55 @@ export default function WhatsAppOverviewTab() {
 
       {portalAwaitingConnection ? null : (
       <>
-      <div className="biz-stats grid gap-2 sm:grid-cols-2 xl:grid-cols-5">
+      <section className="wa-overview-performance" aria-busy={busy}>
+        <header>
+          <h3>{t("whatsapp.hub.cards.messagesWindow")}</h3>
+          <p>{t("whatsapp.hub.last7days")}</p>
+        </header>
         {busy ? (
-          Array.from({ length: 5 }).map((_, i) => (
-            <div key={i} className={`${cardBase} h-[72px] animate-pulse bg-slate-50`} />
-          ))
+          <div className="wa-overview-kpis">
+            {Array.from({ length: 4 }).map((_, i) => (
+              <div key={i} className={`${cardBase} h-[96px] animate-pulse bg-slate-50`} />
+            ))}
+          </div>
         ) : (
-          <>
-            <StatCard label={t("whatsapp.hub.cards.status")}>
-              <div className="flex flex-wrap gap-1">
-                <span
-                  className={`rounded-md border px-1.5 py-0.5 text-[11px] font-bold ${toneBadgeClass(
-                    connection?.readiness === "token_expired"
-                      ? "bad"
-                      : connection?.connected
-                        ? "ok"
-                        : "neutral"
-                  )}`}
+          <div className="wa-overview-kpis">
+            {(
+              [
+                ["sent", msgStats.sent, msgStats.previous.sent],
+                ["delivered", msgStats.delivered, msgStats.previous.delivered],
+                ["read", msgStats.read, msgStats.previous.read],
+                ["failed", msgStats.failed, msgStats.previous.failed],
+              ] as const
+            ).map(([key, value, previous]) => {
+              const delta = messageWindowDelta(value, previous);
+              return (
+                <article
+                  key={key}
+                  className={`wa-overview-kpi${key === "failed" ? " is-failed" : ""}`}
                 >
-                  {connection?.readiness === "token_expired"
-                    ? t("whatsapp.hub.tokenExpired")
-                    : connection?.connected
-                    ? t("whatsapp.hub.connected")
-                    : t("whatsapp.hub.disconnected")}
-                </span>
-                <span
-                  className={`rounded-md border px-1.5 py-0.5 text-[11px] font-bold ${toneBadgeClass(
-                    connectionReadyLabel(
-                      Boolean(connection?.connected),
-                      connection?.readyToSend,
-                      connection?.readiness,
-                      t
-                    ).tone
-                  )}`}
-                >
-                  {
-                    connectionReadyLabel(
-                      Boolean(connection?.connected),
-                      connection?.readyToSend,
-                      connection?.readiness,
-                      t
-                    ).status
-                  }
-                </span>
-              </div>
-            </StatCard>
-            <StatCard label={t("whatsapp.hub.cards.quality")}>
-              {isUnsetQualityRating(
-                connection?.qualityRating || health?.connection?.qualityRating
-              ) &&
-              (connection?.connected ||
-                connection?.qualityRating ||
-                health?.connection?.qualityRating) ? (
-                <>
-                  <p className="text-sm font-black text-slate-900">
-                    {t("whatsapp.hub.qualityUnset")}
-                  </p>
-                  <p className="mt-1 text-xs font-semibold leading-5 text-slate-600">
-                    {t("whatsapp.hub.qualityUnsetHint")}
-                  </p>
-                </>
-              ) : quality ? (
-                <span
-                  className={`inline-flex rounded-md border px-2 py-0.5 text-sm font-black ${qualityBadgeClass(
-                    connection?.qualityRating || health?.connection?.qualityRating
-                  )}`}
-                >
-                  {quality}
-                </span>
-              ) : (
-                <span className="text-sm font-semibold text-slate-400">—</span>
-              )}
-            </StatCard>
-            <StatCard label={t("whatsapp.hub.cards.messagingLimit")}>
-              <p className="text-sm font-black text-slate-900">
-                {limit || "—"}
-              </p>
-            </StatCard>
-            <StatCard label={t("whatsapp.hub.cards.templates")}>
-              <p className="text-sm font-black text-slate-900">
-                <span className="text-emerald-700">{templateSummary.approved}</span>
-                <span className="mx-1 text-slate-300">/</span>
-                <span className="text-amber-700">{templateSummary.pending}</span>
-                <span className="mx-1 text-slate-300">/</span>
-                <span className="text-rose-700">{templateSummary.rejected}</span>
-              </p>
-              <p className="mt-0.5 text-[10px] font-semibold text-slate-400">
-                {t("whatsapp.hub.approved")} · {t("whatsapp.hub.pending")} ·{" "}
-                {t("whatsapp.hub.rejected")}
-              </p>
-            </StatCard>
-            <StatCard label={t("whatsapp.hub.cards.messagesWindow")}>
-              <p className="text-sm font-black text-slate-900">
-                {msgStats.sent.toLocaleString(locale)}
-              </p>
-              <p className="mt-0.5 text-[10px] font-semibold text-slate-400">
-                {t("whatsapp.hub.last7days")} · {t("whatsapp.hub.delivered")}{" "}
-                {msgStats.delivered} · {t("whatsapp.hub.failed")} {msgStats.failed}
-              </p>
-            </StatCard>
-          </>
+                  <span>{t(`whatsapp.hub.metrics.${key}`)}</span>
+                  <strong>{value.toLocaleString(locale)}</strong>
+                  {delta === null ? null : (
+                    <em className={delta < 0 ? "is-down" : "is-up"}>
+                      {`${delta > 0 ? "+" : ""}${delta}% ${t("whatsapp.hub.metrics.vsPrevious")}`}
+                    </em>
+                  )}
+                </article>
+              );
+            })}
+          </div>
         )}
-      </div>
+        <div className="wa-overview-templates">
+          <p>
+            {t("whatsapp.hub.cards.templates")} · {templateSummary.approved}{" "}
+            {t("whatsapp.hub.approved")} · {templateSummary.pending}{" "}
+            {t("whatsapp.hub.pending")} · {templateSummary.rejected}{" "}
+            {t("whatsapp.hub.rejected")}
+          </p>
+          <Link to="../templates">{t("whatsapp.hub.viewTemplates")}</Link>
+        </div>
+      </section>
 
       <div className="grid gap-3 lg:grid-cols-[1.1fr_0.9fr]">
         <article className={`${cardBase} p-3 sm:p-4`}>
