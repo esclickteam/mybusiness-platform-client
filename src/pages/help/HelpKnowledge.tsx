@@ -1,12 +1,34 @@
 import React, { useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
-import { ChevronDown, Search } from "lucide-react";
+import { ChevronDown, ChevronLeft, ChevronRight, Search } from "lucide-react";
 import { HELP_CHROME } from "./library/chrome";
 import { articleSearchText, readArticle } from "./library";
-import { HELP_FIGURES, HELP_UPDATED_ISO, helpLocale, type HelpLocale } from "./library/types";
-import type { ProductHelpCategory, ProductHelpCategoryId } from "./productHelpAccess";
+import { helpShot } from "./library/figures";
+import { splitHelpText } from "./library/helpBidi";
+import { HELP_UPDATED_ISO, helpLocale, type HelpLocale } from "./library/types";
+import type { ProductHelpCategory } from "./productHelpAccess";
 import "./helpKnowledge.css";
+
+function helpDir(locale: HelpLocale): "rtl" | "ltr" {
+  return locale === "he" || locale === "ar" ? "rtl" : "ltr";
+}
+
+function HelpInline({ text, isolate }: { text: string; isolate: boolean }) {
+  return (
+    <>
+      {splitHelpText(text, isolate).map((part, index) =>
+        part.latin ? (
+          <bdi key={`${index}-${part.value}`} dir="ltr">
+            {part.value}
+          </bdi>
+        ) : (
+          <React.Fragment key={`${index}-t`}>{part.value}</React.Fragment>
+        )
+      )}
+    </>
+  );
+}
 
 function formatUpdated(locale: HelpLocale) {
   const tag = locale === "pt-BR" ? "pt-BR" : locale;
@@ -32,7 +54,7 @@ export function HelpSidebar({
   locale: HelpLocale;
 }) {
   const { t } = useTranslation();
-  const [open, setOpen] = useState(() => typeof window === "undefined" || window.matchMedia("(min-width: 861px)").matches);
+  const [open, setOpen] = useState(() => typeof window === "undefined" || window.matchMedia("(min-width: 701px)").matches);
   const [openCategory, setOpenCategory] = useState(activeCategory || categories[0]?.id || "");
 
   return (
@@ -65,7 +87,7 @@ export function HelpSidebar({
                           className={activeGuide === guide.id && activeCategory === category.id ? "is-on" : ""}
                           to={`${basePath}/${category.id}/${guide.id}`}
                         >
-                          {copy?.title || guide.id}
+                          <HelpInline text={copy?.title || guide.id} isolate={helpDir(locale) === "rtl"} />
                         </Link>
                       </li>
                     );
@@ -120,6 +142,7 @@ export function HelpSearch({
         <Search size={18} className="pointer-events-none absolute end-4 text-slate-400" />
         <input
           value={term}
+          dir={helpDir(locale)}
           onChange={(event) => {
             setTerm(event.target.value);
             setOpen(true);
@@ -128,15 +151,19 @@ export function HelpSearch({
           onBlur={() => setTimeout(() => setOpen(false), 180)}
           placeholder={t("helpCenter.searchPlaceholder")}
           aria-label={t("helpCenter.searchAria")}
-          className="h-14 w-full bg-transparent pe-12 ps-4 text-sm font-semibold outline-none"
+          className="h-14 w-full bg-transparent pe-12 ps-4 text-start text-sm font-semibold outline-none"
         />
       </label>
       {open && suggestions.length > 0 ? (
         <div className="kb-suggest" role="listbox">
           {suggestions.map((item) => (
             <Link key={item.key} to={item.href} onMouseDown={(event) => event.preventDefault()}>
-              <strong>{item.title}</strong>
-              <span className="mt-1 block text-sm text-slate-500">{item.summary}</span>
+              <strong>
+                <HelpInline text={item.title} isolate={helpDir(locale) === "rtl"} />
+              </strong>
+              <span className="mt-1 block text-sm text-slate-500">
+                <HelpInline text={item.summary} isolate={helpDir(locale) === "rtl"} />
+              </span>
             </Link>
           ))}
         </div>
@@ -192,7 +219,12 @@ export function HelpArticleBody({
   const index = category?.guides.findIndex((guide) => guide.id === guideId) ?? -1;
   const previous = index > 0 ? category?.guides[index - 1] : undefined;
   const next = index >= 0 && category && index < category.guides.length - 1 ? category.guides[index + 1] : undefined;
-  const figure = HELP_FIGURES[categoryId as ProductHelpCategoryId]?.[locale === "he" || locale === "ar" ? "he" : "en"];
+  const figure = helpShot(locale, categoryId, guideId);
+  const dir = helpDir(locale);
+  const isolate = dir === "rtl";
+  const Sep = dir === "rtl" ? ChevronLeft : ChevronRight;
+  const BackIcon = dir === "rtl" ? ChevronRight : ChevronLeft;
+  const ForwardIcon = dir === "rtl" ? ChevronLeft : ChevronRight;
 
   if (!copy || !category) return null;
 
@@ -216,45 +248,66 @@ export function HelpArticleBody({
     ["mistakes", chrome.mistakes],
     ["faq", chrome.faq],
   ] as const;
-  const [top, right, bottom, left] = (figure?.mark || "0 0 0 0").split(" ");
 
   return (
-    <article className="kb-article">
-      <nav aria-label={t("helpCenter.title")} className="mb-4 text-sm text-slate-500">
+    <article className="kb-article" dir={dir} lang={locale}>
+      <nav aria-label={t("helpCenter.title")} className="kb-crumb text-sm text-slate-500">
         <Link to={basePath}>{t("helpCenter.title")}</Link>
-        <span aria-hidden="true"> / </span>
+        <Sep size={14} aria-hidden="true" />
         <Link to={`${basePath}/${category.id}`}>{t(`helpCenter.product.categories.${category.id}.title`)}</Link>
-        <span aria-hidden="true"> / </span>
-        <span>{copy.title}</span>
+        <Sep size={14} aria-hidden="true" />
+        <span>
+          <HelpInline text={copy.title} isolate={isolate} />
+        </span>
       </nav>
       <p className="kb-kicker">{t(`helpCenter.product.categories.${category.id}.title`)}</p>
-      <h1>{copy.title}</h1>
+      <h1>
+        <HelpInline text={copy.title} isolate={isolate} />
+      </h1>
       <p className="kb-meta">
         {chrome.updated}{" "}
         <time dateTime={HELP_UPDATED_ISO}>{formatUpdated(locale)}</time>
       </p>
-      <p>{copy.summary}</p>
+      <p>
+        <HelpInline text={copy.summary} isolate={isolate} />
+      </p>
       <div className="kb-body">
         <div>
           <h2 id="purpose">{chrome.purpose}</h2>
-          <p>{copy.purpose}</p>
+          <p>
+            <HelpInline text={copy.purpose} isolate={isolate} />
+          </p>
           <h2 id="before">{chrome.before}</h2>
           <ul className="kb-list">
             {copy.before.map((item) => (
-              <li key={item}>{item}</li>
+              <li key={item}>
+                <HelpInline text={item} isolate={isolate} />
+              </li>
             ))}
           </ul>
           <h2 id="steps">{chrome.steps}</h2>
           <ol className="kb-steps">
             {copy.steps.map((step) => (
-              <li key={step}>{step}</li>
+              <li key={step}>
+                <HelpInline text={step} isolate={isolate} />
+              </li>
             ))}
           </ol>
           {figure ? (
             <figure className="kb-figure">
               <div className="kb-shot">
-                <img src={figure.src} alt={chrome.figure} className={`crop-${figure.crop}`} />
-                <span className="kb-mark" style={{ top, right, bottom, left }} />
+                <img src={figure.src} alt={chrome.figure} />
+                {figure.mark.width === "18%" && figure.mark.left === "8%" ? null : (
+                  <span
+                    className="kb-mark"
+                    style={{
+                      top: figure.mark.top,
+                      left: figure.mark.left,
+                      width: figure.mark.width,
+                      height: figure.mark.height,
+                    }}
+                  />
+                )}
               </div>
               <figcaption>
                 {chrome.figure}. {chrome.demoNote}
@@ -264,25 +317,34 @@ export function HelpArticleBody({
           <h2 id="settings">{chrome.settings}</h2>
           <ul className="kb-list">
             {copy.settings.map((item) => (
-              <li key={item}>{item}</li>
+              <li key={item}>
+                <HelpInline text={item} isolate={isolate} />
+              </li>
             ))}
           </ul>
           <h2 id="example">{chrome.example}</h2>
-          <p>{copy.example}</p>
+          <p>
+            <HelpInline text={copy.example} isolate={isolate} />
+          </p>
           <div className="kb-callout" id="tips">
             <strong>{chrome.tips}</strong>
-            {copy.tip}
+            <HelpInline text={copy.tip} isolate={isolate} />
           </div>
           <div className="kb-callout warn" id="mistakes">
             <strong>{chrome.mistakes}</strong>
-            {copy.warning}
+            <HelpInline text={copy.warning} isolate={isolate} />
           </div>
           <h2 id="faq">{chrome.faq}</h2>
           <div className="kb-faq">
             {copy.faq.map((item) => (
               <details key={item.q}>
-                <summary>{item.q}</summary>
-                <p>{item.a}</p>
+                <summary>
+                  <ChevronDown size={16} aria-hidden="true" />
+                  <HelpInline text={item.q} isolate={isolate} />
+                </summary>
+                <p>
+                  <HelpInline text={item.a} isolate={isolate} />
+                </p>
               </details>
             ))}
           </div>
@@ -291,8 +353,12 @@ export function HelpArticleBody({
               <h2>{chrome.related}</h2>
               {related.map((item) => (
                 <Link key={item.href} to={item.href}>
-                  <strong>{item.title}</strong>
-                  <span className="mt-1 block text-sm text-slate-500">{item.summary}</span>
+                  <strong>
+                    <HelpInline text={item.title} isolate={isolate} />
+                  </strong>
+                  <span className="mt-1 block text-sm text-slate-500">
+                    <HelpInline text={item.summary} isolate={isolate} />
+                  </span>
                 </Link>
               ))}
             </section>
@@ -300,16 +366,26 @@ export function HelpArticleBody({
           <nav className="kb-pager" aria-label={chrome.guides}>
             {previous ? (
               <Link to={`${basePath}/${category.id}/${previous.id}`}>
-                <span className="text-xs font-black text-[#2541f5]">{chrome.previous}</span>
-                <strong className="mt-1 block">{readArticle(locale, category.id, previous.id)?.title}</strong>
+                <span className="kb-pager-kicker text-xs font-black text-[#2541f5]">
+                  <BackIcon size={16} aria-hidden="true" />
+                  {chrome.previous}
+                </span>
+                <strong className="mt-1 block">
+                  <HelpInline text={readArticle(locale, category.id, previous.id)?.title || ""} isolate={isolate} />
+                </strong>
               </Link>
             ) : (
               <span />
             )}
             {next ? (
               <Link to={`${basePath}/${category.id}/${next.id}`}>
-                <span className="text-xs font-black text-[#2541f5]">{chrome.next}</span>
-                <strong className="mt-1 block">{readArticle(locale, category.id, next.id)?.title}</strong>
+                <span className="kb-pager-kicker text-xs font-black text-[#2541f5]">
+                  {chrome.next}
+                  <ForwardIcon size={16} aria-hidden="true" />
+                </span>
+                <strong className="mt-1 block">
+                  <HelpInline text={readArticle(locale, category.id, next.id)?.title || ""} isolate={isolate} />
+                </strong>
               </Link>
             ) : null}
           </nav>

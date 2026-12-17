@@ -21,7 +21,7 @@ export default function ProductHelpGuide() {
   if (!match) return <Navigate to={home} replace />;
 
   return (
-    <main dir={dir} className="help-hub min-h-screen bg-[#f4f1fa] px-4 py-5 text-start text-[#21172f] sm:px-6">
+    <main dir={dir} lang={locale} className="help-hub min-h-screen bg-[#f4f1fa] px-4 py-5 text-start text-[#21172f] sm:px-6">
       <div className="kb-layout mx-auto max-w-[1440px]">
         <HelpSidebar
           key={categoryId}

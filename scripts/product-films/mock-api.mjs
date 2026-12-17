@@ -237,6 +237,8 @@ const user = {
   status: "active",
   language: "en",
   automationsAccessible: true,
+  isShowcaseDemo: true,
+  enabledModules: ["dashboard", "crm", "automations", "whatsapp", "meta-campaigns", "website", "billing"],
   features: { whatsapp: true, appointments: true, campaigns: true, website: true },
 };
 
@@ -566,6 +568,24 @@ const server = http.createServer(async (req, res) => {
       series: points,
       campaigns: [campaign, paused],
       insights: [],
+    });
+    return;
+  }
+  if (path.startsWith("/api/site-builder/sites")) {
+    send(res, 200, {
+      sites: [
+        {
+          _id: "site-1",
+          name: "Northwind Studio",
+          slug: "northwind",
+          published: true,
+          status: "published",
+          templateName: "Aeline",
+          publicUrl: "https://northwind.example",
+          updatedAt: "2026-12-01T10:00:00.000Z",
+          domain: { domain: "northwind.example", slug: "northwind", published: true, provisioningStatus: "connected" },
+        },
+      ],
     });
     return;
   }

@@ -103,10 +103,26 @@
   font-weight: 800;
 }
 
+.kb-layout,
+.kb-side,
+.kb-article,
+.kb-toc,
+.kb-search,
+.kb-callout,
+.kb-faq,
+.kb-pager,
+.kb-feedback,
+.kb-figure,
+.kb-related,
+.kb-crumb {
+  text-align: start;
+}
+
 .kb-article h1 {
   margin: 8px 0 0;
   font-size: clamp(28px, 4vw, 40px);
   line-height: 1.15;
+  text-align: start;
 }
 
 .kb-meta {
@@ -148,9 +164,27 @@
   line-height: 1.7;
 }
 
-.kb-steps {
+.kb-steps,
+.kb-list {
   margin: 0;
-  padding-inline-start: 1.2rem;
+  padding-inline-start: 1.4rem;
+  padding-inline-end: 0;
+  text-align: start;
+  list-style-position: outside;
+}
+
+.kb-crumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 16px;
+}
+
+.kb-pager-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
 }
 
 .kb-steps li + li,
@@ -182,39 +216,20 @@
 .kb-shot {
   position: relative;
   overflow: hidden;
-  height: min(420px, 62vw);
-  background: #f4f1fa;
+  background: #fff;
   border: 1px solid rgba(37, 65, 245, 0.16);
 }
 
 .kb-shot img {
-  height: 100%;
-  object-fit: cover;
-}
-
-.kb-shot img.crop-end,
-.kb-shot img.crop-start {
-  width: 132%;
-  max-width: none;
-}
-
-.kb-shot img.crop-end {
-  object-position: left center;
-}
-
-.kb-shot img.crop-start {
-  margin-inline-start: -32%;
-  object-position: right center;
-}
-
-.kb-shot img.crop-none {
+  display: block;
   width: 100%;
+  height: auto;
 }
 
 .kb-mark {
   position: absolute;
-  border: 3px solid #2541f5;
-  box-shadow: 0 0 0 4px rgba(37, 65, 245, 0.25);
+  border: 2px solid #2541f5;
+  box-shadow: 0 0 0 3px rgba(37, 65, 245, 0.28);
   pointer-events: none;
 }
 
@@ -234,6 +249,23 @@
   border: 1px solid rgba(37, 65, 245, 0.16);
   padding: 10px 12px;
   background: #fff;
+  text-align: start;
+}
+
+.kb-faq summary {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  cursor: pointer;
+  text-align: start;
+}
+
+.kb-faq summary::-webkit-details-marker {
+  display: none;
+}
+
+.kb-faq summary::marker {
+  content: "";
 }
 
 .kb-related,
@@ -304,7 +336,7 @@
   }
 }
 
-@media (max-width: 860px) {
+@media (max-width: 700px) {
   .kb-layout {
     grid-template-columns: 1fr;
   }
