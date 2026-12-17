@@ -21,7 +21,6 @@ import {
   listWhatsAppTemplates,
   refreshWhatsAppTemplate,
   syncWhatsAppTemplates,
-  type WhatsAppMappingStatus,
   type WhatsAppTemplate,
 } from "../../../../api/whatsappApi";
 import { lifecycleBucket } from "./whatsappTemplateEditorModel";
@@ -42,6 +41,7 @@ import {
 } from "../../../../i18n/whatsappMappingCopy";
 import { isInvistimoShareTenant } from "./invistimoAccountSharePolicy";
 import InvistimoPendingTemplatesPanel from "./InvistimoPendingTemplatesPanel";
+import "./whatsappTemplates.css";
 
 type TranslateFn = (key: string, options?: Record<string, unknown>) => string;
 
@@ -58,24 +58,6 @@ function getMetaStatusLabel(tpl: WhatsAppTemplate, t: TranslateFn): string {
   );
 }
 
-function getMappingStatusKey(tpl: WhatsAppTemplate): string | null {
-  if (String(tpl.metaStatus || "").toUpperCase() !== "APPROVED") return null;
-  if (!(tpl.variables || []).length) return null;
-  const mapping = (tpl.mappingStatus || "") as WhatsAppMappingStatus;
-  if (mapping === "ready" || tpl.mappingReady) return "ready";
-  if (mapping === "partial") return "partial";
-  return "unmapped";
-}
-
-function getMappingStatusLabel(
-  tpl: WhatsAppTemplate,
-  t: TranslateFn
-): string | null {
-  const key = getMappingStatusKey(tpl);
-  if (!key) return null;
-  return t(`whatsapp.templates.mappingStatus.${key}`);
-}
-
 function getMetaStatusClass(tpl: WhatsAppTemplate): string {
   const key = getMetaStatusKey(tpl);
   if (key.startsWith("active")) return "bg-emerald-50 text-emerald-700";
@@ -87,12 +69,6 @@ function getMetaStatusClass(tpl: WhatsAppTemplate): string {
   }
   if (key === "paused" || key === "limitExceeded") return "bg-orange-50 text-orange-700";
   return "bg-slate-100 text-slate-600";
-}
-
-function getMappingStatusClass(tpl: WhatsAppTemplate): string {
-  const key = getMappingStatusKey(tpl);
-  if (key === "ready") return "bg-emerald-50 text-emerald-700";
-  return "bg-sky-50 text-sky-700";
 }
 
 type OutletCtx = { businessId: string | null };
@@ -424,158 +400,102 @@ export default function WhatsAppTemplatesTab() {
           קטלוג שמור של החיבור הפעיל. זה אינו חשבון Bizuply החדש.
         </p>
       ) : null}
-      <div className={`${cardBase} overflow-hidden`}>
-        <div className="overflow-x-auto">
-          <table className="min-w-full text-start text-sm">
-            <thead className="border-b border-slate-100 bg-slate-50/80 text-[10px] font-black uppercase tracking-wide text-slate-400">
-              <tr>
-                <th className="px-3 py-2.5 font-black">{t("whatsapp.templates.name")}</th>
-                <th className="hidden px-3 py-2.5 font-black lg:table-cell">
-                  {t("whatsapp.templates.columns.preview", "Preview")}
-                </th>
-                <th className="px-3 py-2.5 font-black">{t("whatsapp.templates.columns.language", "Lang")}</th>
-                <th className="hidden px-3 py-2.5 font-black md:table-cell">
-                  {t("whatsapp.templates.columns.category", "Category")}
-                </th>
-                <th className="px-3 py-2.5 font-black">{t("whatsapp.templates.columns.status", "Status")}</th>
-                <th className="hidden px-3 py-2.5 font-black xl:table-cell">
-                  {t("whatsapp.templates.columns.quality", "Quality")}
-                </th>
-                <th className="hidden px-3 py-2.5 font-black sm:table-cell">
-                  {t("whatsapp.templates.columns.updated", "Updated")}
-                </th>
-                <th className="px-3 py-2.5 font-black">{t("whatsapp.templates.columns.actions", "Actions")}</th>
-              </tr>
-            </thead>
-            <tbody>
-              {filteredTemplates.length === 0 ? (
-                <tr>
-                  <td
-                    colSpan={8}
-                    className="px-3 py-10 text-center text-xs font-semibold text-slate-400"
-                  >
-                    {t("whatsapp.templates.empty", {
-                      defaultValue: "No templates found",
-                    })}
-                  </td>
-                </tr>
-              ) : (
-                filteredTemplates.map((tpl) => {
-                  const isApproved =
-                    String(tpl.metaStatus || "").toUpperCase() === "APPROVED";
-                  const preview = String(tpl.body || "")
-                    .replace(/\s+/g, " ")
-                    .trim()
-                    .slice(0, 72);
-                  const updated = tpl.updatedAt || tpl.lastSyncedAt;
-                  return (
-                    <tr
-                      key={tpl._id}
-                      className="cursor-pointer border-b border-slate-50 transition hover:bg-emerald-50/40"
-                      onClick={() => setDrawerTemplate(tpl)}
+      <div className="wa-template-grid">
+        {filteredTemplates.length === 0 ? (
+          <p className="wa-template-empty">
+            {t("whatsapp.templates.empty", {
+              defaultValue: "No templates found",
+            })}
+          </p>
+        ) : (
+          filteredTemplates.map((tpl) => {
+            const isApproved =
+              String(tpl.metaStatus || "").toUpperCase() === "APPROVED";
+            const parts = String(tpl.body || "").split(/(\{\{[^}]+\}\})/g);
+            return (
+              <article
+                key={tpl._id}
+                className="wa-template-card"
+                onClick={() => setDrawerTemplate(tpl)}
+              >
+                <header>
+                  <div>
+                    <h3>{tpl.name}</h3>
+                    <p>
+                      {tpl.language} · {formatWhatsAppTemplateCategory(tpl)}
+                    </p>
+                  </div>
+                  <span className={getMetaStatusClass(tpl)}>
+                    {getMetaStatusLabel(tpl, t)}
+                  </span>
+                </header>
+                {tpl.rejectionReason ? (
+                  <p className="wa-template-reject">{tpl.rejectionReason}</p>
+                ) : null}
+                <div className="wa-template-preview" aria-label={t("whatsapp.templates.columns.preview", "Preview")}>
+                  {tpl.headerType && tpl.headerType !== "none" ? (
+                    <strong>
+                      {tpl.headerType === "text"
+                        ? tpl.headerText
+                        : `[${tpl.headerType}]`}
+                    </strong>
+                  ) : null}
+                  <p>
+                    {parts.map((part, index) =>
+                      /^\{\{[^}]+\}\}$/.test(part) ? (
+                        <mark key={`${tpl._id}-${index}`}>{part}</mark>
+                      ) : (
+                        <span key={`${tpl._id}-${index}`}>{part}</span>
+                      )
+                    )}
+                  </p>
+                  {tpl.footer ? <small>{tpl.footer}</small> : null}
+                  {(tpl.buttons || []).length ? (
+                    <div>
+                      {(tpl.buttons || []).map((btn, index) => (
+                        <span key={`${btn.type}-${index}`}>{btn.text || btn.type}</span>
+                      ))}
+                    </div>
+                  ) : null}
+                </div>
+                <p className="wa-template-meta">
+                  {(tpl.variables || []).length
+                    ? (tpl.variables || []).map((variable) => `{{${variable}}}`).join(" ")
+                    : t("whatsapp.templates.drawer.variables", "Variables")}
+                  {" · "}
+                  {formatQualityRating(tpl.metaQualityScore, t) || "—"}
+                </p>
+                <div className="wa-template-actions" onClick={(event) => event.stopPropagation()}>
+                  {isApproved ? (
+                    <button
+                      type="button"
+                      className={`${btnSecondary} !px-2 !py-1 text-[10px]`}
+                      onClick={() => {
+                        if (!businessId) return;
+                        navigate(`../messages/compose?templateId=${tpl._id}`);
+                      }}
                     >
-                      <td className="px-3 py-2.5">
-                        <p className="font-black text-slate-900">{tpl.name}</p>
-                        {tpl.rejectionReason ? (
-                          <p className="mt-0.5 max-w-[220px] truncate text-[10px] font-semibold text-rose-600">
-                            {tpl.rejectionReason}
-                          </p>
-                        ) : null}
-                      </td>
-                      <td className="hidden max-w-[240px] px-3 py-2.5 text-xs font-medium text-slate-500 lg:table-cell">
-                        <span className="line-clamp-2">
-                          {preview || "—"}
-                          {preview.length >= 72 ? "…" : ""}
-                        </span>
-                      </td>
-                      <td className="px-3 py-2.5 text-xs font-bold text-slate-600">
-                        {tpl.language}
-                      </td>
-                      <td className="hidden px-3 py-2.5 text-xs font-semibold text-slate-600 md:table-cell">
-                        {formatWhatsAppTemplateCategory(tpl)}
-                      </td>
-                      <td className="px-3 py-2.5">
-                        <span
-                          className={[
-                            "inline-flex rounded-md px-2 py-0.5 text-[10px] font-black",
-                            getMetaStatusClass(tpl),
-                          ].join(" ")}
-                        >
-                          {getMetaStatusLabel(tpl, t)}
-                        </span>
-                      </td>
-                      <td className="hidden px-3 py-2.5 text-xs font-bold text-slate-600 xl:table-cell">
-                        {formatQualityRating(tpl.metaQualityScore, t) || "—"}
-                      </td>
-                      <td className="hidden px-3 py-2.5 text-xs font-semibold text-slate-500 sm:table-cell">
-                        {updated
-                          ? new Date(updated).toLocaleDateString(i18n.language)
-                          : "—"}
-                      </td>
-                      <td
-                        className="px-3 py-2.5"
-                        onClick={(e) => e.stopPropagation()}
-                      >
-                        <div className="flex flex-wrap gap-1">
-                          {isApproved ? (
-                            <button
-                              type="button"
-                              className={`${btnSecondary} !px-2 !py-1 text-[10px]`}
-                              onClick={() => {
-                                if (!businessId) return;
-                                navigate(
-                                  `../messages/compose?templateId=${tpl._id}`
-                                );
-                              }}
-                            >
-                              <Send className="h-3 w-3" />
-                              {t("whatsapp.templates.send")}
-                            </button>
-                          ) : null}
-                          <button
-                            type="button"
-                            className={`${btnSecondary} !px-2 !py-1 text-[10px]`}
-                            onClick={() => startEdit(tpl)}
-                          >
-                            {t("whatsapp.templates.edit", { defaultValue: "Edit" })}
-                          </button>
-                          <button
-                            type="button"
-                            className={`${btnSecondary} !px-2 !py-1 text-[10px]`}
-                            onClick={() => void handleDuplicate(tpl._id)}
-                          >
-                            <Copy className="h-3 w-3" />
-                          </button>
-                          <button
-                            type="button"
-                            className={`${btnSecondary} !px-2 !py-1 text-[10px]`}
-                            onClick={() => void handleRefresh(tpl._id)}
-                          >
-                            <RefreshCw className="h-3 w-3" />
-                          </button>
-                          <button
-                            type="button"
-                            className={`${btnSecondary} !px-2 !py-1 text-[10px]`}
-                            onClick={() => setDrawerTemplate(tpl)}
-                          >
-                            {t("whatsapp.hub.view", { defaultValue: "View" })}
-                          </button>
-                          <button
-                            type="button"
-                            className={`${btnSecondary} !px-2 !py-1 text-[10px]`}
-                            onClick={() => void handleDelete(tpl._id)}
-                          >
-                            <Trash2 className="h-3 w-3" />
-                          </button>
-                        </div>
-                      </td>
-                    </tr>
-                  );
-                })
-              )}
-            </tbody>
-          </table>
-        </div>
+                      <Send className="h-3 w-3" />
+                      {t("whatsapp.templates.send")}
+                    </button>
+                  ) : null}
+                  <button type="button" className={`${btnSecondary} !px-2 !py-1 text-[10px]`} onClick={() => startEdit(tpl)}>
+                    {t("whatsapp.templates.edit", { defaultValue: "Edit" })}
+                  </button>
+                  <button type="button" className={`${btnSecondary} !px-2 !py-1 text-[10px]`} onClick={() => void handleDuplicate(tpl._id)}>
+                    <Copy className="h-3 w-3" />
+                  </button>
+                  <button type="button" className={`${btnSecondary} !px-2 !py-1 text-[10px]`} onClick={() => void handleRefresh(tpl._id)}>
+                    <RefreshCw className="h-3 w-3" />
+                  </button>
+                  <button type="button" className={`${btnSecondary} !px-2 !py-1 text-[10px]`} onClick={() => void handleDelete(tpl._id)}>
+                    <Trash2 className="h-3 w-3" />
+                  </button>
+                </div>
+              </article>
+            );
+          })
+        )}
       </div>
 
       <WhatsAppTemplateDrawer

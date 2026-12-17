@@ -20,6 +20,17 @@ export function conversationInitials(conversation: Pick<WhatsAppConversation, "r
   return digits.slice(-2) || "?";
 }
 
+export function conversationSessionOpen(
+  conversation: Pick<WhatsAppConversation, "sessionOpen" | "lastInboundAt">,
+  now = Date.now()
+) {
+  if (typeof conversation.sessionOpen === "boolean") return conversation.sessionOpen;
+  if (!conversation.lastInboundAt) return false;
+  const at = new Date(conversation.lastInboundAt).getTime();
+  if (!Number.isFinite(at)) return false;
+  return now - at < 24 * 60 * 60 * 1000;
+}
+
 export function filterInboxConversations(
   conversations: WhatsAppConversation[],
   filter: InboxListFilter,
