@@ -75,7 +75,7 @@ export default function CRMReportsPage() {
         ["conversionRate", totals.conversionRate, previous.conversionRate, "%"],
         ["dealSum", totals.dealSum, previous.dealSum],
         ["revenue", totals.revenue, previous.revenue],
-        ["meetings", totals.meetings, null],
+        ["meetings", totals.meetings, previous.meetings],
         ["openTasks", totals.openTasks, null],
       ] as Array<[string, unknown, unknown, string?]>,
     [totals, previous]

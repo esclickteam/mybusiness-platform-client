@@ -54,7 +54,11 @@ describe("CRMReportsPage", () => {
           dealSum: 100,
           revenue: 80,
           openTasks: 2,
+          meetings: 3,
           upcomingMeetings: 1,
+        },
+        previous: {
+          meetings: 1,
         },
         series: [{ date: "2026-01-01", count: 2 }],
         byStatus: { new: 1 },
@@ -72,5 +76,7 @@ describe("CRMReportsPage", () => {
     });
     expect(await screen.findByText("4")).toBeInTheDocument();
     expect(screen.getByText("Dana: 2 / 1")).toBeInTheDocument();
+    expect(screen.getByText("3")).toBeInTheDocument();
+    expect(screen.getByText("+200% crm.workspace.vsPreviousPeriod")).toBeInTheDocument();
   });
 });
