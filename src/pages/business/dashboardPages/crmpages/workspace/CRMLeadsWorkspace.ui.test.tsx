@@ -38,6 +38,7 @@ const mergeLeads = vi.fn();
 const exportLeadsCsv = vi.fn();
 const exportLeadsJson = vi.fn();
 const importLeadRows = vi.fn();
+const createManualLead = vi.fn();
 const fetchTimeline = vi.fn();
 const fetchDeals = vi.fn();
 
@@ -57,6 +58,7 @@ vi.mock("./crmWorkspaceApi", async () => {
     exportLeadsCsv: (...args: unknown[]) => exportLeadsCsv(...args),
     exportLeadsJson: (...args: unknown[]) => exportLeadsJson(...args),
     importLeadRows: (...args: unknown[]) => importLeadRows(...args),
+    createManualLead: (...args: unknown[]) => createManualLead(...args),
     fetchTimeline: (...args: unknown[]) => fetchTimeline(...args),
     fetchDeals: (...args: unknown[]) => fetchDeals(...args),
   };
@@ -140,6 +142,28 @@ describe("CRMLeadsWorkspace isolated UI", () => {
     apiGet.mockResolvedValue({ data: { lead: { ...sampleLead, details: [{ label: "שירות", value: "עיצוב" }], activities: [] } } });
     bulkUpdateLeads.mockResolvedValue({ success: true, updated: 1 });
     patchLead.mockResolvedValue({ success: true });
+    createManualLead.mockResolvedValue({ success: true, lead: sampleLead });
+  });
+
+  it("creates a manual lead from the primary button", async () => {
+    renderWorkspace();
+    fireEvent.click(await screen.findByText("crm.leads.newLead"));
+    fireEvent.change(screen.getByPlaceholderText("crm.leads.manualName"), {
+      target: { value: "Noa Levi" },
+    });
+    fireEvent.change(screen.getByPlaceholderText("crm.leads.manualPhone"), {
+      target: { value: "0503333333" },
+    });
+    fireEvent.click(screen.getByText("crm.leads.manualSave"));
+    await waitFor(() => {
+      expect(createManualLead).toHaveBeenCalledWith({
+        name: "Noa Levi",
+        phone: "0503333333",
+        email: "",
+        message: "",
+        confirmDuplicate: false,
+      });
+    });
   });
 
   it("renders searchable sortable table and opens the lead card tabs", async () => {

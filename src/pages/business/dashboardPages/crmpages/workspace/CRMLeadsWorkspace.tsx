@@ -11,6 +11,7 @@ import {
   Search,
   Trash2,
   Upload,
+  UserPlus,
 } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { getTextDirection } from "../../../../../i18n/localeUtils";
@@ -27,6 +28,7 @@ import {
   fetchViews,
   fetchWorkspaceLeads,
   fetchWorkspaceSettings,
+  createManualLead,
   importLeadRows,
   mergeLeads,
   patchLead,
@@ -78,6 +80,10 @@ export default function CRMLeadsWorkspace({
   const [showColumns, setShowColumns] = useState(false);
   const [duplicates, setDuplicates] = useState<Array<any>>([]);
   const [showDuplicates, setShowDuplicates] = useState(false);
+  const [createOpen, setCreateOpen] = useState(() => searchParams.get("create") === "1");
+  const [draft, setDraft] = useState({ name: "", phone: "", email: "", message: "" });
+  const [duplicateLead, setDuplicateLead] = useState<{ _id?: string; name?: string; fullName?: string } | null>(null);
+  const [savingLead, setSavingLead] = useState(false);
   const [bulkStatus, setBulkStatus] = useState("contacted");
   const [bulkAgent, setBulkAgent] = useState("");
   const tableRef = useRef<HTMLDivElement | null>(null);
@@ -126,6 +132,34 @@ export default function CRMLeadsWorkspace({
     },
     [query, t]
   );
+
+  async function saveManualLead(confirmDuplicate: boolean) {
+    setSavingLead(true);
+    setError("");
+    try {
+      await createManualLead({
+        name: draft.name.trim(),
+        phone: draft.phone.trim(),
+        email: draft.email.trim(),
+        message: draft.message.trim(),
+        confirmDuplicate,
+      });
+      setCreateOpen(false);
+      setDuplicateLead(null);
+      setDraft({ name: "", phone: "", email: "", message: "" });
+      setNotice(t("crm.leads.manualCreated"));
+      await load(true);
+    } catch (err) {
+      const response = (err as { response?: { status?: number; data?: { code?: string; lead?: { _id?: string; name?: string; fullName?: string } } } })?.response;
+      if (response?.status === 409 && response.data?.code === "duplicate") {
+        setDuplicateLead(response.data.lead || { name: "" });
+        return;
+      }
+      setError(getApiErrorMessage(err, t("crm.leads.manualFailed")));
+    } finally {
+      setSavingLead(false);
+    }
+  }
 
   useEffect(() => {
     saveLeadListState(businessId, state);
@@ -397,7 +431,12 @@ export default function CRMLeadsWorkspace({
             )}
           </div>
         </details>
-        <button type="button" className="crm-primary" onClick={() => fileRef.current?.click()}>
+        {mode === "active" ? (
+          <button type="button" className="crm-primary" onClick={() => setCreateOpen(true)}>
+            <UserPlus className="h-4 w-4" /> {t("crm.leads.newLead")}
+          </button>
+        ) : null}
+        <button type="button" className="crm-tool" onClick={() => fileRef.current?.click()}>
           <Upload className="h-4 w-4" /> {t("crm.leads.importLeads")}
         </button>
         <input
@@ -411,6 +450,58 @@ export default function CRMLeadsWorkspace({
           }}
         />
       </div>
+
+      {createOpen && mode === "active" ? (
+        <form
+          className="crm-filter-panel"
+          onSubmit={(event) => {
+            event.preventDefault();
+            void saveManualLead(false);
+          }}
+        >
+          <input
+            className="field"
+            required
+            minLength={2}
+            value={draft.name}
+            placeholder={t("crm.leads.manualName")}
+            onChange={(event) => setDraft((prev) => ({ ...prev, name: event.target.value }))}
+          />
+          <input
+            className="field"
+            value={draft.phone}
+            placeholder={t("crm.leads.manualPhone")}
+            onChange={(event) => setDraft((prev) => ({ ...prev, phone: event.target.value }))}
+          />
+          <input
+            className="field"
+            type="email"
+            value={draft.email}
+            placeholder={t("crm.leads.manualEmail")}
+            onChange={(event) => setDraft((prev) => ({ ...prev, email: event.target.value }))}
+          />
+          <input
+            className="field"
+            value={draft.message}
+            placeholder={t("crm.leads.manualNote")}
+            onChange={(event) => setDraft((prev) => ({ ...prev, message: event.target.value }))}
+          />
+          {duplicateLead ? (
+            <p className="text-sm text-[#111932]">
+              {t("crm.leads.manualDuplicate")}
+              <button type="button" className="crm-tool" onClick={() => void saveManualLead(true)}>
+                {t("crm.leads.manualSaveAnyway")}
+              </button>
+            </p>
+          ) : null}
+          <button type="submit" className="crm-primary" disabled={savingLead}>
+            {t("crm.leads.manualSave")}
+          </button>
+          <button type="button" className="crm-tool" onClick={() => setCreateOpen(false)}>
+            {t("common.cancel", { defaultValue: "Cancel" })}
+          </button>
+        </form>
+      ) : null}
 
       {showFilters && (
         <div className="crm-filter-panel">

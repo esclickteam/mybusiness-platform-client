@@ -301,7 +301,7 @@ export default function DashboardOverview({
       ? {
           label: t("overview.addLead"),
           icon: <UserPlus size={16} />,
-          to: `${basePath}/crm/leads`,
+          to: `${basePath}/crm/leads?create=1`,
           dataDemoTarget: "dashboard-quick-add-lead",
         }
       : null,
