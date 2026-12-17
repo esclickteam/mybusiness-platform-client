@@ -31,6 +31,7 @@ const fetchWorkspaceSettings = vi.fn();
 const fetchAgents = vi.fn();
 const fetchViews = vi.fn();
 const fetchFunnel = vi.fn();
+const fetchReports = vi.fn();
 const bulkUpdateLeads = vi.fn();
 const patchLead = vi.fn();
 const fetchDuplicates = vi.fn();
@@ -51,6 +52,7 @@ vi.mock("./crmWorkspaceApi", async () => {
     fetchAgents: (...args: unknown[]) => fetchAgents(...args),
     fetchViews: (...args: unknown[]) => fetchViews(...args),
     fetchFunnel: (...args: unknown[]) => fetchFunnel(...args),
+    fetchReports: (...args: unknown[]) => fetchReports(...args),
     bulkUpdateLeads: (...args: unknown[]) => bulkUpdateLeads(...args),
     patchLead: (...args: unknown[]) => patchLead(...args),
     fetchDuplicates: (...args: unknown[]) => fetchDuplicates(...args),
@@ -129,6 +131,12 @@ describe("CRMLeadsWorkspace isolated UI", () => {
     });
     fetchAgents.mockResolvedValue([{ _id: "u1", name: "Dana" }]);
     fetchViews.mockResolvedValue([]);
+    fetchReports.mockResolvedValue({
+      metrics: {
+        totals: { leads: 10, newLeads: 4, inProgress: 2, closed: 1 },
+        previous: { newLeads: 2, closed: 1 },
+      },
+    });
     fetchFunnel.mockResolvedValue({
       funnel: [
         { key: "new", label: "חדש", count: 1, amount: 0 },
@@ -168,6 +176,14 @@ describe("CRMLeadsWorkspace isolated UI", () => {
         confirmDuplicate: false,
       });
     });
+  });
+
+  it("shows the saved 30 day change beside new and closed leads", async () => {
+    renderWorkspace();
+    expect(await screen.findByText("+100%")).toBeTruthy();
+    expect(screen.getByText("0%")).toBeTruthy();
+    expect(screen.getByText("10")).toBeTruthy();
+    expect(screen.getByText("4")).toBeTruthy();
   });
 
   it("renders searchable sortable table and opens the lead card tabs", async () => {

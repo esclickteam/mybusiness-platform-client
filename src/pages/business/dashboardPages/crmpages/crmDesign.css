@@ -491,6 +491,25 @@
   font-weight: 700;
 }
 
+.crm-delta.is-up {
+  color: #047857;
+}
+
+.crm-delta.is-down {
+  color: #be123c;
+}
+
+.crm-delta.is-flat {
+  color: #64748b;
+}
+
+.crm-summary small {
+  display: block;
+  margin-top: 4px;
+  font-size: 12px;
+  font-weight: 800;
+}
+
 .crm-summary strong {
   color: #111932;
   font-size: 1.45rem;
