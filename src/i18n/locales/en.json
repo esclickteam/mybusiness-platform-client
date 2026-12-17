@@ -9636,6 +9636,8 @@
       "confirmClear": "Clear this conversation from BizUply? This deletes local message history for this chat. Messages on WhatsApp are not deleted.",
       "cleared": "Conversation cleared",
       "openCrm": "Open in CRM",
+      "contact": "Contact",
+      "openLead": "Open the lead",
       "demoReplySent": "Demo message saved. It was not sent to a real customer."
     },
     "settings": {
