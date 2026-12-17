@@ -817,8 +817,8 @@ export function getTypeMeta(
   return {
     trigger: {
       title: t("automations.catalog.nodeTypes.trigger"),
-      color: "#7c3aed",
-      accent: "#ede9fe",
+      color: "#2541F5",
+      accent: "#eef2ff",
     },
     delay: {
       title: t("automations.catalog.nodeTypes.delay"),
@@ -827,8 +827,8 @@ export function getTypeMeta(
     },
     condition: {
       title: t("automations.catalog.nodeTypes.condition"),
-      color: "#d97706",
-      accent: "#fef3c7",
+      color: "#7c3aed",
+      accent: "#f5f3ff",
     },
     action: {
       title: t("automations.catalog.nodeTypes.action"),
