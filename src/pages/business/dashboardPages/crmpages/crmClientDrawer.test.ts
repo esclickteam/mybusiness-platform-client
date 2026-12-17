@@ -47,8 +47,9 @@ describe("CRM client drawer", () => {
       spawnSync(process.execPath, [script], {
         env: { ...process.env, VERCEL_GIT_COMMIT_REF: "", VERCEL_ENV: "", VERCEL_TARGET_ENV: "", ...env },
       }).status;
-    expect(run({ VERCEL_GIT_COMMIT_REF: "main" })).toBe(1);
+    expect(run({ VERCEL_GIT_COMMIT_REF: "main", VERCEL_ENV: "production" })).toBe(1);
     expect(run({ VERCEL_ENV: "production" })).toBe(1);
+    expect(run({ VERCEL_GIT_COMMIT_REF: "main", VERCEL_ENV: "preview" })).toBe(0);
     expect(run({ VERCEL_GIT_COMMIT_REF: "cursor/crm-client-drawer-1ab7", VERCEL_ENV: "preview" })).toBe(0);
   });
 });
