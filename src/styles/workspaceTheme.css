@@ -188,11 +188,19 @@
 }
 
 .bx-shell .acct-app .acct-hero {
-  background:
-    radial-gradient(28rem 9rem at 100% 0%, rgba(255, 41, 156, 0.1), transparent 68%),
-    radial-gradient(24rem 8rem at 0% 120%, rgba(101, 229, 181, 0.2), transparent 70%),
-    linear-gradient(180deg, #fff 0%, #f7f9ff 100%) !important;
+  background: var(--ws-white) !important;
   color: var(--ws-ink) !important;
+  border-radius: 8px;
+}
+
+.bx-shell a.bx-nav-active::before {
+  content: "";
+  position: absolute;
+  inset-block: 6px;
+  inset-inline-start: 0;
+  width: 3px;
+  border-radius: 99px;
+  background: var(--ws-blue);
 }
 
 .bx-shell .acct-app .acct-hero h1,

@@ -652,6 +652,15 @@
     "partners": "Partner program",
     "logoAria": "BizUply — home"
   },
+  "workspaceChrome": {
+    "searchPlaceholder": "Search the workspace",
+    "searchLabel": "Search",
+    "noResults": "No results",
+    "pages": "Screens",
+    "guides": "Guides",
+    "quickActions": "Quick actions",
+    "accountMenu": "Account menu"
+  },
   "businessNav": {
     "dashboard": "Dashboard",
     "crmSystem": "CRM System",

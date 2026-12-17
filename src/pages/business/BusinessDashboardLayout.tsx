@@ -53,6 +53,7 @@ import {
 
 import FacebookStyleNotifications from "../../components/FacebookStyleNotifications";
 import BusinessWorkspaceNav from "../../components/BusinessWorkspaceNav";
+import WorkspaceCommand from "../../components/WorkspaceCommand";
 import { isWhatsAppApiPortalUser, loginPathForBrowser } from "../../utils/whatsappApiPortal";
 import { isDashboardPathAllowed } from "../../utils/moduleAccess";
 import { isEvently360WhatsappWorkspace } from "../../lib/evently360Workspace";
@@ -933,25 +934,15 @@ export default function BusinessDashboardLayout() {
                 </div>
               </div>
 
+              <WorkspaceCommand
+                onLogout={handleLogout}
+                accountName={workspaceLabel || user?.businessName || user?.name || ""}
+              />
               <div className="flex shrink-0 items-center gap-3">
                 <LanguageSwitcher />
                 <div className="relative">
                   <FacebookStyleNotifications />
                 </div>
-
-                {!isMobile && (
-                  <button
-                    type="button"
-                    onClick={handleLogout}
-                    className="
-                      rounded-[6px] border border-[#E0E6F0] bg-white px-3 py-2
-                      text-sm font-semibold text-[#111932] transition
-                      hover:border-[#2541F5] hover:text-[#2541F5]
-                    "
-                  >
-                    {t("common.logOut")}
-                  </button>
-                )}
               </div>
             </header>
           )}

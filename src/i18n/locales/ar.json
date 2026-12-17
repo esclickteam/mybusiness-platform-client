@@ -653,6 +653,15 @@
     "partners": "برنامج الشركاء",
     "logoAria": "بيت BizUply"
   },
+  "workspaceChrome": {
+    "searchPlaceholder": "ابحث في مساحة العمل",
+    "searchLabel": "بحث",
+    "noResults": "لا توجد نتائج",
+    "pages": "الشاشات",
+    "guides": "الأدلة",
+    "quickActions": "إجراءات سريعة",
+    "accountMenu": "قائمة الحساب"
+  },
   "businessNav": {
     "dashboard": "لوحة التحكم",
     "crmSystem": "نظام CRM",
