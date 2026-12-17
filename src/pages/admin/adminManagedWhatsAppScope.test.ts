@@ -5,6 +5,7 @@ import {
   adminManagedWhatsAppCopy,
   embeddedSignupIsSendVerified,
   isAuthorizedAdminManagedConnection,
+  managedConnectionHeadline,
   readPendingAdminEmbeddedSignup,
   shouldShowManagedConnectButton,
 } from "./adminManagedWhatsAppScope";
@@ -85,6 +86,31 @@ describe("admin managed WhatsApp page scope", () => {
       )
     ).toBeNull();
     expect(readPendingAdminEmbeddedSignup("not-json", now)).toBeNull();
+  });
+
+  it("does not say ready to send when send permission is missing", () => {
+    expect(
+      managedConnectionHeadline({
+        connectionReady: true,
+        canSend: false,
+        sendBlocked: true,
+        sendRegistered: true,
+        readyLabel: "מוכן לשליחה",
+        blockedLabel: "אין הרשאת שליחה",
+        configuredLabel: "Connection: CONFIGURED",
+      })
+    ).toBe("אין הרשאת שליחה");
+    expect(
+      managedConnectionHeadline({
+        connectionReady: true,
+        canSend: true,
+        sendBlocked: false,
+        sendRegistered: true,
+        readyLabel: "מוכן לשליחה",
+        blockedLabel: "אין הרשאת שליחה",
+        configuredLabel: "Connection: CONFIGURED",
+      })
+    ).toBe("מוכן לשליחה");
   });
 
   it("treats a connection as finished only when send permission is proven", () => {
