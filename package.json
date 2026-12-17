@@ -6,7 +6,7 @@
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
-    "vercel-build": "node scripts/write-build-info.cjs && vite build && node scripts/copy-spa-shell.cjs && node scripts/verify-build-assets.cjs",
+    "vercel-build": "node scripts/write-build-info.cjs && vite build && node scripts/copy-spa-shell.cjs && node scripts/verify-build-assets.cjs && node scripts/vercel-refuse-stale-production.mjs",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",

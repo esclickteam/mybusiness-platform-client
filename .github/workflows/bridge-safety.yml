@@ -19,4 +19,4 @@ jobs:
         with:
           node-version: 22
       - name: Builder safety checks
-        run: node --test scripts/saas-bridge-ui.test.mjs
+        run: node --test scripts/saas-bridge-ui.test.mjs scripts/vercel-deploy-policy.test.mjs
