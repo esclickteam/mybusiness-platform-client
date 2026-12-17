@@ -1121,14 +1121,13 @@
 }
 
 .af-node {
-  min-width: 180px;
-  max-width: 220px;
-  border: 1px solid #e2e8f0;
-  border-radius: 12px;
+  min-width: 210px;
+  max-width: 250px;
+  border: 1px solid #e0e6f0;
+  border-radius: 16px;
   background: #fff;
-  padding: 10px 12px;
-  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
-  border-inline-start: 3px solid var(--af-color, #94a3b8);
+  padding: 12px;
+  box-shadow: 0 8px 22px rgba(17, 25, 50, 0.06);
 }
 
 .af-node--router {
@@ -1138,10 +1137,22 @@
 
 .af-node--trigger {
   padding-inline-end: 28px;
+  background: #eef2ff;
+  border-color: #c7d2fe;
 }
 
 .af-node--condition {
   padding-inline-end: 36px;
+  background: #f5f3ff;
+  border-color: #ddd6fe;
+}
+
+.af-node--delay {
+  background: #f8fafc;
+}
+
+.af-node--action {
+  background: #fff;
 }
 
 .af-node--issue {
@@ -1162,17 +1173,34 @@
   box-shadow: 0 0 0 2px rgba(109, 40, 217, 0.12);
 }
 
+.af-node__top {
+  display: grid;
+  grid-template-columns: 36px minmax(0, 1fr);
+  gap: 8px;
+  align-items: start;
+}
+
+.af-node__icon {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 12px;
+  background: var(--af-color, #2541f5);
+  color: #fff;
+}
+
+.af-node__copy {
+  min-width: 0;
+}
+
 .af-node__badge {
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  border-radius: 999px;
-  background: var(--af-accent);
   color: var(--af-color);
-  font-size: 10px;
-  font-weight: 900;
-  padding: 3px 8px;
-  margin-bottom: 4px;
+  font-size: 11px;
+  font-weight: 800;
 }
 
 .af-node__cost {
@@ -1254,12 +1282,14 @@
   top: 35%;
   color: #047857;
   border-color: #a7f3d0;
+  background: #ecfdf5;
 }
 
 .af-route-label--no {
   top: 70%;
   color: #b91c1c;
   border-color: #fecaca;
+  background: #fef2f2;
 }
 
 .react-flow__edge-path {
@@ -2063,7 +2093,6 @@
 .af-builder-toolbar,
 .af-inspector,
 .af-modal,
-.af-node,
 .af-picker-item,
 .af-empty {
   border-radius: 6px;
@@ -2092,9 +2121,7 @@
 }
 
 .af-node {
-  border: 1px solid #e0e6f0;
-  border-top: 3px solid #2541F5;
-  background: #fff;
+  border-radius: 16px;
 }
 
 .af-picker-item {

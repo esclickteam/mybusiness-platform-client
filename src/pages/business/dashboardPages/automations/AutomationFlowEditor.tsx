@@ -391,7 +391,7 @@ function edgeLabelFromHandle(handle: string | null | undefined, t: TFunction) {
   return "";
 }
 
-function styleEdge(edge: Partial<Edge>, t?: TFunction): Edge {
+export function styleEdge(edge: Partial<Edge>, t?: TFunction): Edge {
   const handle = edge.sourceHandle || null;
   const label = edge.label || (t ? edgeLabelFromHandle(handle, t) : "");
   const isYes = handle === "yes";
@@ -405,12 +405,19 @@ function styleEdge(edge: Partial<Edge>, t?: TFunction): Edge {
     sourceHandle: edge.sourceHandle || undefined,
     targetHandle: edge.targetHandle || undefined,
     label,
-    animated: true,
+    animated: false,
     style: { stroke, strokeWidth: 2.25 },
-    labelStyle: { fill: "#334155", fontWeight: 800, fontSize: 11 },
-    labelBgStyle: { fill: "#fff", fillOpacity: 0.92 },
-    labelBgPadding: [6, 4] as [number, number],
-    labelBgBorderRadius: 8,
+    labelStyle: {
+      fill: isYes ? "#047857" : isNo ? "#b91c1c" : "#334155",
+      fontWeight: 800,
+      fontSize: 12,
+    },
+    labelBgStyle: {
+      fill: isYes ? "#ecfdf5" : isNo ? "#fef2f2" : "#fff",
+      fillOpacity: 1,
+    },
+    labelBgPadding: [8, 4] as [number, number],
+    labelBgBorderRadius: 999,
     markerEnd: {
       type: MarkerType.ArrowClosed,
       width: 16,

@@ -213,18 +213,23 @@ function FlowNodeShell({
       ) : null}
 
       <div className="af-node__top">
-        <div className="af-node__badge">
-          <Icon size={11} />
-          <span>{provider}</span>
-          {type === "action" && String(data.actionKey || "").startsWith("ai_") ? <span className="af-node__ai-badge">AI</span> : null}
-        </div>
-        <span
-          className={`af-node__cost${
-            isFree ? " af-node__cost--free" : ""
-          }`}
-        >
-          {costLabel}
+        <span className="af-node__icon" aria-hidden="true">
+          <Icon size={16} />
         </span>
+        <div className="af-node__copy">
+          <div className="af-node__badge">
+            <span>{provider}</span>
+            {type === "action" && String(data.actionKey || "").startsWith("ai_") ? <span className="af-node__ai-badge">AI</span> : null}
+          </div>
+          <MixedBidiText as="strong" className="af-node__title" text={title} />
+          <span
+            className={`af-node__cost${
+              isFree ? " af-node__cost--free" : ""
+            }`}
+          >
+            {costLabel}
+          </span>
+        </div>
       </div>
       {isWhatsAppAction ? (
         <span
@@ -239,7 +244,6 @@ function FlowNodeShell({
       {data.issue ? (
         <p className="af-node__issue">{String(data.issue)}</p>
       ) : null}
-      <MixedBidiText as="strong" className="af-node__title" text={title} />
       {showDuplicateSummary ? (
         <MixedBidiText as="p" className="af-node__summary" text={summary} />
       ) : null}
