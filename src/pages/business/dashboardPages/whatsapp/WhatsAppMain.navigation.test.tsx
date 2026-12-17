@@ -147,6 +147,23 @@ function HubHarness({ initial }: { initial: string }) {
 }
 
 describe("WhatsApp hub tab navigation", () => {
+  it("keeps the account cards on overview and the compact bar on other screens", async () => {
+    const { container } = render(
+      <HubHarness initial="/business/biz-1/dashboard/whatsapp/overview" />
+    );
+    await waitFor(() => screen.getByTestId("tab-overview"));
+    expect(container.querySelectorAll(".wa-facts")).toHaveLength(2);
+    expect(container.querySelector(".wa-inbox-bar")).toBeNull();
+
+    fireEvent.click(
+      screen.getByRole("link", { name: /whatsapp\.nav\.templates/i })
+    );
+    await waitFor(() => screen.getByTestId("tab-templates"));
+    expect(container.querySelectorAll(".wa-facts")).toHaveLength(0);
+    expect(container.querySelector(".wa-inbox-bar")).not.toBeNull();
+    expect(container.querySelector(".wa-hub--compact")).not.toBeNull();
+  });
+
   it("keeps messages/compose stable (no bounce to overview)", async () => {
     const path = "/business/biz-1/dashboard/whatsapp/messages/compose";
     expect(resolveWhatsAppHubRedirect(path)).toBeNull();
