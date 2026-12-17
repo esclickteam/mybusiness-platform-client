@@ -13,6 +13,13 @@ describe("lead source display", () => {
     expect(leadSourceLabel({ source: "make" })).toBe("Meta");
   });
 
+  it("translates known sources when a translator is passed", () => {
+    const t = (key: string) => `t:${key}`;
+    expect(leadSourceLabel({ source: "website" }, t)).toBe("t:crm.leads.sources.website");
+    expect(leadSourceLabel({ source: "google_ads" }, t)).toBe("t:crm.leads.sources.googleAds");
+    expect(leadSourceLabel({ source: "make" }, t)).toBe("Meta");
+  });
+
   it("leaves other stored sources unchanged and does not invent a label", () => {
     expect(leadSourceLabel({ source: "website" })).toBe("website");
     expect(leadSourceLabel({ source: "whatsapp" })).toBe("whatsapp");

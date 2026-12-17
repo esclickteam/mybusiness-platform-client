@@ -4327,7 +4327,10 @@
         "metaForm": "نموذج إعلانات عميل محتمل Meta",
         "googleForm": "نموذج قيادة إعلانات Google",
         "websiteForm": "نموذج الموقع",
-        "manualLead": "دليل عميل محتمل"
+        "manualLead": "دليل عميل محتمل",
+        "whatsapp": "واتساب",
+        "instagram": "إنستغرام",
+        "facebook": "فيسبوك"
       },
       "adNetworks": {
         "title": "اختر شبكة إعلانية",
@@ -5465,6 +5468,13 @@
           "funnel": "مسار المبيعات"
         },
         "vsPreviousPeriod": "مقارنة بالفترة السابقة",
+      "previousCount": "{{count}} في الفترة السابقة",
+      "sourceBuckets": {
+        "meta": "Meta",
+        "google": "Google",
+        "website": "الموقع",
+        "other": "أخرى"
+      },
         "metric": "المؤشر",
         "value": "القيمة"
       }

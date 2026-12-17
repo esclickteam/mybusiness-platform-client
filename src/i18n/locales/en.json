@@ -4317,7 +4317,10 @@
         "metaForm": "Meta Lead Ads form",
         "googleForm": "Google Ads lead form",
         "websiteForm": "Website form",
-        "manualLead": "Manual lead"
+        "manualLead": "Manual lead",
+        "whatsapp": "WhatsApp",
+        "instagram": "Instagram",
+        "facebook": "Facebook"
       },
       "adNetworks": {
         "title": "Choose an ad network",
@@ -4753,6 +4756,13 @@
         "funnel": "Sales funnel"
       },
       "vsPreviousPeriod": "vs previous period",
+      "previousCount": "{{count}} in the previous period",
+      "sourceBuckets": {
+        "meta": "Meta",
+        "google": "Google",
+        "website": "Website",
+        "other": "Other"
+      },
       "metric": "Metric",
       "value": "Value"
     },

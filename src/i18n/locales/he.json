@@ -4317,7 +4317,10 @@
         "metaForm": "טופס מודעות לידים של Meta",
         "googleForm": "טופס לידים של Google Ads",
         "websiteForm": "טופס מהאתר",
-        "manualLead": "ליד ידני"
+        "manualLead": "ליד ידני",
+        "whatsapp": "וואטסאפ",
+        "instagram": "אינסטגרם",
+        "facebook": "פייסבוק"
       },
       "adNetworks": {
         "title": "בחרו רשת פרסום",
@@ -4753,6 +4756,13 @@
         "funnel": "משפך מכירות"
       },
       "vsPreviousPeriod": "מול התקופה הקודמת",
+      "previousCount": "{{count}} בתקופה הקודמת",
+      "sourceBuckets": {
+        "meta": "Meta",
+        "google": "Google",
+        "website": "אתר",
+        "other": "אחר"
+      },
       "metric": "מדד",
       "value": "ערך"
     },
