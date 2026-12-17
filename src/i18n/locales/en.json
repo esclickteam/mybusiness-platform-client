@@ -9274,6 +9274,13 @@
       "delivered": "Delivered",
       "read": "Read",
       "failed": "Failed",
+      "metrics": {
+        "sent": "Sent",
+        "delivered": "Delivered",
+        "read": "Read",
+        "failed": "Failed",
+        "vsPrevious": "vs previous 7 days"
+      },
       "neverSynced": "Never",
       "syncHint": "Cached locally. Use Sync with Meta for a fresh refresh.",
       "profileTitle": "Business profile",
