@@ -7,6 +7,9 @@
       "main": true
     }
   },
+  "github": {
+    "autoJobCancelation": true
+  },
   "ignoreCommand": "node scripts/vercel-ignore-non-main.mjs",
   "rewrites": [
     {

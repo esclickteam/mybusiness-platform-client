@@ -13,7 +13,7 @@ npm run typecheck
 section "Unit tests"
 npm test
 section "Builder safety"
-node --test scripts/saas-bridge-ui.test.mjs
+node --test scripts/saas-bridge-ui.test.mjs scripts/vercel-deploy-policy.test.mjs
 section "Build"
 npm run build
 
