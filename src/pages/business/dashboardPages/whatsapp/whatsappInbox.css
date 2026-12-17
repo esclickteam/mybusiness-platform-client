@@ -1,6 +1,23 @@
+.wa-inbox-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-top: 8px;
+  font-size: 13px;
+  font-weight: 800;
+  color: #111932;
+}
+
+.wa-hub--inbox .wa-inbox {
+  height: calc(100dvh - 220px);
+  min-height: 520px;
+}
+
 .wa-inbox {
   display: grid;
-  min-height: 680px;
+  grid-template-rows: minmax(220px, 34vh) minmax(360px, 1fr) auto;
+  min-height: 0;
   overflow: hidden;
   border: 1px solid #e0e6f0;
   border-radius: 16px;
@@ -11,6 +28,7 @@
 @media (min-width: 1024px) {
   .wa-inbox {
     grid-template-columns: 280px minmax(0, 1fr) 280px;
+    grid-template-rows: minmax(0, 1fr);
   }
 }
 
@@ -19,6 +37,7 @@
 .wa-inbox__contact {
   min-width: 0;
   min-height: 0;
+  overflow: hidden;
 }
 
 .wa-inbox__list {
@@ -102,6 +121,7 @@
 }
 
 .wa-inbox__avatar {
+  position: relative;
   display: grid;
   place-items: center;
   width: 36px;
@@ -111,6 +131,24 @@
   color: #2541f5;
   font-size: 12px;
   font-weight: 800;
+}
+
+.wa-inbox__unread {
+  position: absolute;
+  top: -4px;
+  inset-inline-end: -4px;
+  min-width: 16px;
+  height: 16px;
+  padding: 0 4px;
+  border-radius: 999px;
+  background: #2541f5;
+  color: #fff;
+  font-size: 10px;
+  line-height: 16px;
+}
+
+.wa-inbox__row.is-unread .wa-inbox__name {
+  font-weight: 900;
 }
 
 .wa-inbox__name {
@@ -141,6 +179,7 @@
   display: flex;
   flex-direction: column;
   background: #f8fafc;
+  min-height: 0;
 }
 
 .wa-inbox__head {
@@ -179,6 +218,7 @@
   flex: 1;
   flex-direction: column;
   gap: 8px;
+  min-height: 0;
   overflow-y: auto;
   padding: 16px;
 }
@@ -216,7 +256,9 @@
 }
 
 .wa-inbox__composer-wrap {
+  flex: 0 0 auto;
   background: #fff;
+  border-top: 1px solid #e0e6f0;
 }
 
 .wa-inbox__composer {
@@ -258,6 +300,7 @@
   padding: 18px 16px;
   border-top: 1px solid #e0e6f0;
   background: #fff;
+  overflow-y: auto;
 }
 
 @media (min-width: 1024px) {
@@ -286,6 +329,14 @@
   font-size: 16px;
 }
 
+.wa-inbox__tags,
+.wa-inbox__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+}
+
 .wa-inbox__chip {
   display: inline-flex;
   border-radius: 999px;
@@ -294,6 +345,25 @@
   color: #047857;
   font-size: 11px;
   font-weight: 800;
+}
+
+.wa-inbox__chip.is-unread {
+  background: #eef2ff;
+  color: #2541f5;
+}
+
+.wa-inbox__action {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  border: 1px solid #e0e6f0;
+  border-radius: 999px;
+  padding: 6px 10px;
+  background: #fff;
+  color: #111932;
+  font-size: 12px;
+  font-weight: 800;
+  text-decoration: none;
 }
 
 .wa-inbox__hint {

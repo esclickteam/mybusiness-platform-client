@@ -4,10 +4,11 @@ import { useTranslation } from "react-i18next";
 import { getTextDirection } from "../../../../i18n/localeUtils";
 import { toast } from "react-toastify";
 import { demoToastSuccess } from "../../../../guidedDemo/demoToast";
-import { Loader2, Search, Send, Trash2 } from "lucide-react";
+import { Loader2, Phone, Search, Send, Trash2 } from "lucide-react";
 import "./whatsappInbox.css";
 import {
   conversationInitials,
+  conversationUnreadCount,
   filterInboxConversations,
   type InboxListFilter,
 } from "./whatsappInboxView";
@@ -216,7 +217,7 @@ export default function WhatsAppInboxTab() {
       ? `/business/${businessId}/dashboard/crm/leads?leadId=${encodeURIComponent(selected.leadId)}`
       : "";
   const visibleConversations = filterInboxConversations(conversations, listFilter, query);
-  const filters: InboxListFilter[] = ["all", "leads", "customers"];
+  const filters: InboxListFilter[] = ["all", "unread", "leads", "customers"];
 
   return (
     <div
@@ -253,14 +254,19 @@ export default function WhatsAppInboxTab() {
               {t("whatsapp.inbox.empty")}
             </p>
           ) : (
-            visibleConversations.map((conv) => (
+            visibleConversations.map((conv) => {
+              const unread = conversationUnreadCount(conv);
+              return (
               <button
                 key={conv.phone}
                 type="button"
                 onClick={() => setSelectedPhone(conv.phone)}
-                className={`wa-inbox__row${selectedPhone === conv.phone ? " is-on" : ""}`}
+                className={`wa-inbox__row${selectedPhone === conv.phone ? " is-on" : ""}${unread ? " is-unread" : ""}`}
               >
-                <span className="wa-inbox__avatar">{conversationInitials(conv)}</span>
+                <span className="wa-inbox__avatar">
+                  {conversationInitials(conv)}
+                  {unread ? <span className="wa-inbox__unread">{unread}</span> : null}
+                </span>
                 <span className="min-w-0">
                   <span className="wa-inbox__name" dir={conv.recipientName ? undefined : "ltr"}>
                     {conv.recipientName || conv.phone}
@@ -276,7 +282,8 @@ export default function WhatsAppInboxTab() {
                     : ""}
                 </span>
               </button>
-            ))
+              );
+            })
           )}
         </div>
       </section>
@@ -439,13 +446,36 @@ export default function WhatsAppInboxTab() {
             <span className="wa-inbox__avatar wa-inbox__avatar--lg">{conversationInitials(selected)}</span>
             <p className="wa-inbox__name">{selected.recipientName || selected.phone}</p>
             <p className="wa-inbox__phone" dir="ltr">{selected.phone}</p>
-            <span className="wa-inbox__chip">
-              {selected.crmClientId
-                ? t("whatsapp.inbox.filters.customers")
-                : selected.leadId
-                  ? t("whatsapp.inbox.filters.leads")
-                  : t("whatsapp.inbox.contact")}
-            </span>
+            <div className="wa-inbox__tags">
+              <span className="wa-inbox__chip">
+                {selected.crmClientId
+                  ? t("whatsapp.inbox.filters.customers")
+                  : selected.leadId
+                    ? t("whatsapp.inbox.filters.leads")
+                    : t("whatsapp.inbox.contact")}
+              </span>
+              {conversationUnreadCount(selected) ? (
+                <span className="wa-inbox__chip is-unread">
+                  {t("whatsapp.inbox.unreadCount", { count: conversationUnreadCount(selected) })}
+                </span>
+              ) : null}
+              {selected.lastStatus ? (
+                <span className="wa-inbox__chip">
+                  {t(`whatsapp.history.status.${selected.lastStatus}`, { defaultValue: selected.lastStatus })}
+                </span>
+              ) : null}
+            </div>
+            <div className="wa-inbox__actions">
+              <a className="wa-inbox__action" href={`tel:${selected.phone}`}>
+                <Phone size={14} />
+                {t("whatsapp.inbox.call", "Call")}
+              </a>
+              {leadHref ? (
+                <Link to={leadHref} className="wa-inbox__action">
+                  {t("whatsapp.inbox.openLead")}
+                </Link>
+              ) : null}
+            </div>
             {selected.lastStatus ? (
               <p className={`inline-flex rounded px-1.5 py-0.5 text-[11px] font-semibold ${statusClass(selected.lastStatus)}`}>
                 {t(`whatsapp.history.status.${selected.lastStatus}`, {
