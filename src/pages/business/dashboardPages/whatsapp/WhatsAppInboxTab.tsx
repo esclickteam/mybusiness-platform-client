@@ -476,19 +476,7 @@ export default function WhatsAppInboxTab() {
                 </Link>
               ) : null}
             </div>
-            {selected.lastStatus ? (
-              <p className={`inline-flex rounded px-1.5 py-0.5 text-[11px] font-semibold ${statusClass(selected.lastStatus)}`}>
-                {t(`whatsapp.history.status.${selected.lastStatus}`, {
-                  defaultValue: selected.lastStatus,
-                })}
-              </p>
-            ) : null}
             <p className="wa-inbox__hint">{t("whatsapp.inbox.sessionHint")}</p>
-            {leadHref ? (
-              <Link to={leadHref} className="wa-inbox__link">
-                {t("whatsapp.inbox.openLead")}
-              </Link>
-            ) : null}
           </div>
         ) : (
           <p className="wa-inbox__hint">
