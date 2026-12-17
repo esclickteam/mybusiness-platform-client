@@ -21,6 +21,7 @@ import { splitE164ForMetaPrefill } from "../business/dashboardPages/whatsapp/emb
 import {
   extractEmbeddedSignupSessionAssets,
   embeddedSignupAssetsLogFields,
+  resolveSignupTarget,
 } from "../business/dashboardPages/whatsapp/embeddedSignupSessionAssets";
 import { loadFacebookSdk } from "../../utils/loadFacebookSdk";
 import {
@@ -37,7 +38,11 @@ import {
   ADMIN_MANAGED_PAGE_SLOT,
   adminManagedSyncFinished,
   adminManagedWhatsAppCopy,
+  embeddedSignupIsSendVerified,
+  PENDING_ADMIN_EMBEDDED_SIGNUP_KEY,
+  readPendingAdminEmbeddedSignup,
   type AdminManagedWhatsAppCopy,
+  type PendingAdminEmbeddedSignup,
   isAuthorizedAdminManagedConnection,
   isManagedConnectionReady,
   shouldShowManagedConnectButton,
@@ -214,10 +219,12 @@ function probeAccessLabel(
 function ManagedConnectionHealthPanel({
   health,
   connectionReady,
+  sendPermissionOk,
   copy,
 }: {
   health?: AdminManagedWhatsAppHealth;
   connectionReady?: boolean;
+  sendPermissionOk?: boolean;
   copy: AdminManagedWhatsAppCopy;
 }) {
   const headline = healthHeadline(health?.status, copy);
@@ -232,8 +239,13 @@ function ManagedConnectionHealthPanel({
         border: "1px solid rgba(15,23,42,0.06)",
       }}
     >
-      <strong style={{ color: connectionReady ? "#047857" : "#b91c1c", fontSize: 15 }}>
-        {copy.connectionState}: {connectionReady ? copy.connectionConnected : copy.connectionNotConnected}
+      <strong style={{ color: connectionReady && sendPermissionOk !== false ? "#047857" : "#b91c1c", fontSize: 15 }}>
+        {copy.connectionState}:{" "}
+        {connectionReady && sendPermissionOk === false
+          ? copy.connectionConnectedNoSend
+          : connectionReady
+            ? copy.connectionConnected
+            : copy.connectionNotConnected}
       </strong>
       <div style={{ color: headline.color, fontSize: 14, marginTop: 6 }}>
         {copy.healthCheckState}: {headline.emoji} {headline.label}
@@ -399,6 +411,66 @@ export default function AdminManagedWhatsApp() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
+  const resumedSignupRef = useRef(false);
+  useEffect(() => {
+    if (!isAdmin || resumedSignupRef.current) return;
+    const pending = readPendingAdminEmbeddedSignup(
+      sessionStorage.getItem(PENDING_ADMIN_EMBEDDED_SIGNUP_KEY)
+    );
+    if (!pending) return;
+    const target = resolveSignupTarget({
+      sessionPhoneNumberId: pending.phoneNumberId,
+      sessionWabaId: pending.wabaId,
+      existingPhoneNumberId: status?.configForm?.phoneNumberId,
+      existingWabaId: status?.configForm?.wabaId,
+    });
+    if (!target) return;
+    resumedSignupRef.current = true;
+    let cancelled = false;
+    void (async () => {
+      setConnectingUs(true);
+      setError("");
+      try {
+        const data = await completeAdminManagedEmbeddedSignup({
+          managedConnectionId: US_CONNECTION_ID,
+          code: pending.code,
+          phoneNumberId: target.phoneNumberId,
+          wabaId: target.wabaId,
+          metaBusinessId: pending.metaBusinessId,
+        });
+        sessionStorage.removeItem(PENDING_ADMIN_EMBEDDED_SIGNUP_KEY);
+        if (cancelled) return;
+        applyStatus(data);
+        if (embeddedSignupIsSendVerified(data)) {
+          setSyncFlash(copyRef.current.signupUsaDone);
+        } else {
+          setError(copyRef.current.signupUnverified);
+        }
+      } catch (err: any) {
+        if (err?.response?.status && err.response.status !== 401) {
+          sessionStorage.removeItem(PENDING_ADMIN_EMBEDDED_SIGNUP_KEY);
+        }
+        if (!cancelled) {
+          setError(
+            err?.response?.data?.error ||
+              err?.message ||
+              copyRef.current.signupFailed
+          );
+        }
+      } finally {
+        if (!cancelled) setConnectingUs(false);
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, [
+    isAdmin,
+    status?.configForm?.phoneNumberId,
+    status?.configForm?.wabaId,
+    applyStatus,
+  ]);
+
   const loadMargin = useCallback(async () => {
     setMarginLoading(true);
     setMarginError("");
@@ -442,6 +514,20 @@ export default function AdminManagedWhatsApp() {
             wabaId: assets.wabaId,
             metaBusinessId: assets.metaBusinessId,
           };
+          const pending = readPendingAdminEmbeddedSignup(
+            sessionStorage.getItem(PENDING_ADMIN_EMBEDDED_SIGNUP_KEY)
+          );
+          if (pending) {
+            sessionStorage.setItem(
+              PENDING_ADMIN_EMBEDDED_SIGNUP_KEY,
+              JSON.stringify({
+                ...pending,
+                phoneNumberId: assets.phoneNumberId,
+                wabaId: assets.wabaId,
+                metaBusinessId: assets.metaBusinessId || pending.metaBusinessId,
+              } satisfies PendingAdminEmbeddedSignup)
+            );
+          }
         } else if (
           typeof data?.event === "string" &&
           data.event === "FINISH_OBO_MIGRATION"
@@ -494,9 +580,36 @@ export default function AdminManagedWhatsApp() {
                   finish(() => reject(new Error(copyRef.current.signupCancelled)));
                   return;
                 }
-                await new Promise((r) => setTimeout(r, 600));
+                const pendingSignup: PendingAdminEmbeddedSignup = {
+                  code,
+                  phoneNumberId: "",
+                  wabaId: "",
+                  metaBusinessId: "",
+                  savedAt: Date.now(),
+                };
+                sessionStorage.setItem(
+                  PENDING_ADMIN_EMBEDDED_SIGNUP_KEY,
+                  JSON.stringify(pendingSignup)
+                );
+                const started = Date.now();
+                while (Date.now() - started < 8000) {
+                  if (
+                    embeddedSessionRef.current?.phoneNumberId &&
+                    embeddedSessionRef.current?.wabaId
+                  ) {
+                    break;
+                  }
+                  await new Promise((r) => setTimeout(r, 200));
+                }
                 const assets = embeddedSessionRef.current;
-                if (!assets?.phoneNumberId || !assets?.wabaId) {
+                const target = resolveSignupTarget({
+                  sessionPhoneNumberId: assets?.phoneNumberId,
+                  sessionWabaId: assets?.wabaId,
+                  existingPhoneNumberId: status?.configForm?.phoneNumberId,
+                  existingWabaId: status?.configForm?.wabaId,
+                });
+                if (!target) {
+                  sessionStorage.removeItem(PENDING_ADMIN_EMBEDDED_SIGNUP_KEY);
                   finish(() =>
                     reject(new Error(copyRef.current.signupAssetsMissing))
                   );
@@ -505,21 +618,18 @@ export default function AdminManagedWhatsApp() {
                 const data = await completeAdminManagedEmbeddedSignup({
                   managedConnectionId: US_CONNECTION_ID,
                   code,
-                  phoneNumberId: assets.phoneNumberId,
-                  wabaId: assets.wabaId,
-                  metaBusinessId: assets.metaBusinessId,
+                  phoneNumberId: target.phoneNumberId,
+                  wabaId: target.wabaId,
+                  metaBusinessId: assets?.metaBusinessId,
                   // PIN is collected separately after ES — never invent/skip it.
                 });
+                sessionStorage.removeItem(PENDING_ADMIN_EMBEDDED_SIGNUP_KEY);
                 applyStatus(data);
                 setActiveConnectionId(US_CONNECTION_ID);
-                const registered = Boolean(
-                  data.registration?.phoneRegistered || data.registration?.sendReady
-                );
-                if (registered) {
+                if (embeddedSignupIsSendVerified(data)) {
                   setSyncFlash(copyRef.current.signupUsaDone);
                 } else {
-                  setSyncFlash(copyRef.current.signupUsaPin);
-                  setRegisterPin("");
+                  setError(copyRef.current.signupUnverified);
                 }
                 const aud = await listAdminManagedWhatsAppAudit(30).catch(() => ({
                   items: [],
@@ -527,6 +637,9 @@ export default function AdminManagedWhatsApp() {
                 setAudit(aud.items || []);
                 finish(resolve);
               } catch (err: any) {
+                if (err?.response?.status && err.response.status !== 401) {
+                  sessionStorage.removeItem(PENDING_ADMIN_EMBEDDED_SIGNUP_KEY);
+                }
                 finish(() =>
                   reject(
                     new Error(
@@ -1258,6 +1371,11 @@ export default function AdminManagedWhatsApp() {
               <ManagedConnectionHealthPanel
                 health={status.health}
                 connectionReady={Boolean(status.connection?.connectionReady)}
+                sendPermissionOk={
+                  status.connections?.find(
+                    (conn) => conn.connectionId === US_CONNECTION_ID
+                  )?.sendPermissionOk
+                }
                 copy={copy}
               />
               {showIlCredentialForm &&
