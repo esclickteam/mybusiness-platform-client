@@ -18,29 +18,8 @@ export const PRODUCT_HELP_CATEGORY_ORDER = [
 
 export type ProductHelpCategoryId = (typeof PRODUCT_HELP_CATEGORY_ORDER)[number];
 
-export type ProductHelpGuideId =
-  | "leads"
-  | "clients"
-  | "appointments"
-  | "funnel"
-  | "create"
-  | "configure"
-  | "manage"
-  | "connection"
-  | "templates"
-  | "messages"
-  | "inbox"
-  | "connect"
-  | "campaigns"
-  | "performance"
-  | "setup"
-  | "edit"
-  | "publish"
-  | "domain"
-  | "seo";
-
 export type ProductHelpGuide = {
-  id: ProductHelpGuideId;
+  id: string;
   feature?: "appointments";
 };
 
@@ -53,37 +32,82 @@ const CATALOG: ProductHelpCategory[] = [
   {
     id: "crm",
     guides: [
-      { id: "leads" },
-      { id: "clients" },
-      { id: "appointments", feature: "appointments" },
-      { id: "funnel" },
+      { id: "overview" },
+      { id: "new-lead" },
+      { id: "edit-lead" },
+      { id: "search-filter" },
+      { id: "pipeline" },
+      { id: "kanban" },
+      { id: "clients-meetings" },
+      { id: "sources" },
+      { id: "reports" },
+      { id: "troubleshooting" },
     ],
   },
   {
     id: "automations",
-    guides: [{ id: "create" }, { id: "configure" }, { id: "manage" }],
+    guides: [
+      { id: "overview" },
+      { id: "from-scratch" },
+      { id: "templates" },
+      { id: "triggers" },
+      { id: "crm" },
+      { id: "whatsapp" },
+      { id: "publish" },
+      { id: "manage" },
+      { id: "examples" },
+      { id: "troubleshooting" },
+    ],
   },
   {
     id: "whatsapp",
     guides: [
-      { id: "connection" },
+      { id: "overview" },
+      { id: "connect" },
+      { id: "requirements" },
       { id: "templates" },
+      { id: "approval" },
       { id: "messages" },
       { id: "inbox" },
+      { id: "statuses" },
+      { id: "window" },
+      { id: "limits" },
+      { id: "troubleshooting" },
     ],
   },
   {
     id: "meta",
-    guides: [{ id: "connect" }, { id: "campaigns" }, { id: "performance" }],
+    guides: [
+      { id: "connect-account" },
+      { id: "page-instagram" },
+      { id: "first-campaign" },
+      { id: "objectives" },
+      { id: "audience" },
+      { id: "budget" },
+      { id: "creative" },
+      { id: "lead-forms" },
+      { id: "whatsapp" },
+      { id: "crm-leads" },
+      { id: "metrics" },
+      { id: "manage" },
+      { id: "troubleshooting" },
+    ],
   },
   {
     id: "websites",
     guides: [
-      { id: "setup" },
-      { id: "edit" },
-      { id: "publish" },
+      { id: "new-site" },
+      { id: "ai" },
+      { id: "template" },
+      { id: "editor" },
+      { id: "pages" },
+      { id: "brand" },
+      { id: "mobile" },
       { id: "domain" },
+      { id: "publish" },
       { id: "seo" },
+      { id: "forms" },
+      { id: "troubleshooting" },
     ],
   },
 ];

@@ -182,6 +182,9 @@ const BusinessesList = lazy(() => import("./pages/BusinessesList"));
 const QuickJobsBoard = lazy(() => import("./pages/QuickJobsBoard"));
 const QuickJobForm = lazy(() => import("./pages/QuickJobForm"));
 const Login = lazy(() => import("./pages/Login"));
+const HelpKnowledgePreview = import.meta.env.DEV
+  ? lazy(() => import("./pages/help/HelpKnowledgePreview"))
+  : null;
 const LoginSketches = lazy(() => import("./pages/login-sketches/LoginSketches"));
 const MobileDemoSketch = lazy(() => import("./pages/mobile-demo-sketch/MobileDemoSketch"));
 const DemoDirectionSketches = lazy(() => import("./pages/mobile-demo-sketch/DemoDirectionSketches"));
@@ -1540,6 +1543,9 @@ export default function App() {
                         <Route path="/quick-jobs/new" element={<QuickJobForm />} />
 
                         <Route path="/login" element={<Login />} />
+                        {HelpKnowledgePreview ? (
+                          <Route path="/dev/help-knowledge/:categoryId?/:guideId?" element={<HelpKnowledgePreview />} />
+                        ) : null}
                         <Route path="/login-sketches/:variant" element={<LoginSketches />} />
                         <Route path="/mobile-demo-sketch" element={<MobileDemoSketch />} />
                         <Route path="/demo-sketches" element={<DemoDirectionSketches />} />
