@@ -186,6 +186,10 @@ function isWebsiteFullScreenRoute(pathname: string, search: string) {
     /business/:businessId/dashboard/website/templates/xxx/edit
     /business/:businessId/dashboard/website/templates/xxx/editor
   */
+  const isAutomationEditorFullScreen =
+    /\/dashboard\/automations\/[^/]+$/.test(path) &&
+    params.get("fullscreen") === "1";
+
   const isAnyTemplatePreview =
     path.includes("/dashboard/website/templates/") &&
     (path.includes("/preview") ||
@@ -213,7 +217,8 @@ function isWebsiteFullScreenRoute(pathname: string, search: string) {
     isWebsiteTemplateEditor ||
       isAnyTemplatePreview ||
       isAnyStudioEditor ||
-      isWebsiteSitesEditor
+      isWebsiteSitesEditor ||
+      isAutomationEditorFullScreen
   );
 }
 

@@ -319,6 +319,38 @@ export async function validateAutomationWorkflow(
   return data as { ok: boolean; errors: string[] };
 }
 
+export type AutomationVersionSummary = {
+  _id: string;
+  versionNumber: number;
+  name: string;
+  publishedAt?: string;
+  current?: boolean;
+};
+
+export async function listAutomationVersions(businessId: string, id: string) {
+  const { data } = await API.get(`/automations/${id}/versions`, {
+    params: { businessId },
+  });
+  return (data?.versions || []) as AutomationVersionSummary[];
+}
+
+export async function getAutomationVersion(
+  businessId: string,
+  id: string,
+  versionId: string
+) {
+  const { data } = await API.get(`/automations/${id}/versions/${versionId}`, {
+    params: { businessId },
+  });
+  return data?.version as {
+    _id: string;
+    versionNumber: number;
+    name: string;
+    nodes: unknown[];
+    edges: unknown[];
+  };
+}
+
 export async function dryRunAutomationWorkflow(
   businessId: string,
   id: string,

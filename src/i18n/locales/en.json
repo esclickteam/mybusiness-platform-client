@@ -1570,6 +1570,14 @@
         "run": "Run a test",
         "publishFailed": "Publish failed"
       },
+      "versions": {
+        "open": "Versions",
+        "empty": "No published versions yet",
+        "loaded": "Version {{n}} was loaded into the draft. It is not published until you publish again.",
+        "current": "Current"
+      },
+      "fullscreen": "Full screen",
+      "exitFullscreen": "Exit full screen",
       "loadGmail": "We could not load Gmail status"
     },
     "email": {

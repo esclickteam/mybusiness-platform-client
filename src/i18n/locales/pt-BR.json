@@ -1573,6 +1573,14 @@
         "run": "Executar um teste",
         "publishFailed": "A publicação falhou"
       },
+      "versions": {
+        "open": "Versões",
+        "empty": "Ainda não há versões publicadas",
+        "loaded": "A versão {{n}} foi carregada no rascunho. Ela não fica publicada até uma nova publicação.",
+        "current": "Atual"
+      },
+      "fullscreen": "Tela cheia",
+      "exitFullscreen": "Sair da tela cheia",
       "loadGmail": "Não foi possível carregar o status do Gmail"
     },
     "email": {

@@ -63,6 +63,9 @@ import {
   resumeAutomationWorkflow,
   dryRunAutomationWorkflow,
   fetchDryRunExample,
+  getAutomationVersion,
+  listAutomationVersions,
+  type AutomationVersionSummary,
   fetchAutomationTriggerCatalog,
   isAutomationsReadOnly,
   type AutomationNodeType,
@@ -558,6 +561,8 @@ function EditorInner({
     useState<AutomationBillingUsageOverview | null>(null);
   const [saveState, setSaveState] = useState<"idle" | "saving" | "saved" | "error">("idle");
   const [testOpen, setTestOpen] = useState(false);
+  const [versionsOpen, setVersionsOpen] = useState(false);
+  const [versions, setVersions] = useState<AutomationVersionSummary[]>([]);
   const [testResult, setTestResult] = useState<Record<string, unknown> | null>(null);
   const [testing, setTesting] = useState(false);
   const [filter] = useState<PaletteFilter>("all");
@@ -1969,7 +1974,26 @@ function EditorInner({
         eventType,
         payload: (example || {}) as Record<string, unknown>,
       });
-      setTestResult((result || {}) as Record<string, unknown>);
+      const record = (result || {}) as Record<string, unknown>;
+      setTestResult(record);
+      const steps = (record.steps || record.nodes || []) as Array<Record<string, unknown>>;
+      const issues = new Map<string, string>();
+      for (const step of steps) {
+        const nodeId = String(step.nodeId || "");
+        const status = String(step.status || "");
+        if (nodeId && /fail|error/i.test(status)) {
+          issues.set(nodeId, String(step.error || step.message || status));
+        }
+      }
+      setNodes((prev) =>
+        prev.map((node) => ({
+          ...node,
+          data: {
+            ...(node.data || {}),
+            issue: issues.get(node.id) || "",
+          },
+        }))
+      );
     } catch (error: unknown) {
       toast.error(readErrorMessage(error, t("automations.editor.toasts.testFailed")));
     } finally {
@@ -2118,6 +2142,65 @@ function EditorInner({
             onOpenPlans={() => openBillingGateModal("manage")}
           />
         ) : null}
+
+        <div className="af-test-panel">
+          <button
+            type="button"
+            className="af-toolbar__btn"
+            onClick={() => {
+              const next = new URLSearchParams(searchParams);
+              if (next.get("fullscreen") === "1") next.delete("fullscreen");
+              else next.set("fullscreen", "1");
+              setSearchParams(next, { replace: true });
+            }}
+          >
+            {searchParams.get("fullscreen") === "1"
+              ? t("automations.editor.exitFullscreen")
+              : t("automations.editor.fullscreen")}
+          </button>
+          <button
+            type="button"
+            className="af-toolbar__btn"
+            onClick={() => {
+              setVersionsOpen((open) => !open);
+              void listAutomationVersions(businessId, workflow._id)
+                .then(setVersions)
+                .catch((error: unknown) => {
+                  toast.error(readErrorMessage(error, t("automations.editor.versions.empty")));
+                });
+            }}
+          >
+            {t("automations.editor.versions.open")}
+          </button>
+          {versionsOpen ? (
+            <div>
+              {versions.length ? (
+                versions.map((version) => (
+                  <button
+                    key={version._id}
+                    type="button"
+                    className="af-toolbar__btn"
+                    onClick={() => {
+                      void getAutomationVersion(businessId, workflow._id, version._id).then((loaded) => {
+                        if (!loaded?.nodes) return;
+                        setNodes(toFlowNodes({ ...workflow, nodes: loaded.nodes as AutomationWorkflow["nodes"] }));
+                        setEdges(toFlowEdges({ ...workflow, edges: loaded.edges as AutomationWorkflow["edges"] }));
+                        toast.success(
+                          t("automations.editor.versions.loaded", { n: loaded.versionNumber })
+                        );
+                      });
+                    }}
+                  >
+                    v{version.versionNumber}
+                    {version.current ? ` · ${t("automations.editor.versions.current")}` : ""}
+                  </button>
+                ))
+              ) : (
+                <span>{t("automations.editor.versions.empty")}</span>
+              )}
+            </div>
+          ) : null}
+        </div>
 
         {testOpen ? (
           <div className="af-test-panel">
