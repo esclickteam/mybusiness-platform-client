@@ -2889,6 +2889,59 @@ function EditorInner({
                     ))}
                   </select>
                 </label>
+                {String(selectedNode.data?.actionKey || "") === "send_whatsapp_buttons" ? (
+                  <>
+                    <label>
+                      {t("automations.editor.messageBody")}
+                      <textarea
+                        value={String(selectedNode.data?.body || "")}
+                        disabled={readOnly}
+                        onChange={(event) => updateSelectedData({ body: event.target.value })}
+                      />
+                    </label>
+                    {[0, 1, 2].map((index) => {
+                      const buttons = Array.isArray(selectedNode.data?.buttons)
+                        ? [...(selectedNode.data?.buttons as Array<{ id?: string; title?: string }>)]
+                        : [];
+                      const button = buttons[index] || { id: "", title: "" };
+                      return (
+                        <label key={index}>
+                          {t("automations.editor.buttonTitle", { n: index + 1 })}
+                          <input
+                            value={button.title || ""}
+                            maxLength={20}
+                            disabled={readOnly}
+                            onChange={(event) => {
+                              const next = [...buttons];
+                              next[index] = {
+                                id: button.id || `btn_${index + 1}`,
+                                title: event.target.value,
+                              };
+                              updateSelectedData({
+                                buttons: next.filter((row) => String(row?.title || "").trim()),
+                              });
+                            }}
+                          />
+                        </label>
+                      );
+                    })}
+                  </>
+                ) : null}
+                {String(selectedNode.data?.actionKey || "") === "wait_for_reply" ? (
+                  <label>
+                    {t("automations.editor.replyTimeoutHours")}
+                    <input
+                      type="number"
+                      min={1}
+                      max={72}
+                      value={Number(selectedNode.data?.timeoutHours) || 23}
+                      disabled={readOnly}
+                      onChange={(event) =>
+                        updateSelectedData({ timeoutHours: Number(event.target.value) || 23 })
+                      }
+                    />
+                  </label>
+                ) : null}
                 {selectedAiTemplate ? (
                   <section className="af-ai-config">
                     <p className="af-inspector__hint-inline">

@@ -911,6 +911,9 @@
       "unsupportedTrigger": "טריגר ישן או לא נתמך",
       "updatePublished": "עדכון הגרסה המפורסמת לפי הטיוטה הנוכחית",
       "publishAutomation": "פרסום האוטומציה",
+      "messageBody": "תוכן ההודעה",
+      "buttonTitle": "כפתור {{n}}",
+      "replyTimeoutHours": "שעות המתנה לתשובה",
       "undo": "ביטול",
       "redo": "שחזור"
     },
@@ -954,7 +957,12 @@
         "ai_draft_email": "AI · טיוטת אימייל",
         "ai_suggest_next_action": "AI · הצעת פעולה",
         "ai_daily_leads_digest": "AI · תקציר לידים יומי",
-        "ai_daily_agenda_digest": "AI · תקציר יומן יומי"
+        "ai_daily_agenda_digest": "AI · תקציר יומן יומי",
+        "send_whatsapp_buttons": "הודעת וואטסאפ עם כפתורים",
+        "wait_for_reply": "המתנה לתשובת הלקוח",
+        "create_product_demo_link": "קישור להדגמה במערכת",
+        "prepare_rep_demo": "תיאום הדגמה עם נציג",
+        "mark_whatsapp_opt_out": "סימון הסרה מוואטסאפ"
       },
       "actionShort": {
         "whatsapp_template": "וואטסאפ",
@@ -980,7 +988,12 @@
         "ai_draft_email": "AI · טיוטת מייל",
         "ai_suggest_next_action": "AI · הצעת פעולה",
         "ai_daily_leads_digest": "AI · תקציר לידים יומי",
-        "ai_daily_agenda_digest": "AI · תקציר אג׳נדה יומי"
+        "ai_daily_agenda_digest": "AI · תקציר אג׳נדה יומי",
+        "send_whatsapp_buttons": "כפתורים",
+        "wait_for_reply": "המתנה לתשובה",
+        "create_product_demo_link": "קישור הדגמה",
+        "prepare_rep_demo": "הדגמה עם נציג",
+        "mark_whatsapp_opt_out": "הסרה"
       },
       "actionDesc": {
         "whatsapp_template": "שולח תבנית הודעה",
@@ -1006,7 +1019,12 @@
         "ai_draft_email": "מנסח טיוטת מייל ללקוח",
         "ai_suggest_next_action": "מציע את הפעולה הבאה לנציג",
         "ai_daily_leads_digest": "מסכם לידים חדשים",
-        "ai_daily_agenda_digest": "מסכם משימות ופגישות"
+        "ai_daily_agenda_digest": "מסכם משימות ופגישות",
+        "send_whatsapp_buttons": "שולח הודעה בחלון השיחה עם כפתורים",
+        "wait_for_reply": "ממתין ללחיצה או לתשובה חופשית",
+        "create_product_demo_link": "יוצר קישור הדגמה אמיתי מהמערכת",
+        "prepare_rep_demo": "קובע לפי היומן החי או יוצר משימת חזרה",
+        "mark_whatsapp_opt_out": "מפסיק הודעות וואטסאפ עתידיות לליד"
       },
       "conditions": {
         "no_response": "לא נוצר קשר",

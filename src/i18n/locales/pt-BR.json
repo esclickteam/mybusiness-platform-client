@@ -913,6 +913,9 @@
       "unsupportedTrigger": "Gatilho antigo ou sem suporte",
       "updatePublished": "Atualizar a versão publicada com o rascunho atual",
       "publishAutomation": "Publicar a automação",
+      "messageBody": "Mensagem",
+      "buttonTitle": "Botão {{n}}",
+      "replyTimeoutHours": "Horas de espera por resposta",
       "undo": "Desfazer",
       "redo": "Refazer"
     },
@@ -956,7 +959,12 @@
         "ai_draft_email": "IA · Rascunho de e-mail",
         "ai_suggest_next_action": "IA · Sugerir próxima ação",
         "ai_daily_leads_digest": "IA · Resumo diário de leads",
-        "ai_daily_agenda_digest": "IA · Resumo diário da agenda"
+        "ai_daily_agenda_digest": "IA · Resumo diário da agenda",
+        "send_whatsapp_buttons": "Mensagem de WhatsApp com botões",
+        "wait_for_reply": "Aguardar a resposta do cliente",
+        "create_product_demo_link": "Criar um link de demonstração",
+        "prepare_rep_demo": "Agendar uma demo com um representante",
+        "mark_whatsapp_opt_out": "Marcar que o lead não quer WhatsApp"
       },
       "actionShort": {
         "whatsapp_template": "WhatsApp",
@@ -982,7 +990,12 @@
         "ai_draft_email": "IA · Rascunho de e-mail",
         "ai_suggest_next_action": "IA · Sugerir ação",
         "ai_daily_leads_digest": "IA · Resumo diário de leads",
-        "ai_daily_agenda_digest": "IA · Resumo diário da agenda"
+        "ai_daily_agenda_digest": "IA · Resumo diário da agenda",
+        "send_whatsapp_buttons": "Botões",
+        "wait_for_reply": "Aguardar resposta",
+        "create_product_demo_link": "Link da demo",
+        "prepare_rep_demo": "Demo com representante",
+        "mark_whatsapp_opt_out": "Descadastro"
       },
       "actionDesc": {
         "whatsapp_template": "Envia um modelo de mensagem",
@@ -1008,7 +1021,12 @@
         "ai_draft_email": "Redige um e-mail para o cliente",
         "ai_suggest_next_action": "Sugere a próxima ação para o representante",
         "ai_daily_leads_digest": "Resume os novos leads",
-        "ai_daily_agenda_digest": "Resume tarefas e compromissos"
+        "ai_daily_agenda_digest": "Resume tarefas e compromissos",
+        "send_whatsapp_buttons": "Envia uma mensagem de sessão com botões",
+        "wait_for_reply": "Aguarda um botão ou uma resposta livre",
+        "create_product_demo_link": "Cria um link real de demonstração",
+        "prepare_rep_demo": "Usa o calendário real ou cria uma tarefa de retorno",
+        "mark_whatsapp_opt_out": "Interrompe futuras mensagens de WhatsApp para este lead"
       },
       "conditions": {
         "no_response": "Nenhum contato foi feito",

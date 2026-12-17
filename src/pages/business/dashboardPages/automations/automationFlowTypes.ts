@@ -183,6 +183,11 @@ const ACTION_OPTION_DEFS: Array<Omit<ActionOption, "label">> = [
   { value: "add_tag", supported: true },
   { value: "create_crm_note", supported: true },
   { value: "whatsapp_template", supported: true },
+  { value: "send_whatsapp_buttons", supported: true },
+  { value: "wait_for_reply", supported: true },
+  { value: "create_product_demo_link", supported: true },
+  { value: "prepare_rep_demo", supported: true },
+  { value: "mark_whatsapp_opt_out", supported: true },
   {
     value: "send_whatsapp",
     supported: true,
@@ -528,6 +533,41 @@ function buildRawFlowActionPalette(
       "whatsapp_template",
       t("automations.catalog.actionShort.whatsapp_template"),
       t("automations.catalog.actionDesc.whatsapp_template"),
+      true,
+      t
+    ),
+    actionItem(
+      "send_whatsapp_buttons",
+      t("automations.catalog.actionShort.send_whatsapp_buttons"),
+      t("automations.catalog.actionDesc.send_whatsapp_buttons"),
+      true,
+      t
+    ),
+    actionItem(
+      "wait_for_reply",
+      t("automations.catalog.actionShort.wait_for_reply"),
+      t("automations.catalog.actionDesc.wait_for_reply"),
+      true,
+      t
+    ),
+    actionItem(
+      "create_product_demo_link",
+      t("automations.catalog.actionShort.create_product_demo_link"),
+      t("automations.catalog.actionDesc.create_product_demo_link"),
+      true,
+      t
+    ),
+    actionItem(
+      "prepare_rep_demo",
+      t("automations.catalog.actionShort.prepare_rep_demo"),
+      t("automations.catalog.actionDesc.prepare_rep_demo"),
+      true,
+      t
+    ),
+    actionItem(
+      "mark_whatsapp_opt_out",
+      t("automations.catalog.actionShort.mark_whatsapp_opt_out"),
+      t("automations.catalog.actionDesc.mark_whatsapp_opt_out"),
       true,
       t
     ),
@@ -910,6 +950,9 @@ export function nodeSummary(
   }
   if (type === "action") {
     const key = String(data.actionKey || "");
+    if (key === "send_whatsapp_buttons" || key === "wait_for_reply") {
+      return String(data.label || t(`automations.catalog.actions.${key}`));
+    }
     if (key.startsWith("ai_")) {
       const summaryKey = `automations.catalog.summaries.${key}`;
       const translated = t(summaryKey);
