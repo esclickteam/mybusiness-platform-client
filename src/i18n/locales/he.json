@@ -2468,7 +2468,38 @@
     "cmdWaAvailable": "זמין, בלי בדיקה נוספת",
     "cmdWaApproved": "מאושר",
     "cmdWaPending": "ממתין לבדיקה",
-    "cmdWaRejected": "דורש בדיקה"
+    "cmdWaRejected": "דורש בדיקה",
+    "cmdLeadSources": "מקורות הגעת לידים",
+    "cmdLeadSourcesNote": "לידים שנוצרו בטווח שנבחר, בהשוואה לתקופה הקודמת.",
+    "cmdTasks": "משימות ותזכורות",
+    "cmdTasksEmpty": "אין משימות פתוחות",
+    "cmdActivity": "פעילות אחרונה",
+    "cmdActivityEmpty": "אין עדיין פעילות שמורה",
+    "cmdConnections": "סטטוס חיבורים",
+    "cmdCustomize": "ווידג'טים בדשבורד",
+    "cmdOpenTasksCount": "{{count}} פתוחות",
+    "cmdOverdue": "באיחור",
+    "cmdNoDue": "ללא תאריך",
+    "cmdPrevCount": "{{count}} בתקופה הקודמת",
+    "cmdSiteDomain": "דומיין האתר",
+    "cmdWaQuality": "איכות המספר {{rating}}",
+    "cmdWidget": {
+      "sources": "מקורות",
+      "tasks": "משימות",
+      "activity": "פעילות",
+      "connections": "חיבורים"
+    },
+    "cmdSource": {
+      "meta": "Meta",
+      "google": "Google",
+      "website": "אתר",
+      "other": "אחר"
+    },
+    "cmdModule": {
+      "crm": "CRM",
+      "whatsapp": "WhatsApp",
+      "automations": "אוטומציות"
+    }
   },
   "dashboard": {
     "live": "פעיל",

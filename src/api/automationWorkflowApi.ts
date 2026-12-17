@@ -137,6 +137,15 @@ export type AutomationStats = {
   runsLast30Days: number;
   successLast30Days: number;
   failedLast30Days: number;
+  recentRuns?: Array<{
+    executionId: string;
+    workflowId: string;
+    workflowName: string;
+    status: string;
+    eventType: string;
+    createdAt?: string;
+    failedNodeId?: string;
+  }>;
 };
 
 function withBusiness(businessId: string) {

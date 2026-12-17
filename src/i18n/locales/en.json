@@ -2468,7 +2468,38 @@
     "cmdWaAvailable": "Available, no extra review",
     "cmdWaApproved": "Approved",
     "cmdWaPending": "Pending review",
-    "cmdWaRejected": "Needs review"
+    "cmdWaRejected": "Needs review",
+    "cmdLeadSources": "Lead sources",
+    "cmdLeadSourcesNote": "Leads created in the selected range, compared with the previous period.",
+    "cmdTasks": "Tasks and reminders",
+    "cmdTasksEmpty": "No open tasks",
+    "cmdActivity": "Recent activity",
+    "cmdActivityEmpty": "No saved activity yet",
+    "cmdConnections": "Connection status",
+    "cmdCustomize": "Dashboard widgets",
+    "cmdOpenTasksCount": "{{count}} open",
+    "cmdOverdue": "Overdue",
+    "cmdNoDue": "No due date",
+    "cmdPrevCount": "{{count}} previous",
+    "cmdSiteDomain": "Website domain",
+    "cmdWaQuality": "Number quality {{rating}}",
+    "cmdWidget": {
+      "sources": "Sources",
+      "tasks": "Tasks",
+      "activity": "Activity",
+      "connections": "Connections"
+    },
+    "cmdSource": {
+      "meta": "Meta",
+      "google": "Google",
+      "website": "Website",
+      "other": "Other"
+    },
+    "cmdModule": {
+      "crm": "CRM",
+      "whatsapp": "WhatsApp",
+      "automations": "Automations"
+    }
   },
   "dashboard": {
     "live": "Live",

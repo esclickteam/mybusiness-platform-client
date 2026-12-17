@@ -2469,7 +2469,38 @@
     "cmdWaAvailable": "Disponível, sem revisão extra",
     "cmdWaApproved": "Aprovado",
     "cmdWaPending": "Aguardando revisão",
-    "cmdWaRejected": "Precisa de revisão"
+    "cmdWaRejected": "Precisa de revisão",
+    "cmdLeadSources": "Origem dos leads",
+    "cmdLeadSourcesNote": "Leads criados no período selecionado, comparados com o período anterior.",
+    "cmdTasks": "Tarefas e lembretes",
+    "cmdTasksEmpty": "Nenhuma tarefa aberta",
+    "cmdActivity": "Atividade recente",
+    "cmdActivityEmpty": "Ainda não há atividade salva",
+    "cmdConnections": "Status das conexões",
+    "cmdCustomize": "Widgets do painel",
+    "cmdOpenTasksCount": "{{count}} abertas",
+    "cmdOverdue": "Atrasada",
+    "cmdNoDue": "Sem data",
+    "cmdPrevCount": "{{count}} no período anterior",
+    "cmdSiteDomain": "Domínio do site",
+    "cmdWaQuality": "Qualidade do número {{rating}}",
+    "cmdWidget": {
+      "sources": "Origens",
+      "tasks": "Tarefas",
+      "activity": "Atividade",
+      "connections": "Conexões"
+    },
+    "cmdSource": {
+      "meta": "Meta",
+      "google": "Google",
+      "website": "Site",
+      "other": "Outro"
+    },
+    "cmdModule": {
+      "crm": "CRM",
+      "whatsapp": "WhatsApp",
+      "automations": "Automações"
+    }
   ,
       "unnamedLead": "Lead sem nome",
       "leadEntered": "Entrada: {{date}} às {{time}}"
