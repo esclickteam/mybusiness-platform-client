@@ -42,4 +42,34 @@ describe("AutomationBuilderToolbar", () => {
     fireEvent.click(screen.getByRole("button", { name: /Add step/ }));
     expect(onOpenPicker).toHaveBeenCalledTimes(1);
   });
+
+  it("fires undo only when a previous canvas state exists", () => {
+    const onUndo = vi.fn();
+    render(
+      <AutomationBuilderToolbar
+        name="טיוטה"
+        onNameChange={() => undefined}
+        onBack={() => undefined}
+        readOnly={false}
+        dirty={false}
+        saveState="idle"
+        saving={false}
+        publishing={false}
+        workflow={workflow}
+        onSave={() => undefined}
+        onPublish={() => undefined}
+        onPause={() => undefined}
+        onResume={() => undefined}
+        onToggleTest={() => undefined}
+        onOpenPicker={() => undefined}
+        onUndo={onUndo}
+        canUndo
+        hasUnsupportedTrigger={false}
+        triggerCatalogError=""
+      />
+    );
+    fireEvent.click(screen.getByRole("button", { name: "Undo" }));
+    expect(onUndo).toHaveBeenCalledTimes(1);
+    expect(screen.getByRole("button", { name: "Redo" })).toBeDisabled();
+  });
 });

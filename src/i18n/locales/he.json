@@ -910,7 +910,9 @@
       "reloadTriggers": "יש לטעון מחדש את קטלוג הטריגרים",
       "unsupportedTrigger": "טריגר ישן או לא נתמך",
       "updatePublished": "עדכון הגרסה המפורסמת לפי הטיוטה הנוכחית",
-      "publishAutomation": "פרסום האוטומציה"
+      "publishAutomation": "פרסום האוטומציה",
+      "undo": "ביטול",
+      "redo": "שחזור"
     },
     "empty": {
       "badge": "טריגר",
@@ -1568,6 +1570,14 @@
         "run": "הרצת בדיקה",
         "publishFailed": "הפרסום נכשל"
       },
+      "versions": {
+        "open": "גרסאות",
+        "empty": "עדיין אין גרסאות שפורסמו",
+        "loaded": "גרסה {{n}} נטענה לטיוטה. היא לא מפורסמת עד פרסום מחדש.",
+        "current": "נוכחית"
+      },
+      "fullscreen": "מסך מלא",
+      "exitFullscreen": "יציאה ממסך מלא",
       "loadGmail": "לא הצלחנו לטעון את סטטוס Gmail"
     },
     "email": {

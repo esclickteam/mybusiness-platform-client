@@ -912,7 +912,9 @@
       "reloadTriggers": "Recarregue o catálogo de gatilhos",
       "unsupportedTrigger": "Gatilho antigo ou sem suporte",
       "updatePublished": "Atualizar a versão publicada com o rascunho atual",
-      "publishAutomation": "Publicar a automação"
+      "publishAutomation": "Publicar a automação",
+      "undo": "Desfazer",
+      "redo": "Refazer"
     },
     "empty": {
       "badge": "Gatilho",
@@ -1571,6 +1573,14 @@
         "run": "Executar um teste",
         "publishFailed": "A publicação falhou"
       },
+      "versions": {
+        "open": "Versões",
+        "empty": "Ainda não há versões publicadas",
+        "loaded": "A versão {{n}} foi carregada no rascunho. Ela não fica publicada até uma nova publicação.",
+        "current": "Atual"
+      },
+      "fullscreen": "Tela cheia",
+      "exitFullscreen": "Sair da tela cheia",
       "loadGmail": "Não foi possível carregar o status do Gmail"
     },
     "email": {

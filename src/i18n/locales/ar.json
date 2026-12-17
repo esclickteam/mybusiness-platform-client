@@ -912,7 +912,9 @@
       "reloadTriggers": "أعد تحميل كتالوج المحفّزات",
       "unsupportedTrigger": "محفّز قديم أو غير مدعوم",
       "updatePublished": "تحديث النسخة المنشورة من المسودة الحالية",
-      "publishAutomation": "نشر الأتمتة"
+      "publishAutomation": "نشر الأتمتة",
+      "undo": "تراجع",
+      "redo": "إعادة"
     },
     "empty": {
       "badge": "محفّز",
@@ -1571,6 +1573,14 @@
         "run": "تشغيل اختبار",
         "publishFailed": "فشل النشر"
       },
+      "versions": {
+        "open": "الإصدارات",
+        "empty": "لا توجد إصدارات منشورة بعد",
+        "loaded": "تم تحميل الإصدار {{n}} إلى المسودة. لن يُنشر إلا بعد نشر جديد.",
+        "current": "الحالي"
+      },
+      "fullscreen": "ملء الشاشة",
+      "exitFullscreen": "الخروج من ملء الشاشة",
       "loadGmail": "تعذّر تحميل حالة Gmail"
     },
     "email": {

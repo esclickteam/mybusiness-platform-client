@@ -199,6 +199,7 @@ function FlowNodeShell({
         type === "trigger" ? "af-node--role-trigger" : "",
         type === "action" ? "af-node--role-result" : "",
         selected ? "af-node--selected" : "",
+        data.issue ? "af-node--issue" : "",
       ].join(" ")}
       style={
         {
@@ -234,6 +235,9 @@ function FlowNodeShell({
         >
           {t("automations.flow.waCost", "💬 {{price}}", { price: whatsappMessagePrice() })}
         </span>
+      ) : null}
+      {data.issue ? (
+        <p className="af-node__issue">{String(data.issue)}</p>
       ) : null}
       <MixedBidiText as="strong" className="af-node__title" text={title} />
       {showDuplicateSummary ? (

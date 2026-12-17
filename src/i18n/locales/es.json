@@ -912,7 +912,9 @@
       "reloadTriggers": "Vuelve a cargar el catálogo de disparadores",
       "unsupportedTrigger": "Disparador antiguo o no compatible",
       "updatePublished": "Actualizar la versión publicada con el borrador actual",
-      "publishAutomation": "Publicar la automatización"
+      "publishAutomation": "Publicar la automatización",
+      "undo": "Deshacer",
+      "redo": "Rehacer"
     },
     "empty": {
       "badge": "Disparador",
@@ -1571,6 +1573,14 @@
         "run": "Ejecutar una prueba",
         "publishFailed": "La publicación falló"
       },
+      "versions": {
+        "open": "Versiones",
+        "empty": "Aún no hay versiones publicadas",
+        "loaded": "La versión {{n}} se cargó en el borrador. No queda publicada hasta que vuelvas a publicar.",
+        "current": "Actual"
+      },
+      "fullscreen": "Pantalla completa",
+      "exitFullscreen": "Salir de pantalla completa",
       "loadGmail": "No pudimos cargar el estado de Gmail"
     },
     "email": {
