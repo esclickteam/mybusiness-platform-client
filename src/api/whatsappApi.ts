@@ -748,6 +748,7 @@ export async function listApprovedWhatsAppTemplates(
   opts?: {
     senderMode?: WhatsAppSenderMode | "auto";
     usableForAutomation?: boolean;
+    managedConnectionId?: string;
   }
 ) {
   const usableForAutomation = Boolean(opts?.usableForAutomation);
@@ -757,6 +758,9 @@ export async function listApprovedWhatsAppTemplates(
     params: {
       businessId,
       ...(senderMode ? { senderMode } : {}),
+      ...(opts?.managedConnectionId
+        ? { managedConnectionId: opts.managedConnectionId }
+        : {}),
       ...(usableForAutomation ? { usableForAutomation: true } : {}),
     },
   });
@@ -797,12 +801,15 @@ export async function listApprovedWhatsAppTemplates(
 /** Refresh Automations picker templates for the active sender (Managed store or private Meta sync). */
 export async function syncWhatsAppTemplatesForAutomation(
   businessId: string,
-  opts?: { senderMode?: WhatsAppSenderMode }
+  opts?: { senderMode?: WhatsAppSenderMode; managedConnectionId?: string }
 ) {
   const senderMode = opts?.senderMode || "bizuply_managed";
   const { data } = await API.post("/whatsapp/templates/sync-for-automation", {
     businessId,
     senderMode,
+    ...(opts?.managedConnectionId
+      ? { managedConnectionId: opts.managedConnectionId }
+      : {}),
   });
   return data as {
     success: boolean;

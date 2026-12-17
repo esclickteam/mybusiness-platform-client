@@ -1478,6 +1478,8 @@
         "lastSync": "آخر مزامنة: {{time}}",
         "sender": "المرسل",
         "managedNumber": "رقم BizUply المُدار",
+        "israelNumber": "إسرائيل",
+        "usaNumber": "الولايات المتحدة",
         "businessNumber": "رقم واتساب الخاص بالنشاط",
         "connectBusinessNumber": "اربط رقم واتساب الخاص بالنشاط — اربطه من الإعدادات",
         "whoReceives": "من يجب أن يستلم الرسالة؟",
