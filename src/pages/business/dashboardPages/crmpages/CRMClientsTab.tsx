@@ -1118,79 +1118,82 @@ export default function CRMClientsTab({ businessId }: CRMClientsTabProps) {
     });
   };
 
+  let clientDrawer: React.ReactNode = null;
   if (requestedClientId && clientRecordError) {
-    return (
-      <div dir={dir} className="bg-white p-6">
-        <p className="text-sm font-bold text-rose-700">{clientRecordError}</p>
-        <button type="button" className="crm-close mt-4" onClick={closeClientDossier}>
-          {t("crm.common.close")}
-        </button>
-      </div>
+    clientDrawer = (
+      <ClientRecordDrawer onClose={closeClientDossier}>
+        <div dir={dir} className="bg-white p-6">
+          <p className="text-sm font-bold text-rose-700">{clientRecordError}</p>
+          <button type="button" className="crm-close mt-4" onClick={closeClientDossier}>
+            {t("crm.common.close")}
+          </button>
+        </div>
+      </ClientRecordDrawer>
     );
-  }
-
-  if (requestedClientId && mode === "view" && !clientIsCurrent(selectedClient)) {
+  } else if (requestedClientId && mode === "view" && !clientIsCurrent(selectedClient)) {
     const pendingName =
       selectedClient && String(selectedClient._id) === requestedClientId
         ? selectedClient.fullName
         : "";
-    return (
-      <div dir={dir} className="bg-white p-6">
-        <p className="text-sm font-bold text-slate-500">{t("crm.common.loading")}</p>
-        {pendingName ? <p className="mt-2 text-lg font-black">{pendingName}</p> : null}
-        <button type="button" className="crm-close mt-4" onClick={closeClientDossier}>
-          {t("crm.common.close")}
-        </button>
-      </div>
+    clientDrawer = (
+      <ClientRecordDrawer onClose={closeClientDossier}>
+        <div dir={dir} className="bg-white p-6">
+          <p className="text-sm font-bold text-slate-500">{t("crm.common.loading")}</p>
+          {pendingName ? <p className="mt-2 text-lg font-black">{pendingName}</p> : null}
+          <button type="button" className="crm-close mt-4" onClick={closeClientDossier}>
+            {t("crm.common.close")}
+          </button>
+        </div>
+      </ClientRecordDrawer>
     );
-  }
-
-  if (mode === "view" && selectedClient && clientIsCurrent(selectedClient)) {
-    return (
-      <CRMClientDossier
-        key={selectedClient._id}
-        client={selectedClient}
-        businessId={businessId}
-        activeTab={activeClientTab}
-        setActiveTab={setActiveClientTab}
-        statusLabel={getClientStatusLabel(getClientStatus(selectedClient), t)}
-        onBack={closeClientDossier}
-        onEdit={() => setMode("edit")}
-        onDelete={(event) => handleDelete(selectedClient, event)}
-        onActivitiesChange={handleClientActivitiesChange}
-        onTagsChange={handleClientTagsChange}
-        clientDataPanel={
-          <>
-            <ClientDataPanel
-              client={selectedClient}
-              fields={configuredClientFields}
-              onSave={handleSaveClientData}
-              onManageFields={() => setFieldsManagerOpen(true)}
-              loading={fieldsLoading}
-            />
-            {fieldsManagerOpen ? (
-              <ClientCustomFieldsManager
+  } else if (mode === "view" && selectedClient && clientIsCurrent(selectedClient)) {
+    clientDrawer = (
+      <ClientRecordDrawer onClose={closeClientDossier}>
+        <CRMClientDossier
+          key={selectedClient._id}
+          client={selectedClient}
+          businessId={businessId}
+          activeTab={activeClientTab}
+          setActiveTab={setActiveClientTab}
+          statusLabel={getClientStatusLabel(getClientStatus(selectedClient), t)}
+          onBack={closeClientDossier}
+          onEdit={() => setMode("edit")}
+          onDelete={(event) => handleDelete(selectedClient, event)}
+          onActivitiesChange={handleClientActivitiesChange}
+          onTagsChange={handleClientTagsChange}
+          clientDataPanel={
+            <>
+              <ClientDataPanel
+                client={selectedClient}
                 fields={configuredClientFields}
-                onClose={() => setFieldsManagerOpen(false)}
-                onSave={async (next) => {
-                  await handleSaveFieldDefinitions(next);
-                  setFieldsManagerOpen(false);
-                }}
+                onSave={handleSaveClientData}
+                onManageFields={() => setFieldsManagerOpen(true)}
+                loading={fieldsLoading}
               />
-            ) : null}
-          </>
-        }
-        portalAccessPanel={
-          SHOW_BUSINESS_MINI_SAAS ? (
-            <PortalAccessPanel
-              client={selectedClient}
-              settings={getPortalAccessSettings(selectedClient, t)}
-              onSave={handleSavePortalAccess}
-              onSendInvite={handleSendPortalInvite}
-            />
-          ) : null
-        }
-      />
+              {fieldsManagerOpen ? (
+                <ClientCustomFieldsManager
+                  fields={configuredClientFields}
+                  onClose={() => setFieldsManagerOpen(false)}
+                  onSave={async (next) => {
+                    await handleSaveFieldDefinitions(next);
+                    setFieldsManagerOpen(false);
+                  }}
+                />
+              ) : null}
+            </>
+          }
+          portalAccessPanel={
+            SHOW_BUSINESS_MINI_SAAS ? (
+              <PortalAccessPanel
+                client={selectedClient}
+                settings={getPortalAccessSettings(selectedClient, t)}
+                onSave={handleSavePortalAccess}
+                onSendInvite={handleSendPortalInvite}
+              />
+            ) : null
+          }
+        />
+      </ClientRecordDrawer>
     );
   }
 
@@ -1455,6 +1458,37 @@ export default function CRMClientsTab({ businessId }: CRMClientsTabProps) {
           </button>
         </div>
       </section>
+      {clientDrawer}
+    </div>
+  );
+}
+
+function ClientRecordDrawer({
+  onClose,
+  children,
+}: {
+  onClose: () => void;
+  children: React.ReactNode;
+}) {
+  useEffect(() => {
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") onClose();
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [onClose]);
+
+  return (
+    <div
+      className="crm-dossier crm-client-drawer fixed inset-0 z-[90]"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="crm-client-drawer-title"
+      onMouseDown={(event) => {
+        if (event.target === event.currentTarget) onClose();
+      }}
+    >
+      <div className="crm-dossier-panel crm-client-panel">{children}</div>
     </div>
   );
 }

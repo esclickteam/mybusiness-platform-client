@@ -21,8 +21,12 @@ Status words mean different things:
 | Dashboard | Attention items and module health cards | Done | Client PR 1288 |
 | Dashboard | Lead sources, tasks, activity, connections, widget visibility | Deployed, not verified | Client PR 1294 `d7f116ee` is on app.bizuply.com. Server PR 979 `bb79e7f4` checks were green. Not yet checked inside a signed-in business. |
 | CRM | Manual lead, deal value, resizable columns | Done | Client PRs 1289–1290, server PRs 976–977 |
-| CRM | Lead list summary, row call and WhatsApp, side record | Merged when this pull request lands | Counts come from the real pipeline. The client record and a signed-in check are still open. |
-| Tests | Homepage headline rises only after the first paint | In progress | The class is absent on the first render and added on the next frame. Reduced motion keeps it off. |
+| CRM | Lead list summary, row call and WhatsApp, side record | Merged | Client PR 1297 `5b1f6cc9`. Not checked in a signed-in business. |
+| CRM | Client record opens beside the list | In progress | The list stays mounted. Escape and the scrim close the record. Not signed-in verified. |
+| CRM | Status, source, and owner filters stay visible | In progress | Extra filters stay behind the filter button. |
+| Tests | Homepage headline rises only after the first paint | Merged | Client PR 1297. First paint has no rise class. The next frame adds it. Reduced motion never adds it. Not watched on www.bizuply.com. |
+| Deploy | Production builds from `main` only | In progress | `vercel.json` turns off every other branch. Parallel production builds stay available. On-demand concurrency is billed at $0.0035 per CPU minute after the Pro allowance. No extra subscription. |
+| Demo | Internal business with every module and fictional data | Blocked | This environment has no production database credential. The existing admin route `POST /api/admin/demo-accounts` was not called. |
 | Tests | Automation navigation map | Merged | PR 1295 keeps the map that the editor is required to show. The old test forbade the map. |
 | Automations | Editor undo, redo, minimap, version history, node errors | Done | Client PR 1291, server PR 978 |
 | Automations | Flatter management list | Done | Client PR 1292 |

@@ -1,4 +1,13 @@
 {
+  "git": {
+    "deploymentEnabled": {
+      "**": false,
+      "*": false,
+      "*/*": false,
+      "main": true
+    }
+  },
+  "ignoreCommand": "node scripts/vercel-ignore-non-main.mjs",
   "rewrites": [
     {
       "source": "/:file(google[a-z0-9]+\\.html)",
