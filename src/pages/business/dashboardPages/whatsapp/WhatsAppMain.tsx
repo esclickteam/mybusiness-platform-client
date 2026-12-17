@@ -384,7 +384,7 @@ export default function WhatsAppMain() {
   return (
     <section
       dir={getTextDirection(i18n.language)}
-      className={`biz-module min-h-[calc(100vh-72px)] px-3 py-3 text-start sm:px-4 sm:py-4 lg:px-5${topSegment === "inbox" ? " wa-hub--inbox" : ""}`}
+      className={`biz-module min-h-[calc(100vh-72px)] px-3 py-3 text-start sm:px-4 sm:py-4 lg:px-5${topSegment === "overview" ? "" : topSegment === "inbox" ? " wa-hub--inbox" : " wa-hub--compact"}`}
     >
       <div className="mx-auto w-full max-w-[1600px]">
         <header className="biz-shell">
@@ -446,7 +446,7 @@ export default function WhatsAppMain() {
                 </div>
               </div>
 
-              {topSegment === "inbox" ? (
+              {topSegment === "overview" ? null : (
               <div className="wa-inbox-bar">
                 <span className={`wa-badge ${connection?.connected ? "is-ok" : "is-neutral"}`}>
                   {connection?.readiness === "token_expired"
@@ -461,7 +461,8 @@ export default function WhatsAppMain() {
                     : connection?.displayPhoneNumber || t("whatsapp.hub.noPhone")}
                 </span>
               </div>
-            ) : (
+            )}
+            {topSegment === "overview" ? (
             <>
               <div className="wa-facts">
                 <div className="wa-fact">
@@ -554,7 +555,7 @@ export default function WhatsAppMain() {
                 </div>
               </div>
             </>
-            )}
+            ) : null}
             </div>
           </div>
 
