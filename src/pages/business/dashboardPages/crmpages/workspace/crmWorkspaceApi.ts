@@ -304,3 +304,18 @@ export async function fetchWorkspaceTasks() {
   const { data } = await API.get("/crm/workspace/tasks");
   return (data.items || []) as Array<Record<string, unknown>>;
 }
+
+export type CrmActivityItem = {
+  id: string;
+  module: "crm";
+  type: string;
+  at: string;
+  leadId: string;
+  leadName: string;
+  text: string;
+};
+
+export async function fetchWorkspaceActivity(limit = 30) {
+  const { data } = await API.get("/crm/workspace/activity", { params: { limit } });
+  return (data.items || []) as CrmActivityItem[];
+}

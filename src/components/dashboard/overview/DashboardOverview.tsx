@@ -57,6 +57,7 @@ import {
   summarizeWhatsAppCampaigns,
 } from "./dashboardVisibility";
 import DashboardModulePanels from "./DashboardModulePanels";
+import DashboardOps from "./DashboardOps";
 import { useDashboardModuleReads } from "./useDashboardModuleReads";
 import { useWhatsAppDashboardReads } from "./useWhatsAppDashboardReads";
 import "./dashboardCommand.css";
@@ -725,6 +726,59 @@ export default function DashboardOverview({
           </div>
         </aside>
       </section>
+
+      <DashboardOps
+        key={typeof businessId === "string" ? businessId : "dashboard"}
+        businessId={typeof businessId === "string" ? businessId : undefined}
+        basePath={basePath}
+        startDate={filters.startDate}
+        endDate={filters.endDate}
+        showLeads={surfaces.leads && !demoMode}
+        showWhatsapp={surfaces.whatsapp && !demoMode}
+        showAutomations={surfaces.automations && !demoMode}
+        connections={[
+          surfaces.whatsapp && !demoMode
+            ? {
+                id: "whatsapp",
+                label: t("overview.cmdWhatsappTitle"),
+                state: whatsappReads.overview?.connection?.connected ? "connected" as const : "disconnected" as const,
+                detail: whatsappReads.health?.connection?.qualityRating
+                  ? t("overview.cmdWaQuality", {
+                      rating: whatsappReads.health.connection.qualityRating,
+                    })
+                  : undefined,
+                href: `${basePath}/whatsapp/connection`,
+              }
+            : null,
+          surfaces.metaCampaigns && !demoMode
+            ? {
+                id: "meta",
+                label: t("overview.cmdMeta"),
+                state: metaLive ? "connected" as const : "disconnected" as const,
+                href: `${basePath}/meta-campaigns/campaigns`,
+              }
+            : null,
+          surfaces.website
+            ? {
+                id: "website",
+                label: t("overview.cmdSiteDomain"),
+                state: data?.customDomainConnected ? "connected" as const : "disconnected" as const,
+                href: `${basePath}/website`,
+              }
+            : null,
+        ].filter(Boolean) as Array<{
+          id: string;
+          label: string;
+          state: "connected" | "disconnected";
+          detail?: string;
+          href: string;
+        }>}
+        whatsappLogs={
+          surfaces.whatsapp && !demoMode ? whatsappReads.overview?.recentLogs || [] : []
+        }
+        automationStats={surfaces.automations && !demoMode ? automationStats : null}
+        onOpen={(href) => navigate(href)}
+      />
 
       <DashboardModulePanels
         leads={null}

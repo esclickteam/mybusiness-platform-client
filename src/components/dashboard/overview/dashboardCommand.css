@@ -444,6 +444,40 @@ div.bx-lead {
   color: #9f1239;
 }
 
+.bx-ops {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 0.9rem;
+  background: #fff;
+  border: 1px solid #e0e6f0;
+  border-radius: 8px;
+}
+
+.bx-ops-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 0.75rem;
+}
+
+.bx-ops .bx-panel {
+  min-width: 0;
+  padding: 0.75rem;
+  background: #f8fafc;
+  border: 1px solid #e0e6f0;
+  border-radius: 8px;
+}
+
+.bx-ops .bx-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.bx-ops .bx-chip input {
+  margin: 0;
+}
+
 @media (min-width: 1100px) {
   .bx-work {
     grid-template-columns: 1.45fr 0.85fr;

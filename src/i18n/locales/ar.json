@@ -2469,7 +2469,38 @@
     "cmdWaAvailable": "متاح، بدون مراجعة إضافية",
     "cmdWaApproved": "معتمد",
     "cmdWaPending": "بانتظار المراجعة",
-    "cmdWaRejected": "يحتاج إلى مراجعة"
+    "cmdWaRejected": "يحتاج إلى مراجعة",
+    "cmdLeadSources": "مصادر وصول العملاء المحتملين",
+    "cmdLeadSourcesNote": "العملاء المحتملون الذين أُنشئوا في الفترة المحددة، مقارنة بالفترة السابقة.",
+    "cmdTasks": "المهام والتذكيرات",
+    "cmdTasksEmpty": "لا توجد مهام مفتوحة",
+    "cmdActivity": "النشاط الأخير",
+    "cmdActivityEmpty": "لا يوجد نشاط محفوظ بعد",
+    "cmdConnections": "حالة الاتصالات",
+    "cmdCustomize": "عناصر لوحة التحكم",
+    "cmdOpenTasksCount": "{{count}} مفتوحة",
+    "cmdOverdue": "متأخر",
+    "cmdNoDue": "بدون تاريخ",
+    "cmdPrevCount": "{{count}} في الفترة السابقة",
+    "cmdSiteDomain": "نطاق الموقع",
+    "cmdWaQuality": "جودة الرقم {{rating}}",
+    "cmdWidget": {
+      "sources": "المصادر",
+      "tasks": "المهام",
+      "activity": "النشاط",
+      "connections": "الاتصالات"
+    },
+    "cmdSource": {
+      "meta": "Meta",
+      "google": "Google",
+      "website": "الموقع",
+      "other": "أخرى"
+    },
+    "cmdModule": {
+      "crm": "CRM",
+      "whatsapp": "WhatsApp",
+      "automations": "الأتمتة"
+    }
   ,
       "unnamedLead": "عميل محتمل بلا اسم",
       "leadEntered": "تم الإدخال: {{date}} في {{time}}"
