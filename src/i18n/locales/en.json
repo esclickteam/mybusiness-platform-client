@@ -9726,6 +9726,10 @@
       "title": "WhatsApp Business connection",
       "subtitle": "Connect your WhatsApp Business account through Meta. The connection is secure and details are not shown here.",
       "connectIntro": "Sign in with Meta to connect your WhatsApp Business account and business phone number.",
+      "wizardLabel": "Connection steps",
+      "wizardChoose": "Choose how to connect",
+      "wizardMeta": "Continue in Meta",
+      "wizardRegister": "Finish registration",
       "coexistence": {
         "disabled": "WhatsApp Coexistence is not enabled on this workspace.",
         "cloudTitle": "New number or Cloud API only",
