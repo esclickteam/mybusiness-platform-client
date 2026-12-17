@@ -23,10 +23,14 @@ describe("home hero headline first paint", () => {
     expect(rise).not.toMatch(/translateY\(1\d{2}%\)/);
   });
 
-  it("applies motion only after an explicit paint-ready class", () => {
+  it("keeps the first paint static and gates the rise on an explicit class", () => {
     expect(css).toContain(".hx-word > span.hx-word__in");
-    expect(sections).toContain('className={motionReady ? "hx-word__in" : undefined}');
-    expect(sections).toContain("requestAnimationFrame");
+    expect(css).toContain("the first frame is always the full static headline");
+    expect(sections).toContain('<span className={index === hot ? "hx-word is-hot" : "hx-word"}>');
+    expect(sections).not.toContain("hx-word__in");
+    expect(sections).not.toContain("motionReady");
+    const reduced = css.match(/@media \(prefers-reduced-motion: reduce\)\s*\{[\s\S]*?\.hx-word > span\.hx-word__in\s*\{[^}]+\}/);
+    expect(reduced?.[0] || "").toContain("animation: none");
   });
 
   it("stabilizes the display font stack to avoid late Inter reflow", () => {
