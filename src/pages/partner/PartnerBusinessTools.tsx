@@ -12,7 +12,6 @@ import {
   Megaphone,
   MessageCircle,
   PencilLine,
-  Sparkles,
   Workflow,
 } from "lucide-react";
 import { useAuth } from "../../context/AuthContext";
@@ -34,7 +33,6 @@ const ICONS = {
   website: LayoutTemplate,
   pages: PencilLine,
   appointments: CalendarDays,
-  advisor: Sparkles,
   reports: BarChart3,
   dashboard: LayoutDashboard,
   collab: Handshake,

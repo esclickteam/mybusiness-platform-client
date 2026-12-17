@@ -6220,6 +6220,292 @@
     }
   },
   "helpCenter": {
+    "product": {
+      "categories": {
+        "crm": {
+          "title": "CRM",
+          "description": "Leads, clientes, reuniones y el embudo de ventas"
+        },
+        "automations": {
+          "title": "Automatizaciones",
+          "description": "Crear, configurar y gestionar automatizaciones"
+        },
+        "whatsapp": {
+          "title": "WhatsApp API",
+          "description": "Conectar un número, plantillas, envío y conversaciones"
+        },
+        "meta": {
+          "title": "Meta Campaigns",
+          "description": "Conectar una cuenta publicitaria, crear campañas y revisar el rendimiento"
+        },
+        "websites": {
+          "title": "Creación de sitios",
+          "description": "Crear, editar, publicar, dominios y ajustes SEO"
+        }
+      },
+      "guides": {
+        "leads": {
+          "title": "Leads",
+          "summary": "Búsqueda, filtros y el embudo de leads en el CRM.",
+          "keywords": [
+            "leads",
+            "status",
+            "kanban",
+            "source"
+          ],
+          "steps": [
+            "Abra CRM y luego Leads.",
+            "Busque por nombre, teléfono o correo, y filtre por estado y origen.",
+            "Cambie entre la lista y el tablero kanban para ver las etapas.",
+            "Actualice el estado del lead. El cambio se guarda en el lead.",
+            "Los leads antiguos están en la pestaña de leads antiguos."
+          ]
+        },
+        "clients": {
+          "title": "Clientes",
+          "summary": "Fichas de clientes, alta e importación en el CRM.",
+          "keywords": [
+            "customers",
+            "import",
+            "record"
+          ],
+          "steps": [
+            "Abra CRM y luego Clientes.",
+            "Añada un cliente o importe clientes.",
+            "La ficha muestra los datos y campos guardados."
+          ]
+        },
+        "appointments": {
+          "title": "Reuniones",
+          "summary": "Calendario, servicios y horario cuando el plan incluye citas.",
+          "keywords": [
+            "meetings",
+            "appointments",
+            "calendar",
+            "services"
+          ],
+          "steps": [
+            "Abra CRM y luego Reuniones.",
+            "Reserve una reunión desde el calendario.",
+            "Los servicios y el horario están en la misma zona del CRM."
+          ]
+        },
+        "funnel": {
+          "title": "Embudo de ventas",
+          "summary": "Etapas en leads y el gráfico de embudo en los informes.",
+          "keywords": [
+            "pipeline",
+            "funnel",
+            "reports",
+            "stages"
+          ],
+          "steps": [
+            "En Leads, el kanban muestra las etapas y cuántos leads hay en cada una.",
+            "Los informes del CRM incluyen un gráfico de embudo.",
+            "Las etapas se editan en los ajustes del CRM."
+          ]
+        },
+        "create": {
+          "title": "Crear una automatización",
+          "summary": "Una plantilla o una automatización nueva en el editor.",
+          "keywords": [
+            "automation",
+            "template",
+            "editor"
+          ],
+          "steps": [
+            "Abra Automatizaciones.",
+            "Elija una plantilla o abra una automatización nueva en el editor."
+          ]
+        },
+        "configure": {
+          "title": "Configurar una automatización",
+          "summary": "Un disparador, una acción y la activación después de revisarla.",
+          "keywords": [
+            "trigger",
+            "action",
+            "enable"
+          ],
+          "steps": [
+            "Defina un disparador, por ejemplo un lead nuevo o una reunión reservada.",
+            "Defina la acción, por ejemplo un correo. La acción de WhatsApp está disponible si la cuenta está conectada.",
+            "Active la automatización después de revisar la configuración."
+          ]
+        },
+        "manage": {
+          "title": "Gestionar automatizaciones",
+          "summary": "Ejecuciones y conexiones de las automatizaciones existentes.",
+          "keywords": [
+            "runs",
+            "connections",
+            "Gmail"
+          ],
+          "steps": [
+            "La pantalla de ejecuciones muestra qué se ejecutó y qué falló.",
+            "En conexiones se vincula la cuenta que la acción necesita, como Gmail u Outlook."
+          ]
+        },
+        "connection": {
+          "title": "Conectar un número",
+          "summary": "Conecte un número de WhatsApp a través de Meta.",
+          "keywords": [
+            "connection",
+            "number",
+            "Meta"
+          ],
+          "steps": [
+            "Abra WhatsApp API y luego Conexión.",
+            "Conecte el número a través de Meta.",
+            "El estado de la conexión aparece en esa pantalla."
+          ]
+        },
+        "templates": {
+          "title": "Plantillas",
+          "summary": "Cree una plantilla y envíela a Meta para su aprobación.",
+          "keywords": [
+            "template",
+            "approval"
+          ],
+          "steps": [
+            "Abra WhatsApp API y luego Plantillas.",
+            "Cree una plantilla y envíela a Meta.",
+            "El envío fuera de la ventana de conversación usa una plantilla aprobada."
+          ]
+        },
+        "messages": {
+          "title": "Enviar mensajes",
+          "summary": "Redacte y envíe desde la pantalla de mensajes.",
+          "keywords": [
+            "messages",
+            "send",
+            "recipients"
+          ],
+          "steps": [
+            "Abra WhatsApp API y luego Mensajes.",
+            "Elija una plantilla o el texto disponible para la conversación, y elija destinatarios.",
+            "El historial de envíos está en la misma zona."
+          ]
+        },
+        "inbox": {
+          "title": "Conversaciones",
+          "summary": "Responda las conversaciones de la bandeja.",
+          "keywords": [
+            "inbox",
+            "conversations",
+            "reply"
+          ],
+          "steps": [
+            "Abra la bandeja de WhatsApp API.",
+            "Abra una conversación y responda desde ella."
+          ]
+        },
+        "connect": {
+          "title": "Conectar una cuenta publicitaria",
+          "summary": "Elija una cuenta publicitaria y una página en los ajustes de Meta.",
+          "keywords": [
+            "ad account",
+            "page",
+            "settings"
+          ],
+          "steps": [
+            "Abra Meta Campaigns y luego Ajustes.",
+            "Conecte la cuenta publicitaria y elija una página."
+          ]
+        },
+        "campaigns": {
+          "title": "Crear una campaña",
+          "summary": "Campaña nueva abre la elección de objetivo y después el editor.",
+          "keywords": [
+            "campaign",
+            "objective",
+            "awareness",
+            "leads",
+            "sales"
+          ],
+          "steps": [
+            "Elija Campaña nueva.",
+            "Elija un objetivo: reconocimiento, tráfico, interacción, leads, promoción de app o ventas.",
+            "Continúe en el editor y guarde. La campaña se crea en esta pantalla, sin creación con IA."
+          ]
+        },
+        "performance": {
+          "title": "Rendimiento",
+          "summary": "Estado y resultados de las campañas existentes.",
+          "keywords": [
+            "performance",
+            "overview",
+            "edit"
+          ],
+          "steps": [
+            "Resumen y Campañas muestran el estado y los resultados de las campañas existentes.",
+            "La edición de una campaña se abre desde la lista."
+          ]
+        },
+        "setup": {
+          "title": "Crear un sitio",
+          "summary": "Elija una plantilla y abra el editor.",
+          "keywords": [
+            "template",
+            "new site",
+            "editor"
+          ],
+          "steps": [
+            "Abra Creación de sitios.",
+            "Elija una plantilla y abra el editor."
+          ]
+        },
+        "edit": {
+          "title": "Editar un sitio",
+          "summary": "Edite contenido y secciones en el editor visual.",
+          "keywords": [
+            "edit",
+            "sections",
+            "content"
+          ],
+          "steps": [
+            "Abra el sitio en el editor.",
+            "Edite texto, imágenes y secciones, y guarde."
+          ]
+        },
+        "publish": {
+          "title": "Publicar un sitio",
+          "summary": "Publique desde el editor y obtenga la dirección del sitio.",
+          "keywords": [
+            "publish",
+            "address"
+          ],
+          "steps": [
+            "En el editor, elija Publicar.",
+            "Después de publicar se muestra la dirección del sitio."
+          ]
+        },
+        "domain": {
+          "title": "Dominio",
+          "summary": "Conecte un dominio desde la ventana de publicación cuando la opción esté disponible.",
+          "keywords": [
+            "domain",
+            "publish"
+          ],
+          "steps": [
+            "Abra la ventana de publicación en el editor.",
+            "Conecte un dominio cuando la opción aparezca para la cuenta."
+          ]
+        },
+        "seo": {
+          "title": "Ajustes SEO",
+          "summary": "Título y descripción en la pantalla SEO del editor.",
+          "keywords": [
+            "SEO",
+            "title",
+            "description"
+          ],
+          "steps": [
+            "En el editor, abra los ajustes SEO.",
+            "Actualice el título y la descripción, y guarde."
+          ]
+        }
+      }
+    },
     "badge": "Centro de ayuda de BizUply",
     "title": "¿Cómo podemos ayudar?",
     "subtitle": "Busca guías, preguntas frecuentes o pregunta al asistente inteligente de BizUply",

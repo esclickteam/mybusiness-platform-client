@@ -67,7 +67,7 @@ describe("campaignCreationMode helpers", () => {
 });
 
 describe("BusinessDashboardRoutes wiring", () => {
-  it("keeps /create on MetaAdsManagerPage and adds /create-ai", () => {
+  it("keeps /create on MetaAdsManagerPage and sends /create-ai there", () => {
     const source = fs.readFileSync(
       path.resolve(__dirname, "../../BusinessDashboardRoutes.jsx"),
       "utf8"
@@ -77,7 +77,7 @@ describe("BusinessDashboardRoutes wiring", () => {
       /path="create"\s+element=\{<MetaAdsManagerPage/
     );
     expect(source).toMatch(
-      /path="create-ai"\s+element=\{<MetaAiCampaignWizardPage/
+      /path="create-ai"\s+element=\{<Navigate to="\.\.\/create" replace/
     );
     expect(source).toMatch(
       /path="overview"\s+element=\{<MetaCampaignsOverviewTab/

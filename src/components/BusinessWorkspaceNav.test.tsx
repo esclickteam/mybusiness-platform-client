@@ -513,6 +513,7 @@ describe("BusinessWorkspaceNav retired modules", () => {
 
     expect(navLink(OTHER_BUSINESS_ID, "collab")).toBeNull();
     expect(navLink(OTHER_BUSINESS_ID, "build")).toBeNull();
+    expect(navLink(OTHER_BUSINESS_ID, "BizUply")).toBeNull();
     expect(
       document.querySelector(`a[href="/business/${OTHER_BUSINESS_ID}"]`)
     ).toBeNull();

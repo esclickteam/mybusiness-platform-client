@@ -9,10 +9,9 @@ export default function HelpArticleLayout({ children }) {
   const { pathname } = useLocation();
   const dir = useLocaleDir();
   const lang = (i18n.language || "en").split("-")[0];
-  const helpHome = pathname.replace(
-    /\/dashboard\/(?:articles|faq)(?:\/.*)?$/,
-    "/dashboard/help-center"
-  );
+  const helpHome = pathname
+    .replace(/\/dashboard\/(?:articles|faq)(?:\/.*)?$/, "/dashboard/help-center")
+    .replace(/\/dashboard\/help-center\/.+$/, "/dashboard/help-center");
   const showBack = helpHome !== pathname && helpHome.includes("/help-center");
 
   return (

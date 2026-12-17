@@ -57,7 +57,7 @@ export function resolveDashboardSurfaces(input: {
     automations:
       isAutomationsAccessible(input.enabledModules, input.automationsAccessible) &&
       feature("automations"),
-    advisor: moduleOn("BizUply") && feature("aiAssistant"),
+    advisor: false,
   };
 }
 

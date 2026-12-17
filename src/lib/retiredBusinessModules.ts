@@ -3,6 +3,7 @@ export const RETIRED_BUSINESS_NAV_KEYS = new Set([
   "businessNav.collaborations",
   "businessNav.editBusinessPage",
   "businessNav.viewPublicProfile",
+  "businessNav.bizuplyAdvisor",
 ]);
 
 export function isRetiredBusinessNavKey(labelKey: string) {

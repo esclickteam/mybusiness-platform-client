@@ -1,7 +1,7 @@
 import React from "react";
 import { describe, expect, it, vi } from "vitest";
 import { render, screen, waitFor } from "@testing-library/react";
-import { MemoryRouter, Route, Routes } from "react-router-dom";
+import { MemoryRouter, Navigate, Route, Routes } from "react-router-dom";
 
 vi.mock("../../../../context/AuthContext", () => ({
   useAuth: () => ({ user: { businessId: "biz-1" } }),
@@ -9,27 +9,6 @@ vi.mock("../../../../context/AuthContext", () => ({
 
 vi.mock("../../../../hooks/useLocaleDir", () => ({
   useLocaleDir: () => "rtl",
-}));
-
-vi.mock("../../../../api/metaAiCampaignApi", () => ({
-  startAiCampaignSession: vi.fn().mockResolvedValue({
-    sessionId: "sess-1",
-    status: "COLLECTING",
-    assistantMessage: "שאלה",
-    question: {
-      field: "promotedItem",
-      type: "single_select",
-      message: "שאלה",
-      options: [],
-    },
-    missingFields: ["promotedItem"],
-    progress: { confirmed: 0, required: 5 },
-    messages: [],
-  }),
-  getAiCampaignSession: vi.fn().mockRejectedValue(new Error("missing")),
-  answerAiCampaignSession: vi.fn(),
-  sendAiCampaignMessage: vi.fn(),
-  sessionStorageKey: (id: string) => `bizuply.meta-ai-campaign.session.${id}`,
 }));
 
 vi.mock("react-i18next", () => ({
@@ -41,7 +20,6 @@ vi.mock("react-i18next", () => ({
 }));
 
 import MetaCampaignsMain from "./MetaCampaignsMain";
-import MetaAiCampaignWizardPage from "./MetaAiCampaignWizardPage";
 
 function renderCampaigns(initial: string) {
   return render(
@@ -54,7 +32,7 @@ function renderCampaigns(initial: string) {
           <Route index element={<div>index-should-redirect</div>} />
           <Route path="overview" element={<div>overview-page</div>} />
           <Route path="create" element={<div>manual-ads-manager</div>} />
-          <Route path="create-ai" element={<MetaAiCampaignWizardPage />} />
+          <Route path="create-ai" element={<Navigate to="../create" replace />} />
           <Route path="rules" element={<div>rules-page</div>} />
           <Route path="goals" element={<div>goals-page</div>} />
           <Route path="settings" element={<div>settings-page</div>} />
@@ -79,14 +57,10 @@ describe("Meta Campaigns creation-mode routing", () => {
     expect(screen.queryByText("overview-page")).toBeNull();
   });
 
-  it("keeps direct navigation to /create-ai on the AI wizard shell", async () => {
+  it("sends /create-ai to the objective editor", async () => {
     renderCampaigns("/business/biz-1/dashboard/meta-campaigns/create-ai");
-    expect(screen.getByTestId("meta-ai-campaign-wizard")).toBeTruthy();
-    await waitFor(() =>
-      expect(screen.queryByTestId("meta-ai-loading")).toBeNull()
-    );
+    await waitFor(() => expect(screen.getByText("manual-ads-manager")).toBeTruthy());
     expect(screen.queryByText("overview-page")).toBeNull();
-    expect(screen.queryByText("manual-ads-manager")).toBeNull();
   });
 
   it("keeps settings and edit routes working", () => {
