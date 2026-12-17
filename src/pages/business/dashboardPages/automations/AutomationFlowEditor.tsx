@@ -12,6 +12,7 @@ import {
   ReactFlow,
   Background,
   Controls,
+  MiniMap,
   addEdge,
   useEdgesState,
   useNodesState,
@@ -26,6 +27,14 @@ import {
 } from "@xyflow/react";
 import "@xyflow/react/dist/style.css";
 import AutomationBuilderToolbar from "./automation-builder/AutomationBuilderToolbar";
+import {
+  createHistory,
+  pushHistory,
+  redoHistory,
+  snapshotFlow,
+  undoHistory,
+  type FlowHistory,
+} from "./automationFlowHistory";
 import AutomationNodePicker from "./automation-builder/AutomationNodePicker";
 import AutomationConfigDrawer from "./automation-builder/AutomationConfigDrawer";
 import AutomationEmptyState from "./automation-builder/AutomationEmptyState";
@@ -595,6 +604,9 @@ function EditorInner({
   const [triggerCatalogError, setTriggerCatalogError] = useState("");
   const [nodes, setNodes, onNodesChange] = useNodesState(toFlowNodes(workflow));
   const [edges, setEdges, onEdgesChange] = useEdgesState(toFlowEdges(workflow));
+  const historyRef = useRef<FlowHistory | null>(null);
+  const applyingHistoryRef = useRef(false);
+  const [historyVersion, setHistoryVersion] = useState(0);
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const configureAiHandled = useRef(false);
   const [pickerOpen, setPickerOpen] = useState(false);
@@ -620,6 +632,73 @@ function EditorInner({
     name !== workflow.name ||
     serializeFlowNodes(nodes) !== serializeFlowNodes(workflow.nodes || []) ||
     serializeFlowEdges(edges) !== serializeFlowEdges(workflow.edges || []);
+
+  useEffect(() => {
+    const next = snapshotFlow(nodes, edges);
+    if (!historyRef.current) {
+      historyRef.current = createHistory(next);
+      return;
+    }
+    if (applyingHistoryRef.current) {
+      applyingHistoryRef.current = false;
+      historyRef.current = { ...historyRef.current, present: next };
+      return;
+    }
+    const timer = window.setTimeout(() => {
+      if (!historyRef.current || applyingHistoryRef.current) return;
+      const pushed = pushHistory(historyRef.current, snapshotFlow(nodes, edges));
+      if (pushed !== historyRef.current) {
+        historyRef.current = pushed;
+        setHistoryVersion((value) => value + 1);
+      }
+    }, 350);
+    return () => window.clearTimeout(timer);
+  }, [nodes, edges]);
+
+  const applyHistory = useCallback(
+    (next: FlowHistory) => {
+      if (!historyRef.current || next === historyRef.current || readOnly) return;
+      historyRef.current = next;
+      applyingHistoryRef.current = true;
+      setNodes(JSON.parse(next.present.nodes) as typeof nodes);
+      setEdges(JSON.parse(next.present.edges) as typeof edges);
+      setHistoryVersion((value) => value + 1);
+    },
+    [edges, nodes, readOnly, setEdges, setNodes]
+  );
+
+  const undoFlow = useCallback(() => {
+    if (historyRef.current) applyHistory(undoHistory(historyRef.current));
+  }, [applyHistory]);
+
+  const redoFlow = useCallback(() => {
+    if (historyRef.current) applyHistory(redoHistory(historyRef.current));
+  }, [applyHistory]);
+
+  useEffect(() => {
+    const onKey = (event: KeyboardEvent) => {
+      const target = event.target as HTMLElement | null;
+      if (
+        target &&
+        (target.tagName === "INPUT" ||
+          target.tagName === "TEXTAREA" ||
+          target.isContentEditable)
+      ) {
+        return;
+      }
+      const meta = event.metaKey || event.ctrlKey;
+      const key = event.key.toLowerCase();
+      if (!meta || (key !== "z" && key !== "y")) return;
+      event.preventDefault();
+      if (key === "y" || event.shiftKey) redoFlow();
+      else undoFlow();
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [redoFlow, undoFlow]);
+
+  const canUndo = historyVersion >= 0 && Boolean(historyRef.current?.past.length);
+  const canRedo = historyVersion >= 0 && Boolean(historyRef.current?.future.length);
 
   const setSelectedIdSafe = useCallback((nextId: string | null) => {
     selectedIdRef.current = nextId;
@@ -2003,6 +2082,10 @@ function EditorInner({
         }}
         onToggleTest={() => setTestOpen((open) => !open)}
         onOpenPicker={handleToolbarAddStep}
+        onUndo={undoFlow}
+        onRedo={redoFlow}
+        canUndo={canUndo && !readOnly}
+        canRedo={canRedo && !readOnly}
         hasUnsupportedTrigger={hasUnsupportedTrigger}
         triggerCatalogError={triggerCatalogError}
       />
@@ -2162,6 +2245,13 @@ function EditorInner({
           <Controls
             position="bottom-left"
             fitViewOptions={{ padding: 0.2, maxZoom: 1.5 }}
+          />
+          <MiniMap
+            pannable
+            zoomable
+            className="af-minimap"
+            maskColor="rgba(245, 247, 251, 0.72)"
+            nodeColor="#2541f5"
           />
         </ReactFlow>
 

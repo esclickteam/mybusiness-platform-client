@@ -912,7 +912,9 @@
       "reloadTriggers": "Vuelve a cargar el catálogo de disparadores",
       "unsupportedTrigger": "Disparador antiguo o no compatible",
       "updatePublished": "Actualizar la versión publicada con el borrador actual",
-      "publishAutomation": "Publicar la automatización"
+      "publishAutomation": "Publicar la automatización",
+      "undo": "Deshacer",
+      "redo": "Rehacer"
     },
     "empty": {
       "badge": "Disparador",

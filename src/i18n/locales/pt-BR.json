@@ -912,7 +912,9 @@
       "reloadTriggers": "Recarregue o catálogo de gatilhos",
       "unsupportedTrigger": "Gatilho antigo ou sem suporte",
       "updatePublished": "Atualizar a versão publicada com o rascunho atual",
-      "publishAutomation": "Publicar a automação"
+      "publishAutomation": "Publicar a automação",
+      "undo": "Desfazer",
+      "redo": "Refazer"
     },
     "empty": {
       "badge": "Gatilho",

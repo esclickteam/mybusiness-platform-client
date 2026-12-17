@@ -910,7 +910,9 @@
       "reloadTriggers": "יש לטעון מחדש את קטלוג הטריגרים",
       "unsupportedTrigger": "טריגר ישן או לא נתמך",
       "updatePublished": "עדכון הגרסה המפורסמת לפי הטיוטה הנוכחית",
-      "publishAutomation": "פרסום האוטומציה"
+      "publishAutomation": "פרסום האוטומציה",
+      "undo": "ביטול",
+      "redo": "שחזור"
     },
     "empty": {
       "badge": "טריגר",

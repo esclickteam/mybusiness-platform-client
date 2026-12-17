@@ -7,7 +7,9 @@ import {
   Pause,
   Play,
   Plus,
+  Redo2,
   Save,
+  Undo2,
 } from "lucide-react";
 import type { AutomationWorkflow } from "../../../../../api/automationWorkflowApi";
 
@@ -30,6 +32,10 @@ type Props = {
   onResume: () => void;
   onToggleTest: () => void;
   onOpenPicker: () => void;
+  onUndo?: () => void;
+  onRedo?: () => void;
+  canUndo?: boolean;
+  canRedo?: boolean;
   hasUnsupportedTrigger: boolean;
   triggerCatalogError: string;
 };
@@ -95,6 +101,10 @@ export default function AutomationBuilderToolbar({
   onResume,
   onToggleTest,
   onOpenPicker,
+  onUndo,
+  onRedo,
+  canUndo = false,
+  canRedo = false,
   hasUnsupportedTrigger,
   triggerCatalogError,
 }: Props) {
@@ -120,6 +130,24 @@ export default function AutomationBuilderToolbar({
       </div>
 
       <div className="af-builder-toolbar__actions">
+        <button
+          type="button"
+          className="af-toolbar__btn"
+          disabled={!canUndo}
+          aria-label={t("automations.toolbar.undo")}
+          onClick={onUndo}
+        >
+          <Undo2 size={14} />
+        </button>
+        <button
+          type="button"
+          className="af-toolbar__btn"
+          disabled={!canRedo}
+          aria-label={t("automations.toolbar.redo")}
+          onClick={onRedo}
+        >
+          <Redo2 size={14} />
+        </button>
         <button
           type="button"
           className="af-toolbar__btn"

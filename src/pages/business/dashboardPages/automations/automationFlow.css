@@ -2121,3 +2121,13 @@
   background: #fff;
   padding: 16px;
 }
+
+.af-minimap {
+  margin-block-end: 12px;
+  margin-inline-end: 12px;
+  overflow: hidden;
+  background: #fff !important;
+  border: 1px solid #e0e6f0 !important;
+  border-radius: 8px !important;
+  box-shadow: 0 1px 2px rgba(17, 25, 50, 0.04);
+}

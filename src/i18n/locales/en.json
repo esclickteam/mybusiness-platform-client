@@ -910,7 +910,9 @@
       "reloadTriggers": "Reload the trigger catalog",
       "unsupportedTrigger": "Old or unsupported trigger",
       "updatePublished": "Update the published version from the current draft",
-      "publishAutomation": "Publish the automation"
+      "publishAutomation": "Publish the automation",
+      "undo": "Undo",
+      "redo": "Redo"
     },
     "empty": {
       "badge": "Trigger",

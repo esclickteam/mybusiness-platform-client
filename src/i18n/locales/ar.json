@@ -912,7 +912,9 @@
       "reloadTriggers": "أعد تحميل كتالوج المحفّزات",
       "unsupportedTrigger": "محفّز قديم أو غير مدعوم",
       "updatePublished": "تحديث النسخة المنشورة من المسودة الحالية",
-      "publishAutomation": "نشر الأتمتة"
+      "publishAutomation": "نشر الأتمتة",
+      "undo": "تراجع",
+      "redo": "إعادة"
     },
     "empty": {
       "badge": "محفّز",
