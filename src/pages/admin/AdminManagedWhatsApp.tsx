@@ -792,6 +792,24 @@ export default function AdminManagedWhatsApp() {
                       style={{ display: "flex", flexWrap: "wrap", gap: 8 }}
                       onClick={(e) => e.stopPropagation()}
                     >
+                      {isUs && isManagedConnectionReady(conn) && !pinNeeded ? (
+                        <button
+                          type="button"
+                          onClick={() => void connectUsEmbeddedSignup()}
+                          disabled={connectingUs}
+                          style={{
+                            border: "none",
+                            borderRadius: 10,
+                            padding: "10px 14px",
+                            background: "#0369a1",
+                            color: "#fff",
+                            fontWeight: 700,
+                            cursor: connectingUs ? "wait" : "pointer",
+                          }}
+                        >
+                          {connectingUs ? copy.connecting : copy.reconnect}
+                        </button>
+                      ) : null}
                       {shouldShowManagedConnectButton(conn) ? (
                         <button
                           type="button"
