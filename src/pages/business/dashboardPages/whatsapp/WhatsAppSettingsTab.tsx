@@ -1171,6 +1171,25 @@ export default function WhatsAppSettingsTab() {
                 ? t("whatsapp.settings.connectOwnIntro")
                 : t("whatsapp.settings.connectIntro")}
             </p>
+            <ol className="grid gap-2 sm:grid-cols-3" aria-label={t("whatsapp.settings.wizardLabel")}>
+              {[
+                t("whatsapp.settings.wizardChoose"),
+                t("whatsapp.settings.wizardMeta"),
+                t("whatsapp.settings.wizardRegister"),
+              ].map((label, index) => (
+                <li
+                  key={label}
+                  className={`rounded-xl border px-3 py-2 text-xs font-bold ${
+                    index === 0
+                      ? "border-[#c7d2fe] bg-[#eef2ff] text-[#1e3a8a]"
+                      : "border-slate-200 bg-white text-slate-500"
+                  }`}
+                >
+                  <span className="me-1">{index + 1}.</span>
+                  {label}
+                </li>
+              ))}
+            </ol>
             {canConnectOwn && coexistenceEnabled ? (
               <WhatsAppCoexistencePathPicker
                 path={connectionPath}

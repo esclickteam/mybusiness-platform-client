@@ -9561,6 +9561,10 @@
       "title": "Conexión WhatsApp Business",
       "subtitle": "Conecta tu cuenta de WhatsApp Business a través de Meta. La conexión es segura y los detalles no se muestran aquí.",
       "connectIntro": "Inicia sesión con Meta para conectar tu cuenta de WhatsApp Business y tu número de teléfono de empresa.",
+      "wizardLabel": "Pasos de conexión",
+      "wizardChoose": "Elige cómo conectar",
+      "wizardMeta": "Continúa en Meta",
+      "wizardRegister": "Completa el registro",
       "coexistence": {
         "disabled": "La coexistencia de WhatsApp no está activada. Un administrador debe activar la configuración de coexistencia.",
         "cloudTitle": "Número nuevo o solo Cloud API",

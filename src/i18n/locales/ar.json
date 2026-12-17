@@ -9561,6 +9561,10 @@
       "title": "اتصال WhatsApp الأعمال",
       "subtitle": "قم بتوصيل حساب WhatsApp Business الخاص بك من خلال Meta. الاتصال آمن ولا يتم عرض التفاصيل هنا.",
       "connectIntro": "سجّل الدخول باستخدام Meta لتوصيل حساب WhatsApp Business الخاص بك ورقم هاتف العمل.",
+      "wizardLabel": "خطوات الاتصال",
+      "wizardChoose": "اختر طريقة الاتصال",
+      "wizardMeta": "تابع في Meta",
+      "wizardRegister": "أكمل التسجيل",
       "coexistence": {
         "disabled": "تعايش واتساب غير مفعّل. يجب على المسؤول تفعيل إعداد التعايش.",
         "cloudTitle": "رقم جديد أو Cloud API فقط",
