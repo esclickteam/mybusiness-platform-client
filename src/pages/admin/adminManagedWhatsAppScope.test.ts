@@ -3,7 +3,9 @@ import { describe, expect, it } from "vitest";
 import {
   ADMIN_MANAGED_PAGE_CONNECTION_ID,
   adminManagedWhatsAppCopy,
+  embeddedSignupIsSendVerified,
   isAuthorizedAdminManagedConnection,
+  readPendingAdminEmbeddedSignup,
   shouldShowManagedConnectButton,
 } from "./adminManagedWhatsAppScope";
 
@@ -61,5 +63,45 @@ describe("admin managed WhatsApp page scope", () => {
     expect(en.description.toLowerCase()).not.toContain("israel");
     expect(he.description).not.toContain("ישראל");
     expect(JSON.stringify(en)).not.toMatch(/[\u0590-\u05FF]/);
+  });
+
+  it("keeps an interrupted Embedded Signup code only for a few minutes", () => {
+    const now = Date.parse("2026-12-18T00:00:00Z");
+    const fresh = readPendingAdminEmbeddedSignup(
+      JSON.stringify({
+        code: "meta-code",
+        phoneNumberId: "1248855984986498",
+        wabaId: "1488659216355090",
+        savedAt: now - 60_000,
+      }),
+      now
+    );
+    expect(fresh?.phoneNumberId).toBe("1248855984986498");
+    expect(fresh?.code).toBe("meta-code");
+    expect(
+      readPendingAdminEmbeddedSignup(
+        JSON.stringify({ code: "meta-code", savedAt: now - 9 * 60 * 1000 }),
+        now
+      )
+    ).toBeNull();
+    expect(readPendingAdminEmbeddedSignup("not-json", now)).toBeNull();
+  });
+
+  it("treats a connection as finished only when send permission is proven", () => {
+    expect(
+      embeddedSignupIsSendVerified({
+        connections: [{ sendReady: true, sendPermissionOk: true }],
+      })
+    ).toBe(true);
+    expect(
+      embeddedSignupIsSendVerified({
+        connections: [{ sendReady: true, sendPermissionOk: false }],
+      })
+    ).toBe(false);
+    expect(
+      embeddedSignupIsSendVerified({
+        connections: [{ sendReady: false, sendPermissionOk: true }],
+      })
+    ).toBe(false);
   });
 });

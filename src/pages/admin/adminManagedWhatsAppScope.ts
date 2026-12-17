@@ -126,7 +126,8 @@ const HEBREW_COPY = {
   signupNotReady: "Embedded Signup אינו מוכן — בדוק META_APP_SECRET והרשאות",
   signupCancelled: "חיבור Meta בוטל",
   signupAssetsMissing: "חסרים phone_number_id / waba_id מ-Embedded Signup",
-  signupUsaDone: "חיבור USA הושלם — Embedded Signup + רישום",
+  signupUsaDone: "חיבור USA הושלם ורק אחרי ש-Meta אישרה שליחה",
+  signupUnverified: "הטוקן לא אומת לשליחה. החיבור לא סומן כמוצלח.",
   signupUsaPin:
     "חיבור USA נשמר מול Meta — הזינו PIN דו-שלבי להשלמת הרישום לשליחה",
   signupFailed: "השלמת Embedded Signup נכשלה",
@@ -145,6 +146,7 @@ const HEBREW_COPY = {
   healthUnset: "הבדיקה לא הוגדרה",
   healthCheckState: "בדיקת בריאות",
   connectionConnected: "מחובר",
+  connectionConnectedNoSend: "מחובר בלי הרשאת שליחה",
   connectionNotConnected: "לא מחובר",
   connectionState: "מצב חיבור",
   configured: "מוגדר",
@@ -270,7 +272,8 @@ const ENGLISH_COPY: typeof HEBREW_COPY = {
   signupNotReady: "Embedded Signup is not ready — check META_APP_SECRET and permissions",
   signupCancelled: "Meta connection was cancelled",
   signupAssetsMissing: "phone_number_id / waba_id are missing from Embedded Signup",
-  signupUsaDone: "USA connection completed — Embedded Signup and registration",
+  signupUsaDone: "USA connection completed only after Meta confirmed send permission",
+  signupUnverified: "The token was not verified for sending. The connection was not marked successful.",
   signupUsaPin:
     "USA connection was saved with Meta — enter the two-step PIN to finish send registration",
   signupFailed: "Could not finish Embedded Signup",
@@ -289,6 +292,7 @@ const ENGLISH_COPY: typeof HEBREW_COPY = {
   healthUnset: "Health check is not configured",
   healthCheckState: "Health check",
   connectionConnected: "Connected",
+  connectionConnectedNoSend: "Connected without send permission",
   connectionNotConnected: "Not connected",
   connectionState: "Connection state",
   configured: "Configured",
@@ -340,4 +344,45 @@ export function adminManagedSyncFinished(
     return `Sync finished (${connectionId}): APPROVED ${approved} · PENDING ${pending} · REJECTED ${rejected}`;
   }
   return `סנכרון הושלם (${connectionId}): APPROVED ${approved} · PENDING ${pending} · REJECTED ${rejected}`;
+}
+
+export const PENDING_ADMIN_EMBEDDED_SIGNUP_KEY = "bizuply:admin-us-embedded-signup";
+const PENDING_EMBEDDED_SIGNUP_MAX_AGE_MS = 8 * 60 * 1000;
+
+export type PendingAdminEmbeddedSignup = {
+  code: string;
+  phoneNumberId: string;
+  wabaId: string;
+  metaBusinessId: string;
+  savedAt: number;
+};
+
+export function readPendingAdminEmbeddedSignup(
+  raw: string | null,
+  now = Date.now()
+): PendingAdminEmbeddedSignup | null {
+  if (!raw) return null;
+  try {
+    const parsed = JSON.parse(raw) as Partial<PendingAdminEmbeddedSignup>;
+    const code = String(parsed.code || "").trim();
+    const savedAt = Number(parsed.savedAt);
+    if (!code || !Number.isFinite(savedAt)) return null;
+    if (now - savedAt > PENDING_EMBEDDED_SIGNUP_MAX_AGE_MS) return null;
+    return {
+      code,
+      phoneNumberId: String(parsed.phoneNumberId || "").trim(),
+      wabaId: String(parsed.wabaId || "").trim(),
+      metaBusinessId: String(parsed.metaBusinessId || "").trim(),
+      savedAt,
+    };
+  } catch {
+    return null;
+  }
+}
+
+export function embeddedSignupIsSendVerified(status: {
+  connections?: Array<{ sendReady?: boolean; sendPermissionOk?: boolean }>;
+} | null | undefined) {
+  const conn = status?.connections?.[0];
+  return conn?.sendReady === true && conn?.sendPermissionOk === true;
 }
