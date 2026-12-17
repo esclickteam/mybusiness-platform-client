@@ -4632,6 +4632,8 @@
       "showInFilter": "Show in filters",
       "allStages": "All stages",
       "clearFilters": "Clear filters",
+      "untreated": "Untreated leads",
+      "resizeColumn": "Resize column",
       "showing": "Showing {{count}} of {{total}}",
       "next": "Next",
       "from": "From",
@@ -4671,7 +4673,8 @@
         "form": "Form",
         "assignedToName": "Agent",
         "createdAt": "Created",
-        "updatedAt": "Updated"
+        "updatedAt": "Updated",
+        "dealValue": "Deal value"
       },
       "fieldTypes": {
         "text": "Text",

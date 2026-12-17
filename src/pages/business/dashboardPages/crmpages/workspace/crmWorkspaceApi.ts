@@ -55,6 +55,8 @@ export type WorkspaceLead = {
   google?: Record<string, string>;
   convertedClientId?: string | null;
   openTaskCount?: number;
+  openDealAmount?: number;
+  openDealCurrency?: string;
   message?: string;
   details?: { label: string; value: string }[];
   activities?: Array<Record<string, unknown>>;

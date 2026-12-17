@@ -333,6 +333,29 @@ export default function CRMLeadsWorkspace({
     URL.revokeObjectURL(url);
   };
 
+  function startColumnResize(event: React.PointerEvent<HTMLSpanElement>, column: string) {
+    event.preventDefault();
+    event.stopPropagation();
+    const header = event.currentTarget.parentElement;
+    const startWidth = header?.getBoundingClientRect().width || 120;
+    const startX = event.clientX;
+    const rtl = getTextDirection(i18n.language) === "rtl";
+    const move = (pointer: PointerEvent) => {
+      const delta = rtl ? startX - pointer.clientX : pointer.clientX - startX;
+      const width = Math.max(72, Math.round(startWidth + delta));
+      setState((prev) => ({
+        ...prev,
+        columnWidths: { ...prev.columnWidths, [column]: width },
+      }));
+    };
+    const stop = () => {
+      window.removeEventListener("pointermove", move);
+      window.removeEventListener("pointerup", stop);
+    };
+    window.addEventListener("pointermove", move);
+    window.addEventListener("pointerup", stop);
+  }
+
   const moveCard = async (leadId: string, stageKey: string) => {
     await patchLead(leadId, { stageKey });
     void load(true);
@@ -365,6 +388,13 @@ export default function CRMLeadsWorkspace({
             placeholder={t("crm.workspace.searchPlaceholder")}
           />
         </div>
+        <button
+          type="button"
+          className={`crm-tool${state.status === "new" ? " is-on" : ""}`}
+          onClick={() => updateState({ status: state.status === "new" ? "all" : "new" })}
+        >
+          {t("crm.workspace.untreated")}
+        </button>
         <button
           type="button"
           className={`crm-tool${showFilters || activeFilters ? " is-on" : ""}`}
@@ -667,6 +697,11 @@ export default function CRMLeadsWorkspace({
                     >
                       <p className="line-clamp-1">{lead.fullName || lead.name}</p>
                       <p className="text-slate-400" dir="ltr">{lead.phone}</p>
+                      {lead.openDealAmount ? (
+                        <p className="mt-1 text-[11px] font-black text-[#2541F5]">
+                          {formatDeal(lead.openDealAmount, lead.openDealCurrency, locale)}
+                        </p>
+                      ) : null}
                       <p className="mt-1 text-[10px] font-semibold text-slate-400">
                         {lead.assignedToName || t("crm.leads.unassignedAgent")} · {leadSourceLabel(lead) || "—"}
                       </p>
@@ -712,6 +747,14 @@ export default function CRMLeadsWorkspace({
                   >
                     {t(`crm.workspace.cols.${column}`, { defaultValue: column })}
                     {state.sort === column ? (state.dir === "asc" ? " ↑" : " ↓") : ""}
+                    <span
+                      role="separator"
+                      aria-orientation="vertical"
+                      aria-label={t("crm.workspace.resizeColumn")}
+                      className="crm-col-resize"
+                      onClick={(event) => event.stopPropagation()}
+                      onPointerDown={(event) => startColumnResize(event, column)}
+                    />
                   </th>
                 ))}
               </tr>
@@ -815,6 +858,18 @@ export default function CRMLeadsWorkspace({
   );
 }
 
+function formatDeal(amount: number, currency = "ILS", locale = "he") {
+  try {
+    return new Intl.NumberFormat(locale, {
+      style: "currency",
+      currency,
+      maximumFractionDigits: 0,
+    }).format(amount);
+  } catch {
+    return `${amount} ${currency}`;
+  }
+}
+
 function renderCell(lead: WorkspaceLead, column: string, locale: string, t: (key: string, opts?: any) => string) {
   switch (column) {
     case "name":
@@ -829,6 +884,10 @@ function renderCell(lead: WorkspaceLead, column: string, locale: string, t: (key
           {t(`crm.leads.statuses.${lead.status || "new"}`, { defaultValue: lead.status })}
         </span>
       );
+    case "dealValue":
+      return lead.openDealAmount
+        ? formatDeal(lead.openDealAmount, lead.openDealCurrency, locale)
+        : "";
     case "source":
       return leadSourceLabel(lead) ? <span className="crm-source">{leadSourceLabel(lead)}</span> : "";
     case "campaign":

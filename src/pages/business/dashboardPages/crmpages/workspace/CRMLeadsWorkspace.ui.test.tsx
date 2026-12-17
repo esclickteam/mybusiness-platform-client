@@ -286,6 +286,26 @@ describe("CRMLeadsWorkspace isolated UI", () => {
     expect(screen.queryByText("make")).not.toBeInTheDocument();
   });
 
+  it("shows the open deal value and filters untreated leads", async () => {
+    fetchWorkspaceLeads.mockResolvedValue({
+      leads: [{ ...sampleLead, openDealAmount: 1500, openDealCurrency: "ILS" }],
+      total: 1,
+      hasMore: false,
+      page: 1,
+      limit: 50,
+    });
+    renderWorkspace();
+    expect(await screen.findByText(/1[,.]?500/)).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "crm.leads.boardView" }));
+    expect(screen.getAllByText(/1[,.]?500/).length).toBeGreaterThan(0);
+    fireEvent.click(screen.getByText("crm.workspace.untreated"));
+    await waitFor(() => {
+      expect(fetchWorkspaceLeads).toHaveBeenCalledWith(
+        expect.objectContaining({ status: "new" })
+      );
+    });
+  });
+
   it("switches between list, compact table and kanban", async () => {
     renderWorkspace();
     await screen.findByText("Ada Lovelace");

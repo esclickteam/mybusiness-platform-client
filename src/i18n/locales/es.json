@@ -5344,6 +5344,8 @@
         "showInFilter": "Mostrar en los filtros",
         "allStages": "Todas las etapas",
         "clearFilters": "Borrar filtros",
+        "untreated": "Leads sin tratar",
+        "resizeColumn": "Cambiar el ancho de la columna",
         "showing": "Mostrando {{count}} de {{total}}",
         "next": "Siguiente",
         "from": "Desde",
@@ -5383,7 +5385,8 @@
           "form": "Formulario",
           "assignedToName": "Agente",
           "createdAt": "Creado",
-          "updatedAt": "Actualizado"
+          "updatedAt": "Actualizado",
+          "dealValue": "Valor del negocio"
         },
         "fieldTypes": {
           "text": "Texto",

@@ -5343,6 +5343,8 @@
         "showInTable": "Mostrar na tabela",
         "showInFilter": "Mostrar nos filtros",
         "allStages": "Todas as etapas",
+        "untreated": "Leads sem atendimento",
+        "resizeColumn": "Redimensionar coluna",
         "clearFilters": "Limpar filtros",
         "showing": "Exibindo {{count}} de {{total}}",
         "next": "Próximo",
@@ -5383,7 +5385,8 @@
           "form": "Formulário",
           "assignedToName": "Agente",
           "createdAt": "Criado",
-          "updatedAt": "Atualizado"
+          "updatedAt": "Atualizado",
+          "dealValue": "Valor do negócio"
         },
         "fieldTypes": {
           "text": "Texto",
