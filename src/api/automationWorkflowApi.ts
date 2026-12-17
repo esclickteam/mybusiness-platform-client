@@ -55,6 +55,7 @@ export type AutomationWorkflow = {
   businessId: string;
   name: string;
   description?: string;
+  folder?: string;
   enabled: boolean;
   status?: AutomationStatus;
   publishedVersionId?: string | null;
@@ -257,6 +258,7 @@ export async function saveAutomationWorkflow(
   payload: Partial<{
     name: string;
     description: string;
+    folder: string;
     nodes: AutomationFlowNode[];
     edges: AutomationFlowEdge[];
     viewport: { x: number; y: number; zoom: number };

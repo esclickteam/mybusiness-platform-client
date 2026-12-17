@@ -1963,7 +1963,12 @@
       "statusFailed": "Error",
       "statusArchived": "Archived",
       "resultNone": "None yet",
-      "resultRunning": "Running"
+      "resultRunning": "Running",
+      "executions": "Executions",
+      "successRate": "Success rate",
+      "folder": "Folder",
+      "folderAll": "All folders",
+      "folderPlaceholder": "Folder name"
     },
     "editorPage": {
       "unidentified": "We could not identify the business. Refresh the page.",

@@ -17,6 +17,7 @@ import {
   getStatusLabel,
   getTriggerLabel,
   getWorkflowStatus,
+  workflowSuccessRate,
 } from "./automationUiHelpers";
 
 type Props = {
@@ -25,6 +26,7 @@ type Props = {
   writeBlockedTitle?: string;
   onDuplicate: (workflow: AutomationWorkflow) => void;
   onToggleLifecycle: (workflow: AutomationWorkflow) => void;
+  onSetFolder: (workflow: AutomationWorkflow, folder: string) => void;
   onHistory: (workflow: AutomationWorkflow) => void;
   onDelete: (workflow: AutomationWorkflow) => void;
 };
@@ -36,6 +38,7 @@ function RowActionsMenu({
   onEdit,
   onDuplicate,
   onToggleLifecycle,
+  onSetFolder,
   onHistory,
   onDelete,
 }: {
@@ -45,11 +48,13 @@ function RowActionsMenu({
   onEdit: () => void;
   onDuplicate: () => void;
   onToggleLifecycle: () => void;
+  onSetFolder: (folder: string) => void;
   onHistory: () => void;
   onDelete: () => void;
 }) {
   const { t } = useTranslation();
   const [open, setOpen] = useState(false);
+  const [folderDraft, setFolderDraft] = useState(workflow.folder || "");
   const rootRef = useRef<HTMLDivElement | null>(null);
   const status = getWorkflowStatus(workflow);
   const canToggle = status === "active" || status === "paused";
@@ -138,6 +143,26 @@ function RowActionsMenu({
             <History size={14} />
             {t("automations.layout.runs")}
           </button>
+          <label className="ax-menu__folder">
+            <span>{t("automations.list.folder", "Folder")}</span>
+            <input
+              value={folderDraft}
+              maxLength={80}
+              placeholder={t("automations.list.folderPlaceholder", "Folder name")}
+              onClick={(event) => event.stopPropagation()}
+              onChange={(event) => setFolderDraft(event.target.value)}
+              onKeyDown={(event) => {
+                if (event.key !== "Enter") return;
+                event.preventDefault();
+                setOpen(false);
+                onSetFolder(folderDraft);
+              }}
+              onBlur={() => {
+                if (folderDraft.trim() === (workflow.folder || "")) return;
+                onSetFolder(folderDraft);
+              }}
+            />
+          </label>
           <button
             type="button"
             role="menuitem"
@@ -164,6 +189,7 @@ export default function AutomationsWorkflowList({
   writeBlockedTitle,
   onDuplicate,
   onToggleLifecycle,
+  onSetFolder,
   onHistory,
   onDelete,
 }: Props) {
@@ -180,7 +206,8 @@ export default function AutomationsWorkflowList({
               <th>{t("automations.runs.trigger")}</th>
               <th>{t("automations.runs.status")}</th>
               <th>{t("automations.list.lastRun", "Last run")}</th>
-              <th>{t("automations.list.lastResult", "Last result")}</th>
+              <th>{t("automations.list.executions", "Executions")}</th>
+              <th>{t("automations.list.successRate", "Success rate")}</th>
               <th className="ax-table__actions-col">
                 {t("automations.runs.actions")}
               </th>
@@ -189,11 +216,12 @@ export default function AutomationsWorkflowList({
           <tbody>
             {workflows.map((workflow) => {
               const status = getWorkflowStatus(workflow);
-              const result = getLastResultLabel(workflow.lastExecution, t);
               const lastRunAt =
                 workflow.lastExecution?.startedAt ||
                 workflow.lastExecution?.completedAt ||
                 workflow.lastRunAt;
+              const runs = Number(workflow.stats?.runs || 0);
+              const successRate = workflowSuccessRate(workflow);
 
               return (
                 <tr
@@ -210,25 +238,47 @@ export default function AutomationsWorkflowList({
                       {workflow.name ||
                         t("automations.list.unnamed", "Untitled automation")}
                     </Link>
+                    {workflow.description ? (
+                      <div className="ax-table__desc">{workflow.description}</div>
+                    ) : null}
+                    {workflow.folder ? (
+                      <div className="ax-table__folder">{workflow.folder}</div>
+                    ) : null}
                   </td>
                   <td className="ax-table__muted">{getTriggerLabel(workflow)}</td>
                   <td>
-                    <span className={`ax-badge ax-badge--${status}`}>
-                      {getStatusLabel(
-                        status === "failed" ? "failed" : status,
-                        t
-                      )}
-                    </span>
+                    <div className="ax-status">
+                      <span className={`ax-badge ax-badge--${status}`}>
+                        {getStatusLabel(
+                          status === "failed" ? "failed" : status,
+                          t
+                        )}
+                      </span>
+                      <button
+                        type="button"
+                        role="switch"
+                        aria-checked={status === "active"}
+                        aria-label={
+                          status === "active"
+                            ? t("automations.toolbar.pause")
+                            : t("automations.toolbar.resume")
+                        }
+                        className={`ax-switch${status === "active" ? " is-on" : ""}`}
+                        disabled={readOnly || (status !== "active" && status !== "paused")}
+                        title={writeBlockedTitle}
+                        onClick={(event) => {
+                          event.stopPropagation();
+                          onToggleLifecycle(workflow);
+                        }}
+                      />
+                    </div>
                   </td>
                   <td className="ax-table__muted">
                     {formatRelativeTime(lastRunAt, i18n.language)}
                   </td>
-                  <td>
-                    <span className={`ax-result ax-result--${result.tone}`}>
-                      {result.tone === "success" ? "✓ " : ""}
-                      {result.tone === "failed" ? "✕ " : ""}
-                      {result.label}
-                    </span>
+                  <td className="ax-table__muted">{runs}</td>
+                  <td className="ax-table__muted">
+                    {successRate == null ? "—" : `${successRate}%`}
                   </td>
                   <td
                     className="ax-table__actions-col"
@@ -241,6 +291,7 @@ export default function AutomationsWorkflowList({
                       onEdit={() => navigate(workflow._id)}
                       onDuplicate={() => onDuplicate(workflow)}
                       onToggleLifecycle={() => onToggleLifecycle(workflow)}
+                      onSetFolder={(folder) => onSetFolder(workflow, folder)}
                       onHistory={() => onHistory(workflow)}
                       onDelete={() => onDelete(workflow)}
                     />
@@ -260,6 +311,7 @@ export default function AutomationsWorkflowList({
             workflow.lastExecution?.startedAt ||
             workflow.lastExecution?.completedAt ||
             workflow.lastRunAt;
+          const successRate = workflowSuccessRate(workflow);
 
           return (
             <article
@@ -285,6 +337,7 @@ export default function AutomationsWorkflowList({
                     onEdit={() => navigate(workflow._id)}
                     onDuplicate={() => onDuplicate(workflow)}
                     onToggleLifecycle={() => onToggleLifecycle(workflow)}
+                    onSetFolder={(folder) => onSetFolder(workflow, folder)}
                     onHistory={() => onHistory(workflow)}
                     onDelete={() => onDelete(workflow)}
                   />
@@ -299,6 +352,9 @@ export default function AutomationsWorkflowList({
                 </span>
                 <span className={`ax-result ax-result--${result.tone}`}>
                   {result.label}
+                </span>
+                <span className="ax-mobile-card__meta">
+                  {successRate == null ? "—" : `${successRate}%`}
                 </span>
               </div>
             </article>

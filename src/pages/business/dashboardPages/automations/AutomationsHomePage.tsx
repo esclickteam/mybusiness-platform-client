@@ -14,6 +14,7 @@ import {
   getAutomationStats,
   pauseAutomationWorkflow,
   resumeAutomationWorkflow,
+  saveAutomationWorkflow,
   type AutomationWorkflow,
 } from "../../../../api/automationWorkflowApi";
 import { automationQueryKeys } from "./automationsQueryKeys";
@@ -68,6 +69,7 @@ export default function AutomationsHomePage() {
   const [showCreateModal, setShowCreateModal] = useState(false);
   const [query, setQuery] = useState("");
   const [statusFilter, setStatusFilter] = useState<WorkflowStatusFilter>("all");
+  const [folderFilter, setFolderFilter] = useState("all");
   const [sort, setSort] = useState<WorkflowSortKey>("updated");
   const [planModalOpen, setPlanModalOpen] = useState(false);
   const [planModalMode, setPlanModalMode] = useState<"pick" | "manage">("pick");
@@ -183,15 +185,26 @@ export default function AutomationsHomePage() {
     }
   };
 
+  const folders = useMemo(() => {
+    const names = new Set<string>();
+    for (const workflow of workflows) {
+      const folder = String(workflow.folder || "").trim();
+      if (folder) names.add(folder);
+    }
+    return [...names].sort((a, b) => a.localeCompare(b));
+  }, [workflows]);
+
   const visibleWorkflows = useMemo(() => {
     const filtered = workflows.filter((workflow) => {
       const haystack =
-        `${workflow.name} ${workflow.description || ""}`.toLowerCase();
+        `${workflow.name} ${workflow.description || ""} ${workflow.folder || ""}`.toLowerCase();
       const matchesQuery = haystack.includes(query.trim().toLowerCase());
-      return matchesQuery && matchesStatusFilter(workflow, statusFilter);
+      const folder = String(workflow.folder || "").trim();
+      const matchesFolder = folderFilter === "all" || folder === folderFilter;
+      return matchesQuery && matchesFolder && matchesStatusFilter(workflow, statusFilter);
     });
     return sortWorkflows(filtered, sort);
-  }, [query, sort, statusFilter, workflows]);
+  }, [folderFilter, query, sort, statusFilter, workflows]);
 
   const openCreateModal = () => {
     if (isAutomationsReadOnly()) {
@@ -213,6 +226,26 @@ export default function AutomationsHomePage() {
       navigate(copy._id);
     } catch (error: unknown) {
       toast.error(readAutomationErrorMessage(error, t("automations.toasts.duplicateError")));
+    }
+  };
+
+  const handleSetFolder = async (workflow: AutomationWorkflow, folder: string) => {
+    if (!businessId) return;
+    if (isAutomationsReadOnly()) {
+      toast.error(AUTOMATION_PREVIEW_WRITE_BLOCKED_MESSAGE);
+      return;
+    }
+    const next = folder.trim().slice(0, 80);
+    if (next === String(workflow.folder || "")) return;
+    try {
+      const saved = await saveAutomationWorkflow(businessId, workflow._id, { folder: next });
+      queryClient.setQueryData<AutomationWorkflow[]>(
+        automationQueryKeys.workflows(businessId),
+        (prev) => (prev || []).map((item) => (item._id === saved._id ? { ...item, ...saved } : item))
+      );
+      if (folderFilter !== "all" && folderFilter !== next) setFolderFilter("all");
+    } catch (error: unknown) {
+      toast.error(readAutomationErrorMessage(error, t("automations.toasts.updateBlocked")));
     }
   };
 
@@ -433,6 +466,27 @@ export default function AutomationsHomePage() {
             </button>
           ))}
         </div>
+        {folders.length ? (
+          <div className="ax-filters" aria-label={t("automations.list.folder", "Folder")}>
+            <button
+              type="button"
+              className={`ax-chip${folderFilter === "all" ? " ax-chip--active" : ""}`}
+              onClick={() => setFolderFilter("all")}
+            >
+              {t("automations.list.folderAll", "All folders")}
+            </button>
+            {folders.map((folder) => (
+              <button
+                key={folder}
+                type="button"
+                className={`ax-chip${folderFilter === folder ? " ax-chip--active" : ""}`}
+                onClick={() => setFolderFilter(folder)}
+              >
+                {folder}
+              </button>
+            ))}
+          </div>
+        ) : null}
         <label className="ax-sort">
           <span>{t("automations.home.sort")}</span>
           <select
@@ -493,6 +547,7 @@ export default function AutomationsHomePage() {
           writeBlockedTitle={writeBlockedTitle}
           onDuplicate={(workflow) => void handleDuplicate(workflow)}
           onToggleLifecycle={(workflow) => void handleToggleLifecycle(workflow)}
+          onSetFolder={(workflow, folder) => void handleSetFolder(workflow, folder)}
           onHistory={(workflow) => openHistory(workflow)}
           onDelete={(workflow) => void handleDelete(workflow)}
         />
