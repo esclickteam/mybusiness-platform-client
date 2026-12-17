@@ -1482,6 +1482,8 @@
         "lastSync": "סנכרון אחרון: {{time}}",
         "sender": "שולח",
         "managedNumber": "מספר BizUply המנוהל",
+        "israelNumber": "ישראל",
+        "usaNumber": "ארה״ב",
         "businessNumber": "מספר WhatsApp של העסק",
         "connectBusinessNumber": "חיבור מספר WhatsApp של העסק — חבר בהגדרות",
         "whoReceives": "מי יקבל את ההודעה?",

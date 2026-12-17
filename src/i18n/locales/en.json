@@ -1482,6 +1482,8 @@
         "lastSync": "Last sync: {{time}}",
         "sender": "Sender",
         "managedNumber": "Managed BizUply number",
+        "israelNumber": "Israel",
+        "usaNumber": "United States",
         "businessNumber": "Business WhatsApp number",
         "connectBusinessNumber": "Connect the business WhatsApp number — connect in settings",
         "whoReceives": "Who should receive the message?",

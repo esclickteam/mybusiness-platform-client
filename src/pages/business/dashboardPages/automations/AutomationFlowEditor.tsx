@@ -103,7 +103,7 @@ import {
   type WhatsAppSenderMode,
   type WhatsAppVariableMapping,
 } from "../../../../api/whatsappApi";
-import { pickAutomationSenderRequest } from "./automationWhatsAppConnection";
+import { pickAutomationSenderRequest, senderChoiceLabel } from "./automationWhatsAppConnection";
 import {
   getGmailConnectUrl,
   getGmailStatus,
@@ -585,6 +585,9 @@ function EditorInner({
   const [explicitSender, setExplicitSender] = useState<WhatsAppSenderMode | null>(
     null
   );
+  const [explicitConnectionId, setExplicitConnectionId] = useState<string | null>(
+    null
+  );
   const [waAvailableSenders, setWaAvailableSenders] = useState<
     AutomationAvailableSender[]
   >([]);
@@ -787,7 +790,8 @@ function EditorInner({
   }, [selectedId, nodes, inspectorBaseline]);
 
   const loadApprovedWhatsAppTemplates = useCallback(async (
-    senderChoice: WhatsAppSenderMode | null
+    senderChoice: WhatsAppSenderMode | null,
+    connectionId = ""
   ) => {
     setWaLoading(true);
     setWaStatusReady(false);
@@ -797,6 +801,7 @@ function EditorInner({
       const approved = await listApprovedWhatsAppTemplates(businessId, {
         usableForAutomation: true,
         senderMode: request,
+        managedConnectionId: connectionId,
       });
       const ready =
         approved.readyToSend === true && approved.authorized !== false;
@@ -852,13 +857,15 @@ function EditorInner({
   }, [businessId, t]);
 
   const refreshWhatsAppTemplatesFromMeta = useCallback(async (
-    senderMode: WhatsAppSenderMode = "business_connected"
+    senderMode: WhatsAppSenderMode = "business_connected",
+    connectionId = ""
   ) => {
     setWaLoading(true);
     setWaSyncError("");
     try {
       const synced = await syncWhatsAppTemplatesForAutomation(businessId, {
         senderMode,
+        managedConnectionId: connectionId,
       });
       const ready = synced.readyToSend === true && synced.authorized !== false;
       setWaConnected(ready);
@@ -890,7 +897,7 @@ function EditorInner({
       setWaSyncError(
         readErrorMessage(error, t("automations.editor.wa.loadTemplatesError"))
       );
-      await loadApprovedWhatsAppTemplates(senderMode);
+      await loadApprovedWhatsAppTemplates(senderMode, connectionId);
       return;
     } finally {
       setWaLoading(false);
@@ -1035,14 +1042,34 @@ function EditorInner({
   );
 
   const selectedWaSenderMode = explicitSender || resolvedSenderMode;
+  const selectedWaConnectionId =
+    explicitConnectionId ??
+    String(selectedNode?.data?.managedConnectionId || "");
 
   useEffect(() => {
     setExplicitSender(null);
+    setExplicitConnectionId(null);
   }, [businessId, selectedId]);
 
   useEffect(() => {
-    void loadApprovedWhatsAppTemplates(explicitSender);
-  }, [loadApprovedWhatsAppTemplates, explicitSender, businessId]);
+    const node = nodesRef.current.find((item) => item.id === selectedId);
+    const fromNode =
+      explicitConnectionId == null &&
+      node &&
+      isWhatsAppActionKey(node.data?.actionKey || "whatsapp_template")
+        ? String(node.data?.managedConnectionId || "")
+        : "";
+    void loadApprovedWhatsAppTemplates(
+      explicitSender,
+      explicitConnectionId ?? fromNode
+    );
+  }, [
+    loadApprovedWhatsAppTemplates,
+    explicitSender,
+    explicitConnectionId,
+    selectedId,
+    businessId,
+  ]);
 
   useEffect(() => {
     if (explicitSender || !selectedId || waLoading || !waStatusReady) return;
@@ -3111,17 +3138,25 @@ function EditorInner({
                       <label>
                         {t("automations.editor.wa.sender")}
                         <select
-                          value={selectedWaSenderMode}
+                          value={
+                            selectedWaSenderMode === "bizuply_managed" &&
+                            selectedWaConnectionId
+                              ? `bizuply_managed:${selectedWaConnectionId}`
+                              : selectedWaSenderMode
+                          }
                           disabled={readOnly || waLoading}
                           onChange={(e) => {
+                            const [modeRaw, connectionRaw = ""] = e.target.value.split(":");
                             const next = (
-                              e.target.value === "business_connected"
+                              modeRaw === "business_connected"
                                 ? "business_connected"
                                 : "bizuply_managed"
                             ) as WhatsAppSenderMode;
                             setExplicitSender(next);
+                            setExplicitConnectionId(connectionRaw);
                             updateSelectedData({
                               senderMode: next,
+                              managedConnectionId: connectionRaw,
                               templateId: "",
                               metaTemplateId: "",
                               metaTemplateName: "",
@@ -3142,8 +3177,15 @@ function EditorInner({
                             .filter((row) => row.authorized !== false)
                             .map((row) =>
                               row.senderMode === "bizuply_managed" ? (
-                                <option key={row.senderMode} value="bizuply_managed">
-                                  {t("automations.editor.wa.managedNumber")}
+                                <option
+                                  key={`${row.senderMode}:${row.connectionId || ""}`}
+                                  value={
+                                    row.connectionId
+                                      ? `bizuply_managed:${row.connectionId}`
+                                      : "bizuply_managed"
+                                  }
+                                >
+                                  {senderChoiceLabel(t, row)}
                                 </option>
                               ) : (
                                 <option key={row.senderMode} value="business_connected">
@@ -3239,7 +3281,8 @@ function EditorInner({
                         disabled={waLoading || readOnly}
                         onClick={() =>
                               void refreshWhatsAppTemplatesFromMeta(
-                                selectedWaSenderMode
+                                selectedWaSenderMode,
+                                selectedWaConnectionId
                               )
                             }
                       >
@@ -3304,7 +3347,8 @@ function EditorInner({
                           className="af-toolbar__btn"
                           onClick={() =>
                               void refreshWhatsAppTemplatesFromMeta(
-                                selectedWaSenderMode
+                                selectedWaSenderMode,
+                                selectedWaConnectionId
                               )
                             }
                         >
@@ -3328,7 +3372,8 @@ function EditorInner({
                           disabled={waLoading || readOnly}
                           onClick={() =>
                               void refreshWhatsAppTemplatesFromMeta(
-                                selectedWaSenderMode
+                                selectedWaSenderMode,
+                                selectedWaConnectionId
                               )
                             }
                         >
@@ -3377,6 +3422,7 @@ function EditorInner({
                                 );
                               updateSelectedData({
                                 senderMode: selectedWaSenderMode,
+                                managedConnectionId: selectedWaConnectionId,
                                 templateId: tpl._id,
                                 metaTemplateId: tpl.metaTemplateId || "",
                                 metaTemplateName: tpl.metaTemplateName || "",
