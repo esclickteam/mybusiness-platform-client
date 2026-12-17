@@ -9,6 +9,7 @@ import {
   getAdminManagedWhatsAppStatus,
   listAdminManagedWhatsAppAudit,
   registerAdminManagedWhatsAppPhone,
+  saveAndVerifyAdminManagedWhatsAppConnection,
   syncAdminManagedWhatsAppTemplates,
   updateAdminManagedWhatsAppSettings,
   type AdminManagedWhatsAppAuditItem,
@@ -268,6 +269,12 @@ function ManagedConnectionHealthPanel({
           {copy.tokenType}: {health?.tokenTypeLabel || health?.tokenType || copy.unknown}
         </div>
         <div>
+          {copy.storedSystemUser}: {health?.systemUserId || copy.unknown}
+        </div>
+        <div>
+          {copy.expectedSystemUser}: 61596026369073
+        </div>
+        <div>
           {copy.tokenValidity}: {formatTokenValidity(health, copy)}
         </div>
         <div>
@@ -358,6 +365,8 @@ export default function AdminManagedWhatsApp() {
   const [syncing, setSyncing] = useState(false);
   const [connectingUs, setConnectingUs] = useState(false);
   const [error, setError] = useState("");
+  const [systemUserToken, setSystemUserToken] = useState("");
+  const [savingSystemUserToken, setSavingSystemUserToken] = useState(false);
   const [syncFlash, setSyncFlash] = useState("");
   const [allowlistText, setAllowlistText] = useState("");
   const [registerPin, setRegisterPin] = useState("");
@@ -769,6 +778,29 @@ export default function AdminManagedWhatsApp() {
       setError(err?.message || copyRef.current.syncFailed);
     } finally {
       setSyncing(false);
+    }
+  }
+
+  async function saveUsSystemUserToken() {
+    const token = systemUserToken.trim();
+    if (!token || savingSystemUserToken) return;
+    setSavingSystemUserToken(true);
+    setError("");
+    try {
+      const data = await saveAndVerifyAdminManagedWhatsAppConnection({
+        managedConnectionId: US_CONNECTION_ID,
+        wabaId: "1488659216355090",
+        phoneNumberId: "1248855984986498",
+        displayPhoneNumber: "+12109444809",
+        accessToken: token,
+      });
+      applyStatus(data);
+      setSyncFlash("");
+    } catch (err: any) {
+      setError(err?.message || copyRef.current.systemUserTokenHelp);
+    } finally {
+      setSystemUserToken("");
+      setSavingSystemUserToken(false);
     }
   }
 
@@ -1387,6 +1419,60 @@ export default function AdminManagedWhatsApp() {
                 }
                 copy={copy}
               />
+              {showUsDetailPanel ? (
+                <form
+                  autoComplete="off"
+                  onSubmit={(event) => {
+                    event.preventDefault();
+                    void saveUsSystemUserToken();
+                  }}
+                  style={{
+                    marginTop: 12,
+                    padding: 14,
+                    borderRadius: 12,
+                    border: "1px solid #e2e8f0",
+                    background: "#f8fafc",
+                  }}
+                >
+                  <strong style={{ fontSize: 14 }}>{copy.systemUserTokenLabel}</strong>
+                  <p style={{ color: "#475569", fontSize: 13, margin: "8px 0 10px" }}>
+                    {copy.systemUserTokenHelp}
+                  </p>
+                  <input
+                    type="password"
+                    name="bizuply-us-system-user-token"
+                    autoComplete="new-password"
+                    spellCheck={false}
+                    value={systemUserToken}
+                    onChange={(event) => setSystemUserToken(event.target.value)}
+                    style={{
+                      width: "100%",
+                      boxSizing: "border-box",
+                      border: "1px solid #cbd5e1",
+                      borderRadius: 10,
+                      padding: "10px 12px",
+                    }}
+                  />
+                  <button
+                    type="submit"
+                    disabled={savingSystemUserToken || !systemUserToken.trim()}
+                    style={{
+                      marginTop: 10,
+                      border: "none",
+                      borderRadius: 10,
+                      padding: "10px 14px",
+                      background: "#0f172a",
+                      color: "#fff",
+                      fontWeight: 600,
+                      cursor: savingSystemUserToken ? "wait" : "pointer",
+                    }}
+                  >
+                    {savingSystemUserToken
+                      ? copy.systemUserTokenSaving
+                      : copy.systemUserTokenSave}
+                  </button>
+                </form>
+              ) : null}
               {showIlCredentialForm &&
               !status.connection?.managedBusinessIdConfigured ? (
                 <div
