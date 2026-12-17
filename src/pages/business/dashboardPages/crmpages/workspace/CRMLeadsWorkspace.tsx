@@ -516,6 +516,40 @@ export default function CRMLeadsWorkspace({
         />
       </div>
 
+      {mode === "active" ? (
+        <div className="crm-inline-filters">
+          <label>
+            {t("crm.common.status")}
+            <select value={state.status} onChange={(event) => updateState({ status: event.target.value })}>
+              <option value="all">{t("crm.common.all")}</option>
+              {["new", "contacted", "in_progress", "interested", "quote", "negotiation", "converted", "lost"].map((status) => (
+                <option key={status} value={status}>{t(`crm.leads.statuses.${status}`, { defaultValue: status })}</option>
+              ))}
+            </select>
+          </label>
+          <label>
+            {t("crm.workspace.cols.source")}
+            <select value={state.source} onChange={(event) => updateState({ source: event.target.value })}>
+              <option value="all">{t("crm.leads.filters.allSources")}</option>
+              <option value="meta">{t("crm.leads.filters.metaOnly")}</option>
+              <option value="google">{t("crm.leads.filters.googleOnly")}</option>
+              <option value="website">{t("crm.leads.filters.websiteOnly")}</option>
+              <option value="other">{t("crm.leads.filters.otherSources")}</option>
+            </select>
+          </label>
+          <label>
+            {t("crm.workspace.cols.assignedToName")}
+            <select value={state.assignedTo} onChange={(event) => updateState({ assignedTo: event.target.value })}>
+              <option value="all">{t("crm.common.all")}</option>
+              <option value="unassigned">{t("crm.leads.unassignedAgent")}</option>
+              {agents.map((agent) => (
+                <option key={agent._id} value={agent._id}>{agent.name}</option>
+              ))}
+            </select>
+          </label>
+        </div>
+      ) : null}
+
       {createOpen && mode === "active" ? (
         <form
           className="crm-filter-panel"
@@ -570,34 +604,14 @@ export default function CRMLeadsWorkspace({
 
       {showFilters && (
         <div className="crm-filter-panel">
-          <select className="field" value={state.status} onChange={(event) => updateState({ status: event.target.value })}>
-            <option value="all">{t("crm.common.all")}</option>
-            {["new", "contacted", "in_progress", "interested", "quote", "negotiation", "converted", "lost"].map((status) => (
-              <option key={status} value={status}>{t(`crm.leads.statuses.${status}`, { defaultValue: status })}</option>
-            ))}
-          </select>
           <select className="field" value={state.stage} onChange={(event) => updateState({ stage: event.target.value })}>
             <option value="all">{t("crm.workspace.allStages")}</option>
             {stages.map((stage) => (
               <option key={stage.key} value={stage.key}>{stage.label}</option>
             ))}
           </select>
-          <select className="field" value={state.source} onChange={(event) => updateState({ source: event.target.value })}>
-            <option value="all">{t("crm.leads.filters.allSources")}</option>
-            <option value="meta">{t("crm.leads.filters.metaOnly")}</option>
-            <option value="google">{t("crm.leads.filters.googleOnly")}</option>
-            <option value="website">{t("crm.leads.filters.websiteOnly")}</option>
-            <option value="other">{t("crm.leads.filters.otherSources")}</option>
-          </select>
           <input className="field" placeholder={t("crm.leads.drawer.campaign")} value={state.campaign} onChange={(event) => updateState({ campaign: event.target.value })} />
           <input className="field" placeholder={t("crm.leads.drawer.form")} value={state.formId} onChange={(event) => updateState({ formId: event.target.value })} />
-          <select className="field" value={state.assignedTo} onChange={(event) => updateState({ assignedTo: event.target.value })}>
-            <option value="all">{t("crm.common.all")}</option>
-            <option value="unassigned">{t("crm.leads.unassignedAgent")}</option>
-            {agents.map((agent) => (
-              <option key={agent._id} value={agent._id}>{agent.name}</option>
-            ))}
-          </select>
           <input className="field" type="date" value={state.dateFrom} onChange={(event) => updateState({ dateFrom: event.target.value })} />
           <input className="field" type="date" value={state.dateTo} onChange={(event) => updateState({ dateTo: event.target.value })} />
           <button type="button" className="crm-tool" onClick={() => setState({ ...EMPTY_LEAD_LIST_STATE })}>

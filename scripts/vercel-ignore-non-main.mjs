@@ -2,6 +2,7 @@
 /**
  * Vercel ignoreCommand.
  * Exit 0 cancels the deployment before the build. Exit 1 continues the build.
+ * Production builds continue only for main, or when Git did not report a branch.
  */
 import { shouldSkipAutomaticDeployment } from "./vercel-deploy-policy.mjs";
 
