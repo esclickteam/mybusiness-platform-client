@@ -313,7 +313,7 @@ export default function CRMClientDossier({
   return (
     <div
       dir={dir}
-      className="client-file fixed inset-0 z-[90] flex flex-col bg-[#F5F7FB] text-start"
+      className="client-file flex h-full min-h-0 flex-col overflow-hidden bg-[#F5F7FB] text-start"
     >
       <header className="client-file-head shrink-0 border-b border-slate-200 bg-white">
         <div className="flex flex-wrap items-center justify-between gap-3 px-3 py-3 sm:px-5">
@@ -339,7 +339,7 @@ export default function CRMClientDossier({
               <p className="text-[11px] font-black uppercase tracking-[0.14em] text-violet-700">
                 {t("crm.clients.details.dossierBadge")}
               </p>
-              <h1 className="truncate text-2xl font-black tracking-tight text-slate-900 sm:text-3xl">
+              <h1 id="crm-client-drawer-title" className="truncate text-2xl font-black tracking-tight text-slate-900 sm:text-3xl">
                 {client.fullName || t("crm.common.unnamedClient")}
               </h1>
               <div className="mt-1 flex flex-wrap gap-2">
