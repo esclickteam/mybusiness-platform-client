@@ -182,7 +182,7 @@ const BusinessesList = lazy(() => import("./pages/BusinessesList"));
 const QuickJobsBoard = lazy(() => import("./pages/QuickJobsBoard"));
 const QuickJobForm = lazy(() => import("./pages/QuickJobForm"));
 const Login = lazy(() => import("./pages/Login"));
-const HelpKnowledgePreview = import.meta.env.DEV
+const HelpKnowledgePreview = import.meta.env.MODE === "development"
   ? lazy(() => import("./pages/help/HelpKnowledgePreview"))
   : null;
 const LoginSketches = lazy(() => import("./pages/login-sketches/LoginSketches"));

@@ -3,6 +3,7 @@ import { Link, Navigate, useParams } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { useAuth } from "../../context/AuthContext";
 import { useLocaleDir } from "../../hooks/useLocaleDir";
+import { ChevronLeft, ChevronRight } from "lucide-react";
 import { HelpSearch, HelpSidebar } from "./HelpKnowledge";
 import { readArticle } from "./library";
 import { helpLocale } from "./library/types";
@@ -22,15 +23,15 @@ export default function ProductHelpCategory() {
   if (!category) return <Navigate to={home} replace />;
 
   return (
-    <main dir={dir} className="help-hub min-h-screen bg-[#f4f1fa] px-4 py-5 text-start text-[#21172f] sm:px-6">
+    <main dir={dir} lang={locale} className="help-hub min-h-screen bg-[#f4f1fa] px-4 py-5 text-start text-[#21172f] sm:px-6">
       <div className="kb-layout mx-auto max-w-[1440px]">
         <HelpSidebar key={categoryId} categories={categories} basePath={home} activeCategory={categoryId} locale={locale} />
         <div className="grid gap-4">
           <HelpSearch categories={categories} basePath={home} locale={locale} />
           <section className="kb-article">
-            <nav aria-label={t("helpCenter.title")} className="mb-4 text-sm text-slate-500">
+            <nav aria-label={t("helpCenter.title")} className="kb-crumb text-sm text-slate-500">
               <Link to={home}>{t("helpCenter.title")}</Link>
-              <span aria-hidden="true"> / </span>
+              {dir === "rtl" ? <ChevronLeft size={14} aria-hidden="true" /> : <ChevronRight size={14} aria-hidden="true" />}
               <span>{t(`helpCenter.product.categories.${category.id}.title`)}</span>
             </nav>
             <h1>{t(`helpCenter.product.categories.${category.id}.title`)}</h1>
