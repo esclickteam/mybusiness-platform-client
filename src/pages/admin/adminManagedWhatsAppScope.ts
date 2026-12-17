@@ -87,7 +87,7 @@ const HEBREW_COPY = {
   openInbox: "Open Inbox",
   templates: "Templates",
   connectionStatus: "Connection status",
-  reconnect: "Reconnect",
+  reconnect: "חיבור מחדש מול Meta",
   loading: "טוען…",
   centralConnection: "חיבור WhatsApp מרכזי",
   missingBusinessId:
