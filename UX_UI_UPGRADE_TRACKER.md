@@ -34,7 +34,7 @@ Status words mean different things:
 | Automations | Editor undo, redo, minimap, version history, node errors | Done | Client PR 1291, server PR 978 |
 | Automations | Flatter management list | Done | Client PR 1292 |
 | Automations | Success rate, quick pause, duplicate, folders, template catalog, node design, autosave, test runs | In progress | The list now shows executions, success rate, an inline pause switch, and a folder name saved on the workflow. Duplicate, the template catalog page, editor autosave, and dry-run already exist. Reference images are in `docs/ux-reference/`. |
-| WhatsApp | Inbox with CRM contact pane | Done | Client PR 1293 |
+| WhatsApp | Inbox with CRM contact pane | In progress | The inbox is one workspace: search, All / Leads / Customers, initials, message bubbles, and a contact pane. Connection wizard and overview metrics are still open. |
 | WhatsApp | Connection wizard, managed vs own number, overview metrics, templates, assignment, tags, delivery and conversation window, inner tabs | Not started | |
 | Meta campaigns | Overview redesign, compact performance, comparisons, campaign management, preview, filters, duplicate, budget vs spend, CRM link, creation wizard | Not started | Do not restore AI campaign creation. |
 | Websites | My Sites, template gallery, previews, editor, autosave, versions, undo, media, global styles, publish checks | Not started | Keep AI site building. |

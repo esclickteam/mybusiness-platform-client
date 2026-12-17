@@ -4,7 +4,13 @@ import { useTranslation } from "react-i18next";
 import { getTextDirection } from "../../../../i18n/localeUtils";
 import { toast } from "react-toastify";
 import { demoToastSuccess } from "../../../../guidedDemo/demoToast";
-import { Loader2, Send, Trash2 } from "lucide-react";
+import { Loader2, Search, Send, Trash2 } from "lucide-react";
+import "./whatsappInbox.css";
+import {
+  conversationInitials,
+  filterInboxConversations,
+  type InboxListFilter,
+} from "./whatsappInboxView";
 import {
   clearWhatsAppConversation,
   listWhatsAppConversationMessages,
@@ -13,12 +19,7 @@ import {
   type WhatsAppConversation,
   type WhatsAppMessageLog,
 } from "../../../../api/whatsappApi";
-import {
-  btnPrimary,
-  btnSecondary,
-  cardBase,
-  inputBase,
-} from "../../../../styles/bizuplyUi";
+import { btnSecondary, cardBase } from "../../../../styles/bizuplyUi";
 import GuidedDemoSandboxButton from "../../../../guidedDemo/GuidedDemoSandboxButton";
 import { isGuidedDemoActive } from "../../../../guidedDemo/sessionStore";
 
@@ -48,6 +49,8 @@ export default function WhatsAppInboxTab() {
   const [reply, setReply] = useState("");
   const [sending, setSending] = useState(false);
   const [clearing, setClearing] = useState(false);
+  const [query, setQuery] = useState("");
+  const [listFilter, setListFilter] = useState<InboxListFilter>("all");
 
   const loadConversations = async () => {
     if (!businessId) return;
@@ -212,60 +215,74 @@ export default function WhatsAppInboxTab() {
     businessId && selected?.leadId
       ? `/business/${businessId}/dashboard/crm/leads?leadId=${encodeURIComponent(selected.leadId)}`
       : "";
+  const visibleConversations = filterInboxConversations(conversations, listFilter, query);
+  const filters: InboxListFilter[] = ["all", "leads", "customers"];
 
   return (
     <div
-      className="grid gap-4 lg:grid-cols-[minmax(220px,0.8fr)_minmax(0,1.4fr)] xl:grid-cols-[260px_minmax(0,1fr)_240px]"
+      className="wa-inbox"
       dir={getTextDirection(i18n.language)}
       data-demo-target="whatsapp-inbox"
       data-testid="whatsapp-module-inbox"
     >
-      <section className={`${cardBase} overflow-hidden`}>
-        <div className="border-b border-slate-100 px-4 py-4">
-          <h2 className="text-lg font-black text-slate-900">
-            {t("whatsapp.inbox.title")}
-          </h2>
-          <p className="mt-1 text-sm font-medium text-slate-500">
-            {t("whatsapp.inbox.subtitle")}
-          </p>
+      <section className="wa-inbox__list">
+        <label className="wa-inbox__search">
+          <Search size={15} />
+          <input
+            value={query}
+            onChange={(event) => setQuery(event.target.value)}
+            placeholder={t("whatsapp.inbox.search", "Search conversations")}
+            aria-label={t("whatsapp.inbox.search", "Search conversations")}
+          />
+        </label>
+        <div className="wa-inbox__filters">
+          {filters.map((filter) => (
+            <button
+              key={filter}
+              type="button"
+              className={`wa-inbox__filter${listFilter === filter ? " is-on" : ""}`}
+              onClick={() => setListFilter(filter)}
+            >
+              {t(`whatsapp.inbox.filters.${filter}`)}
+            </button>
+          ))}
         </div>
-        <div className="max-h-[70vh] divide-y divide-slate-100 overflow-y-auto">
-          {conversations.length === 0 ? (
-            <p className="px-4 py-12 text-center text-sm font-medium text-slate-400">
+        <div className="wa-inbox__rows">
+          {visibleConversations.length === 0 ? (
+            <p className="wa-inbox__empty px-4 py-12 text-center">
               {t("whatsapp.inbox.empty")}
             </p>
           ) : (
-            conversations.map((conv) => (
+            visibleConversations.map((conv) => (
               <button
                 key={conv.phone}
                 type="button"
                 onClick={() => setSelectedPhone(conv.phone)}
-                className={[
-                  "w-full px-4 py-3 text-start transition",
-                  selectedPhone === conv.phone
-                    ? "bg-emerald-50"
-                    : "hover:bg-slate-50",
-                ].join(" ")}
+                className={`wa-inbox__row${selectedPhone === conv.phone ? " is-on" : ""}`}
               >
-                <p className="text-sm font-black text-[#111932]" dir={conv.recipientName ? undefined : "ltr"}>
-                  {conv.recipientName || conv.phone}
-                </p>
-                <p className="mt-0.5 truncate text-xs font-semibold text-[#334155]">
-                  {conv.lastBody || "—"}
-                </p>
-                <p className="mt-1 text-[11px] font-semibold text-slate-400">
+                <span className="wa-inbox__avatar">{conversationInitials(conv)}</span>
+                <span className="min-w-0">
+                  <span className="wa-inbox__name" dir={conv.recipientName ? undefined : "ltr"}>
+                    {conv.recipientName || conv.phone}
+                  </span>
+                  <span className="wa-inbox__preview">{conv.lastBody || "—"}</span>
+                </span>
+                <span className="wa-inbox__time">
                   {conv.lastMessageAt
-                    ? new Date(conv.lastMessageAt).toLocaleString()
+                    ? new Date(conv.lastMessageAt).toLocaleTimeString(i18n.language, {
+                        hour: "2-digit",
+                        minute: "2-digit",
+                      })
                     : ""}
-                </p>
+                </span>
               </button>
             ))
           )}
         </div>
       </section>
 
-      <section className={`${cardBase} flex min-h-[420px] flex-col`}>
-        <div className="flex items-start justify-between gap-3 border-b border-slate-100 px-4 py-4">
+      <section className="wa-inbox__thread">
+        <div className="wa-inbox__head">
           <div className="min-w-0">
             <h3 className="text-base font-black text-slate-900">
               {selectedPhone
@@ -274,14 +291,14 @@ export default function WhatsAppInboxTab() {
                 : t("whatsapp.inbox.selectConversation")}
             </h3>
             {selectedPhone && (
-              <p className="mt-0.5 text-xs font-semibold text-slate-500" dir="ltr">
+              <p className="wa-inbox__phone" dir="ltr">
                 {selectedPhone}
               </p>
             )}
             {leadHref ? (
               <Link
                 to={leadHref}
-                className="mt-1 inline-flex text-xs font-black text-[#2541F5] hover:underline"
+                className="wa-inbox__link"
               >
                 {t("whatsapp.inbox.openLead")}
               </Link>
@@ -308,7 +325,7 @@ export default function WhatsAppInboxTab() {
           )}
         </div>
 
-        <div className="flex-1 space-y-2 overflow-y-auto bg-[#ECE5DD] p-4">
+        <div className="wa-inbox__messages">
           {loadingMessages || (selectedPhone && messagesReadyFor !== selectedPhone) ? (
             <div className="flex items-center justify-center gap-2 py-10 text-sm text-slate-600">
               <Loader2 className="h-4 w-4 animate-spin" />
@@ -329,12 +346,7 @@ export default function WhatsAppInboxTab() {
                 <div
                   key={msg._id}
                   data-wa-message={msg.direction || "outbound"}
-                  className={[
-                    "max-w-[85%] rounded-2xl px-3 py-2 text-sm shadow-sm",
-                    outbound
-                      ? "ms-auto rounded-ee-md bg-[#DCF8C6] text-slate-800"
-                      : "me-auto rounded-es-md bg-white text-slate-800",
-                  ].join(" ")}
+                  className={`wa-inbox__bubble${outbound ? " is-out" : " is-in"}`}
                 >
                   {isImage && mediaUrl ? (
                     <img
@@ -351,7 +363,7 @@ export default function WhatsAppInboxTab() {
                   <p className="whitespace-pre-wrap font-semibold text-[#111932]">
                     {msg.body || msg.caption || (mediaUrl ? "" : "—")}
                   </p>
-                  <div className="mt-1 flex flex-wrap items-center gap-2 text-[11px] font-semibold text-slate-500">
+                  <div className="wa-inbox__meta">
                     <span>
                       {msg.createdAt
                         ? new Date(msg.createdAt).toLocaleString()
@@ -376,7 +388,7 @@ export default function WhatsAppInboxTab() {
           )}
         </div>
 
-        <div className="border-t border-slate-100 p-4">
+        <div className="wa-inbox__composer-wrap">
           <GuidedDemoSandboxButton
             target="whatsapp-demo-send"
             className="mb-3 w-full rounded-2xl border border-amber-200 bg-amber-50 px-4 py-2 text-xs font-black text-amber-900"
@@ -389,9 +401,8 @@ export default function WhatsAppInboxTab() {
           <p className="mb-2 text-xs font-medium text-slate-500">
             {t("whatsapp.inbox.sessionHint")}
           </p>
-          <div className="flex gap-2">
+          <div className="wa-inbox__composer">
             <input
-              className={inputBase}
               value={reply}
               disabled={!selectedPhone || sending}
               onChange={(e) => setReply(e.target.value)}
@@ -405,7 +416,8 @@ export default function WhatsAppInboxTab() {
             />
             <button
               type="button"
-              className={btnPrimary}
+              className="wa-inbox__send"
+              aria-label={t("whatsapp.inbox.reply")}
               data-demo-target="whatsapp-demo-send"
               disabled={!selectedPhone || !reply.trim() || sending}
               onClick={handleReply}
@@ -415,22 +427,25 @@ export default function WhatsAppInboxTab() {
               ) : (
                 <Send className="h-4 w-4" />
               )}
-              {t("whatsapp.inbox.reply")}
-            </button>
+              </button>
           </div>
         </div>
       </section>
 
-      <aside className={`${cardBase} p-4 lg:col-span-2 xl:col-span-1`}>
-        <h3 className="text-sm font-black text-[#111932]">{t("whatsapp.inbox.contact")}</h3>
+      <aside className="wa-inbox__contact">
+        <h3>{t("whatsapp.inbox.contact")}</h3>
         {selected ? (
-          <div className="mt-3 space-y-2 text-sm">
-            <p className="font-black text-[#111932]">
-              {selected.recipientName || selected.phone}
-            </p>
-            <p className="font-semibold text-slate-500" dir="ltr">
-              {selected.phone}
-            </p>
+          <div className="wa-inbox__identity">
+            <span className="wa-inbox__avatar wa-inbox__avatar--lg">{conversationInitials(selected)}</span>
+            <p className="wa-inbox__name">{selected.recipientName || selected.phone}</p>
+            <p className="wa-inbox__phone" dir="ltr">{selected.phone}</p>
+            <span className="wa-inbox__chip">
+              {selected.crmClientId
+                ? t("whatsapp.inbox.filters.customers")
+                : selected.leadId
+                  ? t("whatsapp.inbox.filters.leads")
+                  : t("whatsapp.inbox.contact")}
+            </span>
             {selected.lastStatus ? (
               <p className={`inline-flex rounded px-1.5 py-0.5 text-[11px] font-semibold ${statusClass(selected.lastStatus)}`}>
                 {t(`whatsapp.history.status.${selected.lastStatus}`, {
@@ -438,19 +453,15 @@ export default function WhatsAppInboxTab() {
                 })}
               </p>
             ) : null}
-            {selected.lastMessageAt ? (
-              <p className="text-xs font-semibold text-slate-400">
-                {new Date(selected.lastMessageAt).toLocaleString()}
-              </p>
-            ) : null}
+            <p className="wa-inbox__hint">{t("whatsapp.inbox.sessionHint")}</p>
             {leadHref ? (
-              <Link to={leadHref} className="inline-flex text-xs font-black text-[#2541F5] hover:underline">
+              <Link to={leadHref} className="wa-inbox__link">
                 {t("whatsapp.inbox.openLead")}
               </Link>
             ) : null}
           </div>
         ) : (
-          <p className="mt-3 text-sm font-medium text-slate-500">
+          <p className="wa-inbox__hint">
             {t("whatsapp.inbox.selectConversation")}
           </p>
         )}

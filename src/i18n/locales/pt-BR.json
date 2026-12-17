@@ -9544,6 +9544,12 @@
       "openCrm": "Abrir no CRM",
       "contact": "Contato",
       "openLead": "Abrir o lead",
+      "search": "Buscar conversas",
+      "filters": {
+        "all": "Todas",
+        "leads": "Leads",
+        "customers": "Clientes"
+      },
       "demoReplySent": "A mensagem de demonstração foi salva. Ela não foi enviada a um cliente real."
     },
     "settings": {
