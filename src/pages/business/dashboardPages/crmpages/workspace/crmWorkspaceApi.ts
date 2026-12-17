@@ -175,6 +175,17 @@ export async function exportLeadsJson(query: LeadListQuery) {
   return (data.rows || []) as Array<Record<string, string>>;
 }
 
+export async function createManualLead(payload: {
+  name: string;
+  phone?: string;
+  email?: string;
+  message?: string;
+  confirmDuplicate?: boolean;
+}) {
+  const { data } = await API.post("/crm/workspace/leads/manual", payload);
+  return data as { success: boolean; lead: WorkspaceLead };
+}
+
 export async function importLeadRows(rows: Array<Record<string, string>>) {
   const { data } = await API.post("/crm/workspace/leads/import", { rows });
   return data as { success: boolean; created: number; errors: unknown[] };
