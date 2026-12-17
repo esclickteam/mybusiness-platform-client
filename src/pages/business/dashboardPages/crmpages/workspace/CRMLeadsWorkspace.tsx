@@ -17,6 +17,7 @@ import {
 } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { getTextDirection } from "../../../../../i18n/localeUtils";
+import { periodChange } from "../crmUi";
 import {
   assignLead,
   bulkUpdateLeads,
@@ -27,6 +28,7 @@ import {
   fetchAgents,
   fetchDuplicates,
   fetchFunnel,
+  fetchReports,
   fetchViews,
   fetchWorkspaceLeads,
   fetchWorkspaceSettings,
@@ -79,6 +81,10 @@ export default function CRMLeadsWorkspace({
   const [agents, setAgents] = useState<Array<{ _id: string; name: string }>>([]);
   const [views, setViews] = useState<SavedView[]>([]);
   const [funnel, setFunnel] = useState<Array<{ key: string; label: string; count: number; amount: number }>>([]);
+  const [period, setPeriod] = useState<{
+    current: Record<string, number>;
+    previous: Record<string, number>;
+  } | null>(null);
   const [showFilters, setShowFilters] = useState(false);
   const [showColumns, setShowColumns] = useState(false);
   const [duplicates, setDuplicates] = useState<Array<any>>([]);
@@ -101,6 +107,16 @@ export default function CRMLeadsWorkspace({
       ),
     [funnel, stages]
   );
+  const shown = period
+    ? {
+        total: Number(period.current.leads) || 0,
+        fresh: Number(period.current.newLeads) || 0,
+        progress: Number(period.current.inProgress) || 0,
+        converted: Number(period.current.closed) || 0,
+      }
+    : summary;
+  const freshDelta = period ? periodChange(shown.fresh, period.previous.newLeads) : null;
+  const convertedDelta = period ? periodChange(shown.converted, period.previous.closed) : null;
   const fileRef = useRef<HTMLInputElement | null>(null);
   const loadingMoreRef = useRef(false);
 
@@ -197,6 +213,27 @@ export default function CRMLeadsWorkspace({
       setFunnel(funnelData.funnel || []);
     });
   }, []);
+
+  useEffect(() => {
+    if (mode !== "active") return;
+    const end = new Date();
+    const start = new Date(end.getTime() - 29 * 86400000);
+    const iso = (date: Date) => date.toISOString().slice(0, 10);
+    let cancelled = false;
+    fetchReports(iso(start), iso(end))
+      .then((data) => {
+        const totals = data?.metrics?.totals;
+        const previous = data?.metrics?.previous;
+        if (cancelled || !totals) return;
+        setPeriod({ current: totals, previous: previous || {} });
+      })
+      .catch(() => {
+        if (!cancelled) setPeriod(null);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [mode]);
 
   useEffect(() => {
     const status = new URLSearchParams(window.location.search).get("status");
@@ -398,19 +435,21 @@ export default function CRMLeadsWorkspace({
         <section className="crm-summary" aria-label={t("crm.leads.workspaceTitle")}>
           <article>
             <span>{t("crm.workspace.metrics.leads")}</span>
-            <strong>{summary.total}</strong>
+            <strong>{shown.total}</strong>
           </article>
           <article>
             <span>{t("crm.workspace.metrics.newLeads")}</span>
-            <strong>{summary.fresh}</strong>
+            <strong>{shown.fresh}</strong>
+            {freshDelta ? <small className={`crm-delta is-${freshDelta.dir}`}>{freshDelta.label}</small> : null}
           </article>
           <article>
             <span>{t("crm.workspace.metrics.inProgress")}</span>
-            <strong>{summary.progress}</strong>
+            <strong>{shown.progress}</strong>
           </article>
           <article>
             <span>{t("crm.workspace.metrics.closed")}</span>
-            <strong>{summary.converted}</strong>
+            <strong>{shown.converted}</strong>
+            {convertedDelta ? <small className={`crm-delta is-${convertedDelta.dir}`}>{convertedDelta.label}</small> : null}
           </article>
         </section>
       ) : null}

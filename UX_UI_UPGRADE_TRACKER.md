@@ -24,7 +24,8 @@ Status words mean different things:
 | CRM | Lead list summary, row call and WhatsApp, side record | Merged | Client PR 1297 `5b1f6cc9`. Not checked in a signed-in business. |
 | CRM | Client record opens beside the list | Deployed, not verified | Client PR 1298 `931dee26` has a Production deployment recorded at 20:21 (Asia/Jerusalem). Not checked in a signed-in business. |
 | CRM | Status, source, and owner filters stay visible | Merged | Included in PR 1298. Not signed-in verified. |
-| CRM | Company on the lead | In progress | Saved on the lead, including older leads with an empty company. Create, edit, search, import, export, and merge. |
+| CRM | Company on the lead | Merged | Server PR 980 `e44ee156` is on api.bizuply.com. Client PR 1300 `484fcd60` is merged. Not signed-in verified. |
+| CRM | Lead totals compare with the previous 30 days | In progress | The four counts and the change come from the saved report. Not signed-in verified. |
 | Tests | Homepage headline rises only after the first paint | Merged | Client PR 1297. First paint has no rise class. The next frame adds it. Reduced motion never adds it. Not watched on www.bizuply.com. |
 | Deploy | Production builds from `main` only | Merged, not confirmed in the Vercel account | `vercel.json` disables deployments for branches other than `main`, and `scripts/vercel-ignore-non-main.mjs` skips a build unless the branch is `main` or the target is production. PR 1298 merged while the only GitHub check still running was Bridge safety, and required checks were zero, so a missing preview did not block that merge. Parallel builds were not verified in the Vercel account. |
 | Demo | Internal business with every module and fictional data | Waiting on an admin session | Use `/admin/demo-accounts` while signed in as `role: admin`. This agent has no admin access token. |

@@ -50,6 +50,7 @@ describe("CRM client drawer", () => {
     expect(run({ VERCEL_GIT_COMMIT_REF: "main", VERCEL_ENV: "production" })).toBe(1);
     expect(run({ VERCEL_ENV: "production" })).toBe(1);
     expect(run({ VERCEL_GIT_COMMIT_REF: "main" })).toBe(0);
+    expect(run({ VERCEL_GIT_COMMIT_REF: "main", VERCEL_ENV: "preview" })).toBe(0);
     expect(run({ VERCEL_GIT_COMMIT_REF: "cursor/crm-client-drawer-1ab7", VERCEL_ENV: "preview" })).toBe(0);
   });
 });
