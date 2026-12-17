@@ -29,10 +29,7 @@ export default function WhatsAppMessagesLayout() {
               {t("whatsapp.hub.messagesSubtitle")}
             </p>
           </div>
-          <nav
-            aria-label={t("whatsapp.nav.messages")}
-            className="flex items-center gap-0.5 rounded-lg border border-slate-200 bg-slate-50 p-0.5"
-          >
+          <nav aria-label={t("whatsapp.nav.messages")} className="wa-seg">
             {SUB_TABS.map((tab) => {
               const Icon = tab.icon;
               return (
@@ -40,12 +37,7 @@ export default function WhatsAppMessagesLayout() {
                   key={tab.path}
                   to={tab.path}
                   className={({ isActive }) =>
-                    [
-                      "inline-flex items-center gap-1.5 rounded-md px-2.5 py-1.5 text-xs font-bold transition",
-                      isActive
-                        ? "bg-white text-emerald-700 shadow-sm"
-                        : "text-slate-500 hover:text-slate-800",
-                    ].join(" ")
+                    ["wa-seg__item", isActive ? "is-active" : ""].join(" ")
                   }
                 >
                   <Icon className="h-3.5 w-3.5" />

@@ -25,6 +25,7 @@ import {
 } from "../business/dashboardPages/whatsapp/hubFormat";
 import { MessageCircle, RefreshCw, Settings2 } from "lucide-react";
 import { btnSecondary, cardBase } from "../../styles/bizuplyUi";
+import "../business/dashboardPages/whatsapp/whatsappInbox.css";
 
 const MOCK_CONNECTION: WhatsAppConnection = {
   connected: true,
@@ -346,16 +347,11 @@ function MessagesMock() {
             שליחת קמפיינים, ניהול רשימות וצפייה בהיסטוריה
           </p>
         </div>
-        <div className="flex gap-0.5 rounded-lg border border-slate-200 bg-slate-50 p-0.5">
+        <div className="wa-seg">
           {["שליחה", "רשימות תפוצה", "היסטוריה"].map((t, i) => (
             <span
               key={t}
-              className={[
-                "rounded-md px-2.5 py-1.5 text-xs font-bold",
-                i === 0
-                  ? "bg-white text-emerald-700 shadow-sm"
-                  : "text-slate-500",
-              ].join(" ")}
+              className={["wa-seg__item", i === 0 ? "is-active" : ""].join(" ")}
             >
               {t}
             </span>

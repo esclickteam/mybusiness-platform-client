@@ -37,14 +37,14 @@ export default function WhatsAppPerformancePreview() {
         onRefresh={() => undefined}
         onExport={() => undefined}
       />
-      <div className="flex gap-1 overflow-x-auto rounded-lg border border-slate-200 bg-white p-1">
+      <div className="wa-seg overflow-x-auto">
         {SECTIONS.map((value) => (
           <button
             key={value}
             type="button"
             className={[
-              "shrink-0 rounded-md px-3 py-2 text-xs font-bold sm:text-sm",
-              section === value ? "bg-emerald-50 text-emerald-800" : "text-slate-500",
+              "wa-seg__item shrink-0",
+              section === value ? "is-active" : "",
             ].join(" ")}
             onClick={() => setSection(value)}
           >
