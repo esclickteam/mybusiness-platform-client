@@ -284,6 +284,11 @@ export default function DashboardOverview({
     }
   }, [filters.performanceMetric, onFiltersChange, visiblePerformanceTabs]);
 
+  const metaData = moduleReads.meta.data;
+  const metaLive = Boolean(metaData?.connection?.connected) && metaData?.demoData !== true;
+  const metaKpis = metaLive ? metaData?.kpis : null;
+  const automationStats = moduleReads.automations.data;
+
   if (loading && !data) {
     return <BizuplyLoader fullScreen label={t("overview.loadingDashboard")} />;
   }
@@ -485,6 +490,26 @@ export default function DashboardOverview({
             }
             detail={t("overview.cmdRecentNote")}
             onClick={() => navigate(`${basePath}/whatsapp/overview`)}
+          />
+        ) : null}
+        {surfaces.metaCampaigns && !demoMode && metaLive ? (
+          <Kpi
+            label={t("overview.cmdCostPerLead", "Cost per lead")}
+            value={formatNumber(metaKpis?.costPerLead || 0)}
+            detail={t("overview.cmdMetaSpendValue", {
+              count: formatNumber(metaKpis?.spend || 0),
+            })}
+            onClick={() => navigate(`${basePath}/meta-campaigns/campaigns`)}
+          />
+        ) : null}
+        {surfaces.automations && !demoMode && automationStats ? (
+          <Kpi
+            label={t("overview.cmdAutoActiveShort", "Active automations")}
+            value={formatNumber(automationStats.active)}
+            detail={t("overview.cmdAutoFailed", {
+              count: formatNumber(automationStats.failedLast30Days),
+            })}
+            onClick={() => navigate(`${basePath}/automations`)}
           />
         ) : null}
         {surfaces.website &&
