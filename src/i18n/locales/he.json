@@ -9693,6 +9693,12 @@
       "openCrm": "פתיחה ב-CRM",
       "contact": "איש קשר",
       "openLead": "פתיחת הליד",
+      "search": "חיפוש שיחות",
+      "filters": {
+        "all": "הכל",
+        "leads": "לידים",
+        "customers": "לקוחות"
+      },
       "demoReplySent": "הודעת הדמו נשמרה. היא לא נשלחה ללקוח אמיתי."
     },
     "settings": {

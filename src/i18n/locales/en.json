@@ -9704,6 +9704,12 @@
       "openCrm": "Open in CRM",
       "contact": "Contact",
       "openLead": "Open the lead",
+      "search": "Search conversations",
+      "filters": {
+        "all": "All",
+        "leads": "Leads",
+        "customers": "Customers"
+      },
       "demoReplySent": "Demo message saved. It was not sent to a real customer."
     },
     "settings": {
