@@ -162,15 +162,12 @@ export function PerformanceToolbar({
         </div>
       </div>
       <div className="flex flex-col gap-2 sm:flex-row sm:flex-wrap sm:items-center">
-        <div className="flex flex-wrap rounded-lg border border-slate-200 bg-slate-50 p-0.5">
+        <div className="wa-seg">
           {PRESETS.map((value) => (
             <button
               key={value}
               type="button"
-              className={[
-                "rounded-md px-3 py-1.5 text-xs font-bold",
-                preset === value ? "bg-white text-emerald-700 shadow-sm" : "text-slate-500",
-              ].join(" ")}
+              className={["wa-seg__item", preset === value ? "is-active" : ""].join(" ")}
               onClick={() => onPreset(value)}
             >
               {t(`whatsapp.performance.ranges.${value === "custom" ? "custom" : `d${value}`}`)}
@@ -378,7 +375,7 @@ export default function WhatsAppPerformanceLayout() {
       />
       <nav
         aria-label={t("whatsapp.performance.title")}
-        className="flex gap-1 overflow-x-auto rounded-lg border border-slate-200 bg-white p-1"
+        className="wa-seg overflow-x-auto"
       >
         {(
           [
@@ -391,10 +388,7 @@ export default function WhatsAppPerformanceLayout() {
             key={path}
             to={path}
             className={({ isActive }) =>
-              [
-                "shrink-0 rounded-md px-3 py-2 text-xs font-bold sm:text-sm",
-                isActive ? "bg-emerald-50 text-emerald-800" : "text-slate-500",
-              ].join(" ")
+              ["wa-seg__item shrink-0", isActive ? "is-active" : ""].join(" ")
             }
           >
             {t(key)}

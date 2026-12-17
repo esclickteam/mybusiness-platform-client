@@ -102,15 +102,12 @@ export function TemplatesBody({
         </p>
       ) : null}
       <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
-        <div className="flex rounded-lg border border-slate-200 bg-slate-50 p-0.5">
+        <div className="wa-seg">
           {(["meta", "webhook"] as const).map((key) => (
             <button
               key={key}
               type="button"
-              className={[
-                "rounded-md px-3 py-1.5 text-xs font-bold",
-                source === key ? "bg-white text-emerald-700 shadow-sm" : "text-slate-500",
-              ].join(" ")}
+              className={["wa-seg__item", source === key ? "is-active" : ""].join(" ")}
               onClick={() => setSource(key)}
             >
               {key === "meta"

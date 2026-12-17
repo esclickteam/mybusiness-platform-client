@@ -199,10 +199,10 @@ export default function WhatsAppListsTab() {
                 type="button"
                 onClick={() => setSelectedListId(list._id)}
                 className={[
-                  "flex w-full items-center justify-between gap-2 rounded-xl border px-3 py-3 text-start transition",
+                  "wa-list-row flex w-full items-center justify-between gap-2 rounded-xl border px-3 py-3 text-start transition",
                   selectedListId === list._id
-                    ? "border-emerald-300 bg-emerald-50"
-                    : "border-slate-200 bg-white hover:border-emerald-200",
+                    ? "is-selected"
+                    : "border-slate-200 bg-white hover:border-indigo-200",
                 ].join(" ")}
               >
                 <span>

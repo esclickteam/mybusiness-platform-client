@@ -738,10 +738,10 @@ export default function WhatsAppComposeTab() {
                 type="button"
                 onClick={() => setAudienceType(value)}
                 className={[
-                  "rounded-xl border px-3 py-3 text-start transition",
+                  "wa-list-row rounded-xl border px-3 py-3 text-start transition",
                   audienceType === value
-                    ? "border-emerald-300 bg-emerald-50 text-emerald-800"
-                    : "border-slate-200 bg-white text-slate-600 hover:border-emerald-200",
+                    ? "is-selected"
+                    : "border-slate-200 bg-white text-slate-600 hover:border-indigo-200",
                 ].join(" ")}
               >
                 <div className="flex items-center gap-2 text-sm font-black">

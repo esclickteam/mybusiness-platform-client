@@ -49,7 +49,7 @@ export function MessagesBody({
               className={[
                 cardBase,
                 "w-full p-3 text-start",
-                selected ? "ring-2 ring-emerald-400" : "",
+                selected ? "ring-2 ring-[#2541F5]" : "",
               ].join(" ")}
               onClick={() => onSelectDay(row.date)}
             >
@@ -119,7 +119,7 @@ export function MessagesBody({
                   key={row.date}
                   className={[
                     "cursor-pointer border-t border-slate-100",
-                    selected ? "bg-emerald-50/70" : "hover:bg-slate-50",
+                    selected ? "bg-[#eef2ff]" : "hover:bg-slate-50",
                   ].join(" ")}
                   onClick={() => onSelectDay(row.date)}
                 >
