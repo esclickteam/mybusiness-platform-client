@@ -22,6 +22,7 @@ export type LeadListState = {
 
 export const DEFAULT_COLUMNS = [
   "name",
+  "company",
   "phone",
   "email",
   "status",
@@ -59,6 +60,14 @@ function mergeColumnOrder(saved?: string[]) {
   return [...base, ...DEFAULT_COLUMNS.filter((column) => !base.includes(column))];
 }
 
+function insertColumnAfter(columns: string[], column: string, after: string) {
+  if (columns.includes(column)) return columns;
+  const next = [...columns];
+  const index = next.indexOf(after);
+  next.splice(index === -1 ? next.length : index + 1, 0, column);
+  return next;
+}
+
 function withDealValueColumn(saved?: string[]) {
   const columns = saved?.length ? [...saved] : [...DEFAULT_COLUMNS];
   if (columns.includes("dealValue")) return columns;
@@ -81,8 +90,8 @@ export function loadLeadListState(businessId?: string): LeadListState {
     return {
       ...EMPTY_LEAD_LIST_STATE,
       ...parsed,
-      visibleColumns: withDealValueColumn(parsed.visibleColumns),
-      columnOrder: mergeColumnOrder(parsed.columnOrder),
+      visibleColumns: insertColumnAfter(withDealValueColumn(parsed.visibleColumns), "company", "name"),
+      columnOrder: insertColumnAfter(mergeColumnOrder(parsed.columnOrder), "company", "name"),
     };
   } catch {
     return { ...EMPTY_LEAD_LIST_STATE };

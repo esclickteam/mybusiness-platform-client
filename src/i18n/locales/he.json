@@ -4247,6 +4247,7 @@
       "manualPhone": "טלפון",
       "manualEmail": "אימייל",
       "manualNote": "הערה",
+      "manualCompany": "חברה",
       "manualSave": "שמירת ליד",
       "manualSaveAnyway": "שמירה בכל זאת",
       "manualDuplicate": "כבר קיים ליד עם הטלפון או האימייל הזה.",
@@ -4706,6 +4707,7 @@
       },
       "cols": {
         "name": "שם",
+        "company": "חברה",
         "phone": "טלפון",
         "email": "אימייל",
         "status": "סטטוס",

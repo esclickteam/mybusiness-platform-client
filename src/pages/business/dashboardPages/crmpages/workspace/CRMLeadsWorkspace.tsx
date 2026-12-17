@@ -84,7 +84,7 @@ export default function CRMLeadsWorkspace({
   const [duplicates, setDuplicates] = useState<Array<any>>([]);
   const [showDuplicates, setShowDuplicates] = useState(false);
   const [createOpen, setCreateOpen] = useState(() => searchParams.get("create") === "1");
-  const [draft, setDraft] = useState({ name: "", phone: "", email: "", message: "" });
+  const [draft, setDraft] = useState({ name: "", company: "", phone: "", email: "", message: "" });
   const [duplicateLead, setDuplicateLead] = useState<{ _id?: string; name?: string; fullName?: string } | null>(null);
   const [savingLead, setSavingLead] = useState(false);
   const [bulkStatus, setBulkStatus] = useState("contacted");
@@ -153,6 +153,7 @@ export default function CRMLeadsWorkspace({
     try {
       await createManualLead({
         name: draft.name.trim(),
+        company: draft.company.trim(),
         phone: draft.phone.trim(),
         email: draft.email.trim(),
         message: draft.message.trim(),
@@ -160,7 +161,7 @@ export default function CRMLeadsWorkspace({
       });
       setCreateOpen(false);
       setDuplicateLead(null);
-      setDraft({ name: "", phone: "", email: "", message: "" });
+      setDraft({ name: "", company: "", phone: "", email: "", message: "" });
       setNotice(t("crm.leads.manualCreated"));
       await load(true);
     } catch (err) {
@@ -568,6 +569,12 @@ export default function CRMLeadsWorkspace({
           />
           <input
             className="field"
+            value={draft.company}
+            placeholder={t("crm.leads.manualCompany")}
+            onChange={(event) => setDraft((prev) => ({ ...prev, company: event.target.value }))}
+          />
+          <input
+            className="field"
             value={draft.phone}
             placeholder={t("crm.leads.manualPhone")}
             onChange={(event) => setDraft((prev) => ({ ...prev, phone: event.target.value }))}
@@ -944,6 +951,8 @@ function renderCell(lead: WorkspaceLead, column: string, locale: string, t: (key
   switch (column) {
     case "name":
       return <span className="crm-lead-name">{lead.fullName || lead.name || ""}</span>;
+    case "company":
+      return lead.company || "";
     case "phone":
       return lead.phone ? <span dir="ltr">{lead.phone}</span> : "";
     case "email":

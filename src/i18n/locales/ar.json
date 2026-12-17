@@ -4257,6 +4257,7 @@
       "manualPhone": "الهاتف",
       "manualEmail": "البريد",
       "manualNote": "ملاحظة",
+      "manualCompany": "الشركة",
       "manualSave": "حفظ العميل المحتمل",
       "manualSaveAnyway": "الحفظ على أي حال",
       "manualDuplicate": "يوجد عميل محتمل بهذا الهاتف أو البريد.",
@@ -5418,6 +5419,7 @@
         },
         "cols": {
           "name": "الاسم",
+          "company": "الشركة",
           "phone": "الهاتف",
           "email": "البريد الإلكتروني",
           "status": "الحالة",

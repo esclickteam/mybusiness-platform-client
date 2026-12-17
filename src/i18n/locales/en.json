@@ -4248,6 +4248,7 @@
       "manualPhone": "Phone",
       "manualEmail": "Email",
       "manualNote": "Note",
+      "manualCompany": "Company",
       "manualSave": "Save lead",
       "manualSaveAnyway": "Save anyway",
       "manualDuplicate": "A lead with this phone or email already exists.",
@@ -4706,6 +4707,7 @@
       },
       "cols": {
         "name": "Name",
+        "company": "Company",
         "phone": "Phone",
         "email": "Email",
         "status": "Status",
