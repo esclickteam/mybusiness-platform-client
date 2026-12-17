@@ -23,6 +23,7 @@ export type ManagedWhatsAppConnectionSummary = {
   phoneRegistered?: boolean;
   registrationStatus?: string;
   sendReady?: boolean;
+  sendPermissionOk?: boolean;
   displayPhoneMasked?: string;
   credentialBusinessIdConfigured?: boolean;
   credentialBusinessId?: string;

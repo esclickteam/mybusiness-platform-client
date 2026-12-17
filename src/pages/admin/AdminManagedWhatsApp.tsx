@@ -80,10 +80,7 @@ function connectionSummaryFromStatus(
 function isManagedConnectionSendReady(
   conn?: ManagedWhatsAppConnectionSummary | null
 ) {
-  if (conn?.sendReady) return true;
-  if (conn?.phoneRegistered && isManagedConnectionReady(conn)) return true;
-  const status = String(conn?.connectionStatus || "").toUpperCase();
-  return status === "READY" && Boolean(conn?.phoneRegistered !== false);
+  return conn?.sendReady === true;
 }
 
 function connectionNeedsPin(conn?: ManagedWhatsAppConnectionSummary | null) {
@@ -777,6 +774,8 @@ export default function AdminManagedWhatsApp() {
                       <div style={{ marginTop: 8 }}>
                         {sendReady ? (
                           <StatusPill ok labelOk={copy.ready} labelBad="" />
+                        ) : ready && conn.sendPermissionOk === false ? (
+                          <StatusPill ok={false} labelOk="" labelBad={copy.noSendPermission} />
                         ) : pinNeeded ? (
                           <StatusPill ok={false} labelOk="" labelBad={copy.pinNeeded} />
                         ) : ready ? (
