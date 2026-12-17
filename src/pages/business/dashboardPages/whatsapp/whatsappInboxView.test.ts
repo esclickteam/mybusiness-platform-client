@@ -14,6 +14,14 @@ describe("whatsapp inbox view", () => {
     expect(conversationInitials(rows[2])).toBe("03");
   });
 
+  it("counts an unanswered inbound message as unread when the server omits a count", () => {
+    expect(filterInboxConversations(
+      [{ phone: "+1", lastDirection: "inbound" }, { phone: "+2", lastDirection: "outbound", unreadCount: 0 }],
+      "unread",
+      ""
+    ).map((row) => row.phone)).toEqual(["+1"]);
+  });
+
   it("filters leads, customers, and the search box", () => {
     expect(filterInboxConversations(rows, "leads", "").map((row) => row.phone)).toEqual(["+155501"]);
     expect(filterInboxConversations(rows, "customers", "").map((row) => row.phone)).toEqual(["+155502"]);

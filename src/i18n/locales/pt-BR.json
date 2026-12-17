@@ -9545,8 +9545,11 @@
       "contact": "Contato",
       "openLead": "Abrir o lead",
       "search": "Buscar conversas",
+      "call": "Ligar",
+      "unreadCount": "{{count}} não lidas",
       "filters": {
         "all": "Todas",
+        "unread": "Não lidas",
         "leads": "Leads",
         "customers": "Clientes"
       },

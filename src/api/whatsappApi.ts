@@ -621,6 +621,7 @@ export type WhatsAppConversation = {
   lastStatus?: string;
   leadId?: string | null;
   crmClientId?: string | null;
+  unreadCount?: number;
 };
 
 export type WhatsAppOverview = {

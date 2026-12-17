@@ -9705,8 +9705,11 @@
       "contact": "Contact",
       "openLead": "Open the lead",
       "search": "Search conversations",
+      "call": "Call",
+      "unreadCount": "{{count}} unread",
       "filters": {
         "all": "All",
+        "unread": "Unread",
         "leads": "Leads",
         "customers": "Customers"
       },

@@ -68,6 +68,7 @@ import { isWhatsAppApiPortalUser } from "../../../../utils/whatsappApiPortal";
 import { isInvistimoAdminBusiness } from "../../../../utils/invistimoAdmin";
 import { useWhatsAppVisualQaOverride } from "../../../dev/whatsappVisualQaContext";
 import "../bizModuleDesign.css";
+import "./whatsappInbox.css";
 
 type WhatsAppTab = {
   path: string;
@@ -383,7 +384,7 @@ export default function WhatsAppMain() {
   return (
     <section
       dir={getTextDirection(i18n.language)}
-      className="biz-module min-h-[calc(100vh-72px)] px-3 py-3 text-start sm:px-4 sm:py-4 lg:px-5"
+      className={`biz-module min-h-[calc(100vh-72px)] px-3 py-3 text-start sm:px-4 sm:py-4 lg:px-5${topSegment === "inbox" ? " wa-hub--inbox" : ""}`}
     >
       <div className="mx-auto w-full max-w-[1600px]">
         <header className="biz-shell">
@@ -445,6 +446,23 @@ export default function WhatsAppMain() {
                 </div>
               </div>
 
+              {topSegment === "inbox" ? (
+              <div className="wa-inbox-bar">
+                <span className={`wa-badge ${connection?.connected ? "is-ok" : "is-neutral"}`}>
+                  {connection?.readiness === "token_expired"
+                    ? t("whatsapp.hub.tokenExpired")
+                    : connection?.connected
+                      ? t("whatsapp.hub.connected")
+                      : t("whatsapp.hub.disconnected")}
+                </span>
+                <span dir="ltr">
+                  {showConnectionPlaceholder
+                    ? "…"
+                    : connection?.displayPhoneNumber || t("whatsapp.hub.noPhone")}
+                </span>
+              </div>
+            ) : (
+            <>
               <div className="wa-facts">
                 <div className="wa-fact">
                   <p className="wa-fact-label">{t("whatsapp.hub.accountName")}</p>
@@ -535,6 +553,8 @@ export default function WhatsAppMain() {
                   </p>
                 </div>
               </div>
+            </>
+            )}
             </div>
           </div>
 

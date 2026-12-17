@@ -9694,8 +9694,11 @@
       "contact": "איש קשר",
       "openLead": "פתיחת הליד",
       "search": "חיפוש שיחות",
+      "call": "שיחה",
+      "unreadCount": "{{count}} לא נקראו",
       "filters": {
         "all": "הכל",
+        "unread": "לא נקראו",
         "leads": "לידים",
         "customers": "לקוחות"
       },

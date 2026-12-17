@@ -1,6 +1,13 @@
 import type { WhatsAppConversation } from "../../../../api/whatsappApi";
 
-export type InboxListFilter = "all" | "leads" | "customers";
+export type InboxListFilter = "all" | "unread" | "leads" | "customers";
+
+export function conversationUnreadCount(
+  conversation: Pick<WhatsAppConversation, "unreadCount" | "lastDirection">
+) {
+  if (typeof conversation.unreadCount === "number") return conversation.unreadCount;
+  return conversation.lastDirection === "inbound" ? 1 : 0;
+}
 
 export function conversationInitials(conversation: Pick<WhatsAppConversation, "recipientName" | "phone">) {
   const name = String(conversation.recipientName || "").trim();
@@ -20,6 +27,7 @@ export function filterInboxConversations(
 ) {
   const needle = query.trim().toLowerCase();
   return conversations.filter((conversation) => {
+    if (filter === "unread" && conversationUnreadCount(conversation) < 1) return false;
     if (filter === "leads" && !conversation.leadId) return false;
     if (filter === "customers" && !conversation.crmClientId) return false;
     if (!needle) return true;
