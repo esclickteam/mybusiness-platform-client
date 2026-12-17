@@ -4632,6 +4632,8 @@
       "showInFilter": "הצג בסינון",
       "allStages": "כל השלבים",
       "clearFilters": "ניקוי סינון",
+      "untreated": "לידים שלא טופלו",
+      "resizeColumn": "שינוי רוחב עמודה",
       "showing": "מוצגים {{count}} מתוך {{total}}",
       "next": "הבא",
       "from": "מתאריך",
@@ -4671,7 +4673,8 @@
         "form": "טופס",
         "assignedToName": "נציג",
         "createdAt": "נוצר",
-        "updatedAt": "עודכן"
+        "updatedAt": "עודכן",
+        "dealValue": "ערך עסקה"
       },
       "fieldTypes": {
         "text": "טקסט",

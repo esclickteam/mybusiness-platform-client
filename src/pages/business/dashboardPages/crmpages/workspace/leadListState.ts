@@ -25,6 +25,7 @@ export const DEFAULT_COLUMNS = [
   "phone",
   "email",
   "status",
+  "dealValue",
   "source",
   "campaign",
   "form",
@@ -53,6 +54,21 @@ export const EMPTY_LEAD_LIST_STATE: LeadListState = {
   scrollTop: 0,
 };
 
+function mergeColumnOrder(saved?: string[]) {
+  const base = saved?.length ? saved : DEFAULT_COLUMNS;
+  return [...base, ...DEFAULT_COLUMNS.filter((column) => !base.includes(column))];
+}
+
+function withDealValueColumn(saved?: string[]) {
+  const columns = saved?.length ? [...saved] : [...DEFAULT_COLUMNS];
+  if (columns.includes("dealValue")) return columns;
+  const previous = DEFAULT_COLUMNS.filter((column) => column !== "dealValue");
+  if (!previous.every((column) => columns.includes(column))) return columns;
+  const statusIndex = columns.indexOf("status");
+  columns.splice(statusIndex + 1, 0, "dealValue");
+  return columns;
+}
+
 export function storageKey(businessId?: string) {
   return `bizuply_crm_lead_list_${businessId || "default"}`;
 }
@@ -65,10 +81,8 @@ export function loadLeadListState(businessId?: string): LeadListState {
     return {
       ...EMPTY_LEAD_LIST_STATE,
       ...parsed,
-      visibleColumns: parsed.visibleColumns?.length
-        ? parsed.visibleColumns
-        : DEFAULT_COLUMNS,
-      columnOrder: parsed.columnOrder?.length ? parsed.columnOrder : DEFAULT_COLUMNS,
+      visibleColumns: withDealValueColumn(parsed.visibleColumns),
+      columnOrder: mergeColumnOrder(parsed.columnOrder),
     };
   } catch {
     return { ...EMPTY_LEAD_LIST_STATE };
