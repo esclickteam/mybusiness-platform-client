@@ -237,11 +237,16 @@ describe("automation trigger registry client", () => {
     ).toBe("1 day before the appointment");
   });
 
-  it("does not import MiniMap in AutomationFlowEditor", async () => {
+  it("keeps the automation navigation map inside the editor", async () => {
     const fs = await import("node:fs");
     const path = await import("node:path");
     const file = path.resolve(__dirname, "./AutomationFlowEditor.tsx");
     const source = fs.readFileSync(file, "utf8");
-    expect(source).not.toMatch(/\bMiniMap\b/);
+    const css = fs.readFileSync(path.resolve(__dirname, "./automationFlow.css"), "utf8");
+    expect(source).toContain("MiniMap");
+    expect(source).toContain('className="af-minimap"');
+    expect(source).toContain("pannable");
+    expect(source).toContain("zoomable");
+    expect(css).toContain(".af-minimap");
   });
 });
