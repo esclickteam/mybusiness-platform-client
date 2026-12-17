@@ -19,16 +19,17 @@ Status words mean different things:
 | Shell | Shared search, quick actions, account menu | Done | Client PR 1287 |
 | Dashboard | Period comparison chart and clickable metric cards | Done | Client PR 1288 |
 | Dashboard | Attention items and module health cards | Done | Client PR 1288 |
-| Dashboard | Lead sources, tasks, activity, connections, widget visibility | Deployed, not verified | Client PR 1294 `d7f116ee` is on app.bizuply.com. Server PR 979 `bb79e7f4` checks were green. Not yet checked inside a signed-in business. |
+| Dashboard | Lead sources, tasks, activity, connections, widget visibility | Verified in Hebrew | Signed-in demo `סטודיו אור הדגמה` on 17 Dec 2026 (Asia/Jerusalem). Sources, tasks, activity, and connections rendered with fictional data. English, Arabic, Spanish, and Portuguese are not checked yet. |
 | CRM | Manual lead, deal value, resizable columns | Done | Client PRs 1289–1290, server PRs 976–977 |
-| CRM | Lead list summary, row call and WhatsApp, side record | Merged | Client PR 1297 `5b1f6cc9`. Not checked in a signed-in business. |
-| CRM | Client record opens beside the list | Deployed, not verified | Client PR 1298 `931dee26` has a Production deployment recorded at 20:21 (Asia/Jerusalem). Not checked in a signed-in business. |
-| CRM | Status, source, and owner filters stay visible | Merged | Included in PR 1298. Not signed-in verified. |
-| CRM | Company on the lead | Merged | Server PR 980 `e44ee156` is on api.bizuply.com. Client PR 1300 `484fcd60` is merged. Not signed-in verified. |
-| CRM | Lead totals compare with the previous 30 days | In progress | The four counts and the change come from the saved report. Not signed-in verified. |
+| CRM | Lead list summary, row call and WhatsApp, side record | Verified in Hebrew | Demo session on 17 Dec 2026 (Asia/Jerusalem). Opening שרה כהן kept the lead list visible behind the side record. Call and WhatsApp actions were on the row. Other languages are not checked yet. |
+| CRM | Client record opens beside the list | Verified in Hebrew | Demo session on 17 Dec 2026 (Asia/Jerusalem). Yael Dahan opened in `.crm-client-drawer` while the clients route stayed in place. Other languages are not checked yet. |
+| CRM | Status, source, and owner filters stay visible | Verified in Hebrew | The three selects stayed on the lead list without opening an extra filter panel. Other languages are not checked yet. |
+| CRM | Company on the lead | Verified in Hebrew | Saving `סטודיו שרה` on the lead returned "נשמר", the column showed it, and search by that company returned one row. Other languages are not checked yet. |
+| CRM | Lead totals compare with the previous 30 days | Verified in Hebrew | Lead list showed 43 total, 23 new, +2200%, 14 in progress, 2 closed. Reports showed the same counts and a 4.7% conversion rate. Other languages are not checked yet. |
+| CRM | Reports count calendar appointments | In progress | The Hebrew demo reports page showed 0 meetings while the dashboard showed 9 upcoming appointments. The report only counted lead activity meetings. The fix counts calendar appointments in the selected range. |
 | Tests | Homepage headline rises only after the first paint | Merged | Client PR 1297. First paint has no rise class. The next frame adds it. Reduced motion never adds it. Not watched on www.bizuply.com. |
 | Deploy | Production builds from `main` only | Merged, not confirmed in the Vercel account | `vercel.json` disables deployments for branches other than `main`, and `scripts/vercel-ignore-non-main.mjs` skips a build unless the branch is `main` or the target is production. PR 1298 merged while the only GitHub check still running was Bridge safety, and required checks were zero, so a missing preview did not block that merge. Parallel builds were not verified in the Vercel account. |
-| Demo | Internal business with every module and fictional data | Waiting on an admin session | Use `/admin/demo-accounts` while signed in as `role: admin`. This agent has no admin access token. |
+| Demo | Internal business with every module and fictional data | Created | Admin session created `ux-review-studio@bizuply.test` (`סטודיו אור הדגמה`), business `6b24307e60fb241b5d48db0b`, with the demo module list and fictional CRM data. No real send, campaign, or charge was made. |
 | Tests | Automation navigation map | Merged | PR 1295 keeps the map that the editor is required to show. The old test forbade the map. |
 | Automations | Editor undo, redo, minimap, version history, node errors | Done | Client PR 1291, server PR 978 |
 | Automations | Flatter management list | Done | Client PR 1292 |
@@ -42,6 +43,5 @@ Status words mean different things:
 
 ## This slice
 
-- Server: `GET /api/crm/workspace/activity` for the signed-in business only, and previous-period lead source counts.
-- Server: automation stats include the latest eight runs, without node input or output.
-- Client: dashboard widgets for sources, tasks, activity, and connections.
+- Hebrew signed-in check of the demo business: dashboard widgets, lead list, lead drawer, company save and search, client drawer, and conversion report.
+- CRM reports were counting meetings only from lead activity, so the appointment KPI stayed at 0. Calendar rows in the selected range are now included, with the previous period for comparison.
