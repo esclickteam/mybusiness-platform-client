@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { getTextDirection } from "../../i18n/localeUtils";
 import { cinematicFor } from "../../lib/homeCinematic.mjs";
+import { headlineInnerClass } from "./headlineMotion";
 import { homeText } from "./homeCopy";
 import ProductTheater, { type TheaterFilm, type TheaterStep } from "./ProductTheater";
 import films from "./theaterFilms.json";
@@ -39,14 +40,23 @@ function useReduced() {
   return reduced;
 }
 
-function Words({ text, hot = -1 }: { text: string; hot?: number; delay?: number }) {
+function Words({
+  text,
+  hot = -1,
+  motionReady = false,
+}: {
+  text: string;
+  hot?: number;
+  motionReady?: boolean;
+}) {
   const words = String(text || "").split(" ").filter(Boolean);
+  const innerClass = headlineInnerClass(motionReady);
   return (
     <>
       {words.map((word, index) => (
         <Fragment key={`${word}-${index}`}>
           <span className={index === hot ? "hx-word is-hot" : "hx-word"}>
-            <span>{word}</span>
+            <span className={innerClass}>{word}</span>
           </span>
           {index < words.length - 1 ? " " : null}
         </Fragment>
@@ -70,6 +80,15 @@ export default function WorldHome() {
   const hero = cine.hero;
   const dir = getTextDirection(language);
   const reduced = useReduced();
+  const [motionReady, setMotionReady] = useState(false);
+  useEffect(() => {
+    if (reduced) {
+      setMotionReady(false);
+      return;
+    }
+    const frame = window.requestAnimationFrame(() => setMotionReady(true));
+    return () => window.cancelAnimationFrame(frame);
+  }, [reduced]);
   const code = language.toLowerCase();
   const lang = code.startsWith("he")
     ? "he"
@@ -126,11 +145,11 @@ export default function WorldHome() {
           <div className="bz-spec__copy">
             {hero.kicker ? <p className="hx-hero-kicker">{hero.kicker}</p> : null}
             <h1 className="hx-display" id="hx-hero-title">
-              <span className="hx-line"><Words text={hero.lineOne} hot={hero.lineThree ? -1 : Math.max(0, String(hero.lineOne || "").trim().split(/\s+/).filter(Boolean).length - 1)} /></span>
+              <span className="hx-line"><Words text={hero.lineOne} motionReady={motionReady} hot={hero.lineThree ? -1 : Math.max(0, String(hero.lineOne || "").trim().split(/\s+/).filter(Boolean).length - 1)} /></span>
               {hero.lineTwo || hero.lineThree ? (
                 <span className="hx-line">
-                  {hero.lineTwo ? <Words text={hero.lineTwo} /> : null}
-                  {hero.lineThree ? <> <Words text={hero.lineThree} hot={hot} /></> : null}
+                  {hero.lineTwo ? <Words text={hero.lineTwo} motionReady={motionReady} /> : null}
+                  {hero.lineThree ? <> <Words text={hero.lineThree} motionReady={motionReady} hot={hot} /></> : null}
                 </span>
               ) : null}
             </h1>

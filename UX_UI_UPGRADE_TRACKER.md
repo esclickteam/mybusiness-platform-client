@@ -8,15 +8,22 @@ Production verified on 17 Dec 2026 (Asia/Jerusalem) before this continuation:
 
 Do not redo a row marked done. Help Center stays last.
 
+Status words mean different things:
+
+- **Merged** — the pull request is on `main`. This is not completion.
+- **Deployed** — the production host is serving that commit. This is not completion.
+- **Verified** — a signed-in business session was checked for behavior and for the reference layout. Only this completes a row.
+
 | Area | Requirement | Status | Notes |
 | --- | --- | --- | --- |
 | Shell | Shared search, quick actions, account menu | Done | Client PR 1287 |
 | Dashboard | Period comparison chart and clickable metric cards | Done | Client PR 1288 |
 | Dashboard | Attention items and module health cards | Done | Client PR 1288 |
-| Dashboard | Lead sources, tasks, activity, connections, widget visibility | Merged, deploy pending | Client PR 1294 `d7f116ee`, server PR 979 `bb79e7f4`. Server checks are green. Client Vercel production had not recorded a deployment yet. |
+| Dashboard | Lead sources, tasks, activity, connections, widget visibility | Deployed, not verified | Client PR 1294 `d7f116ee` is on app.bizuply.com. Server PR 979 `bb79e7f4` checks were green. Not yet checked inside a signed-in business. |
 | CRM | Manual lead, deal value, resizable columns | Done | Client PRs 1289–1290, server PRs 976–977 |
-| CRM | Lead details open in a side drawer | In progress | List stays visible. Escape and the scrim close it. Client card, kanban, and the rest of the CRM tabs are still open. |
-| Tests | Homepage headline and automation map | Done | Client PR 1295. Tests match the shipped static headline and the existing navigation map. |
+| CRM | Lead list summary, row call and WhatsApp, side record | Merged when this pull request lands | Counts come from the real pipeline. The client record and a signed-in check are still open. |
+| Tests | Homepage headline rises only after the first paint | In progress | The class is absent on the first render and added on the next frame. Reduced motion keeps it off. |
+| Tests | Automation navigation map | Merged | PR 1295 keeps the map that the editor is required to show. The old test forbade the map. |
 | Automations | Editor undo, redo, minimap, version history, node errors | Done | Client PR 1291, server PR 978 |
 | Automations | Flatter management list | Done | Client PR 1292 |
 | Automations | Success rate, quick pause, duplicate, folders, template catalog, node design, autosave, test runs | Not started | |
