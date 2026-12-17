@@ -9476,6 +9476,8 @@
       "confirmClear": "¿Borrar esta conversación de BizUply? Esto elimina el historial de mensajes locales para este chat. Los mensajes en WhatsApp no se eliminan.",
       "cleared": "Conversación borrada",
       "openCrm": "Abrir en CRM",
+      "contact": "Contacto",
+      "openLead": "Abrir el lead",
       "demoReplySent": "El mensaje de demostración se guardó. No se envió a un cliente real."
     },
     "settings": {

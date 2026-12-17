@@ -9476,6 +9476,8 @@
       "confirmClear": "Limpar essa conversa do BizUply? Isso exclui o histórico de mensagens locais para esse bate-papo. As mensagens no WhatsApp não são excluídas.",
       "cleared": "Conversa livre",
       "openCrm": "Abrir no CRM",
+      "contact": "Contato",
+      "openLead": "Abrir o lead",
       "demoReplySent": "A mensagem de demonstração foi salva. Ela não foi enviada a um cliente real."
     },
     "settings": {

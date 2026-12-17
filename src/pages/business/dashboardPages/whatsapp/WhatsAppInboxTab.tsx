@@ -206,9 +206,16 @@ export default function WhatsAppInboxTab() {
     );
   }
 
+  const selected =
+    conversations.find((conversation) => conversation.phone === selectedPhone) || null;
+  const leadHref =
+    businessId && selected?.leadId
+      ? `/business/${businessId}/dashboard/crm/leads?leadId=${encodeURIComponent(selected.leadId)}`
+      : "";
+
   return (
     <div
-      className="grid gap-4 lg:grid-cols-[0.9fr_1.3fr]"
+      className="grid gap-4 lg:grid-cols-[minmax(220px,0.8fr)_minmax(0,1.4fr)] xl:grid-cols-[260px_minmax(0,1fr)_240px]"
       dir={getTextDirection(i18n.language)}
       data-demo-target="whatsapp-inbox"
       data-testid="whatsapp-module-inbox"
@@ -271,20 +278,12 @@ export default function WhatsAppInboxTab() {
                 {selectedPhone}
               </p>
             )}
-            {selectedPhone && businessId && isGuidedDemoActive() ? (
+            {leadHref ? (
               <Link
-                to={`/business/${businessId}/dashboard/crm/leads?${
-                  conversations.find((c) => c.phone === selectedPhone)?.leadId
-                    ? `leadId=${encodeURIComponent(
-                        String(
-                          conversations.find((c) => c.phone === selectedPhone)?.leadId
-                        )
-                      )}`
-                    : "lead=sarah"
-                }`}
-                className="mt-1 inline-flex text-xs font-black text-violet-700 hover:underline"
+                to={leadHref}
+                className="mt-1 inline-flex text-xs font-black text-[#2541F5] hover:underline"
               >
-                {t("whatsapp.inbox.openCrm", "Open in CRM")}
+                {t("whatsapp.inbox.openLead")}
               </Link>
             ) : null}
           </div>
@@ -421,6 +420,41 @@ export default function WhatsAppInboxTab() {
           </div>
         </div>
       </section>
+
+      <aside className={`${cardBase} p-4 lg:col-span-2 xl:col-span-1`}>
+        <h3 className="text-sm font-black text-[#111932]">{t("whatsapp.inbox.contact")}</h3>
+        {selected ? (
+          <div className="mt-3 space-y-2 text-sm">
+            <p className="font-black text-[#111932]">
+              {selected.recipientName || selected.phone}
+            </p>
+            <p className="font-semibold text-slate-500" dir="ltr">
+              {selected.phone}
+            </p>
+            {selected.lastStatus ? (
+              <p className={`inline-flex rounded px-1.5 py-0.5 text-[11px] font-semibold ${statusClass(selected.lastStatus)}`}>
+                {t(`whatsapp.history.status.${selected.lastStatus}`, {
+                  defaultValue: selected.lastStatus,
+                })}
+              </p>
+            ) : null}
+            {selected.lastMessageAt ? (
+              <p className="text-xs font-semibold text-slate-400">
+                {new Date(selected.lastMessageAt).toLocaleString()}
+              </p>
+            ) : null}
+            {leadHref ? (
+              <Link to={leadHref} className="inline-flex text-xs font-black text-[#2541F5] hover:underline">
+                {t("whatsapp.inbox.openLead")}
+              </Link>
+            ) : null}
+          </div>
+        ) : (
+          <p className="mt-3 text-sm font-medium text-slate-500">
+            {t("whatsapp.inbox.selectConversation")}
+          </p>
+        )}
+      </aside>
     </div>
   );
 }
