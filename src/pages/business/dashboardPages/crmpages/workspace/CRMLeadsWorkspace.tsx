@@ -7,6 +7,8 @@ import {
   Filter,
   LayoutGrid,
   LayoutList,
+  MessageCircle,
+  Phone,
   RefreshCw,
   Search,
   Trash2,
@@ -38,6 +40,7 @@ import {
 } from "./crmWorkspaceApi";
 import CRMLeadCard from "./CRMLeadCard";
 import { leadSourceLabel } from "./leadSourceLabel";
+import { summarizeLeadFunnel } from "./leadFunnelSummary";
 import "../crmDesign.css";
 import {
   DEFAULT_COLUMNS,
@@ -87,6 +90,17 @@ export default function CRMLeadsWorkspace({
   const [bulkStatus, setBulkStatus] = useState("contacted");
   const [bulkAgent, setBulkAgent] = useState("");
   const tableRef = useRef<HTMLDivElement | null>(null);
+  const summary = useMemo(
+    () =>
+      summarizeLeadFunnel(
+        funnel.map((item) => ({
+          key: item.key,
+          count: item.count,
+          mapsToStatus: stages.find((stage) => stage.key === item.key)?.mapsToStatus,
+        }))
+      ),
+    [funnel, stages]
+  );
   const fileRef = useRef<HTMLInputElement | null>(null);
   const loadingMoreRef = useRef(false);
 
@@ -378,6 +392,27 @@ export default function CRMLeadsWorkspace({
     <div className="crm-leads" dir={getTextDirection(i18n.language)}>
       {error && <div className="crm-notice is-error">{error}</div>}
       {notice && <div className="crm-notice is-ok">{notice}</div>}
+
+      {mode === "active" ? (
+        <section className="crm-summary" aria-label={t("crm.leads.workspaceTitle")}>
+          <article>
+            <span>{t("crm.workspace.metrics.leads")}</span>
+            <strong>{summary.total}</strong>
+          </article>
+          <article>
+            <span>{t("crm.workspace.metrics.newLeads")}</span>
+            <strong>{summary.fresh}</strong>
+          </article>
+          <article>
+            <span>{t("crm.workspace.metrics.inProgress")}</span>
+            <strong>{summary.progress}</strong>
+          </article>
+          <article>
+            <span>{t("crm.workspace.metrics.closed")}</span>
+            <strong>{summary.converted}</strong>
+          </article>
+        </section>
+      ) : null}
 
       <div className="crm-leads-bar">
         <div className="crm-search">
@@ -757,12 +792,13 @@ export default function CRMLeadsWorkspace({
                     />
                   </th>
                 ))}
+                <th className="p-2 font-black">{t("crm.common.actions")}</th>
               </tr>
             </thead>
             <tbody>
               {loading && !leads.length ? (
                 <tr>
-                  <td className="p-4 font-bold text-slate-500" colSpan={visibleColumns.length + 1}>
+                  <td className="p-4 font-bold text-slate-500" colSpan={visibleColumns.length + 2}>
                     <div className="h-8 animate-pulse rounded bg-slate-100" />
                   </td>
                 </tr>
@@ -781,11 +817,31 @@ export default function CRMLeadsWorkspace({
                         {renderCell(lead, column, locale, t)}
                       </td>
                     ))}
+                    <td className="p-2">
+                      <div className="crm-row-actions">
+                        {lead.phone ? (
+                          <a href={`tel:${lead.phone}`} aria-label={t("crm.common.call")} onClick={(event) => event.stopPropagation()}>
+                            <Phone className="h-3.5 w-3.5" />
+                          </a>
+                        ) : null}
+                        {lead.phone ? (
+                          <a
+                            href={`https://wa.me/${String(lead.phone).replace(/\D/g, "")}`}
+                            target="_blank"
+                            rel="noreferrer"
+                            aria-label={t("crm.common.whatsapp")}
+                            onClick={(event) => event.stopPropagation()}
+                          >
+                            <MessageCircle className="h-3.5 w-3.5" />
+                          </a>
+                        ) : null}
+                      </div>
+                    </td>
                   </tr>
                 ))
               ) : (
                 <tr>
-                  <td className="p-6 font-bold text-slate-500" colSpan={visibleColumns.length + 1}>
+                  <td className="p-6 font-bold text-slate-500" colSpan={visibleColumns.length + 2}>
                     {t("crm.leads.emptyTitle")}
                   </td>
                 </tr>

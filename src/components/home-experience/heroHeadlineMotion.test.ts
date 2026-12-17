@@ -3,6 +3,8 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
 
+import { headlineInnerClass } from "./headlineMotion";
+
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../../..");
 const css = readFileSync(path.join(root, "src/styles/homeExperience.css"), "utf8");
 const sections = readFileSync(
@@ -23,12 +25,13 @@ describe("home hero headline first paint", () => {
     expect(rise).not.toMatch(/translateY\(1\d{2}%\)/);
   });
 
-  it("keeps the first paint static and gates the rise on an explicit class", () => {
+  it("keeps the first paint still and adds the rise only after a frame", () => {
+    expect(headlineInnerClass(false)).toBeUndefined();
+    expect(headlineInnerClass(true)).toBe("hx-word__in");
     expect(css).toContain(".hx-word > span.hx-word__in");
-    expect(css).toContain("the first frame is always the full static headline");
-    expect(sections).toContain('<span className={index === hot ? "hx-word is-hot" : "hx-word"}>');
-    expect(sections).not.toContain("hx-word__in");
-    expect(sections).not.toContain("motionReady");
+    expect(sections).toContain("headlineInnerClass(motionReady)");
+    expect(sections).toContain("requestAnimationFrame(() => setMotionReady(true))");
+    expect(sections).toContain("if (reduced)");
     const reduced = css.match(/@media \(prefers-reduced-motion: reduce\)\s*\{[\s\S]*?\.hx-word > span\.hx-word__in\s*\{[^}]+\}/);
     expect(reduced?.[0] || "").toContain("animation: none");
   });

@@ -326,6 +326,13 @@ export default function CRMLeadCard({
 
           {tab === "overview" && (
             <div className="crm-pane">
+              <div className="crm-identity">
+                <span aria-hidden="true">{name.trim().slice(0, 1).toUpperCase()}</span>
+                <div>
+                  <strong>{name}</strong>
+                  <p>{lead.phone || lead.email || t("crm.common.noPhone")}</p>
+                </div>
+              </div>
               <div className="crm-facts">
                 <Fact label={t("crm.common.name")} value={name} />
                 <Fact label={t("crm.common.phone")} value={lead.phone} ltr />
