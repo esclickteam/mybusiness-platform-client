@@ -18,11 +18,11 @@ describe("visibleProductHelp", () => {
       "meta",
       "websites",
     ]);
-    expect(categories.find((category) => category.id === "meta")?.guides.map((guide) => guide.id)).toEqual([
-      "connect",
-      "campaigns",
-      "performance",
-    ]);
+    expect(categories.find((category) => category.id === "crm")?.guides).toHaveLength(10);
+    expect(categories.find((category) => category.id === "automations")?.guides).toHaveLength(10);
+    expect(categories.find((category) => category.id === "whatsapp")?.guides).toHaveLength(11);
+    expect(categories.find((category) => category.id === "meta")?.guides).toHaveLength(13);
+    expect(categories.find((category) => category.id === "websites")?.guides).toHaveLength(12);
   });
 
   it("hides modules the plan does not include", () => {

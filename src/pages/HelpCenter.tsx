@@ -20,12 +20,16 @@ import {
 
 import { useAuth } from "../context/AuthContext";
 import { useLocaleDir } from "../hooks/useLocaleDir";
+import { HelpSidebar } from "./help/HelpKnowledge";
+import { articleSearchText, readArticle } from "./help/library";
+import { helpLocale } from "./help/library/types";
 import {
   type HelpAccessUser,
   type ProductHelpCategoryId,
   visibleProductHelp,
 } from "./help/productHelpAccess";
 import "./helpHub.css";
+import "./help/helpKnowledge.css";
 
 type AuthUser = {
   businessId?: string | number;
@@ -116,12 +120,8 @@ function itemMatchesQuery(
   );
 }
 
-function asStringArray(value: unknown): string[] {
-  return Array.isArray(value) ? value.map(String) : [];
-}
-
 export default function HelpCenter() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const { user } = useAuth() as AuthContextValue;
   const { businessId: routeBusinessId } = useParams();
   const dir = useLocaleDir();
@@ -148,29 +148,25 @@ export default function HelpCenter() {
     [productHelp, t]
   );
 
+  const helpLanguage = helpLocale(i18n.language);
   const allGuides: ArticleItem[] = useMemo(
     () =>
       productHelp.flatMap((category) =>
-        category.guides.map((guide) => ({
-          id: `${category.id}-${guide.id}`,
-          title: t(`helpCenter.product.guides.${guide.id}.title`),
-          description: t(`helpCenter.product.guides.${guide.id}.summary`),
-          url: `${basePath}/help-center/${category.id}/${guide.id}`,
-          icon: CATEGORY_ICONS[category.id],
-          keywords: [
-            t(`helpCenter.product.categories.${category.id}.title`),
-            ...asStringArray(
-              t(`helpCenter.product.guides.${guide.id}.keywords`, {
-                returnObjects: true,
-              })
-            ),
-          ],
-          steps: asStringArray(
-            t(`helpCenter.product.guides.${guide.id}.steps`, { returnObjects: true })
-          ),
-        }))
+        category.guides.flatMap((guide) => {
+          const copy = readArticle(helpLanguage, category.id, guide.id);
+          if (!copy) return [];
+          return [{
+            id: `${category.id}-${guide.id}`,
+            title: copy.title,
+            description: copy.summary,
+            url: `${basePath}/help-center/${category.id}/${guide.id}`,
+            icon: CATEGORY_ICONS[category.id],
+            keywords: [t(`helpCenter.product.categories.${category.id}.title`), ...copy.keywords],
+            steps: copy.steps,
+          }];
+        })
       ),
-    [basePath, productHelp, t]
+    [basePath, helpLanguage, productHelp, t]
   );
 
   const popularArticles = useMemo(
@@ -189,13 +185,12 @@ export default function HelpCenter() {
         description: t(`helpCenter.product.categories.${category.id}.description`),
         path: `${basePath}/help-center/${category.id}`,
         icon: CATEGORY_ICONS[category.id],
-        keywords: category.guides.flatMap((guide) =>
-          asStringArray(
-            t(`helpCenter.product.guides.${guide.id}.keywords`, { returnObjects: true })
-          )
-        ),
+        keywords: category.guides.flatMap((guide) => {
+          const copy = readArticle(helpLanguage, category.id, guide.id);
+          return copy ? articleSearchText(copy).split(/\s+/).slice(0, 12) : [];
+        }),
       })),
-    [basePath, productHelp, t]
+    [basePath, helpLanguage, productHelp, t]
   );
 
   const normalizedSearch = searchTerm.trim().toLowerCase();
@@ -287,7 +282,13 @@ export default function HelpCenter() {
       dir={dir}
       className="help-hub min-h-screen bg-[#f4f1fa] px-4 py-5 text-start text-[#21172f] sm:px-6 lg:px-8"
     >
-      <div className="mx-auto max-w-[1440px]">
+      <div className="kb-layout mx-auto max-w-[1440px]">
+        <HelpSidebar
+          categories={productHelp}
+          basePath={`${basePath}/help-center`}
+          locale={helpLanguage}
+        />
+        <div>
         {/* HERO */}
         <section className="relative overflow-visible border border-[rgba(37, 65, 245,0.16)] border-s-4 border-s-[#2541F5] bg-white px-5 py-6 sm:px-7">
             <div className="relative z-10 w-full text-start">
@@ -675,6 +676,7 @@ export default function HelpCenter() {
             </section>
           </>
         )}
+        </div>
       </div>
 
     </main>
