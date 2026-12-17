@@ -2,8 +2,8 @@
 
 Production verified on 17 Dec 2026 (Asia/Jerusalem) before this continuation:
 
-- Client `main`: `4da5c2a87` (PR 1309, WhatsApp overview message totals)
-- Server `main`: `a900cbba` (PR 978, automation version list)
+- Client `main`: `4a97b60f1` (PR 1313, WhatsApp reconnect on a ready US connection)
+- Server `main`: `77132f330` (PR 992, WhatsApp conversation desk)
 - Live hosts checked by commit, not by replaying older work: www.bizuply.com, app.bizuply.com, api.bizuply.com
 
 Do not redo a row marked done. Help Center stays last.
@@ -34,9 +34,9 @@ Status words mean different things:
 | Automations | Editor undo, redo, minimap, version history, node errors | Done | Client PR 1291, server PR 978 |
 | Automations | Flatter management list | Done | Client PR 1292 |
 | Automations | Success rate, quick pause, duplicate, folders, template catalog, node design, autosave, test runs | In progress | Nodes follow the reference: blue trigger, purple condition, white actions, green yes and red no branches. List metrics, folders, templates, autosave, and test runs are already in the product. |
-| WhatsApp | Inbox with CRM contact pane | Merged, live check open | PR 1308. Inbox uses a compact connection and phone bar. The eight account cards stay on the other tabs, including overview. The list and the thread scroll separately, the composer stays at the bottom, and the contact card shows unread, status, a lead or customer tag, and call or open-lead actions. Not rechecked on the demo after deploy. |
-| WhatsApp | Overview message metrics | Merged, live check open | PR 1309. The overview body shows sent, delivered, read, and failed for the last 7 days. A percent appears only when the previous window has messages. Not rechecked on the demo after deploy. |
-| WhatsApp | Templates, assignment, 24-hour window, quick replies, tags, and notes | Merged, live check open | Template cards show the message preview, highlighted variables, buttons, Meta status, and a rejection reason. A conversation can be assigned to a business user, tagged, and given an internal note. A free-form reply stays available only while the 24-hour customer-care window is open. Quick replies are saved for the business. Not rechecked on the demo after deploy. |
+| WhatsApp | Inbox with CRM contact pane | Verified in Hebrew | Demo `סטודיו אור הדגמה` on 18 Dec 2026, 00:18 (Asia/Jerusalem), after client `index-DH8jQwh-`. The inbox shows a connected bar and `+972 52-555-1800`, and the eight account cards are absent. The list, thread, and contact pane are on screen. Mobile width 390 has no horizontal overflow. Other languages are not checked yet. |
+| WhatsApp | Overview message metrics | Verified in Hebrew | Same session. Overview keeps the eight account cards and shows four totals for the last 7 days: sent 8, delivered 8, read 4, failed 0. The inbox bar is not on this screen. Other languages are not checked yet. |
+| WhatsApp | Templates, assignment, 24-hour window, quick replies, tags, and notes | Verified in Hebrew | Same session. Six template cards show a preview, `{{1}}` variables, and Meta status "מאושרת / פעילה". The open conversation shows the 24-hour window open until 18 Dec, 18:57, plus assignment, tags, an internal note, and quick-reply save. The connected number shows the registration steps חיבור ל-Meta, רישום המספר, and מוכן לשליחה. The pre-link choice of Cloud API versus the WhatsApp Business app is not on this account because a number is already linked. Mobile templates at 390 have no horizontal overflow. Other languages are not checked yet. |
 | Meta campaigns | Overview redesign, compact performance, comparisons, campaign management, preview, filters, duplicate, budget vs spend, CRM link, creation wizard | Not started | Do not restore AI campaign creation. |
 | Websites | My Sites, template gallery, previews, editor, autosave, versions, undo, media, global styles, publish checks | Not started | Keep AI site building. |
 | Billing | Subscription center redesign | Not started | Do not change prices or plans. Keep Stripe and Lemon Squeezy. |
@@ -50,5 +50,4 @@ Reference layouts live in `docs/ux-reference/`:
 
 ## This slice
 
-- WhatsApp inbox (PR 1308, merged): compact connection bar, full-height split pane, pinned composer, unread counts from inbound messages that are not marked read (server PR 989).
-- WhatsApp templates and inbox desk: preview cards, Meta rejection text, assignment, tags, internal notes, quick replies, and a 24-hour window that blocks free-form replies when it is closed.
+- Signed-in Hebrew demo check on 18 Dec 2026, 00:18 (Asia/Jerusalem): inbox compact bar, overview totals 8 / 8 / 4 / 0, six template cards, and an open 24-hour window until 18:57. Mobile 390 did not overflow on the inbox or templates.
