@@ -6204,6 +6204,292 @@
     }
   },
   "helpCenter": {
+    "product": {
+      "categories": {
+        "crm": {
+          "title": "CRM",
+          "description": "Leads, customers, meetings, and the sales pipeline"
+        },
+        "automations": {
+          "title": "Automations",
+          "description": "Create, configure, and manage automations"
+        },
+        "whatsapp": {
+          "title": "WhatsApp API",
+          "description": "Connect a number, templates, sending, and conversations"
+        },
+        "meta": {
+          "title": "Meta Campaigns",
+          "description": "Connect an ad account, create campaigns, and review performance"
+        },
+        "websites": {
+          "title": "Website builder",
+          "description": "Create, edit, publish, domains, and SEO settings"
+        }
+      },
+      "guides": {
+        "leads": {
+          "title": "Leads",
+          "summary": "Search, filters, and the lead pipeline in CRM.",
+          "keywords": [
+            "leads",
+            "status",
+            "kanban",
+            "source"
+          ],
+          "steps": [
+            "Open CRM, then Leads.",
+            "Search by name, phone, or email, and filter by status and source.",
+            "Switch between the list and the kanban board to see pipeline stages.",
+            "Update a lead’s status. The change is saved on the lead.",
+            "Older leads are on the Old leads tab."
+          ]
+        },
+        "clients": {
+          "title": "Customers",
+          "summary": "Customer records, adding a customer, and import in CRM.",
+          "keywords": [
+            "customers",
+            "import",
+            "record"
+          ],
+          "steps": [
+            "Open CRM, then Customers.",
+            "Add a customer or import customers.",
+            "The customer record shows the saved details and fields."
+          ]
+        },
+        "appointments": {
+          "title": "Meetings",
+          "summary": "The meeting calendar, services, and working hours when the plan includes appointments.",
+          "keywords": [
+            "meetings",
+            "appointments",
+            "calendar",
+            "services"
+          ],
+          "steps": [
+            "Open CRM, then Meetings.",
+            "Book a meeting from the calendar.",
+            "Services and working hours are in the same CRM area."
+          ]
+        },
+        "funnel": {
+          "title": "Sales pipeline",
+          "summary": "Pipeline stages on leads and the sales-funnel chart in reports.",
+          "keywords": [
+            "pipeline",
+            "funnel",
+            "reports",
+            "stages"
+          ],
+          "steps": [
+            "On Leads, the kanban view shows the stages and how many leads are in each one.",
+            "CRM reports include a sales-funnel chart.",
+            "Pipeline stages are edited in CRM settings."
+          ]
+        },
+        "create": {
+          "title": "Create an automation",
+          "summary": "A template or a new automation in the editor.",
+          "keywords": [
+            "automation",
+            "template",
+            "editor"
+          ],
+          "steps": [
+            "Open Automations.",
+            "Choose a catalog template, or open a new automation in the editor."
+          ]
+        },
+        "configure": {
+          "title": "Configure an automation",
+          "summary": "A trigger, an action, and turning it on after a check.",
+          "keywords": [
+            "trigger",
+            "action",
+            "enable"
+          ],
+          "steps": [
+            "Set a trigger, such as a new lead or a booked meeting.",
+            "Set the action, such as an email. A WhatsApp action is available when a WhatsApp account is connected.",
+            "Turn the automation on after you check the setup."
+          ]
+        },
+        "manage": {
+          "title": "Manage automations",
+          "summary": "Runs and connections for existing automations.",
+          "keywords": [
+            "runs",
+            "connections",
+            "Gmail"
+          ],
+          "steps": [
+            "The runs screen shows what ran and what failed.",
+            "Connections link an account the action needs, such as Gmail or Outlook."
+          ]
+        },
+        "connection": {
+          "title": "Connect a number",
+          "summary": "Connect a WhatsApp number through Meta.",
+          "keywords": [
+            "connection",
+            "number",
+            "Meta"
+          ],
+          "steps": [
+            "Open WhatsApp API, then Connection.",
+            "Connect the number through Meta.",
+            "The connection status is on that screen."
+          ]
+        },
+        "templates": {
+          "title": "Templates",
+          "summary": "Create a template and send it to Meta for approval.",
+          "keywords": [
+            "template",
+            "approval"
+          ],
+          "steps": [
+            "Open WhatsApp API, then Templates.",
+            "Create a template and submit it to Meta.",
+            "Sending outside the conversation window uses an approved template."
+          ]
+        },
+        "messages": {
+          "title": "Send messages",
+          "summary": "Compose and send from the messages screen.",
+          "keywords": [
+            "messages",
+            "send",
+            "recipients"
+          ],
+          "steps": [
+            "Open WhatsApp API, then Messages.",
+            "Choose a template or the wording available for the conversation, and choose recipients.",
+            "Send history is in the same area."
+          ]
+        },
+        "inbox": {
+          "title": "Conversations",
+          "summary": "Reply to conversations in the inbox.",
+          "keywords": [
+            "inbox",
+            "conversations",
+            "reply"
+          ],
+          "steps": [
+            "Open the WhatsApp API inbox.",
+            "Open a conversation and reply from it."
+          ]
+        },
+        "connect": {
+          "title": "Connect an ad account",
+          "summary": "Choose an ad account and a Page in Meta settings.",
+          "keywords": [
+            "ad account",
+            "page",
+            "settings"
+          ],
+          "steps": [
+            "Open Meta Campaigns, then Settings.",
+            "Connect the ad account and choose a Page."
+          ]
+        },
+        "campaigns": {
+          "title": "Create a campaign",
+          "summary": "New campaign opens the objective choice, then the editor.",
+          "keywords": [
+            "campaign",
+            "objective",
+            "awareness",
+            "leads",
+            "sales"
+          ],
+          "steps": [
+            "Choose New campaign.",
+            "Pick an objective: awareness, traffic, engagement, leads, app promotion, or sales.",
+            "Continue in the campaign editor and save. The campaign is created on this screen, without AI creation."
+          ]
+        },
+        "performance": {
+          "title": "Performance",
+          "summary": "Status and results for existing campaigns.",
+          "keywords": [
+            "performance",
+            "overview",
+            "edit"
+          ],
+          "steps": [
+            "Overview and Campaigns show the status and results of existing campaigns.",
+            "Editing a campaign opens from the list."
+          ]
+        },
+        "setup": {
+          "title": "Create a site",
+          "summary": "Choose a template and open the editor.",
+          "keywords": [
+            "template",
+            "new site",
+            "editor"
+          ],
+          "steps": [
+            "Open Website builder.",
+            "Choose a template and open the editor."
+          ]
+        },
+        "edit": {
+          "title": "Edit a site",
+          "summary": "Edit content and sections in the visual editor.",
+          "keywords": [
+            "edit",
+            "sections",
+            "content"
+          ],
+          "steps": [
+            "Open the site in the editor.",
+            "Edit text, images, and sections, then save."
+          ]
+        },
+        "publish": {
+          "title": "Publish a site",
+          "summary": "Publish from the editor and get the site address.",
+          "keywords": [
+            "publish",
+            "address"
+          ],
+          "steps": [
+            "In the editor, choose Publish.",
+            "After publishing, the site address is shown."
+          ]
+        },
+        "domain": {
+          "title": "Domain",
+          "summary": "Connect a domain from the publish window when that option is available.",
+          "keywords": [
+            "domain",
+            "publish"
+          ],
+          "steps": [
+            "Open the publish window in the editor.",
+            "Connect a domain when the option is shown for the account."
+          ]
+        },
+        "seo": {
+          "title": "SEO settings",
+          "summary": "Title and description in the editor SEO screen.",
+          "keywords": [
+            "SEO",
+            "title",
+            "description"
+          ],
+          "steps": [
+            "In the editor, open SEO settings.",
+            "Update the title and description, then save."
+          ]
+        }
+      }
+    },
     "badge": "BizUply",
     "title": "How can we help?",
     "subtitle": "Search guides, FAQs, or ask Bizuply's smart assistant",

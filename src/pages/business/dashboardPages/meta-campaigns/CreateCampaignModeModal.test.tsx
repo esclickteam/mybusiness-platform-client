@@ -123,22 +123,14 @@ describe("CreateCampaignModeModal", () => {
 });
 
 describe("CreateCampaignButton", () => {
-  it("opens the chooser without changing the route", () => {
+  it("opens the objective flow directly", () => {
     renderAt(`${BASE}/overview`, <CreateCampaignButton basePath={BASE} />);
 
     expect(screen.queryByRole("dialog")).toBeNull();
     fireEvent.click(screen.getByTestId("create-campaign-entry"));
-    expect(screen.getByRole("dialog")).toBeTruthy();
-    expect(screen.getByText(he.metaCampaigns.creationMode.title)).toBeTruthy();
-    expect(screen.getByTestId("location").textContent).toBe(`${BASE}/overview`);
-  });
-
-  it("does not auto-select manual or AI when opened", () => {
-    renderAt(`${BASE}/overview`, <CreateCampaignButton basePath={BASE} />);
-    fireEvent.click(screen.getByTestId("create-campaign-entry"));
-
-    expect(screen.getByTestId("location").textContent).toBe(`${BASE}/overview`);
-    expect(screen.getByRole("button", { name: /יצירה ידנית/ })).toBeTruthy();
-    expect(screen.getByRole("button", { name: /צור עם AI/ })).toBeTruthy();
+    expect(screen.queryByRole("dialog")).toBeNull();
+    expect(screen.queryByText(he.metaCampaigns.creationMode.title)).toBeNull();
+    expect(screen.getByText("manual-create-page")).toBeTruthy();
+    expect(screen.getByTestId("location").textContent).toBe(`${BASE}/create`);
   });
 });

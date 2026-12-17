@@ -13,6 +13,7 @@ describe("retired business modules", () => {
     expect(isRetiredBusinessNavKey("businessNav.viewPublicProfile")).toBe(true);
     expect(isRetiredBusinessNavKey("businessNav.buildWebsite")).toBe(false);
     expect(isRetiredBusinessNavKey("businessNav.crmSystem")).toBe(false);
+    expect(isRetiredBusinessNavKey("businessNav.bizuplyAdvisor")).toBe(true);
   });
 
   it("blocks the direct screens without blocking the website builder", () => {

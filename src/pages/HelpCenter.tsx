@@ -5,24 +5,26 @@ import {
   ArrowLeft,
   BookOpen,
   Bot,
-  CalendarDays,
   ChevronLeft,
   HelpCircle,
-  LayoutDashboard,
   Mail,
   Globe,
   Megaphone,
-  PencilLine,
+  MessageCircle,
   Search,
-  Settings,
   Sparkles,
   UsersRound,
-  Wrench,
+  Workflow,
   X,
 } from "lucide-react";
 
 import { useAuth } from "../context/AuthContext";
 import { useLocaleDir } from "../hooks/useLocaleDir";
+import {
+  type HelpAccessUser,
+  type ProductHelpCategoryId,
+  visibleProductHelp,
+} from "./help/productHelpAccess";
 import "./helpHub.css";
 
 type AuthUser = {
@@ -35,21 +37,30 @@ type AuthContextValue = {
 };
 
 type ArticleItem = {
-  id: number;
+  id: string;
   title: string;
   description: string;
   url: string;
   icon: React.ElementType;
   keywords: string[];
+  steps: string[];
 };
 
 type FaqCategoryItem = {
-  id: number;
+  id: ProductHelpCategoryId;
   title: string;
   description: string;
   path: string;
   icon: React.ElementType;
   keywords: string[];
+};
+
+const CATEGORY_ICONS: Record<ProductHelpCategoryId, React.ElementType> = {
+  crm: UsersRound,
+  automations: Workflow,
+  whatsapp: MessageCircle,
+  meta: Megaphone,
+  websites: Globe,
 };
 
 type QuickAction = {
@@ -79,7 +90,7 @@ function textContainsToken(text: string, token: string) {
 }
 
 function itemMatchesQuery(
-  item: { title: string; description?: string; keywords?: string[] },
+  item: { title: string; description?: string; keywords?: string[]; steps?: string[] },
   query: string
 ) {
   const normalizedQuery = normalizeForSearch(query);
@@ -89,6 +100,7 @@ function itemMatchesQuery(
     item.title,
     item.description ?? "",
     ...(item.keywords ?? []),
+    ...(item.steps ?? []),
   ];
 
   const fullMatch = searchableTexts.some((text) =>
@@ -121,176 +133,69 @@ export default function HelpCenter() {
   const [searchFocused, setSearchFocused] = useState(false);
   const basePath = businessId ? `/business/${businessId}/dashboard` : "/";
 
-  const suggestedQueries: QuickAction[] = useMemo(
-    () => [
-      {
-        label: t("helpCenter.suggested.buildSite.label"),
-        query: t("helpCenter.suggested.buildSite.query"),
-        icon: Globe,
-      },
-      {
-        label: t("helpCenter.suggested.publishSite.label"),
-        query: t("helpCenter.suggested.publishSite.query"),
-        icon: Megaphone,
-      },
-      {
-        label: t("helpCenter.suggested.crmAppointments.label"),
-        query: t("helpCenter.suggested.crmAppointments.query"),
-        icon: CalendarDays,
-      },
-      {
-        label: t("helpCenter.suggested.useAi.label"),
-        query: t("helpCenter.suggested.useAi.query"),
-        icon: Sparkles,
-      },
-      {
-        label: t("helpCenter.suggested.editProfile.label"),
-        query: t("helpCenter.suggested.editProfile.query"),
-        icon: PencilLine,
-      },
-      {
-        label: t("helpCenter.suggested.seo.label"),
-        query: t("helpCenter.suggested.seo.query"),
-        icon: LayoutDashboard,
-      },
-      {
-        label: t("helpCenter.suggested.dashboard.label"),
-        query: t("helpCenter.suggested.dashboard.query"),
-        icon: LayoutDashboard,
-      },
-      {
-        label: t("helpCenter.suggested.leads.label"),
-        query: t("helpCenter.suggested.leads.query"),
-        icon: UsersRound,
-      },
-    ],
-    [t]
+  const productHelp = useMemo(
+    () => visibleProductHelp(user as HelpAccessUser, routeBusinessId ? String(routeBusinessId) : null),
+    [routeBusinessId, user]
   );
 
-  const popularArticles: ArticleItem[] = useMemo(
-    () => [
-      {
-        id: 2,
-        title: t("helpCenter.articles.websiteBuilding.title"),
-        description: t("helpCenter.articles.websiteBuilding.description"),
-        url: `${basePath}/articles/website-building-guide`,
-        icon: Globe,
-        keywords: asStringArray(
-          t("helpCenter.articles.websiteBuilding.keywords", {
-            returnObjects: true,
-          })
-        ),
-      },
-      {
-        id: 3,
-        title: t("helpCenter.articles.dashboard.title"),
-        description: t("helpCenter.articles.dashboard.description"),
-        url: `${basePath}/articles/dashboard-guide`,
-        icon: LayoutDashboard,
-        keywords: asStringArray(
-          t("helpCenter.articles.dashboard.keywords", { returnObjects: true })
-        ),
-      },
-      {
-        id: 4,
-        title: t("helpCenter.articles.crmAppointments.title"),
-        description: t("helpCenter.articles.crmAppointments.description"),
-        url: `${basePath}/articles/appointment-crm-guide`,
-        icon: CalendarDays,
-        keywords: asStringArray(
-          t("helpCenter.articles.crmAppointments.keywords", {
-            returnObjects: true,
-          })
-        ),
-      },
-      {
-        id: 5,
-        title: t("helpCenter.articles.aiCompanion.title"),
-        description: t("helpCenter.articles.aiCompanion.description"),
-        url: `${basePath}/articles/ai-companion`,
-        icon: Bot,
-        keywords: asStringArray(
-          t("helpCenter.articles.aiCompanion.keywords", { returnObjects: true })
-        ),
-      },
-    ],
-    [basePath, t]
+  const suggestedQueries: QuickAction[] = useMemo(
+    () =>
+      productHelp.map((category) => ({
+        label: t(`helpCenter.product.categories.${category.id}.title`),
+        query: t(`helpCenter.product.categories.${category.id}.title`),
+        icon: CATEGORY_ICONS[category.id],
+      })),
+    [productHelp, t]
+  );
+
+  const allGuides: ArticleItem[] = useMemo(
+    () =>
+      productHelp.flatMap((category) =>
+        category.guides.map((guide) => ({
+          id: `${category.id}-${guide.id}`,
+          title: t(`helpCenter.product.guides.${guide.id}.title`),
+          description: t(`helpCenter.product.guides.${guide.id}.summary`),
+          url: `${basePath}/help-center/${category.id}/${guide.id}`,
+          icon: CATEGORY_ICONS[category.id],
+          keywords: [
+            t(`helpCenter.product.categories.${category.id}.title`),
+            ...asStringArray(
+              t(`helpCenter.product.guides.${guide.id}.keywords`, {
+                returnObjects: true,
+              })
+            ),
+          ],
+          steps: asStringArray(
+            t(`helpCenter.product.guides.${guide.id}.steps`, { returnObjects: true })
+          ),
+        }))
+      ),
+    [basePath, productHelp, t]
+  );
+
+  const popularArticles = useMemo(
+    () =>
+      productHelp
+        .map((category) => allGuides.find((guide) => guide.id.startsWith(`${category.id}-`)))
+        .filter((guide): guide is ArticleItem => Boolean(guide)),
+    [allGuides, productHelp]
   );
 
   const faqCategories: FaqCategoryItem[] = useMemo(
-    () => [
-      {
-        id: 2,
-        title: t("helpCenter.faq.dashboard.title"),
-        description: t("helpCenter.faq.dashboard.description"),
-        path: `${basePath}/faq/dashboard`,
-        icon: LayoutDashboard,
-        keywords: asStringArray(
-          t("helpCenter.faq.dashboard.keywords", { returnObjects: true })
+    () =>
+      productHelp.map((category) => ({
+        id: category.id,
+        title: t(`helpCenter.product.categories.${category.id}.title`),
+        description: t(`helpCenter.product.categories.${category.id}.description`),
+        path: `${basePath}/help-center/${category.id}`,
+        icon: CATEGORY_ICONS[category.id],
+        keywords: category.guides.flatMap((guide) =>
+          asStringArray(
+            t(`helpCenter.product.guides.${guide.id}.keywords`, { returnObjects: true })
+          )
         ),
-      },
-      {
-        id: 3,
-        title: t("helpCenter.faq.websiteBuilding.title"),
-        description: t("helpCenter.faq.websiteBuilding.description"),
-        path: `${basePath}/faq/website-building`,
-        icon: Globe,
-        keywords: asStringArray(
-          t("helpCenter.faq.websiteBuilding.keywords", { returnObjects: true })
-        ),
-      },
-      {
-        id: 5,
-        title: t("helpCenter.faq.crm.title"),
-        description: t("helpCenter.faq.crm.description"),
-        path: `${basePath}/faq/crm`,
-        icon: UsersRound,
-        keywords: asStringArray(
-          t("helpCenter.faq.crm.keywords", { returnObjects: true })
-        ),
-      },
-      {
-        id: 6,
-        title: t("helpCenter.faq.advisor.title"),
-        description: t("helpCenter.faq.advisor.description"),
-        path: `${basePath}/faq/BizUply-advisor`,
-        icon: Bot,
-        keywords: asStringArray(
-          t("helpCenter.faq.advisor.keywords", { returnObjects: true })
-        ),
-      },
-      {
-        id: 7,
-        title: t("helpCenter.faq.settings.title"),
-        description: t("helpCenter.faq.settings.description"),
-        path: `${basePath}/faq/system-settings`,
-        icon: Settings,
-        keywords: asStringArray(
-          t("helpCenter.faq.settings.keywords", { returnObjects: true })
-        ),
-      },
-      {
-        id: 8,
-        title: t("helpCenter.faq.troubleshooting.title"),
-        description: t("helpCenter.faq.troubleshooting.description"),
-        path: `${basePath}/faq/troubleshooting`,
-        icon: Wrench,
-        keywords: asStringArray(
-          t("helpCenter.faq.troubleshooting.keywords", { returnObjects: true })
-        ),
-      },
-      {
-        id: 9,
-        title: t("helpCenter.faq.support.title"),
-        description: t("helpCenter.faq.support.description"),
-        path: `${basePath}/faq/technical-support`,
-        icon: HelpCircle,
-        keywords: asStringArray(
-          t("helpCenter.faq.support.keywords", { returnObjects: true })
-        ),
-      },
-    ],
-    [basePath, t]
+      })),
+    [basePath, productHelp, t]
   );
 
   const normalizedSearch = searchTerm.trim().toLowerCase();
@@ -298,8 +203,8 @@ export default function HelpCenter() {
 
   const filteredArticles = useMemo(() => {
     if (!normalizedSearch) return popularArticles;
-    return popularArticles.filter((a) => itemMatchesQuery(a, normalizedSearch));
-  }, [normalizedSearch, popularArticles]);
+    return allGuides.filter((article) => itemMatchesQuery(article, normalizedSearch));
+  }, [allGuides, normalizedSearch, popularArticles]);
 
   const filteredCategories = useMemo(() => {
     if (!normalizedSearch) return faqCategories;
@@ -317,7 +222,7 @@ export default function HelpCenter() {
       };
     }
 
-    const articleHits = popularArticles
+    const articleHits = allGuides
       .filter((article) => itemMatchesQuery(article, normalizedSearch))
       .slice(0, 3);
 
@@ -329,7 +234,7 @@ export default function HelpCenter() {
       articles: articleHits,
       categories: categoryHits,
     };
-  }, [normalizedSearch, popularArticles, faqCategories]);
+  }, [allGuides, normalizedSearch, faqCategories]);
 
   const hasSearchResults =
     filteredArticles.length > 0 || filteredCategories.length > 0;
@@ -677,7 +582,7 @@ export default function HelpCenter() {
               </div>
 
               <div className="mt-6 grid gap-3">
-                {popularArticles.slice(0, 5).map((article, index) => {
+                {popularArticles.map((article, index) => {
                   const Icon = article.icon;
                   return (
                     <Link
@@ -766,25 +671,6 @@ export default function HelpCenter() {
                     </span>
                   </div>
                 </button>
-                <Link
-                  to={`${basePath}/faq/troubleshooting`}
-                  className="group flex items-start gap-4 rounded-3xl border border-slate-200 bg-white p-5 text-start shadow-sm transition hover:border-violet-200 hover:shadow-md"
-                >
-                  <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-amber-50 text-amber-600">
-                    <Wrench size={22} />
-                  </div>
-                  <div>
-                    <p className="font-black text-slate-900">
-                      {t("helpCenter.troubleshooting")}
-                    </p>
-                    <p className="mt-1 text-sm leading-6 text-slate-500">
-                      {t("helpCenter.troubleshootingHint")}
-                    </p>
-                    <span className="mt-2 inline-flex items-center gap-1 text-sm font-bold text-violet-600">
-                      {t("helpCenter.viewGuide")} <ChevronLeft size={14} />
-                    </span>
-                  </div>
-                </Link>
               </div>
             </section>
           </>

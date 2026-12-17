@@ -99,6 +99,8 @@ const MiniSaaSManager = lazy(() =>
 );
 
 const HelpCenter = lazy(() => import("../HelpCenter"));
+const ProductHelpCategory = lazy(() => import("../help/ProductHelpCategory"));
+const ProductHelpGuide = lazy(() => import("../help/ProductHelpGuide"));
 const SecurityScannerPage = lazy(() => import("./dashboardPages/security/SecurityScannerPage"));
 
 /* Automations — nested routes (home / templates / runs / connections / editor) */
@@ -211,9 +213,6 @@ const MetaCampaignsOverviewTab = lazy(() =>
 const MetaAdsManagerPage = lazy(() =>
   import("./dashboardPages/meta-campaigns/ads-manager/MetaAdsManagerPage")
 );
-const MetaAiCampaignWizardPage = lazy(() =>
-  import("./dashboardPages/meta-campaigns/MetaAiCampaignWizardPage")
-);
 const MetaCampaignsSettingsTab = lazy(() =>
   import("./dashboardPages/meta-campaigns/MetaCampaignsSettingsTab")
 );
@@ -221,25 +220,7 @@ const MetaCampaignsCampaignsPage = lazy(() =>
   import("./dashboardPages/meta-campaigns/MetaCampaignsCampaignsPage")
 );
 
-/* Guide pages */
-const WebsiteBuildingGuidePage = lazy(() =>
-  import("../WebsiteBuildingGuidePage")
-);
-const DashboardGuidePage = lazy(() => import("../DashboardGuidePage"));
-const AppointmentCRMGuidePage = lazy(() =>
-  import("../AppointmentCRMGuidePage")
-);
-const AICompanionGuidePage = lazy(() => import("../AICompanionGuidePage"));
 const BillingPage = lazy(() => import("../BillingPage"));
-
-/* FAQ pages */
-import DashboardFAQ from "../DashboardFAQ";
-import WebsiteBuildingFAQ from "../WebsiteBuildingFAQ";
-import CrmFAQ from "../CrmFAQ";
-import BizUplyAdvisorFAQ from "../BizUplyAdvisorFAQ";
-import SystemSettings from "../SystemSettings";
-import TechnicalSupport from "../technicalSupportFAQs";
-import TroubleshootingFAQ from "../troubleshootingFAQs";
 
 function WebsiteStudioRoute({ businessId }) {
   const params = useParams();
@@ -534,18 +515,13 @@ const BusinessDashboardRoutes = () => {
           />
 
           <Route
-            path="articles/website-building-guide"
-            element={<WebsiteBuildingGuidePage />}
-          />
-
-          <Route
             path="articles/dashboard-guide"
-            element={<DashboardGuidePage />}
+            element={<Navigate to="../help-center" replace />}
           />
 
           <Route
             path="articles/appointment-crm-guide"
-            element={<AppointmentCRMGuidePage />}
+            element={<Navigate to="../help-center" replace />}
           />
 
           <Route
@@ -555,18 +531,22 @@ const BusinessDashboardRoutes = () => {
 
           <Route
             path="articles/ai-companion"
-            element={<AICompanionGuidePage />}
+            element={<Navigate to="../help-center" replace />}
+          />
+          <Route
+            path="articles/website-building-guide"
+            element={<Navigate to="../help-center/websites" replace />}
           />
 
           <Route path="faq/profile" element={<RetiredBusinessModule />} />
-          <Route path="faq/dashboard" element={<DashboardFAQ />} />
-          <Route path="faq/website-building" element={<WebsiteBuildingFAQ />} />
+          <Route path="faq/dashboard" element={<Navigate to="../help-center" replace />} />
+          <Route path="faq/website-building" element={<Navigate to="../help-center/websites" replace />} />
           <Route path="faq/collaborations" element={<RetiredBusinessModule />} />
-          <Route path="faq/crm" element={<CrmFAQ />} />
-          <Route path="faq/BizUply-advisor" element={<BizUplyAdvisorFAQ />} />
-          <Route path="faq/system-settings" element={<SystemSettings />} />
-          <Route path="faq/technical-support" element={<TechnicalSupport />} />
-          <Route path="faq/troubleshooting" element={<TroubleshootingFAQ />} />
+          <Route path="faq/crm" element={<Navigate to="../help-center/crm" replace />} />
+          <Route path="faq/BizUply-advisor" element={<Navigate to="../help-center" replace />} />
+          <Route path="faq/system-settings" element={<Navigate to="../help-center" replace />} />
+          <Route path="faq/technical-support" element={<Navigate to="../help-center" replace />} />
+          <Route path="faq/troubleshooting" element={<Navigate to="../help-center" replace />} />
 
           <Route path="cart" element={<CartPage />} />
           <Route path="upgrade" element={<Upgrade />} />
@@ -687,7 +667,7 @@ const BusinessDashboardRoutes = () => {
             <Route path="overview" element={<MetaCampaignsOverviewTab />} />
             <Route path="campaigns" element={<MetaCampaignsCampaignsPage />} />
             <Route path="create" element={<MetaAdsManagerPage />} />
-            <Route path="create-ai" element={<MetaAiCampaignWizardPage />} />
+            <Route path="create-ai" element={<Navigate to="../create" replace />} />
             <Route path="edit/:campaignId" element={<MetaAdsManagerPage />} />
             <Route path="library" element={<Navigate to="overview" replace />} />
             <Route path="rules" element={<Navigate to="overview" replace />} />
@@ -775,6 +755,8 @@ const BusinessDashboardRoutes = () => {
             }
           />
           <Route path="help-center" element={<HelpCenter />} />
+          <Route path="help-center/:categoryId/:guideId" element={<ProductHelpGuide />} />
+          <Route path="help-center/:categoryId" element={<ProductHelpCategory />} />
 
           <Route
             path="*"

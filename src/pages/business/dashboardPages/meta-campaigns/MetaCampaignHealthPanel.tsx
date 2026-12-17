@@ -63,7 +63,7 @@ function RecommendationCard({
   const { t, i18n } = useTranslation();
   const copy = localizeRecommendationCopy(rec, t, i18n.language);
   const editorPath = `/business/${businessId}/dashboard/meta-campaigns/edit/${rec.metaCampaignId}`;
-  const wizardPath = `/business/${businessId}/dashboard/meta-campaigns/create-ai`;
+  const wizardPath = `/business/${businessId}/dashboard/meta-campaigns/create`;
   const change = rec.metricsSummary?.changes?.cplPct ?? rec.metricsSummary?.changes?.ctrPct;
   return (
     <article
