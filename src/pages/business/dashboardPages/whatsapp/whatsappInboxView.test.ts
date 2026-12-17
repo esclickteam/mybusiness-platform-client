@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { conversationInitials, filterInboxConversations } from "./whatsappInboxView";
+import { conversationInitials, conversationSessionOpen, filterInboxConversations } from "./whatsappInboxView";
 import type { WhatsAppConversation } from "../../../../api/whatsappApi";
 
 const rows: WhatsAppConversation[] = [
@@ -26,5 +26,17 @@ describe("whatsapp inbox view", () => {
     expect(filterInboxConversations(rows, "leads", "").map((row) => row.phone)).toEqual(["+155501"]);
     expect(filterInboxConversations(rows, "customers", "").map((row) => row.phone)).toEqual(["+155502"]);
     expect(filterInboxConversations(rows, "all", "order").map((row) => row.phone)).toEqual(["+155502"]);
+  });
+
+  it("keeps a free-form reply available only inside 24 hours of the last inbound message", () => {
+    const now = Date.parse("2026-12-17T12:00:00.000Z");
+    expect(conversationSessionOpen({ sessionOpen: true }, now)).toBe(true);
+    expect(conversationSessionOpen({
+      lastInboundAt: "2026-12-17T10:00:00.000Z",
+    }, now)).toBe(true);
+    expect(conversationSessionOpen({
+      lastInboundAt: "2026-12-16T10:00:00.000Z",
+    }, now)).toBe(false);
+    expect(conversationSessionOpen({}, now)).toBe(false);
   });
 });

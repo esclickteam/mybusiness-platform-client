@@ -622,6 +622,19 @@ export type WhatsAppConversation = {
   leadId?: string | null;
   crmClientId?: string | null;
   unreadCount?: number;
+  lastInboundAt?: string | null;
+  sessionOpen?: boolean;
+  sessionClosesAt?: string | null;
+  assignedToUserId?: string | null;
+  assignedToName?: string;
+  tags?: string[];
+  note?: string;
+};
+
+export type WhatsAppQuickReply = {
+  _id: string;
+  title: string;
+  body: string;
 };
 
 export type WhatsAppOverview = {
@@ -1940,6 +1953,51 @@ export async function clearWhatsAppConversation(
     { params: { businessId } }
   );
   return data as { success: boolean; phone: string; deletedCount: number };
+}
+
+export async function saveWhatsAppConversationDesk(
+  businessId: string,
+  phone: string,
+  payload: {
+    assignedToUserId?: string | null;
+    tags?: string[];
+    note?: string;
+  }
+) {
+  const { data } = await API.patch(
+    `/whatsapp/conversations/${encodeURIComponent(phone)}/desk`,
+    { businessId, ...payload }
+  );
+  return data?.desk as Pick<
+    WhatsAppConversation,
+    "phone" | "assignedToUserId" | "assignedToName" | "tags" | "note"
+  >;
+}
+
+export async function listWhatsAppQuickReplies(businessId: string) {
+  const { data } = await API.get("/whatsapp/quick-replies", {
+    params: { businessId },
+  });
+  return (data?.replies || []) as WhatsAppQuickReply[];
+}
+
+export async function createWhatsAppQuickReply(
+  businessId: string,
+  payload: { title: string; body: string }
+) {
+  const { data } = await API.post("/whatsapp/quick-replies", {
+    businessId,
+    ...payload,
+  });
+  return data?.reply as WhatsAppQuickReply;
+}
+
+export async function deleteWhatsAppQuickReply(businessId: string, id: string) {
+  const { data } = await API.delete(
+    `/whatsapp/quick-replies/${encodeURIComponent(id)}`,
+    { params: { businessId } }
+  );
+  return data as { success: boolean; deleted: boolean };
 }
 
 export async function replyWhatsAppConversation(

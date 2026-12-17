@@ -373,3 +373,95 @@
   font-weight: 600;
   line-height: 1.45;
 }
+
+.wa-inbox__window {
+  margin: 0 0 8px;
+  border-radius: 12px;
+  padding: 8px 10px;
+  font-size: 12px;
+  font-weight: 800;
+  line-height: 1.4;
+}
+
+.wa-inbox__window.is-open {
+  background: #ecfdf5;
+  color: #047857;
+}
+
+.wa-inbox__window.is-closed {
+  background: #fef2f2;
+  color: #b91c1c;
+}
+
+.wa-inbox__window-link {
+  display: inline-flex;
+  margin-bottom: 8px;
+  color: #2541f5;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.wa-inbox__quick,
+.wa-inbox__quick-save {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+
+.wa-inbox__quick-chip {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid #e0e6f0;
+  border-radius: 999px;
+  background: #fff;
+}
+
+.wa-inbox__quick-chip button,
+.wa-inbox__quick-save button,
+.wa-inbox__field button {
+  border: 0;
+  background: transparent;
+  color: #111932;
+  font-size: 12px;
+  font-weight: 800;
+  padding: 4px 8px;
+}
+
+.wa-inbox__quick-save button,
+.wa-inbox__field button {
+  border: 1px solid #e0e6f0;
+  border-radius: 999px;
+  background: #fff;
+}
+
+.wa-inbox__quick-save input,
+.wa-inbox__field input,
+.wa-inbox__field select,
+.wa-inbox__field textarea {
+  width: 100%;
+  border: 1px solid #e0e6f0;
+  border-radius: 10px;
+  padding: 8px 10px;
+  font-size: 13px;
+  color: #111932;
+  background: #fff;
+}
+
+.wa-inbox__quick-save input {
+  flex: 1;
+  min-width: 120px;
+}
+
+.wa-inbox__field {
+  display: grid;
+  gap: 6px;
+  margin-top: 14px;
+  text-align: start;
+}
+
+.wa-inbox__field span {
+  font-size: 11px;
+  font-weight: 800;
+  color: #64748b;
+}

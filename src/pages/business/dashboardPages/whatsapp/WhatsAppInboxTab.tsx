@@ -1,25 +1,32 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { Link, useOutletContext, useSearchParams } from "react-router-dom";
 import { useTranslation } from "react-i18next";
-import { getTextDirection } from "../../../../i18n/localeUtils";
+import { getIntlLocale, getTextDirection } from "../../../../i18n/localeUtils";
 import { toast } from "react-toastify";
 import { demoToastSuccess } from "../../../../guidedDemo/demoToast";
 import { Loader2, Phone, Search, Send, Trash2 } from "lucide-react";
 import "./whatsappInbox.css";
 import {
   conversationInitials,
+  conversationSessionOpen,
   conversationUnreadCount,
   filterInboxConversations,
   type InboxListFilter,
 } from "./whatsappInboxView";
 import {
   clearWhatsAppConversation,
+  createWhatsAppQuickReply,
+  deleteWhatsAppQuickReply,
   listWhatsAppConversationMessages,
   listWhatsAppConversations,
+  listWhatsAppQuickReplies,
   replyWhatsAppConversation,
+  saveWhatsAppConversationDesk,
   type WhatsAppConversation,
   type WhatsAppMessageLog,
+  type WhatsAppQuickReply,
 } from "../../../../api/whatsappApi";
+import { fetchAgents } from "../crmpages/workspace/crmWorkspaceApi";
 import { btnSecondary, cardBase } from "../../../../styles/bizuplyUi";
 import GuidedDemoSandboxButton from "../../../../guidedDemo/GuidedDemoSandboxButton";
 import { isGuidedDemoActive } from "../../../../guidedDemo/sessionStore";
@@ -52,6 +59,38 @@ export default function WhatsAppInboxTab() {
   const [clearing, setClearing] = useState(false);
   const [query, setQuery] = useState("");
   const [listFilter, setListFilter] = useState<InboxListFilter>("all");
+  const [agents, setAgents] = useState<Array<{ _id: string; name?: string }>>([]);
+  const [quickReplies, setQuickReplies] = useState<WhatsAppQuickReply[]>([]);
+  const [quickTitle, setQuickTitle] = useState("");
+  const [tagDraft, setTagDraft] = useState("");
+  const [noteDraft, setNoteDraft] = useState("");
+  const [savingDesk, setSavingDesk] = useState(false);
+  const notePhone = useRef("");
+
+  const applyDesk = (
+    phone: string,
+    desk: Pick<WhatsAppConversation, "assignedToUserId" | "assignedToName" | "tags" | "note">
+  ) => {
+    setConversations((rows) =>
+      rows.map((row) => (row.phone === phone ? { ...row, ...desk } : row))
+    );
+  };
+
+  const saveDesk = async (
+    phone: string,
+    payload: { assignedToUserId?: string | null; tags?: string[]; note?: string }
+  ) => {
+    if (!businessId) return;
+    setSavingDesk(true);
+    try {
+      const desk = await saveWhatsAppConversationDesk(businessId, phone, payload);
+      applyDesk(phone, desk);
+    } catch (error: any) {
+      toast.error(error?.response?.data?.error || t("whatsapp.errors.replyFailed"));
+    } finally {
+      setSavingDesk(false);
+    }
+  };
 
   const loadConversations = async () => {
     if (!businessId) return;
@@ -80,6 +119,31 @@ export default function WhatsAppInboxTab() {
   useEffect(() => {
     loadConversations();
     // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [businessId]);
+
+  useEffect(() => {
+    if (!businessId) return;
+    let cancelled = false;
+    (async () => {
+      try {
+        const [agentRows, replies] = await Promise.all([
+          fetchAgents().catch(() => []),
+          listWhatsAppQuickReplies(businessId).catch(() => []),
+        ]);
+        if (!cancelled) {
+          setAgents(agentRows);
+          setQuickReplies(replies);
+        }
+      } catch {
+        if (!cancelled) {
+          setAgents([]);
+          setQuickReplies([]);
+        }
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
   }, [businessId]);
 
   useEffect(() => {
@@ -169,7 +233,9 @@ export default function WhatsAppInboxTab() {
       else toast.success(replyMessage);
     } catch (error: any) {
       toast.error(
-        error?.response?.data?.code === "DEMO_SIDE_EFFECT_BLOCKED"
+        error?.response?.data?.code === "SESSION_CLOSED"
+          ? t("whatsapp.inbox.windowClosed")
+          : error?.response?.data?.code === "DEMO_SIDE_EFFECT_BLOCKED"
           ? t("leftover.guided.actionBlocked", "This action is not available in the demo.")
           : t("whatsapp.errors.replyFailed")
       );
@@ -199,6 +265,15 @@ export default function WhatsAppInboxTab() {
     }
   };
 
+  useEffect(() => {
+    if (notePhone.current === selectedPhone) return;
+    const row = conversations.find((conversation) => conversation.phone === selectedPhone);
+    if (!row && loading) return;
+    notePhone.current = selectedPhone;
+    setNoteDraft(row?.note || "");
+    setTagDraft("");
+  }, [selectedPhone, conversations, loading]);
+
   if (loading) {
     return (
       <div className={`${cardBase} flex items-center justify-center gap-2 p-10`}>
@@ -218,6 +293,16 @@ export default function WhatsAppInboxTab() {
       : "";
   const visibleConversations = filterInboxConversations(conversations, listFilter, query);
   const filters: InboxListFilter[] = ["all", "unread", "leads", "customers"];
+  const sessionOpen = selected ? conversationSessionOpen(selected) : false;
+  const locale = getIntlLocale(i18n.language);
+  const sessionClosesLabel = selected?.sessionClosesAt
+    ? new Date(selected.sessionClosesAt).toLocaleString(locale, {
+        month: "short",
+        day: "numeric",
+        hour: "2-digit",
+        minute: "2-digit",
+      })
+    : "";
 
   return (
     <div
@@ -405,15 +490,53 @@ export default function WhatsAppInboxTab() {
               "Send a demo message — it is not sent to a real customer"
             )}
           </GuidedDemoSandboxButton>
-          <p className="mb-2 text-xs font-medium text-slate-500">
-            {t("whatsapp.inbox.sessionHint")}
+          <p className={`wa-inbox__window ${sessionOpen ? "is-open" : "is-closed"}`}>
+            {sessionOpen
+              ? t("whatsapp.inbox.windowOpen", { time: sessionClosesLabel })
+              : t("whatsapp.inbox.windowClosed")}
           </p>
+          {!sessionOpen && selected ? (
+            <Link to="../templates" className="wa-inbox__window-link">
+              {t("whatsapp.inbox.windowClosedAction")}
+            </Link>
+          ) : null}
+          {quickReplies.length ? (
+            <div className="wa-inbox__quick">
+              {quickReplies.map((item) => (
+                <div key={item._id} className="wa-inbox__quick-chip">
+                  <button
+                    type="button"
+                    disabled={!sessionOpen}
+                    onClick={() => setReply(item.body)}
+                  >
+                    {item.title}
+                  </button>
+                  <button
+                    type="button"
+                    aria-label={t("whatsapp.templates.delete", "Delete")}
+                    onClick={() => {
+                      if (!businessId) return;
+                      void deleteWhatsAppQuickReply(businessId, item._id).then(() => {
+                        setQuickReplies((rows) => rows.filter((row) => row._id !== item._id));
+                      });
+                    }}
+                  >
+                    ×
+                  </button>
+                </div>
+              ))}
+            </div>
+          ) : null}
           <div className="wa-inbox__composer">
             <input
               value={reply}
-              disabled={!selectedPhone || sending}
+              disabled={!selectedPhone || sending || !sessionOpen}
               onChange={(e) => setReply(e.target.value)}
-              placeholder={t("whatsapp.inbox.replyPlaceholder")}
+              placeholder={
+                sessionOpen
+                  ? t("whatsapp.inbox.replyPlaceholder")
+                  : t("whatsapp.inbox.windowClosed")
+              }
               onKeyDown={(e) => {
                 if (e.key === "Enter" && !e.shiftKey) {
                   e.preventDefault();
@@ -426,7 +549,7 @@ export default function WhatsAppInboxTab() {
               className="wa-inbox__send"
               aria-label={t("whatsapp.inbox.reply")}
               data-demo-target="whatsapp-demo-send"
-              disabled={!selectedPhone || !reply.trim() || sending}
+              disabled={!selectedPhone || !reply.trim() || sending || !sessionOpen}
               onClick={handleReply}
             >
               {sending ? (
@@ -435,6 +558,34 @@ export default function WhatsAppInboxTab() {
                 <Send className="h-4 w-4" />
               )}
               </button>
+          </div>
+          <div className="wa-inbox__quick-save">
+            <input
+              value={quickTitle}
+              onChange={(event) => setQuickTitle(event.target.value)}
+              placeholder={t("whatsapp.inbox.quickReplyTitle")}
+              aria-label={t("whatsapp.inbox.quickReplyTitle")}
+            />
+            <button
+              type="button"
+              disabled={!businessId || savingDesk}
+              onClick={() => {
+                const title = quickTitle.trim();
+                const body = reply.trim();
+                if (!businessId || !title || !body) {
+                  toast.error(t("whatsapp.inbox.quickReplyNeedText"));
+                  return;
+                }
+                void createWhatsAppQuickReply(businessId, { title, body }).then((created) => {
+                  setQuickReplies((rows) => [created, ...rows]);
+                  setQuickTitle("");
+                }).catch((error: any) => {
+                  toast.error(error?.response?.data?.error || t("whatsapp.errors.replyFailed"));
+                });
+              }}
+            >
+              {t("whatsapp.inbox.quickReplyAdd")}
+            </button>
           </div>
         </div>
       </section>
@@ -476,7 +627,79 @@ export default function WhatsAppInboxTab() {
                 </Link>
               ) : null}
             </div>
-            <p className="wa-inbox__hint">{t("whatsapp.inbox.sessionHint")}</p>
+            <label className="wa-inbox__field">
+              <span>{t("whatsapp.inbox.assign")}</span>
+              <select
+                value={selected.assignedToUserId || ""}
+                disabled={savingDesk}
+                onChange={(event) => {
+                  void saveDesk(selected.phone, {
+                    assignedToUserId: event.target.value || null,
+                  });
+                }}
+              >
+                <option value="">{t("whatsapp.inbox.unassigned")}</option>
+                {agents.map((agent) => (
+                  <option key={agent._id} value={agent._id}>
+                    {agent.name || agent._id}
+                  </option>
+                ))}
+              </select>
+            </label>
+            <div className="wa-inbox__field">
+              <span>{t("whatsapp.inbox.tags")}</span>
+              <div className="wa-inbox__tags">
+                {(selected.tags || []).map((tag) => (
+                  <button
+                    key={tag}
+                    type="button"
+                    className="wa-inbox__chip"
+                    onClick={() => {
+                      void saveDesk(selected.phone, {
+                        tags: (selected.tags || []).filter((item) => item !== tag),
+                      });
+                    }}
+                  >
+                    {tag} ×
+                  </button>
+                ))}
+              </div>
+              <input
+                value={tagDraft}
+                onChange={(event) => setTagDraft(event.target.value)}
+                placeholder={t("whatsapp.inbox.tagPlaceholder")}
+                aria-label={t("whatsapp.inbox.tagPlaceholder")}
+                onKeyDown={(event) => {
+                  if (event.key !== "Enter") return;
+                  event.preventDefault();
+                  const next = tagDraft.trim();
+                  if (!next) return;
+                  void saveDesk(selected.phone, {
+                    tags: [...(selected.tags || []), next],
+                  });
+                  setTagDraft("");
+                }}
+              />
+            </div>
+            <label className="wa-inbox__field">
+              <span>{t("whatsapp.inbox.note")}</span>
+              <textarea
+                value={noteDraft}
+                onChange={(event) => setNoteDraft(event.target.value)}
+                placeholder={t("whatsapp.inbox.notePlaceholder")}
+                rows={3}
+              />
+              <button
+                type="button"
+                className="wa-inbox__action"
+                disabled={savingDesk || noteDraft === (selected.note || "")}
+                onClick={() => {
+                  void saveDesk(selected.phone, { note: noteDraft });
+                }}
+              >
+                {t("whatsapp.inbox.noteSave")}
+              </button>
+            </label>
           </div>
         ) : (
           <p className="wa-inbox__hint">
