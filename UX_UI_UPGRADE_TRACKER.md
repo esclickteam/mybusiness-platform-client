@@ -13,13 +13,10 @@ Do not redo a row marked done. Help Center stays last.
 | Shell | Shared search, quick actions, account menu | Done | Client PR 1287 |
 | Dashboard | Period comparison chart and clickable metric cards | Done | Client PR 1288 |
 | Dashboard | Attention items and module health cards | Done | Client PR 1288 |
-| Dashboard | Lead sources with previous-period counts | In progress | This change. Uses CRM report metrics, including `previousBySource`. |
-| Dashboard | Tasks and reminders | In progress | Open CRM tasks and meetings, linked to the lead. |
-| Dashboard | Recent activity across CRM, WhatsApp, and automations | In progress | CRM activity feed, stored WhatsApp logs, latest automation runs. |
-| Dashboard | Connection status | In progress | WhatsApp, Meta, and website domain, from live connection reads. |
-| Dashboard | Widget show/hide | In progress | Saved per business in the browser. |
+| Dashboard | Lead sources, tasks, activity, connections, widget visibility | Merged, deploy pending | Client PR 1294 `d7f116ee`, server PR 979 `bb79e7f4`. Server checks are green. Client Vercel production had not recorded a deployment yet. |
 | CRM | Manual lead, deal value, resizable columns | Done | Client PRs 1289–1290, server PRs 976–977 |
-| CRM | Full lead and client card, side panel, timeline, messages, tasks, tags, notes, call and WhatsApp actions, assignment, duplicates, bulk actions, kanban, reports, every tab | Not started | Existing card and workspace stay. Next module after this dashboard slice. |
+| CRM | Lead details open in a side drawer | In progress | List stays visible. Escape and the scrim close it. Client card, kanban, and the rest of the CRM tabs are still open. |
+| Tests | Homepage headline and automation map | Done | Client PR 1295. Tests match the shipped static headline and the existing navigation map. |
 | Automations | Editor undo, redo, minimap, version history, node errors | Done | Client PR 1291, server PR 978 |
 | Automations | Flatter management list | Done | Client PR 1292 |
 | Automations | Success rate, quick pause, duplicate, folders, template catalog, node design, autosave, test runs | Not started | |

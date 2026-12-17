@@ -99,6 +99,14 @@ export default function CRMLeadCard({
   const recordReady = Boolean(lead && String(lead._id) === String(leadId));
 
   useEffect(() => {
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") onClose();
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [onClose]);
+
+  useEffect(() => {
     let cancelled = false;
     const requestedId = leadId;
     const switched = seenLeadId.current !== requestedId;
@@ -199,8 +207,13 @@ export default function CRMLeadCard({
 
   if (!recordReady || !lead) {
     return (
-      <div className="crm-dossier fixed inset-0 z-50 p-3">
-        <div className="crm-dossier-panel mx-auto flex h-full max-w-6xl flex-col items-center justify-center gap-3">
+      <div
+        className="crm-dossier fixed inset-0 z-50"
+        onMouseDown={(event) => {
+          if (event.target === event.currentTarget) onClose();
+        }}
+      >
+        <div className="crm-dossier-panel flex flex-col items-center justify-center gap-3">
           <p className="text-sm font-bold text-slate-500">{error || t("crm.common.loading")}</p>
           <button type="button" className="crm-close" onClick={onClose}>
             {t("crm.common.close")}
@@ -218,7 +231,16 @@ export default function CRMLeadCard({
   });
 
   return (
-    <div className="crm-dossier fixed inset-0 z-50" dir={getTextDirection(i18n.language)}>
+    <div
+      className="crm-dossier fixed inset-0 z-50"
+      dir={getTextDirection(i18n.language)}
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="crm-lead-drawer-title"
+      onMouseDown={(event) => {
+        if (event.target === event.currentTarget) onClose();
+      }}
+    >
       <div className="crm-dossier-panel">
         <header className="crm-dossier-head">
           <div className="crm-record-title">
@@ -226,7 +248,7 @@ export default function CRMLeadCard({
               <p className="crm-dossier-kicker">
                 {t("crm.leads.drawer.dossierBadge")}
               </p>
-              <h2>{name}</h2>
+              <h2 id="crm-lead-drawer-title">{name}</h2>
             </div>
             <button type="button" onClick={onClose} className="crm-close">
               <X className="h-4 w-4" />
