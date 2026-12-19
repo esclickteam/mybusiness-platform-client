@@ -4,7 +4,11 @@ import { getTextDirection } from "../../i18n/localeUtils";
 import {
   saveGuidedDemoQuestionnaire,
   requestGuidedDemoProposal,
+  reportGuidedDemoCta,
 } from "../../api/guidedDemoApi";
+import { visiblePricingPagePackages } from "../../data/pricingPackagesData";
+import { applyLiveSalesCatalog, fetchLiveSalesCatalog, type LiveSalesCatalog } from "../../data/liveSalesPackages";
+import { SIGN_UP_URL } from "../../pages/public/whatsapp/siteConfig";
 import {
   AUTOMATION_OPTIONS,
   BLOCKER_OPTIONS,
@@ -120,6 +124,99 @@ function RadioGrid({
           {opt.labelKey ? t(opt.labelKey, opt.label) : opt.label}
         </button>
       ))}
+    </div>
+  );
+}
+
+const JOIN_ORDER = ["monthly", "yearly", "crm_only", "whatsapp_api"] as const;
+
+function JoinPlans() {
+  const { t, i18n } = useTranslation();
+  const he = String(i18n.language || "").toLowerCase().startsWith("he");
+  const [liveCatalog, setLiveCatalog] = useState<LiveSalesCatalog | null>(null);
+  useEffect(() => {
+    let cancelled = false;
+    void fetchLiveSalesCatalog().then((catalog) => {
+      if (!cancelled) setLiveCatalog(catalog);
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+  const packages = applyLiveSalesCatalog(visiblePricingPagePackages(), liveCatalog);
+  const ordered = JOIN_ORDER.flatMap((type) => {
+    const item = packages.find((pkg) => pkg.type === type);
+    return item ? [item] : [];
+  });
+
+  function join(plan: (typeof ordered)[number]) {
+    void reportGuidedDemoCta(`join_${plan.type}`);
+    const live = liveCatalog?.packages.find((item) => item.key === plan.type);
+    const fallback =
+      plan.type === "whatsapp_api"
+        ? SIGN_UP_URL
+        : `/register?plan=${encodeURIComponent(plan.checkoutPlan || plan.type)}`;
+    window.open(live?.purchaseUrl || fallback, "_blank", "noopener,noreferrer");
+  }
+
+  return (
+    <div>
+      <h2 className="text-2xl font-black leading-tight text-slate-950 sm:text-3xl">
+        {t("leftover.guided.joinTitle", "Choose how to start with Bizuply")}
+      </h2>
+      <p className="mt-3 text-sm font-semibold leading-7 text-slate-600">
+        {t(
+          "leftover.guided.joinBody",
+          "Website building is included in both business plans. Meta messaging charges are billed by Meta, separately from Bizuply."
+        )}
+      </p>
+      <div className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2">
+        {ordered.map((plan) => (
+          <article key={plan.type} className="flex flex-col rounded-2xl border border-slate-200 p-4">
+            <p className="text-[11px] font-black uppercase tracking-wide text-[#6D28D9]">
+              {he ? plan.badgeHe : plan.badgeEn}
+            </p>
+            <h3 className="mt-1 text-base font-black text-slate-950">{he ? plan.nameHe : plan.nameEn}</h3>
+            <p className="mt-2 text-2xl font-black text-slate-950">
+              ${plan.price}
+              <span className="ms-1 text-sm font-bold text-slate-500">
+                {he ? plan.pricePeriodHe : plan.pricePeriodEn}
+              </span>
+            </p>
+            {plan.type === "monthly" || plan.type === "yearly" ? (
+              <p className="mt-2 text-xs font-bold text-emerald-700">
+                {t("leftover.guided.joinIncluded", "Website building is included")}
+              </p>
+            ) : null}
+            {plan.type === "whatsapp_api" ? (
+              <p className="mt-2 text-xs font-semibold leading-5 text-slate-500">
+                {t(
+                  "leftover.guided.joinMeta",
+                  "Meta charges delivered WhatsApp messages separately. They are not included in the $29."
+                )}
+              </p>
+            ) : null}
+            <button
+              type="button"
+              onClick={() => join(plan)}
+              className="mt-4 min-h-11 rounded-2xl px-4 py-2 text-sm font-black text-white"
+              style={{ background: BRAND }}
+            >
+              {t("leftover.guided.joinNow", "Join now")}
+            </button>
+          </article>
+        ))}
+      </div>
+      <button
+        type="button"
+        onClick={() => {
+          void reportGuidedDemoCta("talk_to_rep");
+          window.open("/contact", "_blank", "noopener,noreferrer");
+        }}
+        className="mt-3 min-h-11 w-full rounded-2xl border border-slate-200 px-4 py-3 text-sm font-black text-slate-800"
+      >
+        {t("leftover.guided.joinTalk", "Talk to someone")}
+      </button>
     </div>
   );
 }
@@ -257,20 +354,20 @@ export default function PostDemoFlow({ initialQuestionnaire, onDefer, onDone }: 
       <div className="space-y-2">
         <button
           type="button"
-          onClick={() => goTo("1")}
-          className="min-h-12 w-full rounded-2xl px-4 py-3 text-base font-black text-white"
-          style={{ background: BRAND }}
+          onClick={() => {
+            onDefer();
+            onDone();
+          }}
+          className="min-h-11 w-full rounded-2xl border border-slate-200 px-4 py-3 text-sm font-black text-slate-700"
         >
-          {t("leftover.guidedQ.start", "Let's start")}
+          {t("leftover.guided.joinStay", "Keep exploring the demo")}
         </button>
         <button
           type="button"
-          onClick={() => {
-            void persistSilent("intro", true).finally(onDefer);
-          }}
+          onClick={() => goTo("1")}
           className="min-h-11 w-full rounded-2xl text-sm font-bold text-slate-500"
         >
-          {t("leftover.guidedQ.later", "I'll do this later")}
+          {t("leftover.guided.joinQuestions", "Optional questions")}
         </button>
       </div>
     );
@@ -301,11 +398,11 @@ export default function PostDemoFlow({ initialQuestionnaire, onDefer, onDone }: 
     footer = (
       <button
         type="button"
-        onClick={onDone}
+        onClick={() => setStep("intro")}
         className="min-h-12 w-full rounded-2xl px-4 py-3 text-base font-black text-white"
         style={{ background: BRAND }}
       >
-        {t("leftover.guidedQ.done", "Done")}
+        {t("leftover.guided.joinTitle", "Choose how to start with Bizuply")}
       </button>
     );
   }
@@ -346,28 +443,7 @@ export default function PostDemoFlow({ initialQuestionnaire, onDefer, onDone }: 
           className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-5 py-5 sm:px-8 sm:py-6"
         >
           <div key={step} className="animate-[postDemoFade_220ms_ease-out]">
-            {step === "intro" ? (
-              <div>
-                <h2 className="text-2xl font-black leading-tight text-slate-950 sm:text-3xl">
-                  {t("leftover.guidedQ.almost", "Almost done ✨")}
-                </h2>
-                <p className="mt-4 text-base font-semibold leading-7 text-slate-600">
-                  {t(
-                    "leftover.guidedQ.introBody",
-                    "We would like to understand what from the demo fits your business and what matters before we prepare an offer."
-                  )}
-                </p>
-                <p className="mt-3 text-base font-semibold leading-7 text-slate-600">
-                  {t(
-                    "leftover.guidedQ.introHint",
-                    "Ten short questions will help us tailor the next step more accurately."
-                  )}
-                </p>
-                <p className="mt-5 text-sm font-bold text-[#6D28D9]">
-                  {t("leftover.guidedQ.introTime", "About 2 minutes • no required questions")}
-                </p>
-              </div>
-            ) : null}
+            {step === "intro" ? <JoinPlans /> : null}
 
             {step === "1" ? (
               <QuestionBlock

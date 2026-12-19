@@ -2149,7 +2149,7 @@ function EditorInner({
       />
       
 
-      <div className="af-canvas-wrap">
+      <div className="af-canvas-wrap" data-demo-target="automation-canvas">
         
 
         {publishError ? (

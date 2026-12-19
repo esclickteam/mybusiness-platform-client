@@ -227,6 +227,7 @@ export default function AutomationsWorkflowList({
                 <tr
                   key={workflow._id}
                   className="ax-table__row"
+                  data-demo-target={workflow.recipeId === "lead_no_response" ? "automations-demo-flow" : undefined}
                   onClick={() => navigate(workflow._id)}
                 >
                   <td>
@@ -317,6 +318,7 @@ export default function AutomationsWorkflowList({
             <article
               key={workflow._id}
               className="ax-mobile-card"
+              data-demo-target={workflow.recipeId === "lead_no_response" ? "automations-demo-flow" : undefined}
               onClick={() => navigate(workflow._id)}
             >
               <div className="ax-mobile-card__top">

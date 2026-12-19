@@ -98,7 +98,11 @@ export default function WhatsAppInboxTab() {
     try {
       const rows = await listWhatsAppConversations(businessId);
       setConversations(rows);
-      setSelectedPhone((current) => current || rows[0]?.phone || "");
+      setSelectedPhone((current) => {
+        if (current) return current;
+        const sarah = rows.find((row) => String(row.phone || "").replace(/\D/g, "").endsWith("525550199"));
+        return (isGuidedDemoActive() && sarah?.phone) || rows[0]?.phone || "";
+      });
     } catch (error: any) {
       const code = error?.response?.data?.code;
       toast.error(
@@ -276,7 +280,7 @@ export default function WhatsAppInboxTab() {
 
   if (loading) {
     return (
-      <div className={`${cardBase} flex items-center justify-center gap-2 p-10`}>
+      <div className={`${cardBase} flex items-center justify-center gap-2 p-10`} data-demo-loading="true">
         <Loader2 className="h-5 w-5 animate-spin text-emerald-600" />
         <span className="text-sm font-semibold text-slate-600">
           {t("whatsapp.loading")}
@@ -345,6 +349,7 @@ export default function WhatsAppInboxTab() {
               <button
                 key={conv.phone}
                 type="button"
+                data-demo-target={String(conv.phone || "").replace(/\D/g, "").endsWith("525550199") ? "whatsapp-thread-sarah" : undefined}
                 onClick={() => setSelectedPhone(conv.phone)}
                 className={`wa-inbox__row${selectedPhone === conv.phone ? " is-on" : ""}${unread ? " is-unread" : ""}`}
               >
@@ -428,8 +433,9 @@ export default function WhatsAppInboxTab() {
               {t("whatsapp.inbox.noMessages")}
             </p>
           ) : (
-            messages.map((msg) => {
+            messages.map((msg, index) => {
               const outbound = msg.direction !== "inbound";
+              const firstOutbound = outbound && messages.findIndex((item) => item.direction !== "inbound") === index;
               const mediaUrl = msg.mediaUrl || "";
               const isImage =
                 msg.messageType === "image" ||
@@ -438,6 +444,7 @@ export default function WhatsAppInboxTab() {
                 <div
                   key={msg._id}
                   data-wa-message={msg.direction || "outbound"}
+                  data-demo-target={firstOutbound ? "whatsapp-auto-message" : undefined}
                   className={`wa-inbox__bubble${outbound ? " is-out" : " is-in"}`}
                 >
                   {isImage && mediaUrl ? (

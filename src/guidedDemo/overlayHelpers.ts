@@ -17,7 +17,10 @@ const ALLOW_LARGE_TARGETS = new Set([
   "website-editor-canvas",
   "website-headline",
   "website-demo-site",
-  "collab-find-area",
+  "website-lead-form",
+  "automation-canvas",
+  "meta-overview",
+  "dashboard-kpi-section",
 ]);
 
 export const DEMO_HEADER_OFFSET = 72;
@@ -286,6 +289,22 @@ export function findDemoTarget(selector?: string | null, kind?: DemoStepKind): E
     );
     if (visual) return visual;
   }
+  if (selector === "website-lead-form") {
+    const roots: ParentNode[] = [document];
+    document.querySelectorAll("iframe").forEach((frame) => {
+      try {
+        if (frame.contentDocument) roots.push(frame.contentDocument);
+      } catch {
+        /* cross-origin preview */
+      }
+    });
+    for (const root of roots) {
+      const tagged = root.querySelector("[data-demo-target='website-lead-form']");
+      if (tagged && isTargetReady(tagged as HTMLElement)) return tagged;
+      const form = root.querySelector("form");
+      if (form && isTargetReady(form as HTMLElement)) return form;
+    }
+  }
   const matches = Array.from(document.querySelectorAll(`[data-demo-target="${selector}"]`));
   const pool = matches.filter((el) => {
     const rect = el.getBoundingClientRect();
@@ -403,7 +422,7 @@ export function isWebsiteEditorPath(pathname: string) {
 export function isWebsiteEditorStayStep(step: { id?: string; keepEditor?: boolean } | null) {
   if (!step) return false;
   if (step.keepEditor) return true;
-  return ["site-editor-open", "site-headline", "site-publish"].includes(String(step.id || ""));
+  return ["site-editor-open", "site-headline", "site-publish", "sales-headline", "sales-form"].includes(String(step.id || ""));
 }
 
 export function isWebsiteHeadlineStep(step: { id?: string; target?: string } | null) {
@@ -417,12 +436,11 @@ export function isWebsitePublishStep(step: { id?: string; target?: string } | nu
 }
 
 export const INTRO_CATEGORIES = [
-  { key: "dash", title: "Dashboard", titleKey: "leftover.guided.introDash", hint: "Metrics and activity", hintKey: "leftover.guided.introDashHint", icon: "dashboard" },
-  { key: "crm", title: "CRM and leads", titleKey: "leftover.guided.introCrm", hint: "Inquiries and follow-up", hintKey: "leftover.guided.introCrmHint", icon: "crm" },
-  { key: "work", title: "Meetings and calendar", titleKey: "leftover.guided.introWork", hint: "Appointments and calendar", hintKey: "leftover.guided.introWorkHint", icon: "work" },
-  { key: "auto", title: "Automations", titleKey: "leftover.guided.introAuto", hint: "Triggers and actions", hintKey: "leftover.guided.introAutoHint", icon: "auto" },
-  { key: "growth", title: "Growth tools", titleKey: "leftover.guided.introGrowth", hint: "Partners and advisor", hintKey: "leftover.guided.introGrowthHint", icon: "growth" },
-  { key: "web", title: "Website builder", titleKey: "leftover.guided.introWeb", hint: "Templates and publish", hintKey: "leftover.guided.introWebHint", icon: "web" },
-  { key: "whatsapp", title: "WhatsApp API", titleKey: "leftover.guided.introWhatsapp", hint: "Inbox, templates, and CRM", hintKey: "leftover.guided.introWhatsappHint", icon: "growth" },
-  { key: "campaigns", title: "Meta campaigns", titleKey: "leftover.guided.introCampaigns", hint: "Ads, leads, and performance", hintKey: "leftover.guided.introCampaignsHint", icon: "growth" },
+  { key: "dash", moduleKey: "dashboard", title: "Dashboard", titleKey: "leftover.guided.introDash", hint: "Metrics and activity", hintKey: "leftover.guided.introDashHint", icon: "dashboard" },
+  { key: "crm", moduleKey: "crm", title: "CRM and leads", titleKey: "leftover.guided.introCrm", hint: "Inquiries and follow-up", hintKey: "leftover.guided.introCrmHint", icon: "crm" },
+  { key: "campaigns", moduleKey: "meta-campaigns", title: "Meta campaigns", titleKey: "leftover.guided.introCampaigns", hint: "Ads, leads, and performance", hintKey: "leftover.guided.introCampaignsHint", icon: "growth" },
+  { key: "whatsapp", moduleKey: "whatsapp", title: "WhatsApp API", titleKey: "leftover.guided.introWhatsapp", hint: "Inbox, templates, and CRM", hintKey: "leftover.guided.introWhatsappHint", icon: "growth" },
+  { key: "auto", moduleKey: "automations", title: "Automations", titleKey: "leftover.guided.introAuto", hint: "Triggers and actions", hintKey: "leftover.guided.introAutoHint", icon: "auto" },
+  { key: "web", moduleKey: "website-builder", title: "Website builder", titleKey: "leftover.guided.introWeb", hint: "Templates and publish", hintKey: "leftover.guided.introWebHint", icon: "web" },
+  { key: "help", moduleKey: "help-center", title: "Help center", titleKey: "leftover.guided.introHelp", hint: "Guides for every module", hintKey: "leftover.guided.introHelpHint", icon: "growth" },
 ];

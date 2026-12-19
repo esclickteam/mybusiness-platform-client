@@ -33,7 +33,6 @@ import {
   type HandPos,
   type Hole,
 } from "./overlayHelpers";
-import { CalendarCheck, LayoutDashboard, LayoutTemplate, Sparkles, Users, Workflow } from "lucide-react";
 import PostDemoFlow from "./postDemoQuestionnaire/PostDemoFlow";
 
 const BRAND = "#6D28D9";
@@ -174,15 +173,6 @@ function isDiscreteInput(el: Element | null) {
   if (!(el instanceof HTMLInputElement)) return false;
   return ["date", "datetime-local", "time", "checkbox", "radio", "number"].includes(el.type);
 }
-
-const INTRO_ICONS: Record<string, React.ComponentType<{ className?: string }>> = {
-  dashboard: LayoutDashboard,
-  crm: Users,
-  work: CalendarCheck,
-  auto: Workflow,
-  growth: Sparkles,
-  web: LayoutTemplate,
-};
 
 function DimBlockers({ hole, onBlock }: { hole: Hole; onBlock: () => void }) {
   const { top, left, width, height } = hole;
@@ -774,9 +764,14 @@ export default function GuidedDemoEngine() {
     navigate("/", { replace: true });
   }
 
-  async function handleStart() {
+  async function handleChooseTrack(track: "sales" | "detailed", moduleKey?: string) {
     setIntroOpen(false);
-    await demoProgress.report("DEMO_INTRO_SEEN");
+    setTourMinimized(false);
+    const next = await demoProgress.report("DEMO_CHOOSE_TRACK", {
+      track,
+      moduleKey: moduleKey || "",
+    });
+    if (next) setSession(next);
   }
 
   async function handleExploreAlone() {
@@ -998,54 +993,58 @@ export default function GuidedDemoEngine() {
             aria-modal="true"
             aria-labelledby="guided-demo-intro-title"
             className={[
-              "w-full max-w-xl rounded-[28px] bg-white p-6 shadow-2xl sm:p-8",
+              "max-h-[100dvh] w-full max-w-xl overflow-y-auto rounded-[28px] bg-white p-6 shadow-2xl sm:p-8",
               pageDir === "rtl" ? "text-right" : "text-left",
             ].join(" ")}
           >
-            <p className="text-xs font-black tracking-[0.16em] text-violet-500">BIZUPLY</p>
+            <p className="text-xs font-black tracking-[0.16em] text-violet-500">Bizuply</p>
             <h2 id="guided-demo-intro-title" className="mt-2 text-2xl font-black text-slate-900 sm:text-3xl">
-              {t("leftover.guided.readyTitle", "Your personal demo is ready")}
+              {t("leftover.guided.salesTitle", "See how Bizuply wins a customer")}
             </h2>
             <p className="mt-3 text-sm font-semibold leading-7 text-slate-600">
               {t(
-                "leftover.guided.readyBody",
-                "In a few minutes you will see how Bizuply brings business management together in one place."
+                "leftover.guided.salesBody",
+                "A short tour follows one lead from a Meta campaign into the CRM, an automatic WhatsApp reply, and a booked meeting. You can also open the full tour or look around on your own."
               )}
             </p>
-            <div className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3">
-              {INTRO_CATEGORIES.map((item) => {
-                const Icon = INTRO_ICONS[item.icon];
-                return (
-                  <div
-                    key={item.key}
-                    className="flex flex-col items-center gap-2 rounded-2xl border border-violet-100 bg-violet-50/50 px-3 py-4 text-center shadow-sm"
-                  >
-                    <span className="grid h-11 w-11 place-items-center rounded-2xl bg-white text-violet-700 shadow-sm ring-1 ring-violet-100">
-                      {Icon ? <Icon className="h-5 w-5" /> : null}
-                    </span>
-                    <p className="text-sm font-black leading-5 text-slate-800">
-                      {item.titleKey ? t(item.titleKey, item.title) : item.title}
-                    </p>
-                  </div>
-                );
-              })}
-            </div>
             <button
               type="button"
               autoFocus
-              onClick={() => void handleStart()}
+              onClick={() => void handleChooseTrack("sales")}
               className="mt-6 w-full rounded-2xl px-4 py-3 text-sm font-black text-white"
               style={{ background: BRAND }}
             >
-              {t("leftover.guided.start", "Start the demo")}
+              {t("leftover.guided.salesStart", "Start the short tour")}
+            </button>
+            <button
+              type="button"
+              onClick={() => void handleChooseTrack("detailed")}
+              className="mt-2 w-full rounded-2xl border border-slate-200 px-4 py-3 text-sm font-black text-slate-700"
+            >
+              {t("leftover.guided.detailedStart", "Open the full tour")}
             </button>
             <button
               type="button"
               onClick={() => void handleExploreAlone()}
-              className="mt-2 w-full rounded-2xl border border-slate-200 px-4 py-3 text-sm font-black text-slate-600"
+              className="mt-2 w-full rounded-2xl px-4 py-3 text-sm font-black text-slate-500"
             >
               {t("leftover.guided.exploreAlone", "I'll look around myself")}
             </button>
+            <p className="mt-5 text-xs font-black text-slate-400">
+              {t("leftover.guided.pickModule", "Or start from a module")}
+            </p>
+            <div className="mt-2 flex flex-wrap gap-2">
+              {INTRO_CATEGORIES.map((item) => (
+                <button
+                  key={item.key}
+                  type="button"
+                  onClick={() => void handleChooseTrack("sales", item.moduleKey)}
+                  className="min-h-11 rounded-full border border-violet-100 bg-violet-50 px-3 py-2 text-sm font-black text-slate-800"
+                >
+                  {item.titleKey ? t(item.titleKey, item.title) : item.title}
+                </button>
+              ))}
+            </div>
           </div>
         </div>
       ) : null}
@@ -1091,8 +1090,8 @@ export default function GuidedDemoEngine() {
       {showPostDemoFlow ? (
         <PostDemoFlow
           initialQuestionnaire={questionnaire}
-          onDefer={() => void handleExit()}
-          onDone={() => void handleExit()}
+          onDefer={() => setPostDemoHidden(true)}
+          onDone={() => setPostDemoHidden(true)}
         />
       ) : null}
 
