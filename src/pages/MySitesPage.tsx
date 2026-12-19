@@ -204,7 +204,7 @@ export default function MySitesPage() {
 
   // Capture missing/stale full-page screenshots in the background (static cards).
   useEffect(() => {
-    if (!sites.length) return;
+    if (!sites.length || isGuidedDemoActive()) return;
 
     let cancelled = false;
 
@@ -622,9 +622,6 @@ export default function MySitesPage() {
               return (
                 <article
                   key={site._id}
-                  data-demo-target={
-                    isGuidedDemoActive() && index === 0 ? "website-demo-site" : undefined
-                  }
                   className="group relative overflow-hidden rounded-[26px] border border-slate-200/90 bg-white shadow-[0_12px_32px_rgba(15,23,42,0.06)] transition duration-300 hover:-translate-y-1 hover:border-violet-200 hover:shadow-[0_22px_48px_rgba(76,29,149,0.12)]"
                 >
                   <button
@@ -704,6 +701,9 @@ export default function MySitesPage() {
                     <div className="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-3">
                       <button
                         type="button"
+                        data-demo-target={
+                          isGuidedDemoActive() && index === 0 ? "website-demo-site" : undefined
+                        }
                         onClick={() => openSite(site)}
                         className="inline-flex h-10 items-center justify-center gap-1.5 rounded-xl bg-slate-900 px-3 text-xs font-black text-white transition hover:bg-slate-800"
                       >

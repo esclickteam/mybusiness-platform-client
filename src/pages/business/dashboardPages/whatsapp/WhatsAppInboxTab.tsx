@@ -576,7 +576,6 @@ export default function WhatsAppInboxTab() {
               type="button"
               className="wa-inbox__send"
               aria-label={t("whatsapp.inbox.reply")}
-              data-demo-target="whatsapp-demo-send"
               disabled={!selectedPhone || !reply.trim() || sending || !sessionOpen}
               onClick={handleReply}
             >

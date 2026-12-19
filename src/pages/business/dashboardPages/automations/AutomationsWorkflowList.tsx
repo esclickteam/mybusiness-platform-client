@@ -264,6 +264,9 @@ export default function AutomationsWorkflowList({
                             ? t("automations.toolbar.pause")
                             : t("automations.toolbar.resume")
                         }
+                        data-demo-target={
+                          workflow.recipeId === "lead_no_response" ? "automations-demo-toggle" : undefined
+                        }
                         className={`ax-switch${status === "active" ? " is-on" : ""}`}
                         disabled={readOnly || (status !== "active" && status !== "paused")}
                         title={writeBlockedTitle}
@@ -348,6 +351,26 @@ export default function AutomationsWorkflowList({
                 </div>
               </div>
               <div className="ax-mobile-card__bottom">
+                <button
+                  type="button"
+                  role="switch"
+                  aria-checked={status === "active"}
+                  aria-label={
+                    status === "active"
+                      ? t("automations.toolbar.pause")
+                      : t("automations.toolbar.resume")
+                  }
+                  data-demo-target={
+                    workflow.recipeId === "lead_no_response" ? "automations-demo-toggle" : undefined
+                  }
+                  className={`ax-switch${status === "active" ? " is-on" : ""}`}
+                  disabled={readOnly || (status !== "active" && status !== "paused")}
+                  title={writeBlockedTitle}
+                  onClick={(event) => {
+                    event.stopPropagation();
+                    onToggleLifecycle(workflow);
+                  }}
+                />
                 <span className={`ax-badge ax-badge--${status}`}>
                   {getStatusLabel(status, t)}
                 </span>

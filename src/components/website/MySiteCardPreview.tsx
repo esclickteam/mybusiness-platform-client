@@ -59,8 +59,8 @@ function GuidedDemoPhotographyPreview() {
 
 /**
  * My Sites card preview — static full-page screenshot only.
- * A guided demo without its own screenshot shows the photography site,
- * not the generic template still.
+ * A guided demo always shows the photography site, even if a stored
+ * screenshot still points at the generic template still.
  */
 export default function MySiteCardPreview({
   site,
@@ -70,7 +70,6 @@ export default function MySiteCardPreview({
   const [failed, setFailed] = useState(false);
   if (
     isGuidedDemoActive() &&
-    !String(site.screenshotUrl || "").trim() &&
     String(site.templateKey || "").toLowerCase() === "studiora"
   ) {
     return <GuidedDemoPhotographyPreview />;
