@@ -191,6 +191,7 @@ const ACTION_OPTION_DEFS: Array<Omit<ActionOption, "label">> = [
   { value: "create_product_demo_link", supported: true },
   { value: "prepare_rep_demo", supported: true },
   { value: "mark_whatsapp_opt_out", supported: true },
+  { value: "verify_sales_purchase", supported: true },
   {
     value: "send_whatsapp",
     supported: true,
@@ -592,6 +593,13 @@ function buildRawFlowActionPalette(
       "mark_whatsapp_opt_out",
       t("automations.catalog.actionShort.mark_whatsapp_opt_out"),
       t("automations.catalog.actionDesc.mark_whatsapp_opt_out"),
+      true,
+      t
+    ),
+    actionItem(
+      "verify_sales_purchase",
+      t("automations.catalog.actionShort.verify_sales_purchase"),
+      t("automations.catalog.actionDesc.verify_sales_purchase"),
       true,
       t
     ),

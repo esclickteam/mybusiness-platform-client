@@ -968,7 +968,8 @@
         "wait_for_reply": "انتظار رد العميل",
         "create_product_demo_link": "إنشاء رابط عرض توضيحي",
         "prepare_rep_demo": "جدولة عرض مع مندوب",
-        "mark_whatsapp_opt_out": "تعليم العميل كرافض لواتساب"
+        "mark_whatsapp_opt_out": "تعليم العميل كرافض لواتساب",
+        "verify_sales_purchase": "التحقق من شراء الخطة المختارة"
       },
       "actionShort": {
         "whatsapp_template": "واتساب",
@@ -1002,7 +1003,8 @@
         "wait_for_reply": "انتظار الرد",
         "create_product_demo_link": "رابط العرض",
         "prepare_rep_demo": "عرض مع مندوب",
-        "mark_whatsapp_opt_out": "إلغاء"
+        "mark_whatsapp_opt_out": "إلغاء",
+        "verify_sales_purchase": "التحقق من الشراء"
       },
       "actionDesc": {
         "whatsapp_template": "يرسل قالب رسالة",
@@ -1036,7 +1038,8 @@
         "wait_for_reply": "ينتظر ضغط زر أو رداً حراً",
         "create_product_demo_link": "ينشئ رابط عرض حقيقي",
         "prepare_rep_demo": "يستخدم التقويم الفعلي أو ينشئ مهمة معاودة اتصال",
-        "mark_whatsapp_opt_out": "يوقف رسائل واتساب المستقبلية لهذا العميل"
+        "mark_whatsapp_opt_out": "يوقف رسائل واتساب المستقبلية لهذا العميل",
+        "verify_sales_purchase": "يتحقق من أن شراء الخطة المختارة مؤكد"
       },
       "conditions": {
         "no_response": "لم يتم التواصل",

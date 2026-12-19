@@ -966,7 +966,8 @@
         "wait_for_reply": "המתנה לתשובת הלקוח",
         "create_product_demo_link": "קישור להדגמה במערכת",
         "prepare_rep_demo": "תיאום הדגמה עם נציג",
-        "mark_whatsapp_opt_out": "סימון הסרה מוואטסאפ"
+        "mark_whatsapp_opt_out": "סימון הסרה מוואטסאפ",
+        "verify_sales_purchase": "אימות רכישה"
       },
       "actionShort": {
         "whatsapp_template": "וואטסאפ",
@@ -1000,7 +1001,8 @@
         "wait_for_reply": "המתנה לתשובה",
         "create_product_demo_link": "קישור הדגמה",
         "prepare_rep_demo": "הדגמה עם נציג",
-        "mark_whatsapp_opt_out": "הסרה"
+        "mark_whatsapp_opt_out": "הסרה",
+        "verify_sales_purchase": "אימות רכישה"
       },
       "actionDesc": {
         "whatsapp_template": "שולח תבנית הודעה",
@@ -1034,7 +1036,8 @@
         "wait_for_reply": "ממתין ללחיצה או לתשובה חופשית",
         "create_product_demo_link": "יוצר קישור הדגמה אמיתי מהמערכת",
         "prepare_rep_demo": "קובע לפי היומן החי או יוצר משימת חזרה",
-        "mark_whatsapp_opt_out": "מפסיק הודעות וואטסאפ עתידיות לליד"
+        "mark_whatsapp_opt_out": "מפסיק הודעות וואטסאפ עתידיות לליד",
+        "verify_sales_purchase": "בודק שהרכישה של המסלול שנבחר אומתה במערכת"
       },
       "conditions": {
         "no_response": "לא נוצר קשר",
