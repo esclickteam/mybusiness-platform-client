@@ -628,7 +628,7 @@ export default function AdminCrmWhatsAppInbox() {
                       <div className="mt-0.5 flex items-center justify-between gap-2">
                         <p className="truncate text-[13px] text-[#667781]">
                           {row.hasConversation
-                            ? row.lastMessage || "—"
+                            ? row.lastMessage || "הודעה ללא תוכן זמין"
                             : "אין שיחה עדיין"}
                         </p>
                         {row.unreadCount ? (

@@ -3,6 +3,16 @@ import API from "../../../../api";
 import type { PublicWhatsAppMessage } from "./whatsAppWebMessages";
 import { formatFileSize, isPdfDocument } from "./whatsappMedia";
 
+function fallbackWhatsAppBody(type: string) {
+  if (type === "image") return "📷 תמונה";
+  if (type === "video") return "🎬 סרטון";
+  if (type === "audio") return "🎵 הודעה קולית";
+  if (type === "document") return "📄 מסמך";
+  if (type === "sticker") return "🎭 סטיקר";
+  if (type === "button" || type === "interactive") return "תגובת כפתור";
+  return "הודעה ללא תוכן זמין";
+}
+
 type Props = {
   message: PublicWhatsAppMessage;
   customerId?: string | null;
@@ -361,7 +371,7 @@ export function WhatsAppMessageBody({
     type === "sticker";
   const text =
     message.caption ||
-    (type === "text" ? message.bodyPreview : "") ||
+    message.bodyPreview ||
     "";
 
   return (
@@ -374,7 +384,7 @@ export function WhatsAppMessageBody({
       ) : null}
       {!text && !isMedia ? (
         <p className="whitespace-pre-wrap break-words [overflow-wrap:anywhere]">
-          {message.bodyPreview || "—"}
+          {fallbackWhatsAppBody(type)}
         </p>
       ) : null}
     </div>
