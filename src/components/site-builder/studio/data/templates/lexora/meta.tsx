@@ -80,7 +80,7 @@ export const lexoraTemplateSeed = {
 export const lexoraTemplate = {
   id: "lexora",
   name: "Lexora",
-  author: "BizUply",
+  author: "Bizuply",
   category: "business",
   categoryLabel: "עסקים",
   priceLabel: "פרימיום",

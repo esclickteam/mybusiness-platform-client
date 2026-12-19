@@ -1,8 +1,8 @@
 {
   "entry": {
-    "text": "Hi! BizUply is an all-in-one business management system combining CRM, calendar, communication, and business collaborations — all in one place.\n\nHow can I help you today?",
+    "text": "Hi! Bizuply is an all-in-one business management system combining CRM, calendar, communication, and business collaborations — all in one place.\n\nHow can I help you today?",
     "buttons": [
-      { "label": "How BizUply helps my business", "next": "how_it_helps" },
+      { "label": "How Bizuply helps my business", "next": "how_it_helps" },
       { "label": "What’s included", "next": "features" },
       { "label": "Calendar & CRM", "next": "calendar_crm" },
       { "label": "Pricing & payments", "route": "/pricing" },
@@ -12,7 +12,7 @@
   },
 
   "how_it_helps": {
-    "text": "BizUply helps business owners replace scattered tools with one clear system.\n\nManage clients, time, communication, and collaborations from a single dashboard.",
+    "text": "Bizuply helps business owners replace scattered tools with one clear system.\n\nManage clients, time, communication, and collaborations from a single dashboard.",
     "buttons": [
       { "label": "Time & calendar management", "next": "time_calendar" },
       { "label": "Business collaborations", "next": "collaborations" },
@@ -22,7 +22,7 @@
   },
 
   "time_calendar": {
-    "text": "In BizUply, the calendar is part of the CRM.\n\nIt’s used to manage work time, tasks, internal meetings, collaborations, and follow-ups — not just client appointments.",
+    "text": "In Bizuply, the calendar is part of the CRM.\n\nIt’s used to manage work time, tasks, internal meetings, collaborations, and follow-ups — not just client appointments.",
     "buttons": [
       { "label": "Real-life use cases", "next": "calendar_examples" },
       { "label": "View demo", "route": "/register" },
@@ -39,7 +39,7 @@
   },
 
   "collaborations": {
-    "text": "BizUply includes a built-in business collaboration network.\n\nConnect with complementary businesses, manage referrals, and create structured partnerships that generate real revenue.",
+    "text": "Bizuply includes a built-in business collaboration network.\n\nConnect with complementary businesses, manage referrals, and create structured partnerships that generate real revenue.",
     "buttons": [
       { "label": "Who is this for?", "next": "collaborations_for" },
       { "label": "View demo", "route": "/register" },
@@ -56,7 +56,7 @@
   },
 
   "features": {
-    "text": "BizUply includes everything your business needs:\n\n• Professional business page\n• Full CRM for clients\n• Smart calendar inside the CRM\n• Messaging & chat\n• Ratings & reviews\n• Business collaborations\n• Insights & analytics\n\nAll included in one plan.",
+    "text": "Bizuply includes everything your business needs:\n\n• Professional business page\n• Full CRM for clients\n• Smart calendar inside the CRM\n• Messaging & chat\n• Ratings & reviews\n• Business collaborations\n• Insights & analytics\n\nAll included in one plan.",
     "buttons": [
       { "label": "View demo", "route": "/register" },
       { "label": "See pricing", "route": "/pricing" },
@@ -65,7 +65,7 @@
   },
 
   "calendar_crm": {
-    "text": "The calendar in BizUply is not a separate tool.\n\nIt’s fully integrated into the CRM and used to manage time, tasks, meetings, collaborations, and client follow-ups — all in one place.",
+    "text": "The calendar in Bizuply is not a separate tool.\n\nIt’s fully integrated into the CRM and used to manage time, tasks, meetings, collaborations, and client follow-ups — all in one place.",
     "buttons": [
       { "label": "Real-life examples", "next": "calendar_examples" },
       { "label": "View demo", "route": "/register" },
@@ -74,7 +74,7 @@
   },
 
   "pricing": {
-    "text": "BizUply offers one professional plan for all businesses.\n\nSame features. Same tools. Fair pricing.\n\nYou can choose how to pay:\n• Monthly subscription\n• Yearly subscription (discounted)",
+    "text": "Bizuply offers one professional plan for all businesses.\n\nSame features. Same tools. Fair pricing.\n\nYou can choose how to pay:\n• Monthly subscription\n• Yearly subscription (discounted)",
     "buttons": [
       { "label": "Payment details", "next": "payment_details" },
       { "label": "Start free trial", "route": "/register" },

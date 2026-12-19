@@ -918,7 +918,7 @@ export default function GuidedDemoEngine() {
             <div className="px-4 py-3">
               <div className="flex items-start justify-between gap-3">
                 <div className="min-w-0">
-                  <p className="truncate text-[11px] font-bold text-violet-700">{currentModuleTitle || "BizUply"}</p>
+                  <p className="truncate text-[11px] font-bold text-violet-700">{currentModuleTitle || "Bizuply"}</p>
                   <p className="mt-0.5 text-xs font-semibold text-slate-500">
                     {isFullDemo
                       ? t("leftover.guided.stepOf", "Step {{current}} of {{total}}", {
@@ -1009,7 +1009,7 @@ export default function GuidedDemoEngine() {
             <p className="mt-3 text-sm font-semibold leading-7 text-slate-600">
               {t(
                 "leftover.guided.readyBody",
-                "In a few minutes you will see how BizUply brings business management together in one place."
+                "In a few minutes you will see how Bizuply brings business management together in one place."
               )}
             </p>
             <div className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3">

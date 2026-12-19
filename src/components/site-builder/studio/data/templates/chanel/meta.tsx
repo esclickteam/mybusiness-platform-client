@@ -11,7 +11,7 @@ const CHANEL_PREVIEW_IMAGE =
 export const chanelTemplate = {
   id: "chanel",
   name: "chanel",
-  author: "BizUply",
+  author: "Bizuply",
 
   category: "store",
   categoryLabel: "חנות ואיקומרס",

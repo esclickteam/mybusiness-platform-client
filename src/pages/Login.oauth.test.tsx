@@ -106,7 +106,7 @@ afterEach(() => {
   localStorage.clear();
 });
 
-describe("BizUply social login", () => {
+describe("Bizuply social login", () => {
   it("keeps Google and Microsoft visible when the providers request fails", async () => {
     apiGet.mockImplementation(async (url: string) => {
       if (url === "/auth/oauth/providers") throw new Error("network");
@@ -140,7 +140,7 @@ describe("BizUply social login", () => {
     expect(screen.getByRole("alert").textContent).toContain("login.oauth.errors.cancelled");
   });
 
-  it("keeps BizUply existing_account on /login and never moves to WhatsApp API login", async () => {
+  it("keeps Bizuply existing_account on /login and never moves to WhatsApp API login", async () => {
     renderAt("/login?oauth_error=existing_account&provider=google");
     await screen.findByRole("alert");
     expect(screen.getByRole("alert").textContent).toContain("login.oauth.errors.existing_account");
@@ -192,7 +192,7 @@ describe("BizUply social login", () => {
     await waitFor(() => expect(loginWithToken).toHaveBeenCalled());
   });
 
-  it("can link with the existing BizUply password instead of OTP", async () => {
+  it("can link with the existing Bizuply password instead of OTP", async () => {
     apiPost.mockResolvedValue({ data: { success: true, oauth: "success" } });
     refreshAccessTokenOnce.mockResolvedValue("access-1");
     renderAt("/login?oauth=link_required&provider=google");

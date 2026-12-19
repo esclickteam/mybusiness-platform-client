@@ -1,7 +1,7 @@
 /** Client-side Owner review gate (mirrors server buildOwnerReviewGate). */
 
 const FIRSTBASE_LINES = [
-  "BizUply LLC",
+  "Bizuply LLC",
   "1007 N Orange St, 4th Floor, Suite #4889",
   "Wilmington, DE 19801, USA",
 ];

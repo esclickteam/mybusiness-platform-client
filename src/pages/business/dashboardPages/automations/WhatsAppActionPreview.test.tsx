@@ -164,7 +164,7 @@ describe("whatsApp action preview interpolation", () => {
         components: [
           { type: "HEADER", format: "IMAGE" },
           { type: "BODY", text: "Hello {{1}}, tap below." },
-          { type: "FOOTER", text: "BizUply" },
+          { type: "FOOTER", text: "Bizuply" },
           {
             type: "BUTTONS",
             buttons: [
@@ -179,7 +179,7 @@ describe("whatsApp action preview interpolation", () => {
     });
     expect(model.headerType).toBe("image");
     expect(model.body).toContain(WA_PREVIEW_SAMPLE_DATA.leadName);
-    expect(model.footer).toBe("BizUply");
+    expect(model.footer).toBe("Bizuply");
     expect(model.buttons.map((b) => b.text)).toEqual(["לאתר", "תודה"]);
   });
 });
@@ -207,7 +207,7 @@ describe("WhatsAppActionPreview", () => {
         template={tpl("new_lead_welcome")}
         mappings={DEFAULT_MAPPINGS.new_lead_welcome}
         recipientType="lead_phone"
-        senderLabel="מספר BizUply המנוהל"
+        senderLabel="מספר Bizuply המנוהל"
         hasSelection
       />
     );

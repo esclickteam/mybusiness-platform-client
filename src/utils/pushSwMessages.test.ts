@@ -62,10 +62,10 @@ describe("push SW message handling", () => {
 
   it("does not show a generic banner when title/body are missing", () => {
     expect(shouldShowWebPushBanner({ title: "", body: "יש לך התראה חדשה" })).toBe(false);
-    expect(shouldShowWebPushBanner({ title: "BizUply", body: "" })).toBe(false);
+    expect(shouldShowWebPushBanner({ title: "Bizuply", body: "" })).toBe(false);
     expect(
       shouldShowWebPushBanner({
-        title: "BizUply · ליד חדש",
+        title: "Bizuply · ליד חדש",
         body: "ליד חדש נכנס למערכת",
       })
     ).toBe(true);
@@ -74,14 +74,14 @@ describe("push SW message handling", () => {
   it("recognizes the legacy generic iOS banner", () => {
     expect(
       isLegacyGenericBanner({
-        title: "BizUply",
+        title: "Bizuply",
         body: "יש לך התראה חדשה",
         tag: "bizuply-notification",
       })
     ).toBe(true);
     expect(
       isLegacyGenericBanner({
-        title: "BizUply · ליד חדש",
+        title: "Bizuply · ליד חדש",
         body: "ליד חדש נכנס למערכת",
         tag: "bizuply-lead-1",
       })

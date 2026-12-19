@@ -36,13 +36,13 @@ export default function AdminCrmGuidedDemo() {
   return (
     <div className="min-h-screen bg-[#F7F4FF] px-4 py-8" dir="rtl" style={{ fontFamily: '"Assistant", "Rubik", sans-serif' }}>
       <div className="mx-auto max-w-3xl space-y-4">
-        <p className="text-xs font-black text-[#2541F5]">BizUply · דמו מודרך</p>
+        <p className="text-xs font-black text-[#2541F5]">Bizuply · דמו מודרך</p>
         <h1 className="text-3xl font-black text-purple-950">סיור קצר במערכת</h1>
         {error ? <p className="font-bold text-rose-700">{error}</p> : null}
         {data ? (
           <>
             <p className="font-bold text-slate-600">
-              זהו דמו חד־פעמי של המודולים שנבחרו עבורכם. הנתונים לדוגמה קיימים במערכת ההדגמה של BizUply.
+              זהו דמו חד־פעמי של המודולים שנבחרו עבורכם. הנתונים לדוגמה קיימים במערכת ההדגמה של Bizuply.
             </p>
             <div className="flex flex-wrap gap-2">
               {(data.moduleLabels || []).map((mod) => (

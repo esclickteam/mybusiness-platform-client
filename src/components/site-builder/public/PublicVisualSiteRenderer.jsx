@@ -2086,7 +2086,7 @@ function applyPublicSiteFavicon(faviconUrl) {
     )
     .forEach((node) => {
       const href = node.getAttribute("href") || "";
-      // Drop the shared BizUply shell icons; keep only the site favicon.
+      // Drop the shared Bizuply shell icons; keep only the site favicon.
       if (isDefaultBizuplyFaviconHref(href) || href !== url) {
         node.parentNode?.removeChild(node);
       }
@@ -3009,7 +3009,7 @@ export default function PublicVisualSiteRenderer({
     }
 
     if (import.meta.env.DEV) {
-      console.log("[BizUply Public Renderer]", {
+      console.log("[Bizuply Public Renderer]", {
         templateKey,
         activePageId: activePage?.id || "",
         activePageSlug: activePage?.slug || "",

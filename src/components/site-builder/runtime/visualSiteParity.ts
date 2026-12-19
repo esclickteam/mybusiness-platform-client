@@ -1,5 +1,5 @@
 /**
- * BizUply visual site parity contract
+ * Bizuply visual site parity contract
  *
  * Editor and public site must render the same document the same way:
  * 1. visual-react always uses template Component + visual data maps

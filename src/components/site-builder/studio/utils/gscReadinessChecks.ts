@@ -64,7 +64,7 @@ async function fetchOk(url: string, init?: RequestInit): Promise<{
 }
 
 /**
- * BizUply-controlled readiness checks only (no Google API / verify status).
+ * Bizuply-controlled readiness checks only (no Google API / verify status).
  * Uses public by-host API endpoints from the studio origin.
  */
 export async function runGscReadinessChecks(

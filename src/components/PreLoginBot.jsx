@@ -39,7 +39,7 @@ export default function PreLoginBot() {
         <button
           type="button"
           onClick={() => setOpen(true)}
-          aria-label="Ask BizUply"
+          aria-label="Ask Bizuply"
           className="group relative flex items-center gap-2.5 rounded-full border border-slate-100 !bg-white px-4 py-2.5 text-slate-800 shadow-[0_12px_30px_rgba(15,23,42,0.12)] transition duration-300 hover:-translate-y-0.5 hover:shadow-[0_18px_40px_rgba(15,23,42,0.16)]"
         >
           <span className="relative grid h-8 w-8 place-items-center rounded-full bg-gradient-to-br from-violet-100 via-sky-100 to-cyan-100 border border-violet-200/80 text-sm text-white shadow-md shadow-indigo-200">
@@ -49,7 +49,7 @@ export default function PreLoginBot() {
 
           <span className="text-left">
             <span className="block text-xs font-black leading-none text-slate-800">
-              Ask BizUply
+              Ask Bizuply
             </span>
             <span className="mt-0.5 block text-[10px] font-bold text-slate-500">
               Get help instantly
@@ -82,7 +82,7 @@ export default function PreLoginBot() {
 
                   <div>
                     <strong className="block text-lg font-black tracking-[-0.02em]">
-                      BizUply Assistant
+                      Bizuply Assistant
                     </strong>
                     <span className="mt-0.5 block text-xs font-semibold text-slate-300">
                       Smart guidance before you start

@@ -462,7 +462,7 @@ export function listLocalAiTemplates() {
   return LOCAL_SYSTEM_TEMPLATES.filter((t) => t.isAi);
 }
 
-/** Recipe keys whose services are live in BizUply — never hard-block as Coming Soon. */
+/** Recipe keys whose services are live in Bizuply — never hard-block as Coming Soon. */
 export const ACTIVE_SYSTEM_RECIPE_KEYS = new Set(
   LOCAL_SYSTEM_TEMPLATES.map((t) => t.recipeKey).filter(Boolean) as string[]
 );

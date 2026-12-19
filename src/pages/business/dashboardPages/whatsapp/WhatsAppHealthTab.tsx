@@ -58,7 +58,7 @@ function localizeHealthLabel(metric: WhatsAppHealthMetric, t: Translate) {
 
 function localizeHealthSource(source: string, t: Translate) {
   const sourceKey =
-    source === "BizUply message history"
+    source === "Bizuply message history"
       ? "history"
       : source === "Meta"
         ? "Meta"

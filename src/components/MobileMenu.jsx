@@ -31,7 +31,7 @@ export default function MobileMenu({ open, onClose, user, onLogout }) {
     user?.role === "business" && !user?.hasAccess ? businessNoAccessPath(user) : "/dashboard";
   const groups = marketingNav(normalizeMarketingLocale(i18n.language));
   const here = pathOf(location.pathname);
-  const logoAlt = i18n.language === "he" ? "ביזאפלי (BizUply)" : "BizUply";
+  const logoAlt = i18n.language === "he" ? "ביזאפלי (Bizuply)" : "Bizuply";
 
   const [screen, setScreen] = useState(null);
   const [held, setHeld] = useState(null);

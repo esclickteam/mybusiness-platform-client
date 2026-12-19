@@ -299,7 +299,7 @@ export default function AdminBizuplyCalendar() {
           <AdminModal
             open
             onClose={() => setSelected(null)}
-            eyebrow="יומן BizUply"
+            eyebrow="יומן Bizuply"
             title={selected.serviceName || "שיחה ראשונית"}
             subtitle={selected.contactName || "ללא שם"}
             size="sm"

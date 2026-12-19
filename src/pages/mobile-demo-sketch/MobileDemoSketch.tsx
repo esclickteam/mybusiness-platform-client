@@ -384,7 +384,7 @@ function DemoPlayer({ copy, he, poster }: { copy: Copy; he: boolean; poster: boo
         </div>
         <header className="mdsk-top" dir={he ? "rtl" : "ltr"}>
           <div className="mdsk-brand">
-            <img src="/brand/logo.png" alt="BizUply" />
+            <img src="/brand/logo.png" alt="Bizuply" />
           </div>
           <div className="mdsk-tools" aria-hidden="true">
             <Search size={16} />
@@ -457,7 +457,7 @@ export default function MobileDemoSketch() {
   return (
     <div className="mdsk-page" dir={he ? "rtl" : "ltr"} lang={he ? "he" : "en"}>
       <Helmet>
-        <title>{copy.title} | BizUply</title>
+        <title>{copy.title} | Bizuply</title>
         <meta name="robots" content="noindex, nofollow" />
       </Helmet>
       <div className="mdsk-wrap">

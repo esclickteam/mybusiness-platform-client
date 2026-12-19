@@ -24,29 +24,29 @@
     "seoDesc": "Read Bizuply's Terms of Service, including use of the platform, payments, privacy, user content, limitations of liability, and dispute resolution.",
     "badge": "Legal Center",
     "title": "Terms of Service",
-    "intro": "Please read these terms carefully before using BizUply's website, app, platform, tools, and services.",
+    "intro": "Please read these terms carefully before using Bizuply's website, app, platform, tools, and services.",
     "lastUpdatedChip": "Last updated: October 14, 2025",
     "asideTitle": "Terms overview",
     "asideText": "Quick navigation between the main legal sections.",
     "contactLabel": "Contact",
     "s1": {
       "h": "1. General",
-      "p1": "1.1. The BizUply website and/or mobile application, hereinafter: “the Company,” “BizUply,” “the Site,” “the System,” or “the App,” operate as a <strong>Software-as-a-Service (SaaS)</strong> platform intended for professional business management, customer communication, appointment scheduling, collaboration, and automation. The platform connects service providers and customers in order to streamline day-to-day operations and improve digital business efficiency.",
-      "p2": "1.2. Use of the Site, the App, and the System is subject to these Terms of Use, as well as any applicable law and regulation in the United States. Accessing or using BizUply's services constitutes your full and binding consent to comply with all provisions of this Agreement. If you do not agree to these terms, you must not use the Site, the App, or any of the Company's services.",
+      "p1": "1.1. The Bizuply website and/or mobile application, hereinafter: “the Company,” “Bizuply,” “the Site,” “the System,” or “the App,” operate as a <strong>Software-as-a-Service (SaaS)</strong> platform intended for professional business management, customer communication, appointment scheduling, collaboration, and automation. The platform connects service providers and customers in order to streamline day-to-day operations and improve digital business efficiency.",
+      "p2": "1.2. Use of the Site, the App, and the System is subject to these Terms of Use, as well as any applicable law and regulation in the United States. Accessing or using Bizuply's services constitutes your full and binding consent to comply with all provisions of this Agreement. If you do not agree to these terms, you must not use the Site, the App, or any of the Company's services.",
       "p3": "1.3. The Company reserves the right, at its sole discretion, to change, amend, update, or remove parts of these terms at any time, with or without prior notice. Any update takes effect immediately upon posting on the Site. Continued use of the platform after such a change constitutes full acceptance of the updated terms.",
       "p4": "1.4. These terms are written in English and may from time to time be translated for convenience into other languages. In the event of any conflict or inconsistency between translations, <strong>the English version shall prevail</strong>.",
       "p5": "1.5. These terms are drafted in the masculine form for grammatical convenience only and apply equally to all genders, individuals, and entities.",
       "p6": "1.6. Bizuply LLC is a limited liability company formed in Delaware, United States. These terms, the privacy policy, and any dispute arising out of or related to the platform or these terms are governed by the laws of the State of Delaware and applicable United States federal law, without regard to conflict-of-laws rules that would select another state's law. This choice does not displace a consumer, privacy, or accessibility right that the mandatory law of the customer's country does not allow a contract to waive. The Delaware file number and registered office are not stated because they were not supplied.",
-      "p7": "1.7. Users accessing BizUply from outside the United States acknowledge that the platform is operated from within the jurisdiction of the United States and agree that the collection, processing, and storage of their data are subject to the data protection laws and standards of the United States, including any applicable international framework. This acknowledgment does not waive a privacy or consumer right that the mandatory law of the user's country does not allow a contract to waive."
+      "p7": "1.7. Users accessing Bizuply from outside the United States acknowledge that the platform is operated from within the jurisdiction of the United States and agree that the collection, processing, and storage of their data are subject to the data protection laws and standards of the United States, including any applicable international framework. This acknowledgment does not waive a privacy or consumer right that the mandatory law of the user's country does not allow a contract to waive."
     },
     "s2": {
       "h": "2. Definitions",
       "intro": "For the purposes of this Agreement, the following definitions shall apply:",
-      "defs": "<strong>“The Company”</strong> – BizUply LLC, the operator and owner of the platform, including its affiliates, employees, partners, and contractors.<br /><strong>“The Site” / “The App”</strong> – BizUply's digital system, including all websites, domains, databases, APIs, code, infrastructure, interfaces, and related digital assets owned or managed by BizUply.<br /><strong>“The User”</strong> – any person, professional, business, organization, or other legal entity that accesses or uses the services for business management, communication, or collaboration purposes.<br /><strong>“Service Provider” / “Business”</strong> – any registered business or independent professional using the platform to create a business profile, manage appointments, customers, tasks, or communication through BizUply.<br /><strong>“Customer”</strong> – any person or entity that interacts with a business or service provider through the BizUply platform.<br /><strong>“The Services”</strong> – all features and functions provided by BizUply, including but not limited to CRM tools, messaging, appointment scheduling, automation, AI-driven insights, analytics, reputation management, collaboration tools, reviews, ratings, and business-page creation.<br /><strong>“Content”</strong> – any data, media, or material submitted, uploaded, transmitted, or displayed on the platform, including text, images, videos, logos, reviews, reports, analytics, or other user-generated material.<br /><strong>“Agreement”</strong> – this Terms of Use document, which constitutes a legally binding agreement between the User and BizUply. A Business Customer is a registered business buying the service for that business. An Individual Business User is a person buying the service to run or to start a business. A Consumer is a person buying outside a business. A person who buys the service to start a business may still be a consumer under the law of that person's country, and these labels do not decide that question. A Partner or Affiliate is a participant in the partner program. A SaaS Subscriber is a customer on a paid plan or a trial. The partner program's price, commission, renewal, and attribution are the ones shown at purchase. This sentence does not change those rates. Nothing in these terms promises income or profit."
+      "defs": "<strong>“The Company”</strong> – Bizuply LLC, the operator and owner of the platform, including its affiliates, employees, partners, and contractors.<br /><strong>“The Site” / “The App”</strong> – Bizuply's digital system, including all websites, domains, databases, APIs, code, infrastructure, interfaces, and related digital assets owned or managed by Bizuply.<br /><strong>“The User”</strong> – any person, professional, business, organization, or other legal entity that accesses or uses the services for business management, communication, or collaboration purposes.<br /><strong>“Service Provider” / “Business”</strong> – any registered business or independent professional using the platform to create a business profile, manage appointments, customers, tasks, or communication through Bizuply.<br /><strong>“Customer”</strong> – any person or entity that interacts with a business or service provider through the Bizuply platform.<br /><strong>“The Services”</strong> – all features and functions provided by Bizuply, including but not limited to CRM tools, messaging, appointment scheduling, automation, AI-driven insights, analytics, reputation management, collaboration tools, reviews, ratings, and business-page creation.<br /><strong>“Content”</strong> – any data, media, or material submitted, uploaded, transmitted, or displayed on the platform, including text, images, videos, logos, reviews, reports, analytics, or other user-generated material.<br /><strong>“Agreement”</strong> – this Terms of Use document, which constitutes a legally binding agreement between the User and Bizuply. A Business Customer is a registered business buying the service for that business. An Individual Business User is a person buying the service to run or to start a business. A Consumer is a person buying outside a business. A person who buys the service to start a business may still be a consumer under the law of that person's country, and these labels do not decide that question. A Partner or Affiliate is a participant in the partner program. A SaaS Subscriber is a customer on a paid plan or a trial. The partner program's price, commission, renewal, and attribution are the ones shown at purchase. This sentence does not change those rates. Nothing in these terms promises income or profit."
     },
     "s3": {
       "h": "3. Services Offered",
-      "p1": "3.1. BizUply provides an advanced <strong>Software-as-a-Service (SaaS)</strong> platform for the comprehensive management of small and medium-sized businesses (“SMBs”). The services are designed to help business owners organize, track, and automate their day-to-day operations through a unified, cloud-based system. Available features include, among others:",
+      "p1": "3.1. Bizuply provides an advanced <strong>Software-as-a-Service (SaaS)</strong> platform for the comprehensive management of small and medium-sized businesses (“SMBs”). The services are designed to help business owners organize, track, and automate their day-to-day operations through a unified, cloud-based system. Available features include, among others:",
       "list": [
         "Customer relationship management (CRM) for customers and leads",
         "Internal messaging and communication between businesses and customers",
@@ -58,19 +58,19 @@
         "An AI-powered business advisor for recommendations and smart automation",
         "Analytics dashboards and performance reports for optimization"
       ],
-      "p2": "3.2. The Company may, from time to time, expand, modify, limit, or discontinue certain features or services. BizUply reserves the right to make such changes at its sole discretion and without prior notice.",
+      "p2": "3.2. The Company may, from time to time, expand, modify, limit, or discontinue certain features or services. Bizuply reserves the right to make such changes at its sole discretion and without prior notice.",
       "p3": "3.3. All services, content, and tools provided through the platform are offered <strong>“as is” and “as available”</strong>, without any warranty of any kind, express or implied, including but not limited to merchantability, fitness for a particular purpose, accuracy, or reliability. The Company does not guarantee continuous availability or error-free operation of the platform.",
       "p4": "3.4. Certain services or features may be subject to additional terms, pricing, or subscription tiers. By activating such services, the User agrees to any relevant supplemental terms or pricing structure provided at the time of use."
     },
     "s4": {
       "h": "4. Registration & Use of the System",
-      "p1": "4.1. To access the full range of BizUply services, users are required to create an account by providing accurate and complete information, including but not limited to their full name, a valid email address, phone number, business name, and payment details where relevant.",
+      "p1": "4.1. To access the full range of Bizuply services, users are required to create an account by providing accurate and complete information, including but not limited to their full name, a valid email address, phone number, business name, and payment details where relevant.",
       "p2": "4.2. The User agrees to keep their login credentials confidential and is solely responsible for all activity that occurs under their account, whether authorized or not. The Company shall not be liable for any damage, loss, or unauthorized access resulting from failure to maintain proper account security.",
       "p3": "4.3. The User agrees to notify the Company immediately of any suspected unauthorized access or security breach related to their account. Failure to do so may result in suspension or termination of access to the platform.",
       "p4": "4.4. The Company reserves the right to suspend, restrict, or permanently delete any account that violates these terms, infringes intellectual property rights, distributes harmful or unlawful content, or engages in activity that may harm the integrity of the platform or other users.",
-      "p5": "4.5. The Company further reserves the right to remove any business, profile, content, or uploaded material that, in its sole discretion, is deemed inappropriate, misleading, fraudulent, offensive, or inconsistent with BizUply's brand values or its legal obligations, without any obligation to provide prior notice or justification.",
+      "p5": "4.5. The Company further reserves the right to remove any business, profile, content, or uploaded material that, in its sole discretion, is deemed inappropriate, misleading, fraudulent, offensive, or inconsistent with Bizuply's brand values or its legal obligations, without any obligation to provide prior notice or justification.",
       "p6": "4.6. Creating multiple or duplicate accounts to abuse trial periods, referral programs, or promotions is strictly prohibited. The Company may terminate or merge such accounts and cancel any related benefits without a refund.",
-      "p7": "4.7. Upon registration, the User grants BizUply a limited, non-exclusive, worldwide, royalty-free license to store, process, and display the information provided, solely for the purpose of providing and improving the services in accordance with the Company's <strong>Privacy Policy</strong>."
+      "p7": "4.7. Upon registration, the User grants Bizuply a limited, non-exclusive, worldwide, royalty-free license to store, process, and display the information provided, solely for the purpose of providing and improving the services in accordance with the Company's <strong>Privacy Policy</strong>."
     },
     "s5": {
       "h": "5. Privacy & Data Protection",
@@ -79,7 +79,7 @@
       "list1": [
         "<strong>Personally Identifiable Information (PII):</strong> such as full name, email address, phone number, business name, billing address, and payment information, as provided during registration or the use of premium features.",
         "<strong>Technical data:</strong> including IP address, device identifiers, browser type, operating system, connection logs, session duration, geographic location where permitted, and other diagnostic data.",
-        "<strong>Business data:</strong> such as CRM records, appointments, communications, notes, tasks, and statistical usage information generated by the User within the BizUply system."
+        "<strong>Business data:</strong> such as CRM records, appointments, communications, notes, tasks, and statistical usage information generated by the User within the Bizuply system."
       ],
       "p3": "5.3. The purposes for which data is collected and processed include:",
       "list2": [
@@ -110,7 +110,7 @@
       "p7": "5.7. The Site and the App use cookies and similar technologies for basic functionality, security, and the measurement described in section 5.9. Section 5.9 states which measurement tool loads and on which page.",
       "p8": "5.8. Users may disable or restrict cookies through their browser settings; however, as a result, certain features of the platform may not function properly.",
       "p9": "5.9. This site does not load Google Analytics, Google Tag Manager, or reCAPTCHA. The Meta Pixel, identifier 1427327632368128, is not loaded on a published customer site. On the marketing homepage and the other platform pages, the pixel loads only when the cookie bizuply_tracking equals all. If the cookie is missing or equals essential, the pixel does not load. Choosing essential revokes measurement at once: further pixel events are not sent, the measurement cookies are deleted, and, if the pixel was already loaded, the page reloads so the pixel script does not start again. Clearing the choice on the privacy page deletes the cookie and reloads the page, so the choice is asked again. The choice stays in a cookie on this browser for 180 days, including when the visitor moves between platform pages and when the visitor returns. A checkout event is sent from registration only when the cookie equals all and measurement has not been revoked. Cloudflare Turnstile loads only on a screen that has a site key configured.",
-      "p10": "For more information about how BizUply collects, uses, and protects data, please review our detailed <strong>Privacy Policy</strong>, which forms an integral part of these Terms of Use."
+      "p10": "For more information about how Bizuply collects, uses, and protects data, please review our detailed <strong>Privacy Policy</strong>, which forms an integral part of these Terms of Use."
     },
     "s6": {
       "h": "6. User-Generated Content",
@@ -128,9 +128,9 @@
     "s7": {
       "h": "7. Payments, Pricing & Refund Policy",
       "notice": "<strong>⚖️ Legal notice:</strong> This section must be read together with Section 13 “Waiver of Claims, Refunds, and Limitation of Actions,” which further clarifies the User's waiver of any right to claim, dispute, or request refunds for any reason.",
-      "p1": "7.1. Access to a paid BizUply plan requires an active subscription. Platform subscriptions are paid through Stripe. Stripe is used for some merchant-store payments, and PayPal is used for some store-order confirmations. A payment is subject to the terms of the processor that handles it.",
+      "p1": "7.1. Access to a paid Bizuply plan requires an active subscription. Platform subscriptions are paid through Stripe. Stripe is used for some merchant-store payments, and PayPal is used for some store-order confirmations. A payment is subject to the terms of the processor that handles it.",
       "p2": "7.2. Unless otherwise stated, <strong>all payments are final and non-refundable</strong>. This includes early cancellations, unused service periods, account deactivation, or dissatisfaction with the service. Once a subscription is purchased, it will remain active for the entire purchased period and <strong>cannot be shortened, paused, or refunded</strong>, even if the User decides to stop using the platform or terminates their account.",
-      "p3": "7.3. The User acknowledges and agrees that any refund, credit, or adjustment shall be determined solely at the <strong>Company's sole discretion</strong>. BizUply has no legal or financial obligation to issue refunds under any circumstances. The User expressly waives any right to request chargebacks, open refund claims through payment providers, or demand restitution by any means.",
+      "p3": "7.3. The User acknowledges and agrees that any refund, credit, or adjustment shall be determined solely at the <strong>Company's sole discretion</strong>. Bizuply has no legal or financial obligation to issue refunds under any circumstances. The User expressly waives any right to request chargebacks, open refund claims through payment providers, or demand restitution by any means.",
       "p4": "7.4. In cases of account suspension, restriction, or removal due to a violation of these terms, improper use, abusive conduct, or unlawful activity, the Company reserves the right to <strong>terminate the User's subscription immediately</strong> without prior notice. In such cases, <strong>no refund, credit, or compensation</strong> will be provided for the remainder of the subscription period.",
       "p5": "7.5. The Company may modify, suspend, or discontinue paid features or services at any time and without liability, provided that such actions do not violate active billing obligations under applicable U.S. consumer protection laws.",
       "trialsTitle": "Trial Periods, Renewals & Cancellations",
@@ -145,7 +145,7 @@
     },
     "s8": {
       "h": "8. Limitation of Liability",
-      "p1": "8.1. The services provided by BizUply are offered solely <strong>“as is” and “as available”</strong>. The Company makes no representations or warranties of any kind, express or implied, including but not limited to warranties of merchantability, fitness for a particular purpose, accuracy, reliability, or non-infringement.",
+      "p1": "8.1. The services provided by Bizuply are offered solely <strong>“as is” and “as available”</strong>. The Company makes no representations or warranties of any kind, express or implied, including but not limited to warranties of merchantability, fitness for a particular purpose, accuracy, reliability, or non-infringement.",
       "p2": "8.2. The Company does not warrant that the platform or its services will be uninterrupted, secure, error-free, or continuously available. Access may be affected by factors beyond the Company's reasonable control, including but not limited to maintenance, updates, third-party system failures, or network disruptions.",
       "p3": "8.3. To the maximum extent permitted by law, the Company, its officers, employees, partners, and affiliates shall not be liable for any indirect, incidental, special, consequential, punitive, or exemplary damages arising out of or related to:",
       "list": [
@@ -156,7 +156,7 @@
         "Any act, omission, or negligence of third-party service providers."
       ],
       "p4": "8.4. In any event, the Company's total aggregate liability, whether in contract, tort, negligence, or otherwise, shall not exceed the total amount paid by the User to the Company during the <strong>thirty (30) days</strong> preceding the event giving rise to the claim.",
-      "p5": "8.5. The User acknowledges that BizUply does not provide legal, financial, or tax advice. Any business decision made through the platform is the sole responsibility of the User.",
+      "p5": "8.5. The User acknowledges that Bizuply does not provide legal, financial, or tax advice. Any business decision made through the platform is the sole responsibility of the User.",
       "p6": "8.6. The Company shall not be liable for disruptions or damages caused by external factors, including but not limited to cyberattacks, hardware or software failures, internet service provider outages, data-center failures, or third-party integrations.",
       "p7": "8.7. Certain jurisdictions do not allow the exclusion or limitation of certain damages or liability. In such cases, the Company's liability shall be limited to the minimum extent permitted by applicable law."
     },
@@ -168,19 +168,19 @@
     },
     "s10": {
       "h": "10. Intellectual Property",
-      "p1": "10.1. All intellectual property rights in and related to the platform, including but not limited to software code, architecture, algorithms, databases, user interfaces, designs, text, graphics, trademarks, trade names, service marks, videos, and other content, collectively “BizUply Materials,” are and shall remain the sole property of BizUply or its licensors.",
+      "p1": "10.1. All intellectual property rights in and related to the platform, including but not limited to software code, architecture, algorithms, databases, user interfaces, designs, text, graphics, trademarks, trade names, service marks, videos, and other content, collectively “Bizuply Materials,” are and shall remain the sole property of Bizuply or its licensors.",
       "p2": "10.2. Except as expressly permitted in writing by the Company, no part of the Site, the App, or the System may be copied, modified, distributed, republished, displayed, transmitted, reverse-engineered, decompiled, or otherwise exploited for any commercial or non-commercial purpose.",
       "p3": "10.3. Users are granted a limited, non-exclusive, non-transferable, and revocable license to access and use the platform solely for lawful business purposes, in accordance with these terms.",
       "p4": "10.4. All third-party logos, brands, and trademarks appearing within the platform are the property of their respective owners. Their inclusion does not imply endorsement or affiliation.",
       "p5": "10.5. Businesses or users who upload or provide content to the platform represent that they own or have obtained all rights, licenses, and permissions necessary for such content, and that it does not infringe the intellectual property or proprietary rights of any third party.",
-      "p6": "10.6. Any feedback, ideas, or suggestions provided by users to the Company may be used freely by BizUply for product improvement, without obligation or compensation to the User."
+      "p6": "10.6. Any feedback, ideas, or suggestions provided by users to the Company may be used freely by Bizuply for product improvement, without obligation or compensation to the User."
     },
     "s11": {
       "h": "11. Accessibility",
       "p1": "11.1. The Company wants the platform to be usable by people with disabilities. A conformance audit against WCAG 2.1 Level AA has not been completed, and this draft does not claim that conformance. On 6 November 2026, Hebrew and English public pages were checked at desktop width and at 390 pixels for language, direction, and horizontal overflow, and one contrast correction was made. A full screen-reader pass and a review of every template were not done. A person who needs help can write to support@bizuply.com. A coordinator's name and telephone number were not supplied. The ADA, the European Accessibility Act, the UK Equality Act 2010, and Israel's accessibility regulations and Standard 5568 may apply only when their own conditions are met. This section does not decide that any of them applies.",
       "p2": "11.2. The Company works continuously to improve accessibility features and the user experience across all supported devices and browsers.",
       "p3": "11.3. If users encounter any accessibility barriers or need assistance, they may contact <strong>support@bizuply.com</strong>. The Company will make reasonable efforts to review and address the request within a commercially reasonable time frame, subject to technological feasibility.",
-      "p4": "11.4. BizUply may offer accessibility accommodations such as text enlargement, color-contrast changes, screen-reader compatibility, and simplified navigation modes where relevant."
+      "p4": "11.4. Bizuply may offer accessibility accommodations such as text enlargement, color-contrast changes, screen-reader compatibility, and simplified navigation modes where relevant."
     },
     "s12": {
       "h": "12. Changes, Termination & Suspension",
@@ -198,10 +198,10 @@
     },
     "s13": {
       "h": "13. Waiver of Claims, Refunds & Limitation of Actions",
-      "p1": "13.1. The User hereby irrevocably waives, to the maximum extent permitted by applicable law, any claim, demand, legal proceeding, refund request, chargeback, or cause of action against BizUply, its parent company, subsidiaries, affiliates, officers, directors, employees, agents, and licensors, arising out of or related to the use of the platform, the services, payments, billing, or any other engagement with the Company.",
-      "p2": "13.2. The User acknowledges and agrees that <strong>all payments made to BizUply are final and non-refundable</strong>. No refund, credit, or compensation will be provided for early cancellation, dissatisfaction, downtime, technical issues, or discontinuation of use of the services. Any refund or credit, in whole or in part, as a matter of goodwill, shall be determined solely at the <strong>Company's sole discretion</strong>, and the Company shall have no obligation of any kind to provide such refunds under any circumstances.",
-      "p3": "13.3. The User expressly and irrevocably waives the right to initiate, participate in, or assist in any <strong>class action, collective action, representative proceeding, or group claim</strong> against BizUply, its affiliates, or representatives. Any dispute or claim shall be handled <strong>on an individual basis only</strong>.",
-      "p4": "13.4. This waiver includes, without limitation, any claim for negligence, breach of contract, misrepresentation, loss of profits, business interruption, damage to reputation, or any other alleged direct, indirect, or consequential damage. The User fully understands and agrees that by using the platform they release BizUply from any liability or responsibility for financial or business outcomes arising from the use or misuse of the services.",
+      "p1": "13.1. The User hereby irrevocably waives, to the maximum extent permitted by applicable law, any claim, demand, legal proceeding, refund request, chargeback, or cause of action against Bizuply, its parent company, subsidiaries, affiliates, officers, directors, employees, agents, and licensors, arising out of or related to the use of the platform, the services, payments, billing, or any other engagement with the Company.",
+      "p2": "13.2. The User acknowledges and agrees that <strong>all payments made to Bizuply are final and non-refundable</strong>. No refund, credit, or compensation will be provided for early cancellation, dissatisfaction, downtime, technical issues, or discontinuation of use of the services. Any refund or credit, in whole or in part, as a matter of goodwill, shall be determined solely at the <strong>Company's sole discretion</strong>, and the Company shall have no obligation of any kind to provide such refunds under any circumstances.",
+      "p3": "13.3. The User expressly and irrevocably waives the right to initiate, participate in, or assist in any <strong>class action, collective action, representative proceeding, or group claim</strong> against Bizuply, its affiliates, or representatives. Any dispute or claim shall be handled <strong>on an individual basis only</strong>.",
+      "p4": "13.4. This waiver includes, without limitation, any claim for negligence, breach of contract, misrepresentation, loss of profits, business interruption, damage to reputation, or any other alleged direct, indirect, or consequential damage. The User fully understands and agrees that by using the platform they release Bizuply from any liability or responsibility for financial or business outcomes arising from the use or misuse of the services.",
       "p5": "13.5. To the extent permitted by law, any claim or cause of action arising out of or related to these terms must be filed within <strong>one (1) year</strong> after the claim arose; otherwise, it shall be permanently barred. After this period, the User shall have no right to take any legal or financial action against the Company.",
       "mandatoryScope": "13.6. The waivers in this section 13, including the class or collective action waiver, and the arbitration clause in section 14, are not represented as enforceable against every customer in every country. They operate only to the extent the law that mandatorily protects that customer allows them. A customer keeps any right that law does not permit this contract to remove. The waiver text above is kept as the company's position where that law allows it."
     },
@@ -215,13 +215,13 @@
     },
     "s15": {
       "h": "15. Contact Details",
-      "intro": "For questions, inquiries, legal notices, or privacy-related requests, please contact BizUply at:",
+      "intro": "For questions, inquiries, legal notices, or privacy-related requests, please contact Bizuply at:",
       "list": [
         "<strong>Email:</strong> support@bizuply.com",
         "<strong>Business address:</strong> A street address is not stated. None was verified. The company is Bizuply LLC, formed in Delaware, United States. The Delaware file number and registered office were not supplied."
       ],
       "p1": "The Company strives to respond to all inquiries within a reasonable time frame, typically within <strong>5–10 business days</strong>.",
-      "p2": "These terms constitute the entire agreement between the User and BizUply regarding the use of the platform, and supersede any prior oral or written understanding. If any provision is found unenforceable, the remaining provisions shall remain in full force and effect.",
+      "p2": "These terms constitute the entire agreement between the User and Bizuply regarding the use of the platform, and supersede any prior oral or written understanding. If any provision is found unenforceable, the remaining provisions shall remain in full force and effect.",
       "lastUpdatedLabel": "Last updated",
       "lastUpdatedValue": "October 2025"
     }
@@ -231,7 +231,7 @@
     "metaDescription": "Read Bizuply's Privacy Policy, including how we collect, use, store, protect, and share user and business data.",
     "badge": "Privacy Center",
     "title": "Privacy Policy",
-    "intro": "This Privacy Policy explains how BizUply collects, stores, uses, and protects personal and business information across the platform.",
+    "intro": "This Privacy Policy explains how Bizuply collects, stores, uses, and protects personal and business information across the platform.",
     "lastUpdatedLabel": "Last updated:",
     "lastUpdatedDate": "August 9, 2026",
     "overviewTitle": "Policy Overview",
@@ -261,28 +261,28 @@
     ],
     "s1": {
       "h": "1. Introduction",
-      "p1": "This Privacy Policy explains how <strong>BizUply</strong>, privately owned and operated under the laws of the United States, collects, stores, uses, and protects the personal information of its users and business customers (“Users,” “Businesses,” or “you”). By using the BizUply platform, you agree to the terms described in this document.",
+      "p1": "This Privacy Policy explains how <strong>Bizuply</strong>, privately owned and operated under the laws of the United States, collects, stores, uses, and protects the personal information of its users and business customers (“Users,” “Businesses,” or “you”). By using the Bizuply platform, you agree to the terms described in this document.",
       "p2": "Bizuply LLC is a limited liability company formed in Delaware, United States. It provides business-management software, customer communication, and AI features when those features are used. No street address was verified, so none is stated.",
       "p3": "This Privacy Policy applies to all of our products, services, websites, and applications (the “Platform”) and describes in detail how we process data, what information we collect, and what rights you have with respect to your information.",
-      "p4": "By accessing or using our Platform, you acknowledge that you have read and understood this Privacy Policy. If you do not agree, please do not use BizUply or any of its services."
+      "p4": "By accessing or using our Platform, you acknowledge that you have read and understood this Privacy Policy. If you do not agree, please do not use Bizuply or any of its services."
     },
     "s2": {
       "h": "2. Scope and Applicability",
-      "p1": "This Privacy Policy applies to all users, including businesses, employees, administrators, affiliates, and website visitors who interact with BizUply in any manner, whether through desktop, mobile applications, API integrations, or third-party add-ons.",
+      "p1": "This Privacy Policy applies to all users, including businesses, employees, administrators, affiliates, and website visitors who interact with Bizuply in any manner, whether through desktop, mobile applications, API integrations, or third-party add-ons.",
       "p2": "This policy describes how personal and non-personal information is handled. It does not state that the company complies with any particular privacy statute. A privacy law applies only when its own conditions are met. No compliance audit was completed.",
-      "p3": "This policy does not apply to third-party services, links, or integrations that are not owned or operated by BizUply. We encourage you to review their privacy policies before engaging with them."
+      "p3": "This policy does not apply to third-party services, links, or integrations that are not owned or operated by Bizuply. We encourage you to review their privacy policies before engaging with them."
     },
     "s3": {
       "h": "3. Definitions",
-      "p1": "<strong>“BizUply”</strong> – Bizuply LLC, a limited liability company formed in Delaware, United States. Its Delaware file number, registered office, and any street address were not supplied and are not stated.",
-      "p2": "<strong>“The Platform”</strong> – includes all BizUply products, websites, systems, servers, applications, APIs, AI modules, CRM dashboards, automation tools, and related software infrastructure.",
-      "p3": "<strong>“User”</strong> – any natural or legal person who uses BizUply's services, including business owners, employees, customers, or website visitors.",
+      "p1": "<strong>“Bizuply”</strong> – Bizuply LLC, a limited liability company formed in Delaware, United States. Its Delaware file number, registered office, and any street address were not supplied and are not stated.",
+      "p2": "<strong>“The Platform”</strong> – includes all Bizuply products, websites, systems, servers, applications, APIs, AI modules, CRM dashboards, automation tools, and related software infrastructure.",
+      "p3": "<strong>“User”</strong> – any natural or legal person who uses Bizuply's services, including business owners, employees, customers, or website visitors.",
       "p4": "<strong>“Personal Information”</strong> – data that identifies or can reasonably identify an individual, including but not limited to name, email, phone number, address, payment details, business profile data, and digital identifiers such as IP addresses or cookies.",
-      "p5": "<strong>“Third Parties”</strong> – external entities engaged by BizUply for hosting, payment processing, analytics, or communication purposes, subject to binding confidentiality and data protection agreements."
+      "p5": "<strong>“Third Parties”</strong> – external entities engaged by Bizuply for hosting, payment processing, analytics, or communication purposes, subject to binding confidentiality and data protection agreements."
     },
     "s4": {
       "h": "4. Data We Collect",
-      "p1": "BizUply collects both personal and non-personal data necessary to provide, improve, and secure its services. Data collection may occur directly from you, automatically through your device, or from verified business integrations.",
+      "p1": "Bizuply collects both personal and non-personal data necessary to provide, improve, and secure its services. Data collection may occur directly from you, automatically through your device, or from verified business integrations.",
       "h1": "4.1. Personal Data You Provide",
       "list1": [
         "Full name, email, and phone number",
@@ -308,7 +308,7 @@
     },
     "s5": {
       "h": "5. How We Use Your Data",
-      "p1": "BizUply uses the information collected solely for legitimate business purposes related to operating and improving its Platform. We do not sell or rent personal data under any circumstances.",
+      "p1": "Bizuply uses the information collected solely for legitimate business purposes related to operating and improving its Platform. We do not sell or rent personal data under any circumstances.",
       "list": [
         "To provide and maintain our services and customer accounts",
         "To process payments, invoices, and billing cycles",
@@ -323,7 +323,7 @@
     },
     "s6": {
       "h": "6. Data Sharing and Third Parties",
-      "p1": "BizUply does not sell or trade personal data. It may share limited information with a provider only where that is needed to operate the platform, to meet a legal duty, or to provide the service. No security certification is claimed.",
+      "p1": "Bizuply does not sell or trade personal data. It may share limited information with a provider only where that is needed to operate the platform, to meet a legal duty, or to provide the service. No security certification is claimed.",
       "h1": "6.1. Authorized Service Providers",
       "p2": "We may share data with carefully selected third-party service providers who assist us with:",
       "list": [
@@ -352,53 +352,53 @@
       ],
       "h2": "8.2. Managing Cookies",
       "p2": "Users may disable cookies through their browser settings. However, disabling essential cookies may affect functionality or access to certain system features.",
-      "p3": "BizUply does not respond to browser “Do Not Track” signals. For more information, contact us at <strong>support@bizuply.com</strong>."
+      "p3": "Bizuply does not respond to browser “Do Not Track” signals. For more information, contact us at <strong>support@bizuply.com</strong>."
     },
     "s9": {
       "h": "9. Data Retention and Security",
-      "p1": "BizUply keeps personal and business data to operate the service, to meet a legal duty, and to prevent misuse or fraud. A general process that deletes or anonymizes every record when it is no longer needed was not found in the product. This policy does not state a fixed retention period.",
-      "p2": "The public site is served over HTTPS. Encryption at rest, firewalls, intrusion detection, and two-factor authentication were not found in the product review and are not claimed. No online system is free of risk. By using BizUply, you acknowledge the inherent risk of transmitting data over the internet.",
+      "p1": "Bizuply keeps personal and business data to operate the service, to meet a legal duty, and to prevent misuse or fraud. A general process that deletes or anonymizes every record when it is no longer needed was not found in the product. This policy does not state a fixed retention period.",
+      "p2": "The public site is served over HTTPS. Encryption at rest, firewalls, intrusion detection, and two-factor authentication were not found in the product review and are not claimed. No online system is free of risk. By using Bizuply, you acknowledge the inherent risk of transmitting data over the internet.",
       "p3": "A written security-incident procedure with a fixed notice time was not found. Where a law that applies requires notice, that law sets the duty."
     },
     "s10": {
       "h": "10. User Rights",
       "p1": "Where a privacy law that covers the person grants one of the following rights, the person may send a request to support@bizuply.com. This list is not a statement that any one privacy statute applies to every user.",
       "list": [
-        "The right to access personal data stored by BizUply",
+        "The right to access personal data stored by Bizuply",
         "The right to correct or update inaccurate information",
         "The right to request deletion (“the right to be forgotten”)",
         "The right to receive a copy of personal data (“data portability”)",
         "The right to object to processing or marketing use"
       ],
-      "p2": "Requests must be submitted in writing to <strong>support@bizuply.com</strong>. BizUply may verify the requester's identity. A response within 30 business days is not an implemented process. The deadline, if any, is the one required by a law that covers the request."
+      "p2": "Requests must be submitted in writing to <strong>support@bizuply.com</strong>. Bizuply may verify the requester's identity. A response within 30 business days is not an implemented process. The deadline, if any, is the one required by a law that covers the request."
     },
     "s11": {
       "h": "11. Refunds, Payments, and Legal Waiver",
-      "p1": "All payments, subscriptions, and service fees paid to BizUply are final and non-refundable under any circumstances, including but not limited to account closure, user dissatisfaction, technical issues, downtime, or business suspension.",
-      "p2": "By using BizUply, the user expressly agrees and acknowledges that:",
+      "p1": "All payments, subscriptions, and service fees paid to Bizuply are final and non-refundable under any circumstances, including but not limited to account closure, user dissatisfaction, technical issues, downtime, or business suspension.",
+      "p2": "By using Bizuply, the user expressly agrees and acknowledges that:",
       "list": [
         "No refund, credit, or compensation will be granted for any reason whatsoever.",
-        "The user waives any right to claim damages, initiate legal proceedings, or demand monetary relief against BizUply, its owners, employees, partners, or affiliates.",
-        "BizUply shall not be liable for any indirect, consequential, or incidental losses, including loss of profits, loss of data, or reputational harm."
+        "The user waives any right to claim damages, initiate legal proceedings, or demand monetary relief against Bizuply, its owners, employees, partners, or affiliates.",
+        "Bizuply shall not be liable for any indirect, consequential, or incidental losses, including loss of profits, loss of data, or reputational harm."
       ],
-      "p3": "The user acknowledges full understanding that use of the BizUply platform is entirely at their own discretion and risk.",
+      "p3": "The user acknowledges full understanding that use of the Bizuply platform is entirely at their own discretion and risk.",
       "p4": "No oral or written communication overrides the payment terms above, except a mandatory consumer right that this contract cannot waive. The governing law and courts are the Delaware clause in the terms, sections 1.6 and 14."
     },
     "s12": {
       "h": "12. Limitation of Liability",
-      "p1": "BizUply provides its services “as is” and “as available.” We make no warranty as to continuous operation, accuracy, completeness, or fitness for any purpose.",
-      "p2": "To the maximum extent permitted by law, BizUply and its affiliates disclaim all liability for any direct, indirect, incidental, consequential, or punitive damages arising from the use of, or inability to use, the Platform.",
-      "p3": "In any event, BizUply's total liability shall not exceed the amount paid by the user in the thirty (30) days preceding the event giving rise to the claim."
+      "p1": "Bizuply provides its services “as is” and “as available.” We make no warranty as to continuous operation, accuracy, completeness, or fitness for any purpose.",
+      "p2": "To the maximum extent permitted by law, Bizuply and its affiliates disclaim all liability for any direct, indirect, incidental, consequential, or punitive damages arising from the use of, or inability to use, the Platform.",
+      "p3": "In any event, Bizuply's total liability shall not exceed the amount paid by the user in the thirty (30) days preceding the event giving rise to the claim."
     },
     "s13": {
       "h": "13. Data Location and International Transfers",
       "p1": "The product repository does not record a storage region. This policy does not state that personal or business data is stored in one named place. MongoDB, Railway, and the other providers named in the service may process information where they operate.",
       "p2": "The repository does not show that storage or transfer is limited to the United States. A provider used by the service may process information where it operates. No standard contractual clause or equivalent-security agreement is claimed.",
-      "p3": "Using BizUply does not mean that a user's information is subject only to United States law. A mandatory privacy law that covers that user still applies."
+      "p3": "Using Bizuply does not mean that a user's information is subject only to United States law. A mandatory privacy law that covers that user still applies."
     },
     "s14": {
       "h": "14. Policy Updates and Notices",
-      "p1": "BizUply reserves the right to change, update, or amend this Privacy Policy at any time, at its sole discretion. The latest version will be published on our official website at <strong>www.bizuply.com/privacy</strong>.",
+      "p1": "Bizuply reserves the right to change, update, or amend this Privacy Policy at any time, at its sole discretion. The latest version will be published on our official website at <strong>www.bizuply.com/privacy</strong>.",
       "p2": "Material changes will be communicated by email or through in-platform notifications where relevant. Continued use of the Platform after such updates constitutes full acceptance of the revised policy.",
       "p3": "Users are responsible for reviewing this policy periodically to stay informed of any changes."
     },
@@ -406,14 +406,14 @@
       "h": "15. Legal Compliance and Cooperation",
       "p1": "Bizuply LLC is formed in Delaware, United States. The company provides records when a law that applies to the request requires it. This sentence does not state that a compliance program was audited.",
       "p2": "We may retain or disclose certain records if required by subpoena, court order, or governmental request, provided that such disclosure complies with United States law and due process requirements.",
-      "p3": "BizUply is committed to preventing illegal activity, fraud, money laundering, or misuse of its systems. Any suspected violation will be reported to the relevant authorities."
+      "p3": "Bizuply is committed to preventing illegal activity, fraud, money laundering, or misuse of its systems. Any suspected violation will be reported to the relevant authorities."
     },
     "s16": {
       "h": "16. Legal Disclaimer and No Liability",
-      "p1": "The user expressly acknowledges that use of the BizUply platform, its services, and related materials is entirely at their own risk. All content and data are provided “as is” without warranty, express or implied, including but not limited to fitness for a particular purpose, merchantability, accuracy, or reliability.",
-      "p2": "BizUply, its owners, affiliates, employees, contractors, and partners shall not be liable for any direct, indirect, special, consequential, punitive, or incidental damages arising from the use of, or inability to use, the Platform.",
+      "p1": "The user expressly acknowledges that use of the Bizuply platform, its services, and related materials is entirely at their own risk. All content and data are provided “as is” without warranty, express or implied, including but not limited to fitness for a particular purpose, merchantability, accuracy, or reliability.",
+      "p2": "Bizuply, its owners, affiliates, employees, contractors, and partners shall not be liable for any direct, indirect, special, consequential, punitive, or incidental damages arising from the use of, or inability to use, the Platform.",
       "p3": "This includes, without limitation, loss of profits, data, goodwill, business disruption, or third-party claims.",
-      "p4": "The user hereby releases and waives any right to initiate legal proceedings, arbitration, or class action against BizUply on any cause related to the use of the service, fees, or data handling.",
+      "p4": "The user hereby releases and waives any right to initiate legal proceedings, arbitration, or class action against Bizuply on any cause related to the use of the service, fees, or data handling.",
       "p5": "The waiver above is the company's position only to the extent the mandatory law that covers the user allows it. It is not enforceable in every country, and it does not remove a right that law does not allow this contract to remove. The terms, sections 1.6 and 14, state the governing law and courts."
     },
     "s17": {
@@ -425,7 +425,7 @@
     "s18": {
       "h": "18. Contact Details and Data Protection Officer",
       "p1": "If you have any questions, concerns, or requests regarding this Privacy Policy or your personal data, please contact:",
-      "cardTitle": "<strong>BizUply – Data Protection Office</strong>",
+      "cardTitle": "<strong>Bizuply – Data Protection Office</strong>",
       "cardEmail": "Email: <strong>support@bizuply.com</strong>",
       "cardSupport": "General support: <strong>support@bizuply.com</strong>",
       "cardHq": "Formation: Delaware, United States. Street address: not verified.",
@@ -433,9 +433,9 @@
     },
     "s19": {
       "h": "19. Final Provision",
-      "p1": "By accessing or using the BizUply platform, you confirm that you have read, understood, and agreed to all the terms set out in this Privacy Policy. You further acknowledge that this policy constitutes the complete and exclusive statement of the understanding between you and BizUply regarding privacy, and supersedes any prior agreement or representation.",
+      "p1": "By accessing or using the Bizuply platform, you confirm that you have read, understood, and agreed to all the terms set out in this Privacy Policy. You further acknowledge that this policy constitutes the complete and exclusive statement of the understanding between you and Bizuply regarding privacy, and supersedes any prior agreement or representation.",
       "p2": "If any part of this policy is deemed unenforceable, the remaining provisions shall continue in full force and effect to the maximum extent permitted by law.",
-      "p3": "Use of BizUply is agreement to this policy, except a right that mandatory law does not allow the policy to waive."
+      "p3": "Use of Bizuply is agreement to this policy, except a right that mandatory law does not allow the policy to waive."
     }
   },
   "accessibilityPage": {
@@ -487,8 +487,8 @@
   "revisions": [
     {
       "id": "termsPage.s1.p7",
-      "original": "1.7. Users accessing BizUply from outside the United States acknowledge that the platform is operated from within the jurisdiction of the United States and agree that the collection, processing, and storage of their data are subject to the data protection laws and standards of the United States, including any applicable international framework.",
-      "proposed": "1.7. Users accessing BizUply from outside the United States acknowledge that the platform is operated from within the jurisdiction of the United States and agree that the collection, processing, and storage of their data are subject to the data protection laws and standards of the United States, including any applicable international framework. This acknowledgment does not waive a privacy or consumer right that the mandatory law of the user's country does not allow a contract to waive.",
+      "original": "1.7. Users accessing Bizuply from outside the United States acknowledge that the platform is operated from within the jurisdiction of the United States and agree that the collection, processing, and storage of their data are subject to the data protection laws and standards of the United States, including any applicable international framework.",
+      "proposed": "1.7. Users accessing Bizuply from outside the United States acknowledge that the platform is operated from within the jurisdiction of the United States and agree that the collection, processing, and storage of their data are subject to the data protection laws and standards of the United States, including any applicable international framework. This acknowledgment does not waive a privacy or consumer right that the mandatory law of the user's country does not allow a contract to waive.",
       "why": "Mandatory local rights are not waived.",
       "source": "The sentence is the company's position. The addition stops it from being read as a waiver of every foreign privacy law.",
       "protection": "kept-and-qualified"
@@ -519,7 +519,7 @@
     },
     {
       "id": "termsPage.s11.p1",
-      "original": "11.1. The Company is committed to ensuring that the BizUply platform is accessible and usable by everyone, including people with disabilities, in accordance with the <strong>Americans with Disabilities Act (ADA)</strong> and other relevant accessibility standards such as <strong>WCAG 2.1 Level AA</strong>.",
+      "original": "11.1. The Company is committed to ensuring that the Bizuply platform is accessible and usable by everyone, including people with disabilities, in accordance with the <strong>Americans with Disabilities Act (ADA)</strong> and other relevant accessibility standards such as <strong>WCAG 2.1 Level AA</strong>.",
       "proposed": "11.1. The Company wants the platform to be usable by people with disabilities. A conformance audit against WCAG 2.1 Level AA has not been completed, and this draft does not claim that conformance. On 6 November 2026, Hebrew and English public pages were checked at desktop width and at 390 pixels for language, direction, and horizontal overflow, and one contrast correction was made. A full screen-reader pass and a review of every template were not done. A person who needs help can write to support@bizuply.com. A coordinator's name and telephone number were not supplied. The ADA, the European Accessibility Act, the UK Equality Act 2010, and Israel's accessibility regulations and Standard 5568 may apply only when their own conditions are met. This section does not decide that any of them applies.",
       "why": "WCAG 2.1 AA conformance was not established.",
       "source": "The 6 November 2026 checks did not include a conformance audit.",
@@ -543,7 +543,7 @@
     },
     {
       "id": "termsPage.s15.list.1",
-      "original": "<strong>Business address:</strong> BizUply, New York, NY, USA",
+      "original": "<strong>Business address:</strong> Bizuply, New York, NY, USA",
       "proposed": "<strong>Business address:</strong> A street address is not stated. None was verified. The company is Bizuply LLC, formed in Delaware, United States. The Delaware file number and registered office were not supplied.",
       "why": "The New York street address was not verified.",
       "source": "No address was found in the company records supplied for this draft.",
@@ -551,7 +551,7 @@
     },
     {
       "id": "privacyPage.s2.p2",
-      "original": "It governs BizUply's processing of personal and non-personal information and explains our data-handling practices in accordance with United States federal law, New York State privacy regulations, and international standards such as the GDPR and CCPA for reference purposes only.",
+      "original": "It governs Bizuply's processing of personal and non-personal information and explains our data-handling practices in accordance with United States federal law, New York State privacy regulations, and international standards such as the GDPR and CCPA for reference purposes only.",
       "proposed": "This policy describes how personal and non-personal information is handled. It does not state that the company complies with United States federal privacy law, New York privacy law, the GDPR, or the CCPA. A named law applies only when its own conditions are met. No compliance audit was completed.",
       "why": "The sentence still said practices are in accordance with named privacy laws.",
       "source": "No compliance audit was completed.",
@@ -567,7 +567,7 @@
     },
     {
       "id": "privacyPage.s1.p2",
-      "original": "BizUply is a cloud-based SaaS platform headquartered in New York, USA, designed to provide business management, customer communication, and AI-powered automation tools for small and medium-sized businesses (“SMBs”).",
+      "original": "Bizuply is a cloud-based SaaS platform headquartered in New York, USA, designed to provide business management, customer communication, and AI-powered automation tools for small and medium-sized businesses (“SMBs”).",
       "proposed": "Bizuply LLC is a limited liability company formed in Delaware, United States. It provides business-management software, customer communication, and AI features when those features are used. The prior public text said the platform is headquartered in New York. That headquarters was not verified, and no street address is stated.",
       "why": "A New York headquarters was not verified.",
       "source": "The company stated Delaware formation. No street address was supplied.",
@@ -575,31 +575,31 @@
     },
     {
       "id": "privacyPage.s3.p1",
-      "original": "<strong>“BizUply”</strong> – refers to the privately owned SaaS company registered and operated under the laws of the United States, with its seat in New York, USA.",
-      "proposed": "<strong>“BizUply”</strong> – Bizuply LLC, a limited liability company formed in Delaware, United States. Its Delaware file number, registered office, and any street address were not supplied and are not stated. The prior public text placed its seat in New York. That seat was not verified.",
+      "original": "<strong>“Bizuply”</strong> – refers to the privately owned SaaS company registered and operated under the laws of the United States, with its seat in New York, USA.",
+      "proposed": "<strong>“Bizuply”</strong> – Bizuply LLC, a limited liability company formed in Delaware, United States. Its Delaware file number, registered office, and any street address were not supplied and are not stated. The prior public text placed its seat in New York. That seat was not verified.",
       "why": "A New York seat was not verified.",
       "source": "Same identity facts as the terms.",
       "protection": "factual-correction"
     },
     {
       "id": "privacyPage.s9.p2",
-      "original": "We use industry-standard security measures, including encryption, firewalls, intrusion detection, two-factor authentication, and restricted access to protect all stored data. However, no online system is entirely immune to breaches. By using BizUply, you acknowledge and accept the inherent risks of transmitting data over the internet.",
-      "proposed": "The public site is served over HTTPS. Encryption at rest, firewalls, intrusion detection, and two-factor authentication were not found in the product review and are not claimed. No online system is free of risk. By using BizUply, you acknowledge the inherent risk of transmitting data over the internet.",
+      "original": "We use industry-standard security measures, including encryption, firewalls, intrusion detection, two-factor authentication, and restricted access to protect all stored data. However, no online system is entirely immune to breaches. By using Bizuply, you acknowledge and accept the inherent risks of transmitting data over the internet.",
+      "proposed": "The public site is served over HTTPS. Encryption at rest, firewalls, intrusion detection, and two-factor authentication were not found in the product review and are not claimed. No online system is free of risk. By using Bizuply, you acknowledge the inherent risk of transmitting data over the internet.",
       "why": "Two-factor authentication, firewalls, intrusion detection, and encryption at rest were not found.",
       "source": "HTTPS is the control verified on the public site.",
       "protection": "factual-correction"
     },
     {
       "id": "privacyPage.s10.p2",
-      "original": "Requests must be submitted in writing to <strong>support@bizuply.com</strong>. BizUply will verify the requester's identity and respond within 30 business days, in accordance with United States law.",
-      "proposed": "Requests must be submitted in writing to <strong>support@bizuply.com</strong>. BizUply may verify the requester's identity. A response within 30 business days is not an implemented process. The deadline, if any, is the one required by a law that covers the request.",
+      "original": "Requests must be submitted in writing to <strong>support@bizuply.com</strong>. Bizuply will verify the requester's identity and respond within 30 business days, in accordance with United States law.",
+      "proposed": "Requests must be submitted in writing to <strong>support@bizuply.com</strong>. Bizuply may verify the requester's identity. A response within 30 business days is not an implemented process. The deadline, if any, is the one required by a law that covers the request.",
       "why": "The 30-business-day privacy response is not an implemented process.",
       "source": "Same reason as terms section 5.6.",
       "protection": "qualified"
     },
     {
       "id": "privacyPage.s13.p1",
-      "original": "All personal and business data collected by BizUply is processed and stored solely in the United States of America, primarily on secure servers located in New York and other United States jurisdictions that meet federal data protection standards.",
+      "original": "All personal and business data collected by Bizuply is processed and stored solely in the United States of America, primarily on secure servers located in New York and other United States jurisdictions that meet federal data protection standards.",
       "proposed": "The product repository does not record a storage region. This draft does not state that personal or business data is stored only in the United States or in New York. MongoDB, Railway, and the other providers named in the service may process information where they operate.",
       "why": "Storage only in New York or only in the United States is not in the repository.",
       "source": "MongoDB and Railway regions are not recorded in the product repository.",
@@ -607,8 +607,8 @@
     },
     {
       "id": "privacyPage.s13.p3",
-      "original": "By using BizUply, you consent to the processing of your personal data within the United States and acknowledge that your information will be subject solely to the laws of the United States and the State of New York.",
-      "proposed": "Using BizUply does not mean that a user's information is subject only to the laws of the United States or of New York. A mandatory privacy law that covers that user still applies.",
+      "original": "By using Bizuply, you consent to the processing of your personal data within the United States and acknowledge that your information will be subject solely to the laws of the United States and the State of New York.",
+      "proposed": "Using Bizuply does not mean that a user's information is subject only to the laws of the United States or of New York. A mandatory privacy law that covers that user still applies.",
       "why": "Information is not subject only to New York or United States law.",
       "source": "A mandatory privacy law can still apply.",
       "protection": "qualified"
@@ -655,7 +655,7 @@
     },
     {
       "id": "termsPage.s5.p1",
-      "original": "5.1. The Company respects the privacy of all users and is committed to protecting their personal information in accordance with applicable data protection laws, including the <strong>General Data Protection Regulation (GDPR)</strong>, the <strong>California Consumer Privacy Act (CCPA)</strong>, and the <strong>California Privacy Rights Act (CPRA)</strong>, where applicable. BizUply implements reasonable administrative, technical, and organizational measures to protect user data.",
+      "original": "5.1. The Company respects the privacy of all users and is committed to protecting their personal information in accordance with applicable data protection laws, including the <strong>General Data Protection Regulation (GDPR)</strong>, the <strong>California Consumer Privacy Act (CCPA)</strong>, and the <strong>California Privacy Rights Act (CPRA)</strong>, where applicable. Bizuply implements reasonable administrative, technical, and organizational measures to protect user data.",
       "proposed": "5.1. The Company protects personal information with the administrative, technical, and organizational measures the product actually uses. The GDPR, the CCPA, and the CPRA are named only as laws that may apply when their own conditions are met, including who the customer is and where that customer is. This section does not state that those laws apply to every user, and it does not state that the Company has been found to comply with them.",
       "why": "GDPR, CCPA, and CPRA were named as the standard the company follows.",
       "source": "Those laws apply only when their own conditions are met. No compliance finding was made.",
@@ -679,7 +679,7 @@
     },
     {
       "id": "privacyPage.s8.p1",
-      "original": "BizUply uses cookies, pixels, and tracking technologies to enhance the user experience, improve system functionality, and analyze usage data. These tools help us understand performance, measure traffic, and ensure the security of the Platform.",
+      "original": "Bizuply uses cookies, pixels, and tracking technologies to enhance the user experience, improve system functionality, and analyze usage data. These tools help us understand performance, measure traffic, and ensure the security of the Platform.",
       "proposed": "In this version, the marketing homepage and the other platform pages load the Meta Pixel only when the cookie bizuply_tracking equals all. A missing cookie or the value essential does not load it. The choice stays in that cookie for 180 days across platform pages and return visits. Clearing it on the privacy page asks for the choice again after reload. Published customer sites do not load this pixel. This describes this version, not the public site before deployment.",
       "why": "The privacy text matches the gated pixel.",
       "source": "The homepage no longer loads the pixel before the choice.",
@@ -743,7 +743,7 @@
     },
     {
       "id": "termsPage.s1.p6",
-      "original": "1.6. BizUply operates under the laws of the United States. Unless otherwise stated, the law governing all matters relating to the platform, its use, and any dispute arising therefrom shall be the <strong>laws of the State of Delaware</strong>, United States, without regard to its conflict-of-laws principles.",
+      "original": "1.6. Bizuply operates under the laws of the United States. Unless otherwise stated, the law governing all matters relating to the platform, its use, and any dispute arising therefrom shall be the <strong>laws of the State of Delaware</strong>, United States, without regard to its conflict-of-laws principles.",
       "proposed": "1.6. Bizuply LLC is a limited liability company formed in Delaware, United States. These terms, the privacy policy, and any dispute arising out of or related to the platform or these terms are governed by the laws of the State of Delaware and applicable United States federal law, without regard to conflict-of-laws rules that would select another state's law. This choice does not displace a consumer, privacy, or accessibility right that the mandatory law of the customer's country does not allow a contract to waive. The Delaware file number and registered office are not stated because they were not supplied.",
       "why": "Sections 1.6 and 14 now use one Delaware clause.",
       "source": "The company is formed in Delaware. Mandatory customer rights remain.",
@@ -799,7 +799,7 @@
     },
     {
       "id": "privacyPage.s13.p2",
-      "original": "BizUply does not knowingly transfer or store user data outside the United States. In the rare event that data is processed through third-party services located abroad, such transfer will be carried out only where necessary to operate the Platform, and always under contractual clauses ensuring equivalent security, confidentiality, and lawful handling.",
+      "original": "Bizuply does not knowingly transfer or store user data outside the United States. In the rare event that data is processed through third-party services located abroad, such transfer will be carried out only where necessary to operate the Platform, and always under contractual clauses ensuring equivalent security, confidentiality, and lawful handling.",
       "proposed": "The repository does not show that storage or transfer is limited to the United States. A provider used by the service may process information where it operates. No standard contractual clause or equivalent-security agreement is claimed.",
       "why": "The policy no longer says storage is limited to the United States.",
       "source": "The repository does not record that limit or a transfer agreement.",
@@ -807,7 +807,7 @@
     },
     {
       "id": "privacyPage.s15.p1",
-      "original": "BizUply operates under the laws of the United States and the State of New York. The company will cooperate with legal authorities, regulators, and compliance bodies as required by applicable law.",
+      "original": "Bizuply operates under the laws of the United States and the State of New York. The company will cooperate with legal authorities, regulators, and compliance bodies as required by applicable law.",
       "proposed": "Bizuply LLC is formed in Delaware, United States. The company provides records when a law that applies to the request requires it. This sentence does not select New York law and does not state that a compliance program was audited.",
       "why": "The policy no longer says the company operates under New York law.",
       "source": "Delaware formation is the stated identity.",
@@ -839,7 +839,7 @@
     },
     {
       "id": "privacyPage.s18.p2",
-      "original": "The Data Protection Officer (DPO) appointed by BizUply is responsible for monitoring compliance, responding to user inquiries, and ensuring that all internal data-handling practices meet industry and legal standards.",
+      "original": "The Data Protection Officer (DPO) appointed by Bizuply is responsible for monitoring compliance, responding to user inquiries, and ensuring that all internal data-handling practices meet industry and legal standards.",
       "proposed": "No data-protection officer was identified in the records supplied for this draft. Privacy requests go to support@bizuply.com. Appointment of a DPO, an EU representative, or a UK representative is not claimed.",
       "why": "A data-protection officer was not identified.",
       "source": "Requests go to support@bizuply.com.",
@@ -847,8 +847,8 @@
     },
     {
       "id": "privacyPage.s19.p3",
-      "original": "Use of BizUply signifies express and irrevocable consent to all the provisions contained in this document.",
-      "proposed": "Use of BizUply is agreement to this policy, except a right that mandatory law does not allow the policy to waive.",
+      "original": "Use of Bizuply signifies express and irrevocable consent to all the provisions contained in this document.",
+      "proposed": "Use of Bizuply is agreement to this policy, except a right that mandatory law does not allow the policy to waive.",
       "why": "Irrevocable consent to every sentence could waive a mandatory right.",
       "source": "Agreement stays, and a non-waivable right stays.",
       "protection": "aligned"

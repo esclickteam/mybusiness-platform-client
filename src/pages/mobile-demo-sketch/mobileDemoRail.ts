@@ -1,7 +1,7 @@
 /**
  * Icon rail for the mobile demo sketch.
  * Same entries, order, and lucide icons as BusinessWorkspaceNav for a full
- * BizUply workspace that includes WhatsApp API and Meta Campaigns.
+ * Bizuply workspace that includes WhatsApp API and Meta Campaigns.
  * Hidden product entries (My SaaS, SaaS bridge, Global Business Club) stay out.
  * There is no separate Website item in that sidebar.
  */

@@ -26,7 +26,7 @@ export default function UpsellPicker({
   const visibleUpsells = useMemo(() => {
     return (upsells || []).filter((item) => {
       if (!item || item.active === false) return false;
-      if (packageSku === "website_only" && item.sku === "website_addon") {
+      if (item.sku === "website_addon") {
         return false;
       }
       return item.kind === "upsell" || !item.kind;

@@ -1,4 +1,4 @@
-/** BizUply workspace UI tokens. Public marketing and customer sites do not import these. */
+/** Bizuply workspace UI tokens. Public marketing and customer sites do not import these. */
 
 export const brandGradientBg =
   "bg-gradient-to-b from-[#f5f7fb] to-white";

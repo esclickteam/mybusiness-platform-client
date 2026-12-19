@@ -54,7 +54,7 @@ export default function PublicPartnerShell({
           ) : brandName ? (
             <span className="text-xl font-black">{brandName}</span>
           ) : whiteLabel ? null : (
-            <span className="text-xl font-black tracking-tight">BizUply</span>
+            <span className="text-xl font-black tracking-tight">Bizuply</span>
           )}
           {whiteLabel && brandName && logoUrl ? (
             <p className="text-lg font-black">{brandName}</p>

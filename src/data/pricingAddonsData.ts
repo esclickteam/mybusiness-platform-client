@@ -1,4 +1,4 @@
-/** BizUply managed service packages — setup, marketing, agents, monthly support */
+/** Bizuply managed service packages — setup, marketing, agents, monthly support */
 
 export type PricingAddonTrack = {
   label: string;

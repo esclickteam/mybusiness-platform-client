@@ -256,7 +256,7 @@ function AdminPushSettings({
                 הגדרות התראות אדמין
               </h3>
               <p className="truncate text-[11px] font-bold text-slate-500">
-                Push / PWA — תמיכה ויומן BizUply
+                Push / PWA — תמיכה ויומן Bizuply
               </p>
             </div>
           </div>
@@ -363,7 +363,7 @@ function AdminPushSettings({
                   <CalendarDays className="h-4 w-4" />
                 </span>
                 <div className="min-w-0">
-                  <p className="text-sm font-black text-slate-900">יומן BizUply</p>
+                  <p className="text-sm font-black text-slate-900">יומן Bizuply</p>
                   <p className="mt-1 text-[11px] font-semibold leading-5 text-slate-500">
                     תקבלו התראה כשנקבעת שיחה חדשה ותזכורת 10 דקות לפני הפגישה.
                   </p>
@@ -812,7 +812,7 @@ export default function AdminNotifications() {
                               התראות
                             </p>
                             <p className="truncate text-[11px] font-bold text-slate-500">
-                              תמיכה · יומן BizUply
+                              תמיכה · יומן Bizuply
                             </p>
                           </div>
                         </div>
@@ -958,7 +958,7 @@ export default function AdminNotifications() {
                                           : isGuidedDemo
                                             ? "דמו מודרך"
                                             : isCalendar
-                                              ? "יומן BizUply"
+                                              ? "יומן Bizuply"
                                               : "צ׳אט תמיכה"}
                                     </span>
                                     <span className="shrink-0 text-[11px] font-black text-slate-400">

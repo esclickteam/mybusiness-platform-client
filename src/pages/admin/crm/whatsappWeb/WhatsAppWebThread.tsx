@@ -909,7 +909,7 @@ export default function WhatsAppWebThread({
 
       {showConnectionCards ? (
         <div className="shrink-0 border-b border-black/5 bg-white px-3 py-2 text-[11px] font-bold text-slate-500">
-          <span className="text-[#2541F5]">BizUply WhatsApp</span>
+          <span className="text-[#2541F5]">Bizuply WhatsApp</span>
           {sender.displayPhoneMasked ? (
             <span dir="ltr"> · {sender.displayPhoneMasked}</span>
           ) : null}
@@ -1065,7 +1065,7 @@ export default function WhatsAppWebThread({
             ) : !sendFromReady ? (
               "חיבור USA אינו מחובר — בחר Israel או חבר USA ב-WhatsApp Managed."
             ) : (
-              "ערוץ WhatsApp של BizUply אינו זמין."
+              "ערוץ WhatsApp של Bizuply אינו זמין."
             )}
           </p>
         ) : null}

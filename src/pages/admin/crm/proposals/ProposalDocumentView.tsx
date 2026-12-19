@@ -282,7 +282,7 @@ export function ProposalDocumentView({
           </div>
           <div className="relative flex flex-wrap items-start justify-between gap-4">
             <div>
-              <p className="text-sm font-black tracking-wide">BizUply</p>
+              <p className="text-sm font-black tracking-wide">Bizuply</p>
               <h1 className="mt-3 max-w-xl text-2xl font-black leading-tight sm:text-3xl">
                 הצעה מותאמת ל־{proposal.businessName || proposal.customerName || "העסק שלך"}
               </h1>

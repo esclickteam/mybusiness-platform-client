@@ -9,7 +9,7 @@ import { elevoraSeed } from "./elevoraData";
 export const elevoraTemplate = {
   id: "elevora",
   name: "Elevora",
-  author: "BizUply",
+  author: "Bizuply",
   category: "business",
   categoryLabel: "עסקים ושירותים",
   priceLabel: "חינם",

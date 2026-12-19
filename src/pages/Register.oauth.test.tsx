@@ -63,7 +63,7 @@ afterEach(() => {
   localStorage.clear();
 });
 
-describe("BizUply identity-first register", () => {
+describe("Bizuply identity-first register", () => {
   it("keeps plan-first signup and starts Google with that plan", async () => {
     render(
       <MemoryRouter initialEntries={["/register?plan=monthly&websiteAddon=1&ref=aff1"]}>
@@ -82,7 +82,7 @@ describe("BizUply identity-first register", () => {
     await waitFor(() =>
       expect(assign).toHaveBeenCalledWith(
         expect.stringMatching(
-          /\/auth\/oauth\/google\/start\?.*intent=signup.*product=bizuply.*plan=monthly.*websiteAddon=1.*ref=aff1.*consentKey=.*clientOrigin=/
+          /\/auth\/oauth\/google\/start\?.*intent=signup.*product=bizuply.*plan=monthly.*ref=aff1.*consentKey=.*clientOrigin=/
         )
       )
     );

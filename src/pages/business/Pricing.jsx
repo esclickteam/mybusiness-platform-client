@@ -8,10 +8,7 @@ import { useAuth } from "../../context/AuthContext";
 import { marketingPublicUrl } from "../../lib/localePath.mjs";
 import "../../styles/publicStage.css";
 import API from "../../api";
-import {
-  visiblePricingPagePackages,
-  WEBSITE_ADDON,
-} from "../../data/pricingPackagesData";
+import { visiblePricingPagePackages } from "../../data/pricingPackagesData";
 import {
   isRetiredBusinessPricingLine,
   stripRetiredBusinessCopy,
@@ -59,11 +56,6 @@ export default function Plans() {
     billingMarket.currency,
     i18n.language
   );
-  const formattedWebsiteAddonPrice = formatPlanPrice(
-    WEBSITE_ADDON.price,
-    WEBSITE_ADDON.currency,
-    i18n.language
-  );
   const yearlySavings = formatPlanPrice(
     billingMarket.prices.businessMonthly * 2,
     billingMarket.currency,
@@ -76,26 +68,10 @@ export default function Plans() {
   }, [searchParams]);
 
   const [loadingPlan, setLoadingPlan] = useState(null);
-  const [websiteAddonByPlan, setWebsiteAddonByPlan] = useState({
-    monthly: false,
-    yearly: false,
-  });
 
-  const websiteAddonLabel = t("pricing.websiteAddon.label", {
-    price: formattedWebsiteAddonPrice,
-    defaultValue: WEBSITE_ADDON.labelEn,
-  });
-  const toggleWebsiteAddon = (planType) => {
-    setWebsiteAddonByPlan((prev) => ({
-      ...prev,
-      [planType]: !prev[planType],
-    }));
-  };
-
-  const goToBusinessRegister = (plan, wantsWebsiteAddon) => {
+  const goToBusinessRegister = (plan) => {
     const planKey = plan.checkoutPlan || plan.type;
     const params = new URLSearchParams({ plan: planKey });
-    if (wantsWebsiteAddon) params.set("websiteAddon", "1");
     const ref =
       new URLSearchParams(window.location.search).get("ref") ||
       localStorage.getItem("affiliate_referral");
@@ -111,13 +87,9 @@ export default function Plans() {
       window.location.assign(plan.type === "whatsapp_api" ? SIGN_UP_URL : plan.externalHref);
       return;
     }
-    const wantsWebsiteAddon = Boolean(
-      plan.allowsWebsiteAddon && websiteAddonByPlan[plan.type]
-    );
-
     // Guests: business registration (fixed as בעל עסק) → Stripe → account only after payment
     if (!userId) {
-      goToBusinessRegister(plan, wantsWebsiteAddon);
+      goToBusinessRegister(plan);
       return;
     }
 
@@ -138,7 +110,7 @@ export default function Plans() {
 
       const res = await API.post("/stripe/create-checkout-session", {
         plan: plan.checkoutPlan,
-        includeWebsiteAddon: wantsWebsiteAddon,
+        includeWebsiteAddon: false,
         language: i18n.language,
         billingCountry: persistBillingCountry(
           user?.billingCountry || billingMarket.billingCountry
@@ -232,8 +204,7 @@ export default function Plans() {
               : tx("note", pkg.noteHe, pkg.noteEn),
           button: tx("button", pkg.buttonHe, pkg.buttonEn),
           pricePeriod: tx("pricePeriod", pkg.pricePeriodHe, pkg.pricePeriodEn),
-          allowsWebsiteAddon:
-            pkg.allowsWebsiteAddon && billingMarket.id === "israel",
+          allowsWebsiteAddon: false,
           features: pkg.featuresEn
             .map((item, index) =>
               t(`pricing.packages.${pkg.type}.features.${index}`, {
@@ -287,7 +258,7 @@ export default function Plans() {
           transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
         >
           <p className="pricing-wow__brand text-3xl font-black tracking-[-0.05em] sm:text-4xl">
-            BizUply
+            Bizuply
           </p>
           <h1 className="pricing-wow__title mt-4 text-4xl font-black leading-[1.08] tracking-[-0.045em] sm:text-5xl lg:text-6xl">
             {t("pricing.addonsTitle")}
@@ -316,10 +287,6 @@ export default function Plans() {
             {packages.map((plan, index) => {
               const isLoading =
                 plan.checkoutPlan != null && loadingPlan === plan.checkoutPlan;
-              const websiteAddonChecked = Boolean(
-                plan.allowsWebsiteAddon && websiteAddonByPlan[plan.type]
-              );
-
               return (
                 <motion.article
                   key={plan.type}
@@ -360,24 +327,6 @@ export default function Plans() {
                         </span>
                       </div>
 
-                      {websiteAddonChecked && (
-                        <p className="mt-2 text-base font-black text-emerald-700">
-                          {t("pricing.websiteAddonStripeNote", {
-                            packagePrice: formatPlanPrice(
-                              plan.price,
-                              plan.currency,
-                              i18n.language
-                            ),
-                            period: plan.pricePeriod,
-                            websitePrice: formatPlanPrice(
-                              WEBSITE_ADDON.price,
-                              WEBSITE_ADDON.currency,
-                              i18n.language
-                            ),
-                          })}
-                        </p>
-                      )}
-
                       {plan.type === "whatsapp_api" ? (
                         <p className="mt-3 text-sm font-semibold leading-6 text-slate-700">
                           <a className="underline" href={META_WHATSAPP_PRICING_URL} target="_blank" rel="noopener noreferrer">
@@ -385,6 +334,12 @@ export default function Plans() {
                               defaultValue: "Meta's message pricing",
                             })}
                           </a>
+                        </p>
+                      ) : null}
+
+                      {plan.note ? (
+                        <p className="mt-3 text-sm font-semibold leading-6 text-slate-700">
+                          {plan.note}
                         </p>
                       ) : null}
 
@@ -403,34 +358,12 @@ export default function Plans() {
                         ))}
                       </ul>
 
-                      {plan.allowsWebsiteAddon && (
-                        <label
-                          className={`mt-6 flex cursor-pointer items-start gap-3 rounded-2xl border px-4 py-3.5 transition ${
-                            websiteAddonChecked
-                              ? "border-emerald-300 bg-emerald-50/80 shadow-sm"
-                              : "border-slate-200 bg-slate-50/70 hover:border-indigo-200"
-                          }`}
-                        >
-                          <input
-                            type="checkbox"
-                            checked={websiteAddonChecked}
-                            onChange={() => toggleWebsiteAddon(plan.type)}
-                            className="mt-1 h-4 w-4 shrink-0 rounded border-slate-300 text-emerald-600 focus:ring-emerald-500"
-                          />
-                          <span className="min-w-0">
-                            <span className="block text-sm font-black leading-5 text-slate-900">
-                              {websiteAddonLabel}
-                            </span>
-                          </span>
-                        </label>
-                      )}
-
                       <button
                         type="button"
                         onClick={() => handleCheckout(plan)}
                         disabled={isLoading}
                         className={`group mt-auto inline-flex min-h-12 w-full items-center justify-center whitespace-nowrap rounded-[2px] px-4 py-3.5 text-sm font-black shadow-xl transition duration-300 hover:-translate-y-0.5 disabled:cursor-not-allowed disabled:opacity-70 sm:px-6 sm:text-base ${
-                          plan.allowsWebsiteAddon ? "mt-6" : "mt-8"
+                          "mt-8"
                         } ${
                           plan.highlighted
                             ? "bg-slate-900 text-white hover:bg-slate-800"

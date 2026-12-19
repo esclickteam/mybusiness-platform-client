@@ -98,11 +98,11 @@ export default function SiteWindowSketches() {
   return (
     <main className="sws" lang={lang} dir={he ? "rtl" : "ltr"}>
       <Helmet>
-        <title>סקיצות חלון בניית האתרים | BizUply</title>
+        <title>סקיצות חלון בניית האתרים | Bizuply</title>
         <meta name="robots" content="noindex, nofollow" />
       </Helmet>
       <header className="sws-intro">
-        <p>BizUply</p>
+        <p>Bizuply</p>
         <h1>שתי סקיצות לחלון בניית האתרים</h1>
         <p>החלון באותו גודל של הקרוסלה במובייל. שאר הכרטיסים, האנימציה ודף הבית לא השתנו.</p>
         <div>

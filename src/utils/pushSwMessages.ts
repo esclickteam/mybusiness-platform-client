@@ -77,6 +77,6 @@ export function isLegacyGenericBanner(note: {
     tag === LEGACY_GENERIC_TAG ||
     body === LEGACY_GENERIC_BODY ||
     body === i18n.t("leftover.errors.newPush", { lng: "he" }) ||
-    (title === "BizUply" && !title.includes("·"))
+    (title === "Bizuply" && !title.includes("·"))
   );
 }

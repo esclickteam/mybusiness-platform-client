@@ -88,7 +88,7 @@ export function BizDialogHost() {
         }}
       >
         <h2 id="biz-dialog-title" className="text-base font-black">
-          {pending.title || "BizUply"}
+          {pending.title || "Bizuply"}
         </h2>
         {pending.message ? (
           <p className="mt-2 whitespace-pre-wrap text-sm leading-6 text-[#3a314c]">{pending.message}</p>

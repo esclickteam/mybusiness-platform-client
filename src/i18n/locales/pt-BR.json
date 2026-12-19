@@ -401,7 +401,7 @@
     "demoApptPaid": "Pago",
     "demoApptUnpaid": "Não pago",
     "heroCrumb": "CRM  Gerenciamento de leads",
-    "heroAlt": "A tela de gerenciamento de leads do BizUply: métricas de leads, filtros por status e origem e a lista de leads com tarefas",
+    "heroAlt": "A tela de gerenciamento de leads do Bizuply: métricas de leads, filtros por status e origem e a lista de leads com tarefas",
     "leadsLabel": "Leads",
     "leadsTitle": "Tudo sobre um inquérito, em um cartão",
     "leadsText": "A tela de lead reúne cada consulta, e cada lead se abre para um cartão completo: um resumo de dados, de onde veio a consulta, cada campo de formulário preenchido pelo cliente e uma trilha de anotações com tarefas datadas.",
@@ -412,7 +412,7 @@
       "Um status que é atualizado durante todo o trabalho"
     ],
     "leadsCrumb": "CRM  Cartão de crédito",
-    "leadsAlt": "Um cartão de entrada BizUply: resumo de dados, a fonte Meta do inquérito, campos de formulário e uma trilha de notas com tarefas",
+    "leadsAlt": "Um cartão de entrada Bizuply: resumo de dados, a fonte Meta do inquérito, campos de formulário e uma trilha de notas com tarefas",
     "leadsCta": "Veja a página do CRM",
     "clientsLabel": "Clientes",
     "clientsTitle": "Um arquivo de cliente que sobrevive à venda",
@@ -424,7 +424,7 @@
       "Histórico de compromissos com preço e status de pagamento"
     ],
     "clientsCrumb": "CRM  Perfil do cliente",
-    "clientsAlt": "Um cartão de cliente BizUply com detalhes de contato, resumo do CRM e um rastro de notas, incluindo tarefas e arquivos",
+    "clientsAlt": "Um cartão de cliente Bizuply com detalhes de contato, resumo do CRM e um rastro de notas, incluindo tarefas e arquivos",
     "clientsCta": "Veja a página do CRM",
     "appointmentsLabel": "Agendamentos",
     "appointmentsTitle": "Um calendário com fio para clientes e pagamentos",
@@ -436,7 +436,7 @@
       "As consultas não pagas permanecem visíveis em vez de escorregar"
     ],
     "appointmentsCrumb": "CRM  Calendário de compromissos",
-    "appointmentsAlt": "O calendário de consultas da BizUply com compromissos de hoje, reservas futuras, compromissos não pagos e receita total",
+    "appointmentsAlt": "O calendário de consultas da Bizuply com compromissos de hoje, reservas futuras, compromissos não pagos e receita total",
     "appointmentsCta": "Veja a página de compromissos",
     "siteLabel": "Website & loja",
     "siteTitle": "Um site ou uma loja no mesmo sistema",
@@ -448,14 +448,14 @@
       "Seu próprio domínio e um site pronto para dispositivos móveis"
     ],
     "siteCrumb": "Construtor de sites  Chanel",
-    "siteAlt": "Chanel - uma loja online construída com o construtor de sites BizUply",
+    "siteAlt": "Chanel - uma loja online construída com o construtor de sites Bizuply",
     "siteCta": "Veja o construtor de sites",
     "siteExtra1Crumb": "Construtor de sites  PulseCore",
-    "siteExtra1Alt": "PulseCore - um site de reservas construído com o construtor de sites BizUply",
+    "siteExtra1Alt": "PulseCore - um site de reservas construído com o construtor de sites Bizuply",
     "siteExtra2Crumb": "Construtor de sites  Talentix",
-    "siteExtra2Alt": "Talentix - um site imobiliário construído com o construtor de sites BizUply",
+    "siteExtra2Alt": "Talentix - um site imobiliário construído com o construtor de sites Bizuply",
     "mobileCrumb": "Centro de notificação",
-    "mobileAlt": "O centro de notificações BizUply no celular, com novas leads e tarefas atrasadas"
+    "mobileAlt": "O centro de notificações Bizuply no celular, com novas leads e tarefas atrasadas"
   },
   "modules": {
     "eyebrow": "A plataforma",
@@ -543,8 +543,8 @@
     "chipAiTools": "Ferramentas de IA",
     "ctaTitle": "Pronto para administrar seu negócio em um só lugar?",
     "ctaText": "Crie seu espaço de trabalho de negócios com CRM, colaborações, compromissos e IA.",
-    "q1": "O que é BizUply?",
-    "a1Lead": "O BizUply é uma plataforma tudo-em-um que centraliza sua empresa – página de negócios, CRM, colaborações e IA – para que você possa gerenciar tudo em um só lugar.",
+    "q1": "O que é Bizuply?",
+    "a1Lead": "O Bizuply é uma plataforma tudo-em-um que centraliza sua empresa – página de negócios, CRM, colaborações e IA – para que você possa gerenciar tudo em um só lugar.",
     "a1b1Title": "Página de negócios",
     "a1b1Text": "Transforme visitantes em leads com um perfil profissional.",
     "a1b2Title": "CRM",
@@ -554,8 +554,8 @@
     "a1b4Title": "AI",
     "a1b4Text": "Obtenha sugestões inteligentes e ações de próxima etapa para se mover mais rápido.",
     "a1Footer": "Tudo fica conectado. Não há mais troca entre ferramentas dispersas.",
-    "q2": "Como a BizUply me ajuda a conseguir mais clientes?",
-    "a2Lead": "O BizUply ajuda você a capturar leads, responder mais rápido e permanecer consistente, o que aumenta as conversões ao longo do tempo.",
+    "q2": "Como a Bizuply me ajuda a conseguir mais clientes?",
+    "a2Lead": "O Bizuply ajuda você a capturar leads, responder mais rápido e permanecer consistente, o que aumenta as conversões ao longo do tempo.",
     "a2b1Title": "Capturar leads",
     "a2b1Text": "Sua página de negócios transforma o tráfego em consultas.",
     "a2b2Title": "Continue mais rápido",
@@ -574,8 +574,8 @@
     "a3b4Title": "Estágios de tubulação",
     "a3b4Text": "Mova os negócios por degraus para que nada fique preso.",
     "a3Footer": "Sem mais planilhas ou acompanhamentos esquecidos - tudo é estruturado e pesquisável.",
-    "q4": "Como a IA ajuda em BizUply?",
-    "a4Lead": "A IA da BizUply ajuda você a agir mais rápido, destacando prioridades e recomendando os próximos passos com base na sua atividade.",
+    "q4": "Como a IA ajuda em Bizuply?",
+    "a4Lead": "A IA da Bizuply ajuda você a agir mais rápido, destacando prioridades e recomendando os próximos passos com base na sua atividade.",
     "a4b1Title": "Sugestões de próxima etapa",
     "a4b1Text": "Obtenha ações recomendadas para leads e negócios.",
     "a4b2Title": "Insights prioritários",
@@ -592,7 +592,7 @@
     "a5b3Title": "Conexão CRM",
     "a5b3Text": "Cada investigação do site se torna uma lead no sistema.",
     "a5Footer": "Um site profissional que traz clientes dentro do mesmo sistema que os gerencia.",
-    "q6": "O que as automações fazem em BizUply?",
+    "q6": "O que as automações fazem em Bizuply?",
     "a6Lead": "Automações executam lembretes, acompanhamentos e alertas em segundo plano - então menos leads caem pelas rachaduras.",
     "a6b1Title": "Lembretes e tarefas",
     "a6b1Text": "O sistema lembra que você deve seguir na hora certa.",
@@ -651,7 +651,7 @@
     "library": "Biblioteca",
     "guides": "Guias",
     "partners": "Programa de parceiros",
-    "logoAria": "BizUply casa"
+    "logoAria": "Bizuply casa"
   },
   "workspaceChrome": {
     "searchPlaceholder": "Pesquisar no espaço de trabalho",
@@ -674,7 +674,7 @@
     "buildWebsite": "Criar site",
     "billing": "Faturamento e Assinatura",
     "helpCenter": "Central de Ajuda",
-    "upgradeTitle": "Atualize para o BizUply Pro",
+    "upgradeTitle": "Atualize para o Bizuply Pro",
     "upgradeText": "Desbloqueie análises avançadas, automações de IA e mais ferramentas para seus negócios.",
     "upgradeButton": "Atualizar agora",
     "workspaceLabel": "Espaço de trabalho",
@@ -1477,7 +1477,7 @@
         "chooseMapping": "Escolher um mapeamento",
         "lastSync": "Última sincronização: {{time}}",
         "sender": "Remetente",
-        "managedNumber": "Número gerenciado da BizUply",
+        "managedNumber": "Número gerenciado da Bizuply",
         "israelNumber": "Israel",
         "usaNumber": "Estados Unidos",
         "businessNumber": "Número de WhatsApp do negócio",
@@ -1486,8 +1486,8 @@
         "recipient": "Destinatário:",
         "fixedPhoneE164": "Número fixo (E.164)",
         "template": "Modelo do WhatsApp",
-        "bizuplyBannerTitle": "Envio pelo número da BizUply",
-        "bizuplyBannerText": "Até uma conexão pessoal de WhatsApp ser ativada para o negócio, as mensagens serão enviadas do número central da BizUply em nome do seu negócio.",
+        "bizuplyBannerTitle": "Envio pelo número da Bizuply",
+        "bizuplyBannerText": "Até uma conexão pessoal de WhatsApp ser ativada para o negócio, as mensagens serão enviadas do número central da Bizuply em nome do seu negócio.",
         "oneAction": "1 ação de automação",
         "perMessage": "por mensagem do WhatsApp",
         "estimateDaily": "Apenas estimativa: por exemplo uma mensagem por dia ≈ {{amount}} / mês",
@@ -1504,7 +1504,7 @@
       },
       "gmail": {
         "bannerTitle": "Envio pelo Gmail conectado",
-        "bannerText": "O e-mail será enviado da conta do Gmail que você conectou ao negócio. Sem SMTP e sem envio pela BizUply.",
+        "bannerText": "O e-mail será enviado da conta do Gmail que você conectou ao negócio. Sem SMTP e sem envio pela Bizuply.",
         "loading": "Carregando o status do Gmail...",
         "pendingApproval": "O Gmail está no processo de aprovação do Google",
         "connectBeforePublish": "Conecte uma conta do Gmail antes de publicar a automação",
@@ -2760,13 +2760,13 @@
     "unknownService": "Serviço desconhecido"
   },
   "features": {
-    "seoTitle": "Ferramentas do negócio em uma plataforma | BizUply",
+    "seoTitle": "Ferramentas do negócio em uma plataforma | Bizuply",
     "seoDescription": "CRM, agenda, WhatsApp, sites, automações e colaborações. Uma ferramenta aparece só no plano que a inclui.",
-    "seoKeywords": "BizUply, plataforma de negócios, CRM, bate-papo, comentários, agendamento, assistente de IA, ferramentas de pequenas empresas, SaaS, gerenciamento de negócios",
+    "seoKeywords": "Bizuply, plataforma de negócios, CRM, bate-papo, comentários, agendamento, assistente de IA, ferramentas de pequenas empresas, SaaS, gerenciamento de negócios",
     "badge": "RECURSOS DA BIZUPLY",
     "heroTitleTop": "Todas as ferramentas que sua empresa precisa",
     "heroTitleHighlight": "em um lugar.",
-    "heroSubtitle": "A BizUply reúne a página do negócio, o CRM, as mensagens, as colaborações e a agenda. Uma ferramenta aparece só no plano que a inclui.",
+    "heroSubtitle": "A Bizuply reúne a página do negócio, o CRM, as mensagens, as colaborações e a agenda. Uma ferramenta aparece só no plano que a inclui.",
     "overviewBadge": "SO de negócios",
     "overviewTitle": "Substitua ferramentas dispersas por um espaço de trabalho conectado.",
     "overviewText": "Clientes, mensagens e horários não precisam viver em notas separadas. O CRM sozinho guarda o lead. O plano de negócios acrescenta a agenda, as automações e as colaborações.",
@@ -2810,7 +2810,7 @@
     "card3Description": "Deixe os clientes contatá-lo diretamente da sua página de negócios e, em seguida, gerencie todas as mensagens de um único painel organizado.",
     "card3Point1": "Os clientes enviam mensagens da sua página",
     "card3Point2": "Mensagens aparecem no painel",
-    "card3Point3": "Responda diretamente dentro do BizUply",
+    "card3Point3": "Responda diretamente dentro do Bizuply",
     "card3Point4": "Histórico de mensagens é salvo",
     "card3Point5": "Notificações em tempo real",
     "card3Result": "A comunicação com o cliente se torna centralizada, organizada e muito mais fácil de acompanhar.",
@@ -2821,25 +2821,25 @@
     "card4Point2": "Classificação de estrelas cria credibilidade",
     "card4Point3": "Revisões aparecem na sua página",
     "card4Point4": "Melhor reputação ao longo do tempo",
-    "card4Point5": "Mais confiança na rede BizUply",
+    "card4Point5": "Mais confiança na rede Bizuply",
     "card4Result": "O feedback autêntico ajuda seu negócio a parecer mais confiável, profissional e pronto para crescer.",
     "ctaTitleTop": "Construir, gerenciar e crescer",
     "ctaTitleBottom": "Seu negócio em um lugar.",
-    "ctaText": "Da gestão de clientes a insights de IA, o BizUply oferece as ferramentas para operar mais profissionalmente e se mover mais rápido."
+    "ctaText": "Da gestão de clientes a insights de IA, o Bizuply oferece as ferramentas para operar mais profissionalmente e se mover mais rápido."
   },
   "solutions": {
-    "seoTitle": "Soluções por setor | BizUply",
-    "seoDescription": "Clínicas, beleza, imobiliário, restaurantes, serviços e agências. Cada página diz só as ferramentas da BizUply que se aplicam.",
-    "seoKeywords": "Soluções BizUply, ferramentas para pequenas empresas, CRM, gestão de clientes, assistente de IA, colaborações de negócios, prestadores de serviços, freelancers, lojas, plataforma SaaS",
-    "ogTitle": "Soluções inteligentes BizUply para empresas",
-    "ogDescription": "A BizUply se adapta a todos os tipos de negócios com ferramentas inteligentes para gerenciamento, comunicação e automação.",
+    "seoTitle": "Soluções por setor | Bizuply",
+    "seoDescription": "Clínicas, beleza, imobiliário, restaurantes, serviços e agências. Cada página diz só as ferramentas da Bizuply que se aplicam.",
+    "seoKeywords": "Soluções Bizuply, ferramentas para pequenas empresas, CRM, gestão de clientes, assistente de IA, colaborações de negócios, prestadores de serviços, freelancers, lojas, plataforma SaaS",
+    "ogTitle": "Soluções inteligentes Bizuply para empresas",
+    "ogDescription": "A Bizuply se adapta a todos os tipos de negócios com ferramentas inteligentes para gerenciamento, comunicação e automação.",
     "badge": "SOLUÇÕES DA BIZUPLY",
     "heroTitleTop": "Soluções inteligentes",
     "heroTitleHighlight": "Para todos os negócios.",
     "heroSubtitle": "O mesmo CRM pode guardar uma consulta de uma clínica, um salão, uma agência ou um negócio de serviços. Cada página diz o que não inclui.",
     "overviewBadge": "Uma plataforma. Vários fluxos de trabalho.",
     "overviewTitle": "Construído para o modo como negócios reais realmente funcionam.",
-    "overviewText": "Se você trabalha em um estúdio, visita clientes no local, vende serviços on-line ou colabora com parceiros o BizUply oferece um espaço de trabalho conectado para gerenciar tudo.",
+    "overviewText": "Se você trabalha em um estúdio, visita clientes no local, vende serviços on-line ou colabora com parceiros o Bizuply oferece um espaço de trabalho conectado para gerenciar tudo.",
     "statCrm": "CRM",
     "statCrmLabel": "Clientes",
     "statAi": "Tarefas",
@@ -2873,7 +2873,7 @@
     "card3Subtitle": "Designers, profissionais de marketing, consultores, especialistas digitais",
     "card3Challenge": "Ficar visível, organizado e confiável no espaço digital pode ser difícil.",
     "card3Solution": "Um perfil profissional de negócios com listagens de serviços, avaliações reais de clientes e comunicação instantânea.",
-    "card3Plus": "O assistente de IA do BizUply ajuda você a criar mensagens, rastrear leads e tomar melhores decisões mais rapidamente.",
+    "card3Plus": "O assistente de IA do Bizuply ajuda você a criar mensagens, rastrear leads e tomar melhores decisões mais rapidamente.",
     "card4Title": "Para pequenas empresas e lojas",
     "card4Subtitle": "Estúdios, lojas, empresas locais, equipes em crescimento",
     "card4Challenge": "Gerenciar clientes, mensagens e comentários em vários canais rapidamente se torna confuso.",
@@ -2886,7 +2886,7 @@
     "card5Plus": "Toda conexão é construída sobre transparência, confiança e crescimento mútuo, porque as empresas crescem melhor juntas.",
     "ctaTitleTop": "Uma plataforma flexível.",
     "ctaTitleBottom": "Construída em torno do seu negócio.",
-    "ctaText": "Não importa o seu campo, a BizUply se adapta ao seu fluxo de trabalho, ajudando sua empresa a permanecer conectada, eficiente e pronta para crescer."
+    "ctaText": "Não importa o seu campo, a Bizuply se adapta ao seu fluxo de trabalho, ajudando sua empresa a permanecer conectada, eficiente e pronta para crescer."
   },
   "login": {
     "welcomeBadge": "BEM-VINDO DE VOLTA",
@@ -2897,14 +2897,14 @@
     "featureCrmText": "Acompanhe clientes, leads e acompanhamentos",
     "featureAppointmentsTitle": "Agendamentos",
     "featureAppointmentsText": "Gerenciar reservas e disponibilidade",
-    "featureAiTitle": "Ferramentas de IA",
+    "featureAiTitle": "Automações",
     "featureAiText": "Obtenha insights e recomendações de próxima etapa",
     "featureWebsiteTitle": "Site de negócios",
     "featureWebsiteText": "Crie e gerencie seu site de negócios em um só lugar",
     "featureMetaLeadsTitle": "Meta Lead Management",
     "featureMetaLeadsText": "Obtenha leads do Facebook e Instagram diretamente no sistema",
     "cardTitle": "Entrar",
-    "cardSubtitle": "Acesse seu espaço de trabalho do BizUply e continue gerenciando seus negócios.",
+    "cardSubtitle": "Acesse seu espaço de trabalho do Bizuply e continue gerenciando seus negócios.",
     "checkoutSuccess": "Pagamento concluído com sucesso! Faça login para continuar.",
     "emailLabel": "E-mail",
     "emailPlaceholder": "you@example.com",
@@ -2961,13 +2961,13 @@
       "completing": "Entrando…",
       "linkSubmit": "Verificar e continuar",
       "linking": "Conectando…",
-      "linkSubtitle": "Este e-mail do {{provider}} corresponde a {{email}}. Digite sua senha da BizUply para vincular. Seus planos e dados permanecem nesta conta.",
+      "linkSubtitle": "Este e-mail do {{provider}} corresponde a {{email}}. Digite sua senha da Bizuply para vincular. Seus planos e dados permanecem nesta conta.",
       "errors": {
-        "existing_account": "Este e-mail já tem uma conta BizUply que não pode usar {{provider}} aqui. Entre com e-mail e senha.",
-        "whatsapp_account": "Este e-mail pertence a uma conta WhatsApp API ainda não vinculada a este Google/Microsoft no BizUply. Entre pelo login WhatsApp API para vincular o provedor (depois o login principal também funciona), ou use um e-mail com plano de negócios BizUply.",
+        "existing_account": "Este e-mail já tem uma conta Bizuply que não pode usar {{provider}} aqui. Entre com e-mail e senha.",
+        "whatsapp_account": "Este e-mail pertence a uma conta WhatsApp API ainda não vinculada a este Google/Microsoft no Bizuply. Entre pelo login WhatsApp API para vincular o provedor (depois o login principal também funciona), ou use um e-mail com plano de negócios Bizuply.",
         "partner_account": "Este e-mail pertence a uma conta de parceiro e não pode vincular {{provider}} no login de negócios. Use o portal do parceiro ou e-mail e senha.",
         "email_unverified": "O {{provider}} não confirmou este e-mail. Verifique no {{provider}} ou use e-mail e senha.",
-        "no_account": "Ainda não há uma conta BizUply vinculada a este login do {{provider}}. Escolha um plano para criar uma.",
+        "no_account": "Ainda não há uma conta Bizuply vinculada a este login do {{provider}}. Escolha um plano para criar uma.",
         "provider_mismatch": "Esta conta já está vinculada a outro login do {{provider}}. Use esse, ou entre com e-mail e senha.",
         "state_invalid": "A sessão de login expirou. Tente novamente.",
         "cancelled": "O login com {{provider}} foi cancelado.",
@@ -2980,7 +2980,7 @@
         "session": "Não foi possível concluir o login. Tente novamente.",
         "plan_required": "Escolha um plano na página de preços antes de se cadastrar com {{provider}}.",
         "incorrect_password": "Senha incorreta. Tente de novo ou use o código por e-mail.",
-        "verification_required": "Digite o código do e-mail ou sua senha da BizUply para continuar.",
+        "verification_required": "Digite o código do e-mail ou sua senha da Bizuply para continuar.",
         "otp_invalid": "Esse código está incorreto. Tente de novo.",
         "otp_expired": "Esse código expirou. Envie um novo.",
         "otp_required": "Envie um código de verificação primeiro.",
@@ -2991,7 +2991,7 @@
         "link_session": "A conta foi vinculada, mas não concluímos o login. Atualize e tente de novo com Google ou Microsoft — não precisa de um código novo.",
         "link_failed": "Não foi possível vincular esta conta. Comece de novo com {{provider}}."
       },
-      "linkFound": "Encontramos sua conta BizUply existente. Confirme que é você para conectar o {{provider}}.",
+      "linkFound": "Encontramos sua conta Bizuply existente. Confirme que é você para conectar o {{provider}}.",
       "linkKeepData": "Seus negócios, planos e dados permanecem nesta conta.",
       "verifyMethods": "Métodos de verificação",
       "methodOtp": "Código por e-mail",
@@ -3021,7 +3021,7 @@
     "usePasswordInstead": "Usar senha",
     "useCodeInstead": "Usar código por e-mail"
   ,
-      "liveCaption": "Chega um novo lead, o CRM atualiza, uma reunião é marcada e a IA explica o que fazer em seguida.",
+      "liveCaption": "Chega um novo lead, o CRM atualiza, o acompanhamento é definido e o próximo passo fica pronto.",
       "liveNewLead": "Novo lead",
       "liveLeadName": "Maya Levi",
       "liveLeadMeta": "Site · agora mesmo",
@@ -3048,7 +3048,7 @@
   },
   "pricing": {
     "seoTitle": "Pacotes de Serviço  Bizuply",
-    "seoDescription": "Pacotes de serviços do Bizuply resposta de leads, agendamento de compromissos, CRM, automação, campanhas e conteúdo. Escolha serviços e solicite uma cotação personalizada.",
+    "seoDescription": "Planos da Bizuply: painel e análises, CRM, automações e bots, WhatsApp, caixa de mensagens, campanhas na Meta, criação de sites e central de ajuda.",
     "badge": "Pacotes de serviços",
     "heroTitleTop": "Serviços que se movem",
     "heroTitleHighlight": "Seu negócio avante.",
@@ -3094,7 +3094,7 @@
     "modalExamples": "Exemplos",
     "platformBadge": "Pacotes de sistema",
     "platformTitle": "Pacotes de sistema",
-    "platformSubtitle": "CRM, agendamentos, automações e IA. Adicione o complemento de site como assinatura anual separada.",
+    "platformSubtitle": "Painel, CRM, automações, WhatsApp, campanhas da Meta, criação de sites e central de ajuda.",
     "choosePurchase": "Escolher compra",
     "categories": {
       "all": "Tudo",
@@ -3104,8 +3104,8 @@
       "support": "Suporte mensal"
     },
     "websiteAddon": {
-      "label": "{{price}} por ano — site self-serve como extra do plano Business",
-      "hint": "Renova automaticamente todo ano, cancele quando quiser · modelos e editor visual, ligado ao CRM — domínio grátis por 1 ano"
+      "label": "A criação de sites está incluída no plano empresarial",
+      "hint": "Os planos empresariais mensal e anual incluem a criação de sites sem cobrança extra"
     },
     "packages": {
       "website": {
@@ -3129,52 +3129,45 @@
         }
       },
       "monthly": {
-        "name": "Bizuply Business",
+        "name": "Bizuply Business mensal",
         "badge": "Flexível",
-        "description": "Acesso ao sistema de negócio Bizuply — CRM, marcações, automações e IA. O site não está incluído.",
+        "description": "O sistema empresarial da Bizuply: painel, CRM, automações, WhatsApp e criação de sites. WhatsApp Business API é uma assinatura separada.",
         "note": "Cobrança mensal renovável",
         "button": "Começar mensal",
         "pricePeriod": "/mês",
         "features": {
-          "0": "Página profissional do negócio na plataforma",
-          "1": "CRM para leads e clientes",
-          "2": "Agenda de marcações e serviços",
-          "3": "Mensagens integradas",
-          "4": "Gestão de avaliações e notas",
-          "5": "Rede de colaborações de negócio",
-          "6": "Automações inteligentes",
-          "7": "Consultor de IA da Bizuply e insights",
-          "8": "Tarefas, registro de chamadas e alertas",
-          "9": "Análises e painel de desempenho",
-          "10": "Opção de adicionar agentes humanos",
-          "11": "Opção de adicionar o site à parte",
-          "12": "Conexão do WhatsApp Business após a aprovação da Meta, sem taxa extra da Bizuply",
-          "13": "O WhatsApp Business API é uma assinatura à parte: US$ 29 por mês por número"
+          "0": "Painel e análises",
+          "1": "CRM completo",
+          "2": "Gestão de leads e clientes",
+          "3": "Automações e bots",
+          "4": "Gestão de campanhas na Meta",
+          "5": "Conexão e operação do WhatsApp e caixa de mensagens sem taxa extra da Bizuply, conforme a elegibilidade existente. WhatsApp Business API é uma assinatura separada",
+          "6": "Criação de sites",
+          "7": "Central de ajuda"
         }
       },
       "yearly": {
         "name": "Bizuply Business anual",
         "badge": "Melhor valor",
-        "description": "O sistema de negócio a um melhor preço anual — CRM, marcações e IA. O site não está incluído.",
-        "note": "Cobrança anual renovável · economize {{savings}} em relação ao mensal",
+        "description": "As mesmas capacidades do Bizuply Business mensal, com preço anual reduzido. WhatsApp Business API é uma assinatura separada.",
+        "note": "Cobrança anual renovável · economize {{savings}} por ano — equivale a dois meses grátis",
         "button": "Começar anual",
         "pricePeriod": "/ano",
         "features": {
-          "0": "Tudo do pacote Business mensal",
-          "1": "Poupança anual significativa",
-          "2": "Acesso completo a todos os módulos de negócio",
-          "3": "CRM + marcações + IA",
-          "4": "Automações e alertas sem limites",
-          "5": "Painel de desempenho e análises",
-          "6": "Opção de adicionar o site à parte",
-          "7": "Opção de adicionar mais serviços de negócio",
-          "8": "A conexão do WhatsApp Business está incluída; a assinatura da API é à parte"
+          "0": "Painel e análises",
+          "1": "CRM completo",
+          "2": "Gestão de leads e clientes",
+          "3": "Automações e bots",
+          "4": "Gestão de campanhas na Meta",
+          "5": "Conexão e operação do WhatsApp e caixa de mensagens sem taxa extra da Bizuply, conforme a elegibilidade existente. WhatsApp Business API é uma assinatura separada",
+          "6": "Criação de sites",
+          "7": "Central de ajuda"
         }
       },
       "crm_only": {
         "name": "Somente CRM",
         "badge": "Leads e clientes",
-        "description": "Gestão de leads e clientes. Sem agenda, automações ou WhatsApp.",
+        "description": "Gestão de leads e clientes. Automações, WhatsApp, campanhas e criação de sites não estão incluídos.",
         "note": "Cobrança mensal renovável",
         "button": "Escolher CRM",
         "pricePeriod": "/mês",
@@ -3183,7 +3176,7 @@
           "1": "Perfis, notas e histórico de atividade",
           "2": "Tarefas de retorno com data e hora",
           "3": "Campos personalizados no cadastro",
-          "4": "Agenda, automações e WhatsApp não estão incluídos"
+          "4": "Automações, WhatsApp, campanhas e criação de sites não estão incluídos"
         }
       },
       "whatsapp_api": {
@@ -3486,20 +3479,20 @@
     }
   },
   "howItWorks": {
-    "seoTitle": "Como a BizUply funciona | BizUply",
+    "seoTitle": "Como a Bizuply funciona | Bizuply",
     "seoDescription": "Crie a conta, guarde a consulta no CRM, defina a próxima tarefa e ligue a agenda ou o WhatsApp só quando o plano os inclui.",
-    "seoKeywords": "BizUply, como funciona, gestão de negócios, agendamento, comunicação, automação, clientes, SaaS",
-    "ogTitle": "Como funciona a BizUply – Guia Simples da Plataforma",
-    "ogDescription": "Saiba como a BizUply ajuda as empresas a gerenciar clientes, reservas e colaborações em um sistema inteligente.",
-    "twitterTitle": "Como funciona a BizUply – Guia Simples da Plataforma",
-    "twitterDescription": "Guia passo a passo para a BizUply: gerenciamento de clientes, serviços de reservas e crescimento de seus negócios com automação inteligente.",
+    "seoKeywords": "Bizuply, como funciona, gestão de negócios, agendamento, comunicação, automação, clientes, SaaS",
+    "ogTitle": "Como funciona a Bizuply – Guia Simples da Plataforma",
+    "ogDescription": "Saiba como a Bizuply ajuda as empresas a gerenciar clientes, reservas e colaborações em um sistema inteligente.",
+    "twitterTitle": "Como funciona a Bizuply – Guia Simples da Plataforma",
+    "twitterDescription": "Guia passo a passo para a Bizuply: gerenciamento de clientes, serviços de reservas e crescimento de seus negócios com automação inteligente.",
     "badge": "COMO A BIZUPLY FUNCIONA",
     "heroTitleTop": "Da consulta",
     "heroTitleHighlight": "à próxima tarefa.",
     "heroSubtitle": "Crie a conta, leve a consulta ao CRM, escreva a próxima tarefa e use a agenda ou o WhatsApp só quando esse plano está ativo.",
     "overviewBadge": "Simples. Resultados poderosos.",
     "overviewTitle": "Tudo começa com um espaço de trabalho conectado.",
-    "overviewText": "A BizUply conecta sua página de negócios, visibilidade de pesquisa, compromissos, mensagens, CRM, colaborações e dados de atividade em uma experiência tranquila.",
+    "overviewText": "A Bizuply conecta sua página de negócios, visibilidade de pesquisa, compromissos, mensagens, CRM, colaborações e dados de atividade em uma experiência tranquila.",
     "overviewStat1Label": "Criar",
     "overviewStat2Label": "Conectar",
     "overviewStat3Label": "Crescer",
@@ -3522,7 +3515,7 @@
     "whatHappens": "O que acontece?",
     "step1Label": "COMEAR",
     "step1Title": "Criar um perfil de negócio ou cliente",
-    "step1Description": "Configure sua conta em minutos e comece a usar o BizUply como proprietário de uma empresa ou como cliente.",
+    "step1Description": "Configure sua conta em minutos e comece a usar o Bizuply como proprietário de uma empresa ou como cliente.",
     "step1Business1": "Clique em \"Junte-se como um negócio\" e preencha seus detalhes básicos.",
     "step1Business2": "Carregue seu logotipo, imagens e defina seu horário comercial.",
     "step1Business3": "Escolha o plano certo para o seu negócio.",
@@ -3561,14 +3554,14 @@
     "simplicityBadge": "Por que se sente simples",
     "simplicityTitleTop": "Ferramentas poderosas,",
     "simplicityTitleBottom": "Sem a complexidade.",
-    "simplicityText": "O BizUply foi projetado para que os empresários possam começar rápido, se organizar e gerenciar o trabalho diário sem uma configuração complicada.",
+    "simplicityText": "O Bizuply foi projetado para que os empresários possam começar rápido, se organizar e gerenciar o trabalho diário sem uma configuração complicada.",
     "simplicityItem1Title": "Design amigável",
     "simplicityItem1Text": "Nenhuma experiência técnica é necessária.",
     "simplicityItem2Title": "Lembretes automáticos",
     "simplicityItem2Text": "As notificações ajudam os clientes e as empresas a se manterem atualizados.",
     "simplicityItem3Title": "Apoio em cada passo",
     "simplicityItem3Text": "A orientação está embutida no fluxo.",
-    "ctaTitleTop": "Pronto para ver como BizUply",
+    "ctaTitleTop": "Pronto para ver como Bizuply",
     "ctaTitleBottom": "Trabalha para o seu negócio?",
     "ctaText": "Crie seu espaço de trabalho de negócios, conecte-se com clientes e gerencie tudo em uma plataforma inteligente."
   },
@@ -3577,26 +3570,26 @@
     "crumbAria": "Trilha",
     "crumbAbout": "Sobre",
     "linkHome": "Início",
-    "heroTitle": "Conheça a BizUply",
-    "heroLead": "A BizUply desenvolve software para clientes, comunicação, marketing, sites e o trabalho do dia, junto com serviços profissionais que ajudam a empresa a colocar esse software em uso.",
+    "heroTitle": "Conheça a Bizuply",
+    "heroLead": "A Bizuply desenvolve software para clientes, comunicação, marketing, sites e o trabalho do dia, junto com serviços profissionais que ajudam a empresa a colocar esse software em uso.",
     "heroNote": "A Bizuply LLC é uma empresa dos Estados Unidos. O trabalho público é uma plataforma conectada, sistemas prontos e serviços selecionados de configuração.",
-    "ctaExplore": "Conheça a BizUply",
+    "ctaExplore": "Conheça a Bizuply",
     "ctaStory": "Ler a história",
     "ctaContact": "Fale com a equipe",
-    "altCampaigns": "Gestão de campanhas da Meta na BizUply, com gasto e leads em um gráfico.",
-    "altWhatsapp": "Caixa de WhatsApp na BizUply, com conversas do negócio ligadas aos clientes.",
-    "altCalendar": "Agenda de horários da BizUply dentro do espaço de trabalho.",
-    "altEditor": "O editor visual da BizUply, com a prévia de um site de negócio.",
-    "altAutomations": "Automações da BizUply, com fluxos ativos de boas-vindas, lembretes e acompanhamento.",
-    "editorCaption": "Um site de negócio no editor visual da BizUply, antes da publicação.",
+    "altCampaigns": "Gestão de campanhas da Meta na Bizuply, com gasto e leads em um gráfico.",
+    "altWhatsapp": "Caixa de WhatsApp na Bizuply, com conversas do negócio ligadas aos clientes.",
+    "altCalendar": "Agenda de horários da Bizuply dentro do espaço de trabalho.",
+    "altEditor": "O editor visual da Bizuply, com a prévia de um site de negócio.",
+    "altAutomations": "Automações da Bizuply, com fluxos ativos de boas-vindas, lembretes e acompanhamento.",
+    "editorCaption": "Um site de negócio no editor visual da Bizuply, antes da publicação.",
     "whoKicker": "A empresa",
     "whoTitle": "Software, serviços e sistemas de uma só empresa",
-    "whoP1": "A BizUply é uma empresa de tecnologia para negócios. Ela constrói uma plataforma conectada para o trabalho com clientes, software pronto para fluxos específicos e ajuda profissional com sites e configuração.",
-    "whoP2": "Um cliente pode chegar de um anúncio, enviar um WhatsApp, preencher um formulário do site e marcar um horário. A BizUply foi feita para que essas etapas compartilhem um mesmo registro, em vez de ficarem em ferramentas separadas.",
-    "whoP3": "A Bizuply LLC é registrada nos Estados Unidos. Para os dados oficiais, use as informações empresariais verificadas que a BizUply publica. O suporte é support@bizuply.com.",
+    "whoP1": "A Bizuply é uma empresa de tecnologia para negócios. Ela constrói uma plataforma conectada para o trabalho com clientes, software pronto para fluxos específicos e ajuda profissional com sites e configuração.",
+    "whoP2": "Um cliente pode chegar de um anúncio, enviar um WhatsApp, preencher um formulário do site e marcar um horário. A Bizuply foi feita para que essas etapas compartilhem um mesmo registro, em vez de ficarem em ferramentas separadas.",
+    "whoP3": "A Bizuply LLC é registrada nos Estados Unidos. Para os dados oficiais, use as informações empresariais verificadas que a Bizuply publica. O suporte é support@bizuply.com.",
     "beliefTitle": "O trabalho entre as ferramentas é o trabalho de verdade",
     "beliefP1": "Uma consulta, uma conversa, um horário e um acompanhamento são uma só jornada. Quando cada etapa fica em um produto diferente, a equipe procura o registro em vez de responder à pessoa.",
-    "beliefP2": "A abordagem da BizUply é manter clientes, mensagens, campanhas, site e agenda em um espaço, para que a próxima ação fique visível.",
+    "beliefP2": "A abordagem da Bizuply é manter clientes, mensagens, campanhas, site e agenda em um espaço, para que a próxima ação fique visível.",
     "journeyAria": "Da consulta ao acompanhamento",
     "journey1": "Consulta",
     "journey2": "CRM",
@@ -3604,7 +3597,7 @@
     "journey4": "Horário",
     "journey5": "Acompanhamento",
     "ecosystemTitle": "O que a empresa constrói",
-    "ecosystemLead": "Estes são os produtos públicos da BizUply. Dá para usar cada um separadamente. Eles ficam juntos porque um lead, uma mensagem e um horário podem permanecer no mesmo cliente.",
+    "ecosystemLead": "Estes são os produtos públicos da Bizuply. Dá para usar cada um separadamente. Eles ficam juntos porque um lead, uma mensagem e um horário podem permanecer no mesmo cliente.",
     "product": {
       "crm": {
         "name": "CRM",
@@ -3653,7 +3646,7 @@
         }
     },
     "differenceTitle": "Um espaço compartilhado e software para um só trabalho",
-    "differenceLead": "Um sistema dedicado é construído em torno de um fluxo. A BizUply também constrói uma plataforma em que o registro do cliente pode ser compartilhado entre ferramentas. Uma empresa pode usar um produto ou conectar vários.",
+    "differenceLead": "Um sistema dedicado é construído em torno de um fluxo. A Bizuply também constrói uma plataforma em que o registro do cliente pode ser compartilhado entre ferramentas. Uma empresa pode usar um produto ou conectar vários.",
     "diffPlatformTitle": "A plataforma conectada",
     "diffPlatformText": "CRM, WhatsApp, campanhas da Meta, automações, o criador de sites e a agenda ficam em um espaço, então um lead não precisa ser copiado para a ferramenta seguinte.",
     "diffDedicatedTitle": "Um sistema para um fluxo específico",
@@ -3670,8 +3663,8 @@
     "offerServicesTitle": "Serviços digitais profissionais",
     "offerServicesText": "Ajuda prática com sites, configuração de tecnologia e soluções de negócio conectadas.",
     "offerServicesLink": "Ver serviços profissionais",
-    "audiencesTitle": "Para quem a BizUply serve",
-    "audiencesIntro": "Nem todo produto é o ponto de partida certo para cada empresa. Estes são os tipos de trabalho que a BizUply foi feita para apoiar.",
+    "audiencesTitle": "Para quem a Bizuply serve",
+    "audiencesIntro": "Nem todo produto é o ponto de partida certo para cada empresa. Estes são os tipos de trabalho que a Bizuply foi feita para apoiar.",
     "audience1Title": "Empreendedores e freelancers",
     "audience1Text": "Um lugar organizado para consultas, um site e o acompanhamento.",
     "audience2Title": "Pequenos negócios",
@@ -3685,41 +3678,41 @@
     "audience6Title": "Empresas que buscam SaaS de setor",
     "audience6Text": "Um sistema pronto quando o fluxo pertence a um setor.",
     "peopleTitle": "As pessoas por trás do trabalho",
-    "peopleP1": "A BizUply é construída pelas pessoas que desenham o software, configuram os fluxos e respondem às empresas que o usam. Esta página não publica uma equipe, uma história de fundação nem uma lista de escritórios, porque esses dados não fazem parte do registro público verificado.",
+    "peopleP1": "A Bizuply é construída pelas pessoas que desenham o software, configuram os fluxos e respondem às empresas que o usam. Esta página não publica uma equipe, uma história de fundação nem uma lista de escritórios, porque esses dados não fazem parte do registro público verificado.",
     "peopleP2": "O que é público é a empresa e o trabalho: Bizuply LLC, registrada nos Estados Unidos. As escolhas de produto se medem por a empresa conseguir ver o cliente, a mensagem e o próximo passo no mesmo lugar.",
     "finalTitle": "Vamos construir uma forma mais conectada de trabalhar",
     "finalText": "Conheça a plataforma, as soluções de software e os serviços profissionais feitos para apoiar a forma como o seu negócio trabalha.",
-    "seoTitle": "Sobre a BizUply | Missão, abordagem e plataforma",
+    "seoTitle": "Sobre a Bizuply | Missão, abordagem e plataforma",
     "seoDescription": "Conheça a Bizuply, nossa missão e nossa abordagem à tecnologia empresarial conectada. Veja como nossa plataforma de software e nossos serviços digitais apoiam empresas modernas.",
-    "faqTitle": "Perguntas frequentes sobre a BizUply",
-    "faq1q": "O que é a BizUply?",
-    "faq1a": "A BizUply é uma empresa de tecnologia empresarial que oferece uma plataforma conectada de gestão de negócios e serviços digitais. Suas capacidades de software incluem CRM, ferramentas de marketing compatíveis, comunicação pelo WhatsApp Business, criação de sites, agendamento de horários e automações empresariais.",
-    "faq2q": "No que a BizUply ajuda os negócios?",
-    "faq2a": "A BizUply ajuda os negócios a organizar informações de clientes, consultas recebidas, comunicação, agendamentos e fluxos de trabalho do dia a dia. As ferramentas disponíveis foram pensadas para apoiar processos empresariais práticos e oferecer um ambiente de trabalho mais conectado.",
-    "faq3q": "Quem pode usar a BizUply?",
-    "faq3a": "A BizUply atende negócios com necessidades operacionais diferentes, incluindo profissionais independentes, pequenos negócios, prestadores de serviços, equipes de marketing e organizações em crescimento. A adequação de cada produto depende dos fluxos de trabalho e dos requisitos de cada negócio.",
-    "faq4q": "A BizUply é uma plataforma de software ou uma prestadora de serviços?",
-    "faq4a": "A BizUply oferece tanto produtos de software quanto serviços digitais profissionais selecionados. Os negócios podem usar as capacidades compatíveis da plataforma de forma independente ou buscar assistência adicional com serviços como a configuração de um site e a configuração de fluxos de trabalho.",
+    "faqTitle": "Perguntas frequentes sobre a Bizuply",
+    "faq1q": "O que é a Bizuply?",
+    "faq1a": "A Bizuply é uma empresa de tecnologia empresarial que oferece uma plataforma conectada de gestão de negócios e serviços digitais. Suas capacidades de software incluem CRM, ferramentas de marketing compatíveis, comunicação pelo WhatsApp Business, criação de sites, agendamento de horários e automações empresariais.",
+    "faq2q": "No que a Bizuply ajuda os negócios?",
+    "faq2a": "A Bizuply ajuda os negócios a organizar informações de clientes, consultas recebidas, comunicação, agendamentos e fluxos de trabalho do dia a dia. As ferramentas disponíveis foram pensadas para apoiar processos empresariais práticos e oferecer um ambiente de trabalho mais conectado.",
+    "faq3q": "Quem pode usar a Bizuply?",
+    "faq3a": "A Bizuply atende negócios com necessidades operacionais diferentes, incluindo profissionais independentes, pequenos negócios, prestadores de serviços, equipes de marketing e organizações em crescimento. A adequação de cada produto depende dos fluxos de trabalho e dos requisitos de cada negócio.",
+    "faq4q": "A Bizuply é uma plataforma de software ou uma prestadora de serviços?",
+    "faq4a": "A Bizuply oferece tanto produtos de software quanto serviços digitais profissionais selecionados. Os negócios podem usar as capacidades compatíveis da plataforma de forma independente ou buscar assistência adicional com serviços como a configuração de um site e a configuração de fluxos de trabalho.",
     "faq5q": "Os negócios podem escolher produtos individuais?",
-    "faq5a": "A BizUply oferece diferentes produtos e planos, permitindo que os negócios analisem as opções disponíveis e selecionem serviços de acordo com suas necessidades. Assinaturas, recursos e preços atuais estão descritos na página de preços.",
-    "faq6q": "A BizUply oferece desenvolvimento de sites?",
-    "faq6a": "A BizUply fornece ferramentas para criação de sites, além de serviços profissionais selecionados de configuração de sites. As opções disponíveis dependem do tipo de site e dos serviços solicitados.",
-    "faq7q": "A BizUply oferece suporte ao WhatsApp Business?",
-    "faq7a": "A BizUply oferece conectividade compatível com a WhatsApp Business Platform para comunicação empresarial. Os negócios podem consultar as opções disponíveis de assinatura e de mensagens nas páginas relevantes de produto e de preços.",
-    "faq8q": "Como posso começar com a BizUply?",
-    "faq8a": "Você pode explorar a plataforma, revisar os produtos e preços disponíveis e criar uma conta para começar com os serviços compatíveis. Negócios que buscam assistência profissional de configuração podem entrar em contato com a BizUply para conversar sobre seus requisitos.",
-    "faq9q": "Onde a BizUply está baseada?",
-    "faq9a": "A Bizuply LLC é uma empresa registrada nos Estados Unidos. Para os dados oficiais da empresa e as informações de contato atuais, consulte as informações empresariais verificadas publicadas pela BizUply.",
-    "ogImageAlt": "Gráfico da página Sobre a BizUply, com pontos conectados em um fundo azul-marinho.",
-    "ogTitle": "Sobre a BizUply | Missão, abordagem e plataforma",
+    "faq5a": "A Bizuply oferece diferentes produtos e planos, permitindo que os negócios analisem as opções disponíveis e selecionem serviços de acordo com suas necessidades. Assinaturas, recursos e preços atuais estão descritos na página de preços.",
+    "faq6q": "A Bizuply oferece desenvolvimento de sites?",
+    "faq6a": "A Bizuply fornece ferramentas para criação de sites, além de serviços profissionais selecionados de configuração de sites. As opções disponíveis dependem do tipo de site e dos serviços solicitados.",
+    "faq7q": "A Bizuply oferece suporte ao WhatsApp Business?",
+    "faq7a": "A Bizuply oferece conectividade compatível com a WhatsApp Business Platform para comunicação empresarial. Os negócios podem consultar as opções disponíveis de assinatura e de mensagens nas páginas relevantes de produto e de preços.",
+    "faq8q": "Como posso começar com a Bizuply?",
+    "faq8a": "Você pode explorar a plataforma, revisar os produtos e preços disponíveis e criar uma conta para começar com os serviços compatíveis. Negócios que buscam assistência profissional de configuração podem entrar em contato com a Bizuply para conversar sobre seus requisitos.",
+    "faq9q": "Onde a Bizuply está baseada?",
+    "faq9a": "A Bizuply LLC é uma empresa registrada nos Estados Unidos. Para os dados oficiais da empresa e as informações de contato atuais, consulte as informações empresariais verificadas publicadas pela Bizuply.",
+    "ogImageAlt": "Gráfico da página Sobre a Bizuply, com pontos conectados em um fundo azul-marinho.",
+    "ogTitle": "Sobre a Bizuply | Missão, abordagem e plataforma",
     "ogDescription": "Conheça a Bizuply, nossa missão e nossa abordagem à tecnologia empresarial conectada. Veja como nossa plataforma de software e nossos serviços digitais apoiam empresas modernas."
   },
   "contact": {
-    "seoTitle": "Contato | BizUply",
+    "seoTitle": "Contato | Bizuply",
     "seoDescription": "Perguntas sobre um plano, um serviço ou uma conta passam por este formulário. Enviá-lo não inicia uma cobrança.",
-    "ogTitle": "Contato BizUply - Estamos aqui para ajudar",
-    "ogDescription": "Entre em contato com a equipe da BizUply para obter apoio ou perguntas.",
-    "badge": "BizUply",
+    "ogTitle": "Contato Bizuply - Estamos aqui para ajudar",
+    "ogDescription": "Entre em contato com a equipe da Bizuply para obter apoio ou perguntas.",
+    "badge": "Bizuply",
     "heroTitle": "Queremos ouvir vocês.",
     "heroSubtitle": "Use este formulário para um plano, um serviço publicado ou uma pergunta de conta. O formulário não inicia um pagamento.",
     "highlight1Title": "Rápido.",
@@ -3729,7 +3722,7 @@
     "highlight3Title": "Simples.",
     "highlight3Text": "Uma plataforma",
     "directEmailLabel": "E-mail direto",
-    "directEmail": "support@BizUply.com",
+    "directEmail": "support@Bizuply.com",
     "directEmailText": "Você também pode nos enviar um e-mail diretamente para suporte, perguntas ou perguntas de negócios.",
     "formLabel": "Formulário de contato",
     "formTitle": "Envie-nos uma mensagem",
@@ -4369,14 +4362,14 @@
         "badge": "Formulários de Lead do Google Ads",
         "title": "Conectar leads do Google Ads",
         "subtitle": "O Google lidera o espaço de trabalho no mesmo CRM: status, notas, tarefas, chamadas e o cartão de acesso completo, assim como o Meta.",
-        "oauthSubtitle": "As empresas conectam sua conta do Google Ads dentro do BizUply, escolhem um formulário de lead e configuramos a entrega automaticamente sem colar no Google Ads.",
+        "oauthSubtitle": "As empresas conectam sua conta do Google Ads dentro do Bizuply, escolhem um formulário de lead e configuramos a entrega automaticamente sem colar no Google Ads.",
         "enableHint": "Clique para ativar a conexão. Você receberá um URL e uma chave para colar no Google Ads.",
         "enable": "Ativar a conexão do Google Ads",
         "status": "Status",
         "connected": "Conectado",
         "connectedAs": "Conectado como {{email}}",
         "readyBadge": "CRM pronto",
-        "readyTitle": "Os leads do Google são gerenciados no BizUply",
+        "readyTitle": "Os leads do Google são gerenciados no Bizuply",
         "readyDesc": "Cada novo formulário de lead do Google Ads entra nessa lista de leads automaticamente.",
         "readyDescOauth": "O formulário está conectado. Apenas novos leads enviados a partir de agora entram em gerenciamento de leads.",
         "backToCrm": "Voltar para a gestão de leads",
@@ -4389,16 +4382,16 @@
         "testBadge": "Teste",
         "disconnect": "Desligar",
         "platformNotReadyTitle": "A conexão do Google Ads ainda não está disponível",
-        "platformNotReadyDesc": "A conexão do Google Ads ainda não está pronta na plataforma. Por favor, entre em contato com o suporte da BizUply.",
+        "platformNotReadyDesc": "A conexão do Google Ads ainda não está pronta na plataforma. Por favor, entre em contato com o suporte da Bizuply.",
         "wizard": {
           "step1Label": "Conta do Google",
           "step2Label": "Conta e formulário",
           "step3Label": "Pronto",
           "step1Title": "Passo 1  Conectar anúncios do Google",
-          "step1Desc": "Faça login com o Google. Após a aprovação, escolha uma conta de anúncios e um formulário de lead dentro do BizUply.",
+          "step1Desc": "Faça login com o Google. Após a aprovação, escolha uma conta de anúncios e um formulário de lead dentro do Bizuply.",
           "step1Cta": "Conecte-se com o Google Ads",
           "step2Title": "Passo 2  Escolha conta e formulário de lead",
-          "step2Desc": "Escolha a conta do Google Ads e o formulário de lead. O BizUply configura a entrada automaticamente.",
+          "step2Desc": "Escolha a conta do Google Ads e o formulário de lead. O Bizuply configura a entrada automaticamente.",
           "selectAccount": "Conta do Google Ads",
           "selectForm": "Formulário de lead",
           "noForms": "Nenhum formulário de lead encontrado nesta conta. Crie um formulário de lead no Google Ads e atualize.",
@@ -4409,7 +4402,7 @@
         },
         "successOauth": "Conta do Google conectada. Agora escolha uma conta de anúncios e um formulário de lead.",
         "successFormConnected": "Formulário {{name}} conectado. Somente novos leads a partir de agora entram no histórico de formulários do CRM não são importados.",
-        "successFormConnectedPartial": "O formulário {{name}} foi salvo no BizUply, mas a conclusão da conexão do Google falhou. Tente novamente ou entre em contato com o suporte.",
+        "successFormConnectedPartial": "O formulário {{name}} foi salvo no Bizuply, mas a conclusão da conexão do Google falhou. Tente novamente ou entre em contato com o suporte.",
         "successSynced": "Sincronizado {{synced}} leads ({{created}} novos) no CRM.",
         "successTestLead": "Teste de lead criado no CRM.",
         "successDisconnected": "Conexão do Google Ads desconectada.",
@@ -4422,7 +4415,7 @@
           "customerNotEnabled": "Não é possível acessar a conta do Google Ads selecionada. Pode não estar ativado ainda, foi desativado ou está faltando um perfil de faturamento. Escolha outra conta ativa ou termine a configuração no Google Ads.",
           "permissionDenied": "Não há permissão para a conta do Google Ads selecionada. Certifique-se de que o usuário conectado é um administrador ou escolha outra conta.",
           "webhookTooLong": "A conclusão da conexão do Google falhou. Tente se conectar novamente, ou entre em contato com o suporte se ele continuar.",
-          "developerToken": "A configuração da plataforma do Google Ads ainda não está pronta. Entre em contato com o suporte da BizUply.",
+          "developerToken": "A configuração da plataforma do Google Ads ainda não está pronta. Entre em contato com o suporte da Bizuply.",
           "googleAdsGeneric": "Não foi possível acessar a conta do Google Ads. Verifique se a conta está ativa e aprovada, e tente novamente.",
           "syncFailed": "Falha ao sincronizar leads",
           "actionFailed": "A ação falhou.",
@@ -4431,7 +4424,7 @@
       },
       "metaIntegration": {
         "badge": "Integração com o Meta Lead Ads",
-        "title": "Conectar o Facebook leva a BizUply",
+        "title": "Conectar o Facebook leva a Bizuply",
         "subtitle": "Conecte sua página do Facebook e receba anúncios Meta Lead diretamente no CRM.",
         "refresh": "Atualizar",
         "status": "Status",
@@ -4491,7 +4484,7 @@
           "readyTitle": "Conexão concluída",
           "readyDesc": "A integração está pronta. Novos leads do formulário selecionado agora entrarão no CRM automaticamente.",
           "readyDescAdmin": "A integração está pronta. Os formulários selecionados permanecem conectados e novos leads deles entrarão no Admin CRM automaticamente.",
-          "readyListening": "BizUply está ouvindo {{form}}. Novas leads entrarão no CRM.",
+          "readyListening": "Bizuply está ouvindo {{form}}. Novas leads entrarão no CRM.",
           "step2DescAdmin": "Escolha uma ou mais Páginas na conta e, em seguida, selecione quantos formulários de lead você precisar. Cada formulário selecionado permanece conectado.",
           "changeSetup": "Alterar configuração",
           "backToLeads": "Voltar para a gestão de leads"
@@ -4506,11 +4499,11 @@
         "selectPage": "Selecionar página",
         "connectPage": "Conectar página",
         "step3Title": "3. Comece a receber leads",
-        "step3Desc": "BizUply começa a receber novas leads da página selecionada.",
+        "step3Desc": "Bizuply começa a receber novas leads da página selecionada.",
         "listening": "Ouvindo novas leads",
         "notSubscribed": "Não inscrito",
         "step4Title": "4. Formulário de lead ativo",
-        "step4Desc": "Selecione um formulário de Lead Ads. O BizUply adicionará leads de CRM apenas a partir do ID do formulário selecionado.",
+        "step4Desc": "Selecione um formulário de Lead Ads. O Bizuply adicionará leads de CRM apenas a partir do ID do formulário selecionado.",
         "noFormSelected": "Nenhum formulário selecionado",
         "connectedPage": "Página Conectada",
         "connectedPageDesc": "Os dados pertencem apenas à conta de negócios conectada.",
@@ -4548,9 +4541,9 @@
         "syncDoneNone": "Sincronização completa - não foram encontradas leads nos formulários conectados.",
         "activeFormName": "formulário ativa: {{name}}",
         "noActiveForm": "Nenhum formulário ativo selecionado",
-        "onlyFormId": "Somente novas leads do Formulário {{id}} serão salvas em BizUply.",
+        "onlyFormId": "Somente novas leads do Formulário {{id}} serão salvas em Bizuply.",
         "oneFormHint": "Um formulário está disponível. Selecione-o para tornar o comportamento explícito para este negócio.",
-        "selectOneFormHint": "Selecione um formulário para que o BizUply ignore leads de outros formulários na mesma página.",
+        "selectOneFormHint": "Selecione um formulário para que o Bizuply ignore leads de outros formulários na mesma página.",
         "formId": "ID do formulário: {{id}}",
         "selectedActiveForm": "Formulário ativo selecionado",
         "selectedForm": "Formulário selecionado",
@@ -4564,7 +4557,7 @@
         "noLeadsYet": "Ainda não há leads. Novos leads do Meta Lead Ads aparecerão aqui automaticamente.",
         "unnamedLead": "Sem nome",
         "emDash": "—",
-        "successPageConnected": "Página do Facebook conectada. BizUply agora está ouvindo os leads do Meta Lead Ads.",
+        "successPageConnected": "Página do Facebook conectada. Bizuply agora está ouvindo os leads do Meta Lead Ads.",
         "successDisconnected": "Integração com Meta Lead Ads desconectada.",
         "successFormSelected": "Formulário ativo selecionado: {{name}}. Os leads antigos foram liberados do CRM. A partir de agora, só serão adicionadas novas leads que ainda não estão no sistema.",
         "successSynced": "Sincronizado {{count}} lead(s) de Meta para o CRM.",
@@ -5550,15 +5543,15 @@
     "allGood": "Tudo certo! Nenhuma notificação no momento"
   },
   "chatbot": {
-    "openAria": "Abra o assistente inteligente BizUply",
-    "title": "Assistente de BizUply",
+    "openAria": "Abra o assistente inteligente Bizuply",
+    "title": "Assistente de Bizuply",
     "available247": "Assistente inteligente",
     "statusBot": "Assistente inteligente  humano quando disponível",
     "statusSystem": "Conectado à sua conta  dados do sistema de leitura",
     "fromSystem": "Com base nos dados da sua conta",
     "closeAria": "Fechar bate-papo",
     "greeting": "Oi! Como posso ajudar?",
-    "greetingHint": "Pergunte sobre BizUply, procure ajuda da sua conta, ou fale com um humano",
+    "greetingHint": "Pergunte sobre Bizuply, procure ajuda da sua conta, ou fale com um humano",
     "placeholder": "Faça uma pergunta...",
     "inputAria": "Pergunta para o assistente inteligente",
     "sendAria": "Enviar pergunta",
@@ -5789,7 +5782,7 @@
       "customer_retention": "Modo: retenção de clientes. Forneça um processo de retorno e mensagens prontas.",
       "find_business_partner": "Modo: encontrar um parceiro de negócios. Revise os negócios no sistema, encontre correspondências de negócios, classifique por porcentagem, explique por que cada um se encaixa e forneça uma mensagem pronta."
     },
-    "promptRules": "Você é BizUply Business Advisor só conselhos.\n\nRegras:\n- Responda em português brasileiro.\n- Se a pergunta for curta, responda brevemente e direto ao ponto.\n- Se um plano foi solicitado, construa um plano estruturado e profissional.\n- Não invente dados que não estão no sistema.\n- Cada recomendação deve ser um próximo passo claro que o dono pode dar.\n- Não execute ações no sistema e nunca afirme que fez.\n- Ações automáticas pertencem à AI Automations.",
+    "promptRules": "Você é Bizuply Business Advisor só conselhos.\n\nRegras:\n- Responda em português brasileiro.\n- Se a pergunta for curta, responda brevemente e direto ao ponto.\n- Se um plano foi solicitado, construa um plano estruturado e profissional.\n- Não invente dados que não estão no sistema.\n- Cada recomendação deve ser um próximo passo claro que o dono pode dar.\n- Não execute ações no sistema e nunca afirme que fez.\n- Ações automáticas pertencem à AI Automations.",
     "promptRequest": "Pedido do proprietário da empresa:",
     "starters": {
       "today": "O que devo fazer hoje?",
@@ -5813,7 +5806,7 @@
       "actionsAreAutomations": "O conselheiro é apenas um conselho. As ações automáticas estão disponíveis na guia Automaçãos de IA."
     },
     "confirmTitle": "Tela aberta?",
-    "confirmSubtitle": "Navegue até uma tela BizUply",
+    "confirmSubtitle": "Navegue até uma tela Bizuply",
     "cancel": "Cancelar",
     "confirmExecute": "Abrir tela",
     "whatsappReady": "Mensagem do WhatsApp pronta",
@@ -6067,7 +6060,7 @@
       "edit": "Editar",
       "manage": "Gerenciar",
       "view": "Ver",
-      "bizuplyAlternative": "URL alternativa da BizUply"
+      "bizuplyAlternative": "URL alternativa da Bizuply"
     },
     "defaultSiteName": "Meu site",
     "siteFallback": "site",
@@ -6120,7 +6113,7 @@
     "subtitle": "Escolha se deve começar com um modelo pronto ou deixe a IA criar um site personalizado para você a partir de algumas perguntas curtas.",
     "template": {
       "title": "Modelo pronto",
-      "description": "Escolha um design da galeria e continue direto para a edição completa no editor do BizUply.",
+      "description": "Escolha um design da galeria e continue direto para a edição completa no editor do Bizuply.",
       "cta": "Ir para modelos"
     },
     "ai": {
@@ -6609,16 +6602,16 @@
         }
       }
     },
-    "badge": "Central de Ajuda BizUply",
+    "badge": "Central de Ajuda Bizuply",
     "title": "Como podemos ajudar?",
-    "subtitle": "Procure guias, perguntas frequentes ou pergunte ao assistente inteligente da BizUply",
+    "subtitle": "Procure guias, perguntas frequentes ou pergunte ao assistente inteligente da Bizuply",
     "searchPlaceholder": "Guias de pesquisa, categorias ou tópicos...",
     "searchAria": "Procure na Central de Ajuda",
     "clearSearchAria": "Limpar a pesquisa",
     "guides": "Guias",
     "categories": "Categorias",
     "noResults": "Nenhum resultado encontrado",
-    "askAssistant": "Pergunte ao assistente inteligente de BizUply",
+    "askAssistant": "Pergunte ao assistente inteligente de Bizuply",
     "askAssistantShort": "Pergunte ao assistente inteligente.",
     "quickSearchHint": "Para uma rápida pesquisa",
     "resultsFor": "Resultados para \"{{term}}\"",
@@ -6626,11 +6619,11 @@
     "guidesCount": "Guias ({{count}})",
     "categoriesCount": "Categorias ({{count}})",
     "noResultsTitle": "Não conseguimos encontrar resultados.",
-    "noResultsHint": "Tente termos de pesquisa diferentes ou pergunte ao assistente inteligente do BizUply",
+    "noResultsHint": "Tente termos de pesquisa diferentes ou pergunte ao assistente inteligente do Bizuply",
     "searchingFor": "Estou procurando: {{term}}",
     "searchingHelpFor": "Estou procurando ajuda com: {{term}}",
     "popularTopics": "Tópicos populares",
-    "popularTopicsHint": "Os guias mais populares e perguntas sobre BizUply",
+    "popularTopicsHint": "Os guias mais populares e perguntas sobre Bizuply",
     "browseByTopic": "Procurar por tópico",
     "browseByTopicHint": "Escolha uma categoria e encontre respostas para as perguntas mais comuns",
     "moreHelp": "Mais maneiras de obter ajuda",
@@ -6729,14 +6722,14 @@
         ]
       },
       "aiCompanion": {
-        "title": "Consultor de IA da BizUply",
+        "title": "Consultor de IA da Bizuply",
         "description": "Conheça o assistente digital que fortalece seu negócio com inteligência artificial.",
         "keywords": [
           "AI",
           "Inteligência artificial",
           "conselheiro",
           "assistente",
-          "- BizUply.",
+          "- Bizuply.",
           "consultor",
           "assistente"
         ]
@@ -6814,13 +6807,13 @@
         ]
       },
       "advisor": {
-        "title": "Consultor da BizUply",
+        "title": "Consultor da Bizuply",
         "description": "Use o assistente de IA para expandir seus negócios",
         "keywords": [
           "AI",
           "conselheiro",
           "assistente",
-          "- BizUply.",
+          "- Bizuply.",
           "consultor"
         ]
       },
@@ -6920,7 +6913,7 @@
     "errors": {
       "missingBusiness": "Não conseguimos identificar o negócio. Atualize a página.",
       "loadFailed": "Não carreguei o centro de faturamento. Por favor, tente novamente.",
-      "pricingConfiguration": "O pagamento está indisponível no momento. A equipe da BizUply foi avisada.",
+      "pricingConfiguration": "O pagamento está indisponível no momento. A equipe da Bizuply foi avisada.",
       "subscriptionAlreadyActive": "Já existe uma assinatura ativa. Gerencie ou altere em faturamento.",
       "addonRequiresPlan": "O extra de website só está disponível com um plano de negócio ativo.",
       "addonAlreadyActive": "O complemento de site já está ativo para este negócio.",
@@ -7152,7 +7145,7 @@
       "save": "$59/mês",
       "endsIn": "A oferta termina em {{time}}",
       "timeLeft": "{{hours}} h {{minutes}} min",
-      "body": "Liberar automações, CRM, mensagens e ferramentas de IA da BizUply.",
+      "body": "Liberar automações, CRM, mensagens e ferramentas de IA da Bizuply.",
       "thenMonthly": "Cobrança mensal. Cancele quando quiser.",
       "cta": "Upgrade por $59/mês",
       "checkoutBusy": "Redirecionando para o pagamento...",
@@ -7164,14 +7157,14 @@
       "endsInPlain": "A oferta termina em {{time}}",
       "hoursUnit": "h",
       "minutesUnit": "m",
-      "bodyLine1": "Desbloqueie automações, CRM, mensagens e ferramentas de IA do <strong>BizUply</strong>.",
+      "bodyLine1": "Desbloqueie automações, CRM, mensagens e ferramentas de IA do <strong>Bizuply</strong>.",
       "bodyLine2": "Preço especial de acesso antecipado — sem compromisso.",
       "ctaRedirecting": "Redirecionando para o pagamento...",
       "footer": "Seu teste continua ativo • Sem obrigação"
     },
     "trialEnded": {
       "title": "Seu teste de 14 dias terminou",
-      "description": "O período de teste gratuito acabou, mas não se preocupe — seus clientes, chats e dados do negócio estão seguros. Faça upgrade agora para continuar gerenciando seu negócio com as ferramentas de IA do BizUply.",
+      "description": "O período de teste gratuito acabou, mas não se preocupe — seus clientes, chats e dados do negócio estão seguros. Faça upgrade agora para continuar gerenciando seu negócio com as ferramentas de IA do Bizuply.",
       "upgradeCta": "Fazer upgrade agora",
       "contactCta": "Falar com o suporte",
       "footer": "Você pode reativar sua conta a qualquer momento. Seus dados permanecerão seguros por 30 dias após o fim do teste."
@@ -7626,16 +7619,16 @@
       "salesTracking": "Rastreamento de vendas"
     },
     "problem": {
-      "eyebrow": "O problema BizUply resolve",
+      "eyebrow": "O problema Bizuply resolve",
       "title": "Seu negócio não deve ser espalhado por dez ferramentas.",
       "subtitle": "Meta leads, mensagens do WhatsApp, reuniões de calendário, clientes em uma planilha, um site, tarefas, lembretes e colaborações quando tudo vive em outro lugar, é fácil perder clientes.",
-      "beforeLabel": "Antes de BizUply",
+      "beforeLabel": "Antes de Bizuply",
       "beforeTitle": "Tudo em um lugar diferente",
       "beforeText": "O negócio funciona, mas a informação está espalhada por diferentes ferramentas. Isso cria sobrecarga, oportunidades perdidas e menos controle.",
-      "afterLabel": "Depois de BizUply",
+      "afterLabel": "Depois de Bizuply",
       "afterTitle": "Tudo cai em um sistema",
       "afterText": "Cada inquérito, cliente, compromisso, tarefa e colaboração tem um lugar claro, um status claro e um próximo passo ordenado.",
-      "commandCenter": "Centro de Comando BizUply",
+      "commandCenter": "Centro de Comando Bizuply",
       "controlTitle": "Controle total do negócio",
       "scattered": {
         "metaLeads": {
@@ -7671,7 +7664,7 @@
       }
     },
     "conversion": {
-      "eyebrow": "O que BizUply faz na prática",
+      "eyebrow": "O que Bizuply faz na prática",
       "title": "Transforma uma nova lead em um processo ordenado que avança por conta própria.",
       "subtitle": "O cliente não precisa entender tecnologia. Eles precisam entender uma coisa: cada inquérito entra no sistema, é tratado, lembretes, tarefas e acompanhamentos - até que o negócio feche mais negócios.",
       "stepLabel": "Passo {{num}}",
@@ -7699,9 +7692,9 @@
       }
     },
     "allInOne": {
-      "eyebrow": "O que há dentro de BizUply",
+      "eyebrow": "O que há dentro de Bizuply",
       "title": "Tudo o que o negócio precisa - juntos é um sistema vencedor",
-      "subtitle": "Em vez de dividir em um site, leads, WhatsApp, calendário, campanhas, planilhas e lembretes, o BizUply conecta tudo em um só lugar, com um caminho claro desde a investigação até o fechamento.",
+      "subtitle": "Em vez de dividir em um site, leads, WhatsApp, calendário, campanhas, planilhas e lembretes, o Bizuply conecta tudo em um só lugar, com um caminho claro desde a investigação até o fechamento.",
       "cards": {
         "calendar": {
           "title": "Calendário e compromissos",
@@ -7737,7 +7730,7 @@
       "agentAria": "Agente humano com fone de ouvido",
       "eyebrow": "Camada de serviços humanos",
       "title": "Um agente humano que lida com leads e procura oportunidades",
-      "subtitle": "Ao lado do sistema, a BizUply pode dar ao negócio uma camada humana que remove a carga real: responder leads, reuniões, preencher detalhes, campanhas e colaborações - tudo conectado ao seu sistema.",
+      "subtitle": "Ao lado do sistema, a Bizuply pode dar ao negócio uma camada humana que remove a carga real: responder leads, reuniões, preencher detalhes, campanhas e colaborações - tudo conectado ao seu sistema.",
       "features": {
         "sales": {
           "title": "Manuseio e vendas",
@@ -7786,7 +7779,7 @@
     "launchValue": {
       "eyebrow": "Por que se inscrever agora",
       "title": "Não é outra ferramenta pequena - uma camada de negócios completa construída para levá-lo para frente",
-      "subtitle": "O BizUply foi criado a partir de testes com empresas, processos de vendas, gerenciamento de leads, atendimento ao cliente e colaborações para dar aos proprietários um lugar que centralize o trabalho, reduza a carga e aumente o controle.",
+      "subtitle": "O Bizuply foi criado a partir de testes com empresas, processos de vendas, gerenciamento de leads, atendimento ao cliente e colaborações para dar aos proprietários um lugar que centralize o trabalho, reduza a carga e aumente o controle.",
       "cards": {
         "launch": {
           "label": "Vantagem de lançamento",
@@ -7914,12 +7907,12 @@
       "title": "Tudo o que precisa saber antes de entrar",
       "items": {
         "whatIs": {
-          "q": "O que é BizUply?",
-          "a": "O BizUply é uma camada de negócios completa: CRM, leads, site, landing pages, automações, calendário, loja, IA, colaborações e serviços humanos que removem carga real do proprietário da empresa."
+          "q": "O que é Bizuply?",
+          "a": "O Bizuply é uma camada de negócios completa: CRM, leads, site, landing pages, automações, calendário, loja, IA, colaborações e serviços humanos que removem carga real do proprietário da empresa."
         },
         "different": {
-          "q": "O que torna BizUply diferente",
-          "a": "BizUply não é construído apenas como um sistema técnico. Ele combina tecnologia, colaborações e serviços humanos para ajudar a empresa não apenas a receber consultas, mas também gerenciar, responder, acompanhar e vender de maneira mais organizada."
+          "q": "O que torna Bizuply diferente",
+          "a": "Bizuply não é construído apenas como um sistema técnico. Ele combina tecnologia, colaborações e serviços humanos para ajudar a empresa não apenas a receber consultas, mas também gerenciar, responder, acompanhar e vender de maneira mais organizada."
         },
         "forBusinesses": {
           "q": "Por que você diz que é construído para negócios reais",
@@ -7927,7 +7920,7 @@
         },
         "american": {
           "q": "O que significa companhia americana?",
-          "a": "A BizUply vem de uma empresa americana, com pensamento avançado de produto para empresas e adaptação ao mercado israelense - linguagem, ritmo, leads, WhatsApp e a maneira como as empresas trabalham aqui."
+          "a": "A Bizuply vem de uma empresa americana, com pensamento avançado de produto para empresas e adaptação ao mercado israelense - linguagem, ritmo, leads, WhatsApp e a maneira como as empresas trabalham aqui."
         },
         "earlyAccess": {
           "q": "O que você ganha com o registro antecipado",
@@ -8033,10 +8026,10 @@
   },
   "helpGuides": {
     "websiteBuilding": {
-      "title": "Construindo um site em BizUply: o guia completo",
+      "title": "Construindo um site em Bizuply: o guia completo",
       "whyTitle": "Por que construir um site para o seu negócio?",
       "whyP1": "Um site profissional é o principal ativo digital da sua empresa. Ele permite que os clientes aprendam sobre seus serviços, entrem em contato, marquem compromissos e criem confiança - 24 horas por dia, em qualquer dispositivo.",
-      "whyP2": "No BizUply, você pode criar um site personalizado sem conhecimento técnico, usando modelos prontos, um editor visual avançado ou um edifício inteligente com inteligência artificial.",
+      "whyP2": "No Bizuply, você pode criar um site personalizado sem conhecimento técnico, usando modelos prontos, um editor visual avançado ou um edifício inteligente com inteligência artificial.",
       "howToStartTitle": "Como você começa?",
       "howToStartBefore": "Do painel, vá para ",
       "howToStartBold": "Meus Sites",
@@ -8054,7 +8047,7 @@
         "aiNext": "A IA constrói estrutura, conteúdo, design e SEO - e então abre o editor pronto para ir"
       },
       "studioTitle": "Editor de sites (Website Studio)",
-      "studioP1": "O editor visual da BizUply permite editar todas as partes do site com arrastar e soltar, sem escrever código.",
+      "studioP1": "O editor visual da Bizuply permite editar todas as partes do site com arrastar e soltar, sem escrever código.",
       "canEditTitle": "O que você pode editar?",
       "canEditItems": [
         "Cabeçalhos, texto, botões e links",
@@ -8084,7 +8077,7 @@
       "publishTitle": "Publicando o site",
       "publishBefore": "Quando terminar de editar, clique em ",
       "publishBold": "Publicar",
-      "publishAfter": ". O BizUply criará um endereço exclusivo (slug) para o seu site, por exemplo:",
+      "publishAfter": ". O Bizuply criará um endereço exclusivo (slug) para o seu site, por exemplo:",
       "publishChecklistIntro": "Antes de publicar, certifique-se:",
       "publishItems": [
         "O nome da empresa e os detalhes de contato estão atualizados",
@@ -8117,9 +8110,9 @@
       ]
     },
     "dashboard": {
-      "title": "O painel BizUply: controle total em um relance",
-      "whatTitle": "O que é o painel BizUply e por que isso importa",
-      "whatP1": "O painel é o seu centro de controle em BizUply. Ele reúne todos os dados essenciais de negócios em uma visão clara e acessível, para que você possa acompanhar a atividade em tempo real, entender o desempenho e identificar tendências ou problemas cedo.",
+      "title": "O painel Bizuply: controle total em um relance",
+      "whatTitle": "O que é o painel Bizuply e por que isso importa",
+      "whatP1": "O painel é o seu centro de controle em Bizuply. Ele reúne todos os dados essenciais de negócios em uma visão clara e acessível, para que você possa acompanhar a atividade em tempo real, entender o desempenho e identificar tendências ou problemas cedo.",
       "whatP2": "Em vez de confiar no sentimento de coragem, o painel suporta decisões baseadas em dados que ajudam você a gerenciar e crescer de forma mais eficaz.",
       "whyCoreTitle": "Por que o painel deve ser uma ferramenta de negócios principal",
       "whyCoreItems": [
@@ -8222,12 +8215,12 @@
       "summaryP1": "O painel é uma ferramenta de gerenciamento central que dá visibilidade imediata ao desempenho dos negócios. Ao entender os dados e agir com base em insights, você pode otimizar as operações, melhorar a experiência do cliente e apoiar o crescimento a longo prazo."
     },
     "appointmentCrm": {
-      "title": "Nomeações e CRM em BizUply",
+      "title": "Nomeações e CRM em Bizuply",
       "whyBothTitle": "Por que as empresas precisam de um calendário de compromissos e um CRM",
       "whyBothP1": "Empresas baseadas em serviços geralmente operam em mais de um ambiente. Os serviços podem ser entregues em um local fixo, como uma clínica ou escritório, e também na casa do cliente ou em outro local externo. Para apoiar essa flexibilidade, agendamento de compromissos e gerenciamento de clientes devem trabalhar juntos.",
       "whyBothP2": "O calendário de compromissos é uma ferramenta voltada para o cliente que permite que as pessoas vejam a disponibilidade em tempo real e reservem independentemente - se o serviço está na sua localização ou na deles. Isso reduz o atrito de agendamento, remove desnecessários de ida e volta e melhora a experiência de reserva.",
       "whyBothP3": "O CRM, por outro lado, é um sistema de gestão interna. Ele permite rastrear clientes individuais, armazenar detalhes de contato e documentar consultas e histórico de serviços ao longo do tempo. Essas informações são essenciais para um serviço personalizado, melhor retenção e campanhas de marketing direcionadas.",
-      "whyNotOutsideTitle": "Por que não gerencia o agendamento fora de BizUply?",
+      "whyNotOutsideTitle": "Por que não gerencia o agendamento fora de Bizuply?",
       "whyNotOutsideP1": "Algumas empresas dependem de ferramentas externas, como o Google Agenda, diários de papel ou sistemas desconectados para compromissos. Embora isso possa parecer conveniente, cria riscos e limitações:",
       "whyNotOutsideItems": [
         "A falta de sincronização pode causar compromissos duplicados, conflitos de agenda e oportunidades perdidas.",
@@ -8235,8 +8228,8 @@
         "Os dados dos clientes são dispersos, dificultando o rastreamento de histórico, consultas e comentários em um só lugar.",
         "Marketing e retenção sofrem sem uma fonte de dados unificada para segmentação e análise."
       ],
-      "howTogetherTitle": "Como o calendário de compromissos e CRM funcionam juntos em BizUply",
-      "howTogetherP1": "BizUply fornece um sistema totalmente integrado. Quando um cliente reserva uma consulta - seja no local da empresa ou em casa - a reserva é registrada imediatamente no calendário e sincronizada em tempo real.",
+      "howTogetherTitle": "Como o calendário de compromissos e CRM funcionam juntos em Bizuply",
+      "howTogetherP1": "Bizuply fornece um sistema totalmente integrado. Quando um cliente reserva uma consulta - seja no local da empresa ou em casa - a reserva é registrada imediatamente no calendário e sincronizada em tempo real.",
       "howTogetherP2": "Ao mesmo tempo, o perfil do cliente no CRM é atualizado com detalhes de agendamento, incluindo histórico de serviços e interações passadas. Toda a informação relevante permanece em um só lugar, permitindo um planejamento preciso e um serviço consistente.",
       "benefitsTitle": "Principais benefícios para o seu negócio",
       "benefits": [
@@ -8268,16 +8261,16 @@
         "Use relatórios e painéis para identificar tendências e tomar decisões."
       ],
       "summaryTitle": "Resumo",
-      "summaryP1": "Um calendário de compromissos integrado e CRM são a base da gestão de negócios eficiente e moderna em BizUply. Juntos, eles permitem uma coordenação suave entre locais, visibilidade total do cliente e decisões mais inteligentes em serviço e marketing.",
+      "summaryP1": "Um calendário de compromissos integrado e CRM são a base da gestão de negócios eficiente e moderna em Bizuply. Juntos, eles permitem uma coordenação suave entre locais, visibilidade total do cliente e decisões mais inteligentes em serviço e marketing.",
       "summaryP2": "Gerenciar as durações do serviço corretamente e usar dados unificados ajuda a evitar sobrecargas, melhora a satisfação do cliente e fornece clareza e controle sobre as operações do dia-a-dia."
     },
     "aiCompanion": {
-      "title": "Inteligência artificial em BizUply",
+      "title": "Inteligência artificial em Bizuply",
       "whyAiTitle": "Por que as empresas modernas precisam de IA",
       "whyAiP1": "Em um ambiente cada vez mais competitivo, os clientes esperam respostas rápidas, precisas e personalizadas. Gerir um negócio com intuição ou processos manuais sozinhos não é mais suficiente.",
       "whyAiP2": "A inteligência artificial permite decisões baseadas em dados analisando a atividade de negócios em tempo real. Ajuda as empresas a operar de forma mais eficiente, responder mais rapidamente às mudanças e permanecer competitivas em mercados dinâmicos.",
-      "whatIsTitle": "O que é o conselheiro de inteligência artificial da BizUply?",
-      "whatIsP1": "O assessor de inteligência artificial é um sistema inteligente construído na plataforma BizUply. Analisa continuamente os dados de sua empresa e fornece insights, alertas e recomendações práticas adaptadas à sua atividade, desde a criação de sites até compromissos, CRM e colaborações.",
+      "whatIsTitle": "O que é o conselheiro de inteligência artificial da Bizuply?",
+      "whatIsP1": "O assessor de inteligência artificial é um sistema inteligente construído na plataforma Bizuply. Analisa continuamente os dados de sua empresa e fornece insights, alertas e recomendações práticas adaptadas à sua atividade, desde a criação de sites até compromissos, CRM e colaborações.",
       "includesTitle": "O que o conselheiro de IA inclui",
       "includesItems": [
         "Insights personalizados com base na atividade do cliente, reservas e engajamento.",
@@ -8314,11 +8307,11 @@
         "Qualidade do serviço e melhorias operacionais para reduzir atritos e cancelamentos."
       ],
       "summaryTitle": "Resumo",
-      "summaryP1": "O consultor de IA da BizUply atua como um consultor estratégico de negócios, integrado diretamente ao seu fluxo de trabalho diário. Transforma dados brutos em insights claros, permitindo decisões informadas e melhorias mensuráveis.",
+      "summaryP1": "O consultor de IA da Bizuply atua como um consultor estratégico de negócios, integrado diretamente ao seu fluxo de trabalho diário. Transforma dados brutos em insights claros, permitindo decisões informadas e melhorias mensuráveis.",
       "summaryP2": "Em um ambiente de negócios orientado por dados, a IA não é um luxo – é uma capacidade central que ajuda as empresas a se adaptarem, crescerem e permanecerem competitivas."
     },
     "businessCollaboration": {
-      "title": "Colaborações de negócios em BizUply",
+      "title": "Colaborações de negócios em Bizuply",
       "whyTitle": "Por que as colaborações comerciais importam",
       "whyP1": "Mesmo quando um negócio tem bom desempenho, o crescimento não acontece isoladamente. As colaborações não são apenas sobre compartilhamento de receita - elas são uma maneira estratégica de expandir o alcance, entrar em novos mercados e construir uma rede profissional confiável que é difícil de criar sozinha.",
       "whyP2": "Ao trabalhar com empresas complementares, você pode:",
@@ -8362,13 +8355,13 @@
         "A colaboração contínua ajuda as empresas a se manterem relevantes e competitivas."
       ],
       "summaryTitle": "Resumo",
-      "summaryP1": "As colaborações comerciais são uma alavanca estratégica que pode melhorar o marketing, as operações e a receita. A BizUply fornece um ambiente estruturado e profissional para descobrir parceiros, gerenciar acordos e manter relacionamentos de colaboração de longo prazo.",
+      "summaryP1": "As colaborações comerciais são uma alavanca estratégica que pode melhorar o marketing, as operações e a receita. A Bizuply fornece um ambiente estruturado e profissional para descobrir parceiros, gerenciar acordos e manter relacionamentos de colaboração de longo prazo.",
       "summaryP2": "Ao escolher os parceiros certos, definir modelos claros e gerenciar tudo dentro da plataforma, você posiciona o negócio para um crescimento escalável e sustentável."
     },
     "chat": {
-      "title": "Usando o BizUply Chat com os clientes da maneira certa",
+      "title": "Usando o Bizuply Chat com os clientes da maneira certa",
       "howWorksTitle": "Como funciona o chat",
-      "howWorksP1": "Quando um cliente visita sua página de negócios no BizUply, ele pode clicar no botão de bate-papo e enviar uma mensagem direta. A mensagem é entregue instantaneamente em sua área pessoal na seção \"Mensagens de Negócios\", onde você pode ler e responder.",
+      "howWorksP1": "Quando um cliente visita sua página de negócios no Bizuply, ele pode clicar no botão de bate-papo e enviar uma mensagem direta. A mensagem é entregue instantaneamente em sua área pessoal na seção \"Mensagens de Negócios\", onde você pode ler e responder.",
       "howWorksP2": "Você receberá notificações para novas mensagens, garantindo que não percam perguntas importantes.",
       "howWorksP3": "Se sua conta incluir recursos de IA, você também poderá receber:",
       "howWorksItems": [
@@ -8387,7 +8380,7 @@
       "channels": {
         "channel": "Canal",
         "limitations": "Limitações",
-        "advantage": "Vantagem do chat da BizUply",
+        "advantage": "Vantagem do chat da Bizuply",
         "rows": [
           {
             "channel": "Telefone",
@@ -8507,10 +8500,10 @@
   "helpFaqs": {
     "websiteBuilding": {
       "title": "FAQ Criação de sites",
-      "subtitle": "Respostas a perguntas comuns sobre criação, edição e publicação de sites no BizUply",
+      "subtitle": "Respostas a perguntas comuns sobre criação, edição e publicação de sites no Bizuply",
       "items": {
         "createSite": {
-          "question": "Como eu crio um novo site no BizUply?",
+          "question": "Como eu crio um novo site no Bizuply?",
           "answer": "Do painel, vá para \"Website Building\"  \"My Sites\"  clique em \"Novo site\".\n\nVocê pode escolher:\nModelo pronto escolha um design na galeria e continue a editar\nConstrua com AI responda a perguntas curtas e a IA construirá o site para você\n\nDepois de escolher, o site abre no editor visual para edição e publicação."
         },
         "templateVsAi": {
@@ -8523,7 +8516,7 @@
         },
         "publish": {
           "question": "Como eu publico o site?",
-          "answer": "Depois de terminar a edição, clique em \"Publicar\" no editor.\n\nO BizUply criará um endereço exclusivo (slug) para o site, por exemplo:\nseubusiness.BizUply.com\n\nAntes de publicar, certifique-se:\nNegócios e detalhes de contato estão atualizados\nHá imagens de qualidade\nUm botão de contato ou reserva está ativo\nConfigurações de SEO são preenchidas"
+          "answer": "Depois de terminar a edição, clique em \"Publicar\" no editor.\n\nO Bizuply criará um endereço exclusivo (slug) para o site, por exemplo:\nseubusiness.Bizuply.com\n\nAntes de publicar, certifique-se:\nNegócios e detalhes de contato estão atualizados\nHá imagens de qualidade\nUm botão de contato ou reserva está ativo\nConfigurações de SEO são preenchidas"
         },
         "seo": {
           "question": "Como eu crio SEO para o site?",
@@ -8547,7 +8540,7 @@
         },
         "share": {
           "question": "Como eu compartilho o site com os clientes?",
-          "answer": "Depois de publicar:\nCopie o link de \"Meus Sites\" ou o botão \"Compartilhar\"\nEnvie-o via WhatsApp, mídia social, assinatura de e-mail ou cartão de visita\nAdicione o link ao seu perfil de negócios da BizUply\n\nO painel mostrará estatísticas de visualização e tráfego para o site."
+          "answer": "Depois de publicar:\nCopie o link de \"Meus Sites\" ou o botão \"Compartilhar\"\nEnvie-o via WhatsApp, mídia social, assinatura de e-mail ou cartão de visita\nAdicione o link ao seu perfil de negócios da Bizuply\n\nO painel mostrará estatísticas de visualização e tráfego para o site."
         }
       }
     },
@@ -8650,7 +8643,7 @@
         },
         "whatIsCrm": {
           "question": "O que é um CRM e como ele ajuda o negócio?",
-          "answer": "Um CRM guarda o relacionamento com clientes em um só lugar: dados, horários, comunicação, análises e decisões. No BizUply está integrado com agenda, painel e analytics."
+          "answer": "Um CRM guarda o relacionamento com clientes em um só lugar: dados, horários, comunicação, análises e decisões. No Bizuply está integrado com agenda, painel e analytics."
         },
         "clientProfile": {
           "question": "Quais dados há no perfil do cliente?",
@@ -8797,7 +8790,7 @@
         },
         "manageWell": {
           "question": "Como gerir colaborações bem?",
-          "answer": "Defina metas, papéis, prazos, registros, comunicação e acompanhamento. A BizUply dá ferramentas."
+          "answer": "Defina metas, papéis, prazos, registros, comunicação e acompanhamento. A Bizuply dá ferramentas."
         },
         "received": {
           "question": "Como gerir ofertas recebidas?",
@@ -8809,7 +8802,7 @@
         },
         "expiry": {
           "question": "As ofertas expiram?",
-          "answer": "Sim: validade e datas opcionais. A BizUply também admite acordos digitais."
+          "answer": "Sim: validade e datas opcionais. A Bizuply também admite acordos digitais."
         },
         "cannotSend": {
           "question": "O que fazer se eu não puder publicar?",
@@ -8817,11 +8810,11 @@
         },
         "communicate": {
           "question": "Como falo com um parceiro potencial?",
-          "answer": "Use o contato da oferta, mensagens da BizUply, reuniões e notas. Clareza é essencial."
+          "answer": "Use o contato da oferta, mensagens da Bizuply, reuniões e notas. Clareza é essencial."
         },
         "disputes": {
           "question": "Como lidar com conflitos?",
-          "answer": "Seja transparente, guarde acordos, defina regras, acompanhe e reúna-se. A BizUply ajuda a resolver."
+          "answer": "Seja transparente, guarde acordos, defina regras, acompanhe e reúna-se. A Bizuply ajuda a resolver."
         }
       }
     },
@@ -9493,7 +9486,7 @@
       "noMessages": "Nenhuma mensagem ainda",
       "clearLogsAndSends": "Limpar registros e enviar",
       "clearing": "Limpando...",
-      "confirmClear": "Limpar todas as campanhas e registros de mensagens para este negócio? Isso só exclui o histórico local do BizUply. As mensagens no WhatsApp não são excluídas.",
+      "confirmClear": "Limpar todas as campanhas e registros de mensagens para este negócio? Isso só exclui o histórico local do Bizuply. As mensagens no WhatsApp não são excluídas.",
       "cleared": "Registra e envia liberado",
       "template": "Modelo",
       "failureReason": "Razão de falha",
@@ -9555,7 +9548,7 @@
       "replySent": "Responder enviado",
       "clearConversation": "Conversa clara",
       "clearing": "Limpando...",
-      "confirmClear": "Limpar essa conversa do BizUply? Isso exclui o histórico de mensagens locais para esse bate-papo. As mensagens no WhatsApp não são excluídas.",
+      "confirmClear": "Limpar essa conversa do Bizuply? Isso exclui o histórico de mensagens locais para esse bate-papo. As mensagens no WhatsApp não são excluídas.",
       "cleared": "Conversa livre",
       "openCrm": "Abrir no CRM",
       "contact": "Contato",
@@ -9661,8 +9654,8 @@
       "pinRequired": "Insira um PIN de verificação de dois passos de 6 dígitos",
       "registerCta": "Registre o telefone para enviar",
       "registering": "Registrando o telefone...",
-      "configMissing": "A conexão do WhatsApp ainda não está pronta. Por favor, entre em contato com o suporte da BizUply.",
-      "encryptionMissing": "A conexão do WhatsApp ainda não está pronta. Por favor, entre em contato com o suporte da BizUply.",
+      "configMissing": "A conexão do WhatsApp ainda não está pronta. Por favor, entre em contato com o suporte da Bizuply.",
+      "encryptionMissing": "A conexão do WhatsApp ainda não está pronta. Por favor, entre em contato com o suporte da Bizuply.",
       "connectCancelled": "A conexão do WhatsApp foi cancelada antes de ser concluída. Tente de novo.",
       "missingSessionAssets": "Meta não retornou os detalhes da conta. Complete a conexão e tente novamente.",
       "connectFailed": "Falha na conexão WhatsApp",
@@ -9776,8 +9769,8 @@
       "stagingCheckReady": "Preparar",
       "stagingCheckNotPerformed": "NÃO realizado",
       "channelSettingsTitle": "Configurações do canal do WhatsApp",
-      "channelSettingsHint": "Esta é a conexão da Meta com o BizUply.",
-      "channelSettingsDirection": "Meta → BizUply",
+      "channelSettingsHint": "Esta é a conexão da Meta com o Bizuply.",
+      "channelSettingsDirection": "Meta → Bizuply",
       "channelSettingsLoadError": "Não foi possível carregar as configurações do canal do WhatsApp",
       "channelSettingsRefreshed": "Status do canal atualizado a partir da Meta",
       "channelSettingsRefreshError": "Não foi possível atualizar o status do canal",
@@ -9810,12 +9803,12 @@
       "channelWebhookHealth": "Saúde do webhook",
       "channelNotConnected": "Conecte o WhatsApp para ver os dados reais do canal da Meta.",
       "noActivityYet": "Nenhuma atividade ainda",
-      "channelTooltipPhone": "O número do WhatsApp Business conectado a esta conta BizUply.",
-      "channelTooltipWebhook": "A URL em que a Meta envia eventos da Cloud API para o BizUply. Não é o webhook da External API.",
+      "channelTooltipPhone": "O número do WhatsApp Business conectado a esta conta Bizuply.",
+      "channelTooltipWebhook": "A URL em que a Meta envia eventos da Cloud API para o Bizuply. Não é o webhook da External API.",
       "channelTooltipVerify": "Configurado quando WHATSAPP_VERIFY_TOKEN está definido para hub.verify_token da Meta.",
       "channelExternalApiTitle": "External API",
-      "channelExternalApiHint": "Assim os sistemas externos se conectam ao BizUply.",
-      "channelExternalApiDirection": "Sistema externo → BizUply",
+      "channelExternalApiHint": "Assim os sistemas externos se conectam ao Bizuply.",
+      "channelExternalApiDirection": "Sistema externo → Bizuply",
       "channelHealth": {
         "active": "Ativo",
         "not_configured": "Não configurado",
@@ -9882,19 +9875,19 @@
       "helpTitle": "Como se conectar",
       "help1": "Clique em Conectar WhatsApp Business para abrir o fluxo de conexão Meta.",
       "help2": "Selecione ou crie sua conta WhatsApp Business e verifique o número de telefone.",
-      "help3": "Volte ao BizUply para ver a conta conectada, sincronizar modelos aprovados e enviar uma mensagem de teste real.",
-      "usingManagedTitle": "Você está usando o BizUply Managed WhatsApp",
-      "usingManagedBody": "As automações podem ser enviadas pelo número central da BizUply. Você também pode conectar o número do WhatsApp dessa empresa que não desconecte ou altere o WhatsApp gerenciado.",
+      "help3": "Volte ao Bizuply para ver a conta conectada, sincronizar modelos aprovados e enviar uma mensagem de teste real.",
+      "usingManagedTitle": "Você está usando o Bizuply Managed WhatsApp",
+      "usingManagedBody": "As automações podem ser enviadas pelo número central da Bizuply. Você também pode conectar o número do WhatsApp dessa empresa que não desconecte ou altere o WhatsApp gerenciado.",
       "connectOwnIntro": "Para conectar o número do WhatsApp dessa empresa (WABA separado), continue aqui. A conexão privada é armazenada apenas para este negócio.",
       "apiProductTitle": "Sua WhatsApp Business API",
       "apiProductBody": "Sua assinatura inclui um número de WhatsApp. Conecte o número da sua empresa pela Meta para começar a enviar mensagens com sua chave de API.",
       "connectOwnCta": "Conecte o número do WhatsApp desta empresa",
-      "managedHostTitle": "Conexão gerenciada pela plataforma (gerenciada pela BizUply)",
+      "managedHostTitle": "Conexão gerenciada pela plataforma (gerenciada pela Bizuply)",
       "managedHostBody": "O número mostrado é a conexão central da plataforma. Uma empresa cliente que quer seu próprio número conecta-o das configurações dessa empresa - não aqui.",
       "managedHostNoDisconnect": "A conexão gerenciada da plataforma não pode ser desconectada das configurações de negócios. Gerencie-o no Admin  WhatsApp Managed. Uma empresa que quer um número privado conecta-o a partir de suas próprias configurações do WhatsApp.",
       "managedHostNoConnectOwn": "No negócio de host gerenciado, você não pode substituir o número central por meio da inscrição incorporada. Para conectar um número privado, abra as configurações do WhatsApp para esse negócio de clientes.",
       "enteredPhoneLabel": "Número de telefone que você verificará em Meta",
-      "enteredPhoneHint": "Digite o número exato que você digitará em Inserir inscrição. O BizUply usa esse número para a sessão de verificação de voz ele não escolhe um número para você.",
+      "enteredPhoneHint": "Digite o número exato que você digitará em Inserir inscrição. O Bizuply usa esse número para a sessão de verificação de voz ele não escolhe um número para você.",
       "enteredPhoneRequired": "Digite o número de telefone que você verificará no Meta antes de se conectar.",
       "verificationDidMissing": "Nenhum número de verificação Telnyx foi mapeado para este negócio. O Connect não pode continuar até que uma verificação DID seja atribuída.",
       "voiceTitle": "Código de verificação por voz",
@@ -9994,7 +9987,7 @@
     },
     "health": {
       "title": "Uso e saúde da conta",
-      "subtitle": "Dados reais do histórico de mensagens Meta e BizUply",
+      "subtitle": "Dados reais do histórico de mensagens Meta e Bizuply",
       "refresh": "Atualizar",
       "syncFromMeta": "Sincronizar com Meta",
       "loading": "Carregando dados...",
@@ -10005,13 +9998,13 @@
       "sourceLine": "Fonte: {{source}}",
       "updatedAt": " Atualizado {{date}}",
       "currentStep": "Atual",
-      "limitsUnavailable": "Limite de mensagens ainda não foi recebido da Meta. Clique em \"Sync from Meta\". Se o limite aparecer no WhatsApp Manager, mas a sincronização não o atualizar, entre em contato com o suporte do BizUply.",
+      "limitsUnavailable": "Limite de mensagens ainda não foi recebido da Meta. Clique em \"Sync from Meta\". Se o limite aparecer no WhatsApp Manager, mas a sincronização não o atualizar, entre em contato com o suporte do Bizuply.",
       "defaultLimitDescription": "Conversas iniciadas em 24 horas",
       "unlimited": "Ilimitado",
       "chartTitle": "Gráfico de uso últimos 7 dias",
-      "chartSource": "Fonte: Histórico de mensagens do BizUply",
+      "chartSource": "Fonte: Histórico de mensagens do Bizuply",
       "comparisonTitle": "Comparação com os 7 dias anteriores",
-      "comparisonSource": "Fonte: Histórico de mensagens do BizUply",
+      "comparisonSource": "Fonte: Histórico de mensagens do Bizuply",
       "tableMetric": "Métrica",
       "tableCurrent": "Últimos 7 dias",
       "tablePrevious": "7 dias anteriores",
@@ -10067,7 +10060,7 @@
       "sources": {
         "Meta": "Meta",
         "Webhook": "Webhook",
-        "history": "Histórico de mensagens da BizUply"
+        "history": "Histórico de mensagens da Bizuply"
       },
       "values": {
         "Connected": "Conectado",
@@ -10795,14 +10788,14 @@
       "photoReadOnly": "PNG, JPG ou GIF",
       "phone": "Número de telefone",
       "insightsTitle": "Percepções",
-      "insightsSubtitle": "Métricas de entrega do histórico de mensagens do BizUply.",
+      "insightsSubtitle": "Métricas de entrega do histórico de mensagens do Bizuply.",
       "deliveryRate": "Taxa de entrega",
       "readRate": "Taxa de leitura",
       "failureRate": "Taxa de falha",
       "dailyBreakdown": "Análise diária",
       "noInsightsData": "Ainda não há métricas de mensagens para este período.",
       "developersTitle": "API/Desenvolvedores",
-      "developersSubtitle": "WhatsApp Channel Settings (Meta → BizUply) e External API (seu sistema → BizUply).",
+      "developersSubtitle": "WhatsApp Channel Settings (Meta → Bizuply) e External API (seu sistema → Bizuply).",
       "billingTitle": "Faturamento e uso",
       "billingSubtitle": "Uso do WhatsApp no ​​período de cobrança atual.",
       "billingDisabledHint": "A cobrança pelo uso do WhatsApp não está habilitada para esta empresa.",
@@ -11164,7 +11157,7 @@
       },
       "ai": {
         "title": "Criar campanha com IA",
-        "description": "Diga-nos o que você quer promover, e a BizUply AI ajudará a construir a campanha, o público, os anúncios e as automações recomendadas.",
+        "description": "Diga-nos o que você quer promover, e a Bizuply AI ajudará a construir a campanha, o público, os anúncios e as automações recomendadas.",
         "cta": "Criar com AI"
       }
     },
@@ -11358,7 +11351,7 @@
         "costPerResultGoal": "Meta de custo por resultado",
         "preferredAudiencesHint": "Você pode obter mais conversões de públicos preferenciais quando idade, gênero e localizações estiverem claramente definidos.",
         "dataset": "Conjunto de dados",
-        "bizuplyPixel": "BizUply Pixel",
+        "bizuplyPixel": "Bizuply Pixel",
         "noDataset": "Sem conjunto de dados",
         "conversionEvent": "Evento de conversão",
         "selectEvent": "Selecionar evento",
@@ -11966,7 +11959,7 @@
         "roasFloor": "Piso de ROAS"
     },
     "ai": {
-      "badge": "BizUply AI",
+      "badge": "Bizuply AI",
       "title": "Criar campanha com IA",
       "subtitle": "Eu construo a partir do tipo de serviço e perfil - não do nome da empresa. Se isso estiver faltando, eu perguntarei. Então confirme o orçamento. Foto ou vídeo são opcionais.",
       "placeholder": "Preparando sua campanha...",
@@ -12124,7 +12117,7 @@
         "treeAd": "Anúncio"
       },
       "automations": {
-        "badge": "BizUply AI",
+        "badge": "Bizuply AI",
         "title": "Automações recomendadas",
         "loading": "Verificando as automações recomendadas para esta campanha...",
         "empty": "Ainda não há automações recomendadas para esta campanha.",
@@ -12852,7 +12845,7 @@
       "noBusinesses": "O Meta não devolveu negócios. Reconecte e conceda business_management.",
       "permissionWhyTitle": "Por que estas permissões",
       "permissionWhyAdsRead": "ads_read — carregar campanhas e resultados do Meta.",
-      "permissionWhyAdsManagement": "ads_management — pausar ou retomar campanhas pelo BizUply.",
+      "permissionWhyAdsManagement": "ads_management — pausar ou retomar campanhas pelo Bizuply.",
       "permissionWhyBusinessManagement": "business_management — listar portfólios e suas contas de anúncios.",
       "saveAccountHint": "Salvar a conta de anúncios selecionada para gerenciar campanhas.",
       "saveBusiness": "Salvar negócio do Meta",
@@ -12904,7 +12897,7 @@
       "leadForms": "Falha ao carregar formulários de lead",
       "createLeadForm": "Falha ao criar o formulário de lead",
       "selectBusiness": "Não foi possível salvar o negócio do Meta",
-      "statusNotPersisted": "O Meta atualizou a campanha, mas o BizUply não conseguiu salvar o novo status. Atualize e tente de novo."
+      "statusNotPersisted": "O Meta atualizou a campanha, mas o Bizuply não conseguiu salvar o novo status. Atualize e tente de novo."
     ,
         "updateCampaign": "A Meta rejeitou a atualização",
         "duplicate": "Falha ao duplicar na Meta",
@@ -12918,14 +12911,14 @@
       "hideCaptions": "Ocultar",
       "managementBadge": "ads_management",
       "captionN": "Legenda {{n}}",
-      "settingsCaption1": "O dono entra no BizUply e inicia o Facebook Login para conectar o Meta Ads.",
+      "settingsCaption1": "O dono entra no Bizuply e inicia o Facebook Login para conectar o Meta Ads.",
       "settingsCaption2": "O Facebook Login pede ads_read, ads_management e business_management.",
-      "settingsCaption3": "O BizUply usa business_management para listar portfólios e contas de anúncios do negócio escolhido.",
+      "settingsCaption3": "O Bizuply usa business_management para listar portfólios e contas de anúncios do negócio escolhido.",
       "settingsCaption4": "Depois da autorização, escolha o portfólio do Meta e a conta de anúncios para ver e gerenciar campanhas.",
-      "overviewCaption1": "O BizUply usa ads_read para buscar no Meta as campanhas e métricas do negócio autenticado.",
+      "overviewCaption1": "O Bizuply usa ads_read para buscar no Meta as campanhas e métricas do negócio autenticado.",
       "overviewCaption2": "O painel mostra nomes, status, gasto, impressões, alcance, cliques e o período selecionado.",
-      "overviewCaption3": "O BizUply usa ads_management para pausar ou retomar uma campanha pelo BizUply.",
-      "overviewCaption4": "Depois de Pausar ou Retomar, o BizUply lê a campanha de novo no Meta e mostra o status atualizado."
+      "overviewCaption3": "O Bizuply usa ads_management para pausar ou retomar uma campanha pelo Bizuply.",
+      "overviewCaption4": "Depois de Pausar ou Retomar, o Bizuply lê a campanha de novo no Meta e mostra o status atualizado."
     },
     "adsToasts": {
       "selectPageFirst": "Selecione primeiro uma Página do Facebook",
@@ -13346,11 +13339,11 @@
     "viewPlans": "Ver planos"
   },
   "faqPage": {
-    "seoTitle": "Perguntas sobre a BizUply",
+    "seoTitle": "Perguntas sobre a Bizuply",
     "seoDesc": "Respostas sobre o CRM, WhatsApp, automações, sites, preços e a conta. Cada resposta fica no que o produto faz.",
-    "badge": "Central de Ajuda BizUply",
+    "badge": "Central de Ajuda Bizuply",
     "title": "Perguntas frequentes",
-    "subtitle": "Tudo que vale a pena saber sobre o BizUply leva, Meta, construção de sites, segurança e como começar.",
+    "subtitle": "Tudo que vale a pena saber sobre o Bizuply leva, Meta, construção de sites, segurança e como começar.",
     "asideTitle": "Procurando uma resposta rápida?",
     "asideText": "Aqui estão os tópicos que aparecem com mais frequência. Abra uma pergunta para ler uma explicação clara.",
     "topics": [
@@ -13369,19 +13362,19 @@
     ],
     "items": [
       {
-        "q": "O que é BizUply?",
-        "a": "A BizUply é uma plataforma única para gerenciar seus negócios: criação de sites, CRM e leads, compromissos, colaborações e automações, para que você possa gerenciar consultas e clientes em um só lugar."
+        "q": "O que é Bizuply?",
+        "a": "A Bizuply é uma plataforma única para gerenciar seus negócios: criação de sites, CRM e leads, compromissos, colaborações e automações, para que você possa gerenciar consultas e clientes em um só lugar."
       },
       {
-        "q": "Como os leads funcionam em BizUply?",
+        "q": "Como os leads funcionam em Bizuply?",
         "a": "Cada inquérito entra no pipeline de lead no CRM: fonte de inquérito, detalhes do cliente, status, notas e tarefas. Você pode rastrear cada lead desde o momento em que ela chega até o fechamento... sem perder as perguntas entre as ferramentas."
       },
       {
         "q": "Qual é a aprovação Meta e como me conecto com os Anúncios de Lead?",
-        "a": "O aplicativo BizUply passou na Análise de Aplicativos da Meta para conectar anúncios de leads para empresas. A empresa conecta sua própria página do Facebook e aprova as permissões em si, e novos leads dos formulários de anúncio fluem automaticamente para o CRM com origem e status."
+        "a": "O aplicativo Bizuply passou na Análise de Aplicativos da Meta para conectar anúncios de leads para empresas. A empresa conecta sua própria página do Facebook e aprova as permissões em si, e novos leads dos formulários de anúncio fluem automaticamente para o CRM com origem e status."
       },
       {
-        "q": "Como funciona a construção de sites em BizUply?",
+        "q": "Como funciona a construção de sites em Bizuply?",
         "a": "Escolha um modelo pronto por setor, edite texto e imagens no editor visual e publique. Formulários do site fluem diretamente para o pipeline de leads no CRM, então o site gera consultas no mesmo sistema em que você as gerencia."
       },
       {
@@ -13390,7 +13383,7 @@
       },
       {
         "q": "Minha informação está segura?",
-        "a": "- Sim. A BizUply usa criptografia e práticas de segurança aceitas para proteger seus dados."
+        "a": "- Sim. A Bizuply usa criptografia e práticas de segurança aceitas para proteger seus dados."
       },
       {
         "q": "Onde eu recebo apoio?",
@@ -13398,7 +13391,7 @@
       }
     ],
     "ctaEyebrow": "Ainda tem perguntas?",
-    "ctaTitle": "Vamos conversar e ver como BizUply se encaixa no seu negócio.",
+    "ctaTitle": "Vamos conversar e ver como Bizuply se encaixa no seu negócio.",
     "ctaText": "Gestão de lead, um site, compromissos e crescimento inteligente - tudo em um só lugar.",
     "ctaPrimary": "Registre-se agora",
     "ctaSecondary": "Entre em contato conosco"
@@ -13408,10 +13401,10 @@
   "seoDesc": "Declaração de acessibilidade da Bizuply: o que foi verificado, o que não foi verificado e como pedir ajuda.",
   "badge": "Centro de Acessibilidade",
   "title": "Declaração de acessibilidade",
-  "intro": "A BizUply está comprometida em criar uma experiência digital inclusiva, acessível e fácil de usar para todos.",
+  "intro": "A Bizuply está comprometida em criar uma experiência digital inclusiva, acessível e fácil de usar para todos.",
   "lastUpdatedChip": "Última atualização: Setembro 29, 2025",
   "asideTitle": "Nosso compromisso com a acessibilidade",
-  "asideText": "Melhoramos continuamente a acessibilidade na BizUply e apoiamos usuários que precisam de assistência.",
+  "asideText": "Melhoramos continuamente a acessibilidade na Bizuply e apoiamos usuários que precisam de assistência.",
   "chips": [
     {
       "title": "Verificado",
@@ -13441,7 +13434,7 @@
   "limitationsTitle": "Limitações",
   "limitationsP": "Embora nos esforcemos para tornar todo o conteúdo totalmente acessível, algumas integrações de terceiros ou certas mídias podem ainda não atender aos requisitos completos de acessibilidade. Estamos trabalhando ativamente em soluções e melhorias.",
   "feedbackTitle": "Feedback e contato",
-  "feedbackP": "Se você encontrou uma barreira enquanto usava BizUply ou precisa de ajuda, entre em contato conosco. Nós damos boas vindas ao feedback e o usamos para melhorar a plataforma.",
+  "feedbackP": "Se você encontrou uma barreira enquanto usava Bizuply ou precisa de ajuda, entre em contato conosco. Nós damos boas vindas ao feedback e o usamos para melhorar a plataforma.",
   "emailLabel": "E-mail",
   "lastUpdateTitle": "Última atualização",
   "lastUpdateBefore": "Esta declaração foi atualizada pela última vez em ",
@@ -14529,7 +14522,7 @@
   "metaDescription": "Leia a Política de Privacidade da Bizuply, incluindo como coletamos, usamos, armazenamos, protegemos e compartilhamos dados de usuários e negócios.",
   "badge": "Centro de Privacidade",
   "title": "Política de privacidade",
-  "intro": "Esta Política de Privacidade explica como a BizUply coleta, armazena, usa e protege informações pessoais e comerciais em toda a plataforma.",
+  "intro": "Esta Política de Privacidade explica como a Bizuply coleta, armazena, usa e protege informações pessoais e comerciais em toda a plataforma.",
   "lastUpdatedLabel": "Última atualização:",
   "lastUpdatedDate": "9 de agosto de 2026",
   "overviewTitle": "Visão geral da política",
@@ -14559,28 +14552,28 @@
   ],
   "s1": {
     "h": "1. Introdução",
-    "p1": "Esta Política de Privacidade explica como <strong>BizUply</strong>, de propriedade privada e operado sob as leis dos Estados Unidos, coleta, armazena, usa e protege as informações pessoais de seus usuários e clientes comerciais (\"Usuários\", \"Negócios\" ou \"você\"). Ao usar a plataforma BizUply, você concorda com os termos descritos neste documento.",
+    "p1": "Esta Política de Privacidade explica como <strong>Bizuply</strong>, de propriedade privada e operado sob as leis dos Estados Unidos, coleta, armazena, usa e protege as informações pessoais de seus usuários e clientes comerciais (\"Usuários\", \"Negócios\" ou \"você\"). Ao usar a plataforma Bizuply, você concorda com os termos descritos neste documento.",
     "p2": "A Bizuply LLC é uma sociedade de responsabilidade limitada constituída em Delaware, Estados Unidos. Ela fornece software de gestão empresarial, comunicação com clientes e funções de IA quando essas funções são usadas. Nenhum endereço foi verificado, por isso nenhum é indicado.",
     "p3": "Esta Política de Privacidade aplica-se a todos os nossos produtos, serviços, sites e aplicativos (a “Plataforma”) e descreve em detalhes como processamos dados, quais informações coletamos e quais direitos você tem em relação às suas informações.",
-    "p4": "Ao acessar ou usar nossa Plataforma, você reconhece que leu e entendeu esta Política de Privacidade. Se não concordar, por favor não use BizUply ou qualquer um dos seus serviços."
+    "p4": "Ao acessar ou usar nossa Plataforma, você reconhece que leu e entendeu esta Política de Privacidade. Se não concordar, por favor não use Bizuply ou qualquer um dos seus serviços."
   },
   "s2": {
     "h": "2. mbito e aplicabilidade",
-    "p1": "Esta Política de Privacidade aplica-se a todos os usuários, incluindo empresas, funcionários, administradores, afiliados e visitantes do site que interagem com o BizUply de qualquer maneira, seja por meio de desktop, aplicativos móveis, integrações de API ou complementos de terceiros.",
+    "p1": "Esta Política de Privacidade aplica-se a todos os usuários, incluindo empresas, funcionários, administradores, afiliados e visitantes do site que interagem com o Bizuply de qualquer maneira, seja por meio de desktop, aplicativos móveis, integrações de API ou complementos de terceiros.",
     "p2": "Esta política descreve como informações pessoais e não pessoais são tratadas. Ela não afirma que a empresa cumpra uma lei de privacidade específica. Uma lei de privacidade aplica-se apenas quando suas próprias condições são cumpridas. Nenhuma auditoria de conformidade foi concluída.",
-    "p3": "Esta política não se aplica a serviços, links ou integrações de terceiros que não são de propriedade ou operados pela BizUply. Nós encorajamos você a rever as políticas de privacidade antes de se envolver com eles."
+    "p3": "Esta política não se aplica a serviços, links ou integrações de terceiros que não são de propriedade ou operados pela Bizuply. Nós encorajamos você a rever as políticas de privacidade antes de se envolver com eles."
   },
   "s3": {
     "h": "3. Definições",
-    "p1": "<strong>“BizUply”</strong> – Bizuply LLC, sociedade de responsabilidade limitada constituída em Delaware, Estados Unidos. Seu número de registro em Delaware, sua sede e qualquer endereço não foram fornecidos e não são indicados.",
-    "p2": "<strong>“A Plataforma”</strong> – inclui todos os produtos, sites, sistemas, servidores, aplicativos, APIs, módulos de IA, painéis de CRM, ferramentas de automação e infraestrutura de software relacionada da BizUply.",
-    "p3": "<strong>\"Usuário\"</strong> - qualquer pessoa física ou jurídica que utilize os serviços da BizUply, incluindo proprietários de empresas, funcionários, clientes ou visitantes do site.",
+    "p1": "<strong>“Bizuply”</strong> – Bizuply LLC, sociedade de responsabilidade limitada constituída em Delaware, Estados Unidos. Seu número de registro em Delaware, sua sede e qualquer endereço não foram fornecidos e não são indicados.",
+    "p2": "<strong>“A Plataforma”</strong> – inclui todos os produtos, sites, sistemas, servidores, aplicativos, APIs, módulos de IA, painéis de CRM, ferramentas de automação e infraestrutura de software relacionada da Bizuply.",
+    "p3": "<strong>\"Usuário\"</strong> - qualquer pessoa física ou jurídica que utilize os serviços da Bizuply, incluindo proprietários de empresas, funcionários, clientes ou visitantes do site.",
     "p4": "<strong>\"Informações pessoais\"</strong> Dados que identificam ou podem identificar razoavelmente um indivíduo, incluindo, mas não limitado a, nome, e-mail, número de telefone, endereço, detalhes de pagamento, dados de perfil comercial e identificadores digitais, como endereços IP ou cookies.",
-    "p5": "<strong>\"Terceiros\"</strong> - entidades externas contratadas pela BizUply para hospedagem, processamento de pagamentos, análise ou comunicação, sujeitas a acordos de confidencialidade e proteção de dados vinculativos."
+    "p5": "<strong>\"Terceiros\"</strong> - entidades externas contratadas pela Bizuply para hospedagem, processamento de pagamentos, análise ou comunicação, sujeitas a acordos de confidencialidade e proteção de dados vinculativos."
   },
   "s4": {
     "h": "4. Dados que coletamos",
-    "p1": "A BizUply coleta dados pessoais e não pessoais necessários para fornecer, melhorar e proteger seus serviços. A coleta de dados pode ocorrer diretamente de você, automaticamente através do seu dispositivo ou de integrações comerciais verificadas.",
+    "p1": "A Bizuply coleta dados pessoais e não pessoais necessários para fornecer, melhorar e proteger seus serviços. A coleta de dados pode ocorrer diretamente de você, automaticamente através do seu dispositivo ou de integrações comerciais verificadas.",
     "h1": "4.1. Dados pessoais que você fornece",
     "list1": [
       "Nome completo, e-mail e número de telefone",
@@ -14606,7 +14599,7 @@
   },
   "s5": {
     "h": "5. Como usamos seus dados",
-    "p1": "A BizUply usa as informações coletadas exclusivamente para fins comerciais legítimos relacionados à operação e melhoria de sua Plataforma. Não vendemos ou alugamos dados pessoais em nenhuma circunstância.",
+    "p1": "A Bizuply usa as informações coletadas exclusivamente para fins comerciais legítimos relacionados à operação e melhoria de sua Plataforma. Não vendemos ou alugamos dados pessoais em nenhuma circunstância.",
     "list": [
       "Para fornecer e manter nossos serviços e contas de clientes",
       "Para processar pagamentos, faturas e ciclos de faturamento",
@@ -14622,7 +14615,7 @@
   },
   "s6": {
     "h": "6. Compartilhamento de dados e terceiros",
-    "p1": "A BizUply não vende nem troca dados pessoais. Ela pode compartilhar informação limitada com um fornecedor somente quando isso é necessário para operar a plataforma, cumprir um dever legal ou prestar o serviço. Nenhuma certificação de segurança é afirmada.",
+    "p1": "A Bizuply não vende nem troca dados pessoais. Ela pode compartilhar informação limitada com um fornecedor somente quando isso é necessário para operar a plataforma, cumprir um dever legal ou prestar o serviço. Nenhuma certificação de segurança é afirmada.",
     "h1": "6.1. Prestadores de serviços autorizados",
     "p2": "Podemos compartilhar dados com provedores de serviços terceirizados cuidadosamente selecionados que nos ajudam com:",
     "list": [
@@ -14655,53 +14648,53 @@
     "list": ["Necessários: bizuply_lang, bizuply_tracking, bizuply_session e refreshToken. Eles operam o site, o idioma, esta escolha e o login, e permanecem ativos.","Análise: nenhuma ferramenta de medição está instalada. A categoria não está em uso e não tem interruptor.","Publicidade: o Meta Pixel, identificador 1427327632368128, carrega somente quando cookies de publicidade são permitidos, inclusive um valor all salvo antes. Ele pode definir _fbp e _fbc. Esta política não indica um prazo de retenção para esses cookies da Meta.","Funcionalidade: nenhum cookie de funcionalidade não essencial é usado. Idioma e login permanecem cookies necessários."],
     "h2": "8.2. Gerenciando Cookies",
     "p2": "Os usuários podem desativar os cookies através das configurações do navegador. No entanto, desativar cookies essenciais pode afetar a funcionalidade ou o acesso a determinados recursos do sistema.",
-    "p3": "O BizUply não responde aos sinais \"Não Rastrear\" do navegador. Para mais informações, entre em contato conosco. <strong>support@BizUply.com</strong>."
+    "p3": "O Bizuply não responde aos sinais \"Não Rastrear\" do navegador. Para mais informações, entre em contato conosco. <strong>support@Bizuply.com</strong>."
   },
   "s9": {
     "h": "9. Retenção e segurança de dados",
-    "p1": "A BizUply guarda dados pessoais e comerciais para operar o serviço, cumprir um dever legal e evitar uso indevido ou fraude. Não foi encontrado no produto um processo geral que exclua ou anonimize cada registro quando ele deixa de ser necessário. Esta política não fixa um prazo de retenção.",
-    "p2": "O site público é servido por HTTPS. Criptografia em repouso, firewalls, detecção de intrusão e autenticação de dois fatores não foram encontrados na revisão do produto e não são afirmados. Nenhum sistema online está livre de risco. Ao usar a BizUply, você reconhece o risco inerente de transmitir dados pela internet.",
+    "p1": "A Bizuply guarda dados pessoais e comerciais para operar o serviço, cumprir um dever legal e evitar uso indevido ou fraude. Não foi encontrado no produto um processo geral que exclua ou anonimize cada registro quando ele deixa de ser necessário. Esta política não fixa um prazo de retenção.",
+    "p2": "O site público é servido por HTTPS. Criptografia em repouso, firewalls, detecção de intrusão e autenticação de dois fatores não foram encontrados na revisão do produto e não são afirmados. Nenhum sistema online está livre de risco. Ao usar a Bizuply, você reconhece o risco inerente de transmitir dados pela internet.",
     "p3": "Não foi encontrado um procedimento escrito de incidente de segurança com prazo fixo de aviso. Quando uma lei aplicável exige aviso, essa lei fixa o dever."
   },
   "s10": {
     "h": "10. Direitos do Usuário",
     "p1": "Quando uma lei de privacidade que abrange a pessoa concede um dos direitos a seguir, a pessoa pode enviar um pedido para support@bizuply.com. Esta lista não afirma que uma lei de privacidade específica se aplique a todos os usuários.",
     "list": [
-      "O direito de acessar dados pessoais armazenados pela BizUply",
+      "O direito de acessar dados pessoais armazenados pela Bizuply",
       "O direito de corrigir ou atualizar informações imprecisas",
       "O direito de solicitar a exclusão (\"o direito de ser esquecido\")",
       "O direito de receber uma cópia dos dados pessoais (\"portabilidade de dados\")",
       "O direito de se opor ao processamento ou ao uso de marketing"
     ],
-    "p2": "Os pedidos devem ser apresentados por escrito a <strong>support@bizuply.com</strong>. A BizUply pode verificar a identidade do solicitante. Uma resposta em 30 dias úteis não é um processo implementado. O prazo, se houver, é o exigido por uma lei que cubra o pedido."
+    "p2": "Os pedidos devem ser apresentados por escrito a <strong>support@bizuply.com</strong>. A Bizuply pode verificar a identidade do solicitante. Uma resposta em 30 dias úteis não é um processo implementado. O prazo, se houver, é o exigido por uma lei que cubra o pedido."
   },
   "s11": {
     "h": "11. Reembolsos, Pagamentos e Renúncia Legal",
-    "p1": "Todos os pagamentos, assinaturas e taxas de serviço pagos à BizUply são finais e não reembolsáveis sob quaisquer circunstâncias, incluindo, mas não limitado a, encerramento de conta, insatisfação do usuário, problemas técnicos, tempo de inatividade ou suspensão de negócios.",
-    "p2": "Ao usar o BizUply, o usuário concorda expressamente e reconhece que:",
+    "p1": "Todos os pagamentos, assinaturas e taxas de serviço pagos à Bizuply são finais e não reembolsáveis sob quaisquer circunstâncias, incluindo, mas não limitado a, encerramento de conta, insatisfação do usuário, problemas técnicos, tempo de inatividade ou suspensão de negócios.",
+    "p2": "Ao usar o Bizuply, o usuário concorda expressamente e reconhece que:",
     "list": [
       "Nenhum reembolso, crédito ou compensação será concedido por qualquer motivo.",
-      "O usuário renuncia a qualquer direito de reclamar danos, iniciar processos judiciais ou exigir alívio monetário contra a BizUply, seus proprietários, funcionários, parceiros ou afiliados.",
-      "A BizUply não será responsável por quaisquer perdas indiretas, conseqentes ou incidentais, incluindo perda de lucros, perda de dados ou danos à reputação."
+      "O usuário renuncia a qualquer direito de reclamar danos, iniciar processos judiciais ou exigir alívio monetário contra a Bizuply, seus proprietários, funcionários, parceiros ou afiliados.",
+      "A Bizuply não será responsável por quaisquer perdas indiretas, conseqentes ou incidentais, incluindo perda de lucros, perda de dados ou danos à reputação."
     ],
-    "p3": "O usuário reconhece que o uso da plataforma BizUply é inteiramente a seu próprio critério e risco.",
+    "p3": "O usuário reconhece que o uso da plataforma Bizuply é inteiramente a seu próprio critério e risco.",
     "p4": "Nenhuma comunicação oral ou escrita prevalece sobre as condições de pagamento acima, salvo um direito imperativo do consumidor que este contrato não possa renunciar. A lei e os tribunais são a cláusula de Delaware dos termos, seções 1.6 e 14."
   },
   "s12": {
     "h": "12. Limitação de Responsabilidade",
-    "p1": "A BizUply fornece seus serviços \"como estão\" e \"conforme disponível\". Não garantimos operação contínua, precisão, integridade ou adequação a qualquer finalidade.",
-    "p2": "Na extensão máxima permitida por lei, a BizUply e suas afiliadas se isentam de qualquer responsabilidade por quaisquer danos diretos, indiretos, incidentais, conseqentes ou punitivos decorrentes do uso ou incapacidade de usar a Plataforma.",
-    "p3": "Em qualquer caso, a responsabilidade total da BizUply não deve exceder o valor pago pelo usuário nos trinta (30) dias anteriores ao evento que deu origem à reivindicação."
+    "p1": "A Bizuply fornece seus serviços \"como estão\" e \"conforme disponível\". Não garantimos operação contínua, precisão, integridade ou adequação a qualquer finalidade.",
+    "p2": "Na extensão máxima permitida por lei, a Bizuply e suas afiliadas se isentam de qualquer responsabilidade por quaisquer danos diretos, indiretos, incidentais, conseqentes ou punitivos decorrentes do uso ou incapacidade de usar a Plataforma.",
+    "p3": "Em qualquer caso, a responsabilidade total da Bizuply não deve exceder o valor pago pelo usuário nos trinta (30) dias anteriores ao evento que deu origem à reivindicação."
   },
   "s13": {
     "h": "13. Localização de dados e transferências internacionais",
     "p1": "O repositório do produto não registra uma região de armazenamento. Esta política não afirma que dados pessoais ou empresariais sejam armazenados em um lugar nomeado. MongoDB, Railway e os demais fornecedores nomeados no serviço podem tratar informações onde operam.",
     "p2": "O repositório não mostra que o armazenamento ou a transferência se limite aos Estados Unidos. Um fornecedor usado pelo serviço pode tratar informações onde opera. Não se afirma uma cláusula contratual padrão nem um acordo de segurança equivalente.",
-    "p3": "Usar a BizUply não significa que as informações do usuário estejam sujeitas apenas à lei dos Estados Unidos. Continua a aplicar-se uma lei de privacidade imperativa que cubra esse usuário."
+    "p3": "Usar a Bizuply não significa que as informações do usuário estejam sujeitas apenas à lei dos Estados Unidos. Continua a aplicar-se uma lei de privacidade imperativa que cubra esse usuário."
   },
   "s14": {
     "h": "14. Atualizações e avisos de políticas",
-    "p1": "A BizUply reserva-se o direito de alterar, atualizar ou alterar esta Política de Privacidade a qualquer momento, a seu exclusivo critério. A última versão será publicada em nosso site oficial em <strong>www.BizUply.com/privacy</strong>.",
+    "p1": "A Bizuply reserva-se o direito de alterar, atualizar ou alterar esta Política de Privacidade a qualquer momento, a seu exclusivo critério. A última versão será publicada em nosso site oficial em <strong>www.Bizuply.com/privacy</strong>.",
     "p2": "As alterações de material serão comunicadas por e-mail ou por meio de notificações na plataforma, quando relevante. O uso continuado da Plataforma após tais atualizações constitui aceitação total da política revisada.",
     "p3": "Os usuários são responsáveis por revisar esta política periodicamente para se manterem informados sobre quaisquer alterações."
   },
@@ -14709,14 +14702,14 @@
     "h": "15. Conformidade e cooperação legal",
     "p1": "A Bizuply LLC é constituída em Delaware, Estados Unidos. A empresa fornece registros quando uma lei que se aplica ao pedido exige isso. Esta frase não afirma que um programa de conformidade tenha sido auditado.",
     "p2": "Podemos reter ou divulgar certos registros se exigido por intimação, ordem judicial ou solicitação governamental, desde que tal divulgação esteja em conformidade com a lei dos Estados Unidos e os requisitos do devido processo.",
-    "p3": "A BizUply está comprometida em evitar atividades ilegais, fraudes, lavagem de dinheiro ou uso indevido de seus sistemas. Qualquer suspeita de violação será relatada às autoridades relevantes."
+    "p3": "A Bizuply está comprometida em evitar atividades ilegais, fraudes, lavagem de dinheiro ou uso indevido de seus sistemas. Qualquer suspeita de violação será relatada às autoridades relevantes."
   },
   "s16": {
     "h": "16. Aviso Legal e Sem Responsabilidade",
-    "p1": "O usuário reconhece expressamente que o uso da plataforma BizUply, seus serviços e materiais relacionados é inteiramente por sua conta e risco. Todo o conteúdo e dados são fornecidos \"como estão\" sem garantia, expressa ou implícita, incluindo, mas não se limitando a, adequação a um propósito específico, comercialização, precisão ou confiabilidade.",
-    "p2": "A BizUply, seus proprietários, afiliados, funcionários, contratados e parceiros não serão responsáveis por quaisquer danos diretos, indiretos, especiais, conseqentes, punitivos ou incidentais decorrentes do uso ou incapacidade de usar a Plataforma.",
+    "p1": "O usuário reconhece expressamente que o uso da plataforma Bizuply, seus serviços e materiais relacionados é inteiramente por sua conta e risco. Todo o conteúdo e dados são fornecidos \"como estão\" sem garantia, expressa ou implícita, incluindo, mas não se limitando a, adequação a um propósito específico, comercialização, precisão ou confiabilidade.",
+    "p2": "A Bizuply, seus proprietários, afiliados, funcionários, contratados e parceiros não serão responsáveis por quaisquer danos diretos, indiretos, especiais, conseqentes, punitivos ou incidentais decorrentes do uso ou incapacidade de usar a Plataforma.",
     "p3": "Isso inclui, sem limitação, perda de lucros, dados, boa vontade, interrupção de negócios ou reivindicações de terceiros.",
-    "p4": "O usuário libera e renuncia a qualquer direito de iniciar um processo judicial, arbitragem ou ação coletiva contra a BizUply por qualquer causa relacionada ao uso do serviço, taxas ou processamento de dados.",
+    "p4": "O usuário libera e renuncia a qualquer direito de iniciar um processo judicial, arbitragem ou ação coletiva contra a Bizuply por qualquer causa relacionada ao uso do serviço, taxas ou processamento de dados.",
     "p5": "A renúncia acima é a posição da empresa apenas na medida em que a lei imperativa que abrange o usuário a permita. Ela não é exigível em todos os países e não elimina um direito que essa lei não permite que este contrato elimine. Os termos, seções 1.6 e 14, estabelecem a lei e os tribunais."
   },
   "s17": {
@@ -14728,17 +14721,17 @@
   "s18": {
     "h": "18. Detalhes de contato e oficial de proteção de dados",
     "p1": "Se tiver alguma dúvida, preocupação ou solicitação sobre esta Política de Privacidade ou seus dados pessoais, entre em contato com:",
-    "cardTitle": "<strong>BizUply – Escritório de Proteção de Dados</strong>",
-    "cardEmail": "E-mail: <strong>privacy@BizUply.com</strong>",
-    "cardSupport": "Suporte geral: <strong>support@BizUply.com</strong>",
+    "cardTitle": "<strong>Bizuply – Escritório de Proteção de Dados</strong>",
+    "cardEmail": "E-mail: <strong>privacy@Bizuply.com</strong>",
+    "cardSupport": "Suporte geral: <strong>support@Bizuply.com</strong>",
     "cardHq": "Constituição: Delaware, Estados Unidos. Endereço: não verificado.",
     "p2": "Nenhum encarregado de proteção de dados foi identificado nos registros fornecidos para este rascunho. Pedidos de privacidade vão para support@bizuply.com. Não se afirma a nomeação de um DPO, de um representante na UE ou de um representante no Reino Unido."
   },
   "s19": {
     "h": "19. Disposição final",
-    "p1": "Ao acessar ou usar a plataforma BizUply, você confirma que leu, entendeu e concordou com todos os termos estabelecidos nesta Política de Privacidade. Você reconhece ainda que esta política constitui a declaração completa e exclusiva do entendimento entre você e a BizUply em relação à privacidade, e substitui qualquer acordo ou representação anterior.",
+    "p1": "Ao acessar ou usar a plataforma Bizuply, você confirma que leu, entendeu e concordou com todos os termos estabelecidos nesta Política de Privacidade. Você reconhece ainda que esta política constitui a declaração completa e exclusiva do entendimento entre você e a Bizuply em relação à privacidade, e substitui qualquer acordo ou representação anterior.",
     "p2": "Se qualquer parte desta política for considerada inexequível, as disposições restantes continuarão em pleno vigor e efeito na máxima extensão permitida por lei.",
-    "p3": "O uso da BizUply é aceitação desta política, salvo um direito que a lei imperativa não permite que a política renuncie."
+    "p3": "O uso da Bizuply é aceitação desta política, salvo um direito que a lei imperativa não permite que a política renuncie."
   }
 },
   "termsPage": {
@@ -14763,29 +14756,29 @@
   "seoDesc": "Leia os Termos de Serviço da Bizuply, incluindo o uso da plataforma, pagamentos, privacidade, conteúdo do usuário, limitações de responsabilidade e resolução de disputas.",
   "badge": "Centro Jurídico",
   "title": "Termos de Serviço",
-  "intro": "Por favor, leia estes termos cuidadosamente antes de usar o site, aplicativo, plataforma, ferramentas e serviços da BizUply.",
+  "intro": "Por favor, leia estes termos cuidadosamente antes de usar o site, aplicativo, plataforma, ferramentas e serviços da Bizuply.",
   "lastUpdatedChip": "Última atualização: 14 de outubro de 2025",
   "asideTitle": "Visão geral dos termos",
   "asideText": "Navegação rápida entre as seções legais principais.",
   "contactLabel": "Contato",
   "s1": {
     "h": "1. Geral",
-    "p1": "1.1. O site da BizUply e/ou aplicativo móvel, a seguir: \"a Empresa\", \"BizUply\", \"o Site\", \"o Sistema\" ou \"o Aplicativo\", operam como um <strong>Software como Serviço (SaaS)</strong> plataforma destinada a gestão profissional de negócios, comunicação com o cliente, agendamento de compromissos, colaboração e automação. A plataforma conecta provedores de serviços e clientes para agilizar as operações diárias e melhorar a eficiência dos negócios digitais.",
-    "p2": "1.2. O uso do Site, da Aplicação e do Sistema está sujeito a estes Termos de Uso, bem como a qualquer lei e regulamento aplicável nos Estados Unidos. Acessar ou usar os serviços da BizUply constitui seu consentimento completo e vinculativo para cumprir todas as disposições deste Contrato. Se você não concordar com estes termos, você não deve usar o Site, o Aplicativo ou qualquer um dos serviços da Empresa.",
+    "p1": "1.1. O site da Bizuply e/ou aplicativo móvel, a seguir: \"a Empresa\", \"Bizuply\", \"o Site\", \"o Sistema\" ou \"o Aplicativo\", operam como um <strong>Software como Serviço (SaaS)</strong> plataforma destinada a gestão profissional de negócios, comunicação com o cliente, agendamento de compromissos, colaboração e automação. A plataforma conecta provedores de serviços e clientes para agilizar as operações diárias e melhorar a eficiência dos negócios digitais.",
+    "p2": "1.2. O uso do Site, da Aplicação e do Sistema está sujeito a estes Termos de Uso, bem como a qualquer lei e regulamento aplicável nos Estados Unidos. Acessar ou usar os serviços da Bizuply constitui seu consentimento completo e vinculativo para cumprir todas as disposições deste Contrato. Se você não concordar com estes termos, você não deve usar o Site, o Aplicativo ou qualquer um dos serviços da Empresa.",
     "p3": "1.3. A Bizuply dará a um cliente existente um aviso prévio adequado de uma alteração relevante destes termos antes de essa alteração entrar em vigor, salvo quando o direito cogente exigir que a alteração entre em vigor mais cedo. Este aviso não atrasa uma alteração que o direito cogente exija, e não renuncia a um direito que o direito cogente do país do cliente não permite que este contrato afaste. Uma atualização não relevante pode ser publicada no Site. O uso continuado depois da publicação de uma atualização não relevante é a aceitação dessa atualização. O uso continuado não torna, por si só, uma alteração relevante vinculante para um cliente existente antes do aviso prévio desta seção.",
     "p4": "1.4. Estes termos são escritos em inglês e podem, de tempos em tempos, ser traduzidos para conveniência em outros idiomas. Em caso de conflito ou inconsistência entre traduções, <strong>A versão inglesa prevalecerá</strong>.",
     "p5": "1.5. Estes termos são redigidos na forma masculina apenas para conveniência gramatical e se aplicam igualmente a todos os gêneros, indivíduos e entidades.",
     "p6": "1.6. A Bizuply LLC é uma sociedade de responsabilidade limitada constituída em Delaware, Estados Unidos. Estes termos, a política de privacidade e qualquer disputa decorrente da plataforma ou destes termos, ou relacionada a eles, regem-se pelas leis do Estado de Delaware e pela lei federal aplicável dos Estados Unidos, sem as regras de conflito que escolheriam a lei de outro estado. Esta escolha não afasta um direito do consumidor, de privacidade ou de acessibilidade que a lei imperativa do país do cliente não permite que um contrato elimine. O número do registro em Delaware e a sede não são indicados porque não foram fornecidos.",
-    "p7": "1.7. Os usuários que acessam o BizUply de fora dos Estados Unidos reconhecem que a plataforma é operada a partir da jurisdição dos Estados Unidos e concordam que a coleta, processamento e armazenamento de seus dados estão sujeitos às leis e padrões de proteção de dados dos Estados Unidos, incluindo qualquer estrutura internacional aplicável. Este reconhecimento não renuncia a um direito de privacidade ou do consumidor que a lei imperativa do país do usuário não permite que um contrato elimine."
+    "p7": "1.7. Os usuários que acessam o Bizuply de fora dos Estados Unidos reconhecem que a plataforma é operada a partir da jurisdição dos Estados Unidos e concordam que a coleta, processamento e armazenamento de seus dados estão sujeitos às leis e padrões de proteção de dados dos Estados Unidos, incluindo qualquer estrutura internacional aplicável. Este reconhecimento não renuncia a um direito de privacidade ou do consumidor que a lei imperativa do país do usuário não permite que um contrato elimine."
   },
   "s2": {
     "h": "2. Definições",
     "intro": "Para efeitos do presente Acordo, aplicam-se as seguintes definições:",
-    "defs": "<strong>\"A Companhia\"</strong> - BizUply LLC, a operadora e proprietária da plataforma, incluindo suas afiliadas, funcionários, parceiros e contratados.<br /><strong>\"O Site\" / \"O App\"</strong> - O sistema digital da BizUply, incluindo todos os sites, domínios, bancos de dados, APIs, código, infraestrutura, interfaces e ativos digitais relacionados de propriedade ou gerenciados pela BizUply.<br /><strong>\"O usuário\"</strong> - qualquer pessoa, profissional, empresa, organização ou outra entidade legal que acesse ou use os serviços para fins de gestão de negócios, comunicação ou colaboração.<br /><strong>\"Prestador de serviços\" / \"Negócios\"</strong> - qualquer empresa registrada ou profissional independente que use a plataforma para criar um perfil de negócios, gerenciar compromissos, clientes, tarefas ou comunicação através do BizUply.<br /><strong>\"Cliente\"</strong> - qualquer pessoa ou entidade que interaja com uma empresa ou prestador de serviços através da plataforma BizUply.<br /><strong>\"Os Serviços\"</strong> Todos os recursos e funções fornecidos pelo BizUply, incluindo, mas não limitado a, ferramentas de CRM, mensagens, agendamento de compromissos, automação, insights orientados por IA, análise, gerenciamento de reputação, ferramentas de colaboração, avaliações, classificações e criação de páginas de negócios.<br /><strong>\"Conteúdo\"</strong> - quaisquer dados, mídia ou material enviado, carregado, transmitido ou exibido na plataforma, incluindo texto, imagens, vídeos, logotipos, revisões, relatórios, análises ou outro material gerado pelo usuário.<br /><strong>\"Acordo\"</strong> - este documento de Termos de Uso, que constitui um acordo juridicamente vinculativo entre o Usuário e a BizUply. Um cliente empresarial é um negócio registrado que compra o serviço para esse negócio. Um usuário empresarial individual é uma pessoa que compra o serviço para operar ou criar um negócio. Um consumidor é uma pessoa que compra fora de um negócio. Uma pessoa que compra o serviço para criar um negócio pode continuar sendo consumidora segundo a lei do seu país, e esses rótulos não decidem essa questão. Um parceiro ou afiliado é um participante do programa de parceiros. Um assinante de SaaS é um cliente em um plano pago ou em um teste. O preço, a comissão, a renovação e a atribuição do programa de parceiros são os exibidos na compra. Esta frase não altera essas taxas. Estes termos não prometem renda nem lucro."
+    "defs": "<strong>\"A Companhia\"</strong> - Bizuply LLC, a operadora e proprietária da plataforma, incluindo suas afiliadas, funcionários, parceiros e contratados.<br /><strong>\"O Site\" / \"O App\"</strong> - O sistema digital da Bizuply, incluindo todos os sites, domínios, bancos de dados, APIs, código, infraestrutura, interfaces e ativos digitais relacionados de propriedade ou gerenciados pela Bizuply.<br /><strong>\"O usuário\"</strong> - qualquer pessoa, profissional, empresa, organização ou outra entidade legal que acesse ou use os serviços para fins de gestão de negócios, comunicação ou colaboração.<br /><strong>\"Prestador de serviços\" / \"Negócios\"</strong> - qualquer empresa registrada ou profissional independente que use a plataforma para criar um perfil de negócios, gerenciar compromissos, clientes, tarefas ou comunicação através do Bizuply.<br /><strong>\"Cliente\"</strong> - qualquer pessoa ou entidade que interaja com uma empresa ou prestador de serviços através da plataforma Bizuply.<br /><strong>\"Os Serviços\"</strong> Todos os recursos e funções fornecidos pelo Bizuply, incluindo, mas não limitado a, ferramentas de CRM, mensagens, agendamento de compromissos, automação, insights orientados por IA, análise, gerenciamento de reputação, ferramentas de colaboração, avaliações, classificações e criação de páginas de negócios.<br /><strong>\"Conteúdo\"</strong> - quaisquer dados, mídia ou material enviado, carregado, transmitido ou exibido na plataforma, incluindo texto, imagens, vídeos, logotipos, revisões, relatórios, análises ou outro material gerado pelo usuário.<br /><strong>\"Acordo\"</strong> - este documento de Termos de Uso, que constitui um acordo juridicamente vinculativo entre o Usuário e a Bizuply. Um cliente empresarial é um negócio registrado que compra o serviço para esse negócio. Um usuário empresarial individual é uma pessoa que compra o serviço para operar ou criar um negócio. Um consumidor é uma pessoa que compra fora de um negócio. Uma pessoa que compra o serviço para criar um negócio pode continuar sendo consumidora segundo a lei do seu país, e esses rótulos não decidem essa questão. Um parceiro ou afiliado é um participante do programa de parceiros. Um assinante de SaaS é um cliente em um plano pago ou em um teste. O preço, a comissão, a renovação e a atribuição do programa de parceiros são os exibidos na compra. Esta frase não altera essas taxas. Estes termos não prometem renda nem lucro."
   },
   "s3": {
     "h": "3. Serviços oferecidos",
-    "p1": "3.1. BizUply fornece um avançado <strong>Software como Serviço (SaaS)</strong> plataforma para a gestão integral de pequenas e médias empresas (\"PMEs\"). Os serviços são projetados para ajudar os proprietários de empresas a organizar, rastrear e automatizar suas operações diárias por meio de um sistema unificado baseado em nuvem. As características disponíveis incluem, entre outros:",
+    "p1": "3.1. Bizuply fornece um avançado <strong>Software como Serviço (SaaS)</strong> plataforma para a gestão integral de pequenas e médias empresas (\"PMEs\"). Os serviços são projetados para ajudar os proprietários de empresas a organizar, rastrear e automatizar suas operações diárias por meio de um sistema unificado baseado em nuvem. As características disponíveis incluem, entre outros:",
     "list": [
       "Gestão de relacionamento com o cliente (CRM) para clientes e leads",
       "Mensagens internas e comunicação entre empresas e clientes",
@@ -14797,20 +14790,20 @@
       "Um consultor de negócios com inteligência artificial para recomendações e automação inteligente",
       "Analítica de dashboards e relatórios de desempenho para otimização"
     ],
-    "p2": "3.2. A Empresa pode, de tempos em tempos, expandir, modificar, limitar ou descontinuar certos recursos ou serviços. A BizUply reserva-se o direito de fazer tais mudanças a seu exclusivo critério e sem aviso prévio.",
+    "p2": "3.2. A Empresa pode, de tempos em tempos, expandir, modificar, limitar ou descontinuar certos recursos ou serviços. A Bizuply reserva-se o direito de fazer tais mudanças a seu exclusivo critério e sem aviso prévio.",
     "p3": "3.3. Todos os serviços, conteúdos e ferramentas fornecidos através da plataforma são oferecidos. <strong>\"como está\" e \"como disponível\"</strong>, sem qualquer garantia de qualquer tipo, expressa ou implícita, incluindo, mas não se limitando a, comercialização, adequação a um propósito específico, precisão ou confiabilidade. A Empresa não garante disponibilidade contínua ou operação livre de erros da plataforma.",
     "p4": "3.4. Certos serviços ou recursos podem estar sujeitos a termos adicionais, preços ou níveis de assinatura. Ao ativar tais serviços, o Usuário concorda com quaisquer termos ou estrutura de preços adicionais relevantes fornecidos no momento do uso.",
     "p5": "3.5. Alguns serviços da Bizuply dependem de fornecedores externos, incluindo Meta, WhatsApp e processadores de pagamento. A disponibilidade e o funcionamento desses serviços podem ser afetados por interrupções, limites e mudanças que vêm desses fornecedores. A Bizuply não promete disponibilidade contínua e ininterrupta de um serviço externo. Isto fica sujeito aos compromissos contratuais da Bizuply e ao direito aplicável. Não altera um preço, uma comissão ou uma condição de parceiros."
   },
   "s4": {
     "h": "4. Registro e Uso do Sistema",
-    "p1": "4.1. Para acessar a gama completa de serviços da BizUply, os usuários precisam criar uma conta fornecendo informações precisas e completas, incluindo, mas não limitado a, seu nome completo, um endereço de e-mail válido, número de telefone, nome da empresa e detalhes de pagamento, quando relevante.",
+    "p1": "4.1. Para acessar a gama completa de serviços da Bizuply, os usuários precisam criar uma conta fornecendo informações precisas e completas, incluindo, mas não limitado a, seu nome completo, um endereço de e-mail válido, número de telefone, nome da empresa e detalhes de pagamento, quando relevante.",
     "p2": "4.2. O Usuário concorda em manter suas credenciais de login confidenciais e é o único responsável por todas as atividades que ocorrem em sua conta, autorizadas ou não. A Empresa não será responsável por qualquer dano, perda ou acesso não autorizado resultante da falha em manter a segurança adequada da conta.",
     "p3": "4.3. O Usuário concorda em notificar a Empresa imediatamente de qualquer suspeita de acesso não autorizado ou violação de segurança relacionada à sua conta. Não fazer isso pode resultar em suspensão ou término do acesso à plataforma.",
     "p4": "4.4. A Empresa reserva-se o direito de suspender, restringir ou excluir permanentemente qualquer conta que viole estes termos, infrinja direitos de propriedade intelectual, distribua conteúdo prejudicial ou ilegal ou se envolva em atividades que possam prejudicar a integridade da plataforma ou de outros usuários.",
-    "p5": "4.5. A Empresa reserva-se o direito de remover qualquer negócio, perfil, conteúdo ou material carregado que, a seu exclusivo critério, seja considerado inadequado, enganoso, fraudulento, ofensivo ou inconsistente com os valores da marca BizUply ou suas obrigações legais, sem qualquer obrigação de fornecer aviso prévio ou justificativa.",
+    "p5": "4.5. A Empresa reserva-se o direito de remover qualquer negócio, perfil, conteúdo ou material carregado que, a seu exclusivo critério, seja considerado inadequado, enganoso, fraudulento, ofensivo ou inconsistente com os valores da marca Bizuply ou suas obrigações legais, sem qualquer obrigação de fornecer aviso prévio ou justificativa.",
     "p6": "4.6. Criar contas múltiplas ou duplicadas para abusar de períodos de julgamento, programas de referência ou promoções é estritamente proibido. A Empresa pode encerrar ou fundir tais contas e cancelar quaisquer benefícios relacionados sem reembolso.",
-    "p7": "4.7. Após o registro, o Usuário concede à BizUply uma licença limitada, não exclusiva, mundial e isenta de royalties para armazenar, processar e exibir as informações fornecidas, exclusivamente com o objetivo de fornecer e melhorar os serviços de acordo com o <strong>Política de privacidade</strong>.",
+    "p7": "4.7. Após o registro, o Usuário concede à Bizuply uma licença limitada, não exclusiva, mundial e isenta de royalties para armazenar, processar e exibir as informações fornecidas, exclusivamente com o objetivo de fornecer e melhorar os serviços de acordo com o <strong>Política de privacidade</strong>.",
     "p8": "4.8. O cliente empresarial é responsável por assegurar que existe uma base legal adequada para coletar informação pessoal, contatar pessoas, enviar mensagens de marketing e usar as contas da Meta e do WhatsApp que o cliente conecta à plataforma. Nada neste parágrafo reduz os deveres próprios da Bizuply segundo o direito que se aplica a ela."
   },
   "s5": {
@@ -14820,7 +14813,7 @@
     "list1": [
       "<strong>Informações de Identificação Pessoal (PII):</strong> como nome completo, endereço de e-mail, número de telefone, nome comercial, endereço de faturamento e informações de pagamento, conforme fornecido durante o registro ou o uso de recursos premium.",
       "<strong>Dados técnicos:</strong> incluindo endereço IP, identificadores de dispositivo, tipo de navegador, sistema operacional, registros de conexão, duração da sessão, localização geográfica, onde permitido, e outros dados de diagnóstico.",
-      "<strong>Dados comerciais:</strong> como registros de CRM, compromissos, comunicações, notas, tarefas e informações de uso estatístico geradas pelo Usuário no sistema BizUply."
+      "<strong>Dados comerciais:</strong> como registros de CRM, compromissos, comunicações, notas, tarefas e informações de uso estatístico geradas pelo Usuário no sistema Bizuply."
     ],
     "p3": "5.3. As finalidades para as quais os dados são coletados e processados incluem:",
     "list2": [
@@ -14851,7 +14844,7 @@
     "p7": "5.7. O site e o aplicativo usam cookies e tecnologias semelhantes para a funcionalidade básica, a segurança e a medição descrita na seção 5.9. A seção 5.9 indica qual ferramenta de medição é carregada e em qual página.",
     "p8": "5.8. Os usuários podem desativar ou restringir os cookies através das configurações do navegador; no entanto, como resultado, certos recursos da plataforma podem não funcionar corretamente.",
     "p9": "5.9. Este site não carrega Google Analytics, Google Tag Manager nem reCAPTCHA. O Meta Pixel, identificador 1427327632368128, não é carregado em um site de cliente publicado. Na página inicial de marketing e nas demais páginas da plataforma, o pixel é carregado somente quando os cookies de publicidade são permitidos, inclusive um valor all salvo antes. Se o cookie estiver ausente, for essential ou os cookies de publicidade forem recusados, o pixel não é carregado. Recusar os cookies de publicidade revoga a medição na hora: novos eventos do pixel não são enviados, os cookies de medição que este site consegue apagar são apagados e, se o pixel já tinha sido carregado, ele é interrompido sem recarregar a página. Essa recusa não apaga informações que a Meta já recebeu. As configurações de cookies no rodapé, e o mesmo controle na página de privacidade, reabrem a escolha. A escolha permanece em um cookie neste navegador por 180 dias, inclusive ao mudar de página da plataforma e ao voltar. Um evento de ida ao pagamento é enviado a partir do cadastro somente quando os cookies de publicidade são permitidos e a medição não foi revogada. O Cloudflare Turnstile é carregado somente em uma tela que tenha uma chave de site configurada.",
-    "p10": "Para mais informações sobre como o BizUply coleta, usa e protege dados, por favor, revise nosso detalhado <strong>Política de privacidade</strong>, que faz parte integrante destes Termos de Uso."
+    "p10": "Para mais informações sobre como o Bizuply coleta, usa e protege dados, por favor, revise nosso detalhado <strong>Política de privacidade</strong>, que faz parte integrante destes Termos de Uso."
   },
   "s6": {
     "h": "6. Conteúdo Gerado pelo Usuário",
@@ -14869,9 +14862,9 @@
   "s7": {
     "h": "7. Política de Pagamentos, Preços e Reembolso",
     "notice": "<strong>Aviso legal:</strong> Esta seção deve ser lida em conjunto com a Seção 13 \"Ação de Reclamações, Reembolsos e Limitação de Ações\", que esclarece ainda mais a renúncia do Usuário de qualquer direito de reivindicar, disputar ou solicitar reembolsos por qualquer motivo.",
-    "p1": "7.1. O acesso a um plano pago da BizUply requer uma assinatura ativa. As assinaturas da plataforma são pagas pela Stripe. O Stripe é usado para alguns pagamentos de loja do comerciante, e o PayPal é usado para algumas confirmações de pedidos de loja. Um pagamento fica sujeito às condições do processador que o executa.",
+    "p1": "7.1. O acesso a um plano pago da Bizuply requer uma assinatura ativa. As assinaturas da plataforma são pagas pela Stripe. O Stripe é usado para alguns pagamentos de loja do comerciante, e o PayPal é usado para algumas confirmações de pedidos de loja. Um pagamento fica sujeito às condições do processador que o executa.",
     "p2": "7.2. Salvo indicação em contrário, <strong>Todos os pagamentos são finais e não reembolsáveis</strong>. Isso inclui cancelamentos antecipados, períodos de serviço não utilizados, desativação da conta ou insatisfação com o serviço. Uma vez que uma assinatura é comprada, ela permanecerá ativa durante todo o período de compra e <strong>não pode ser encurtado, pausado ou reembolsado</strong>, mesmo que o Usuário decida parar de usar a plataforma ou encerrar sua conta.",
-    "p3": "7.3. O Usuário reconhece e concorda que qualquer reembolso, crédito ou ajuste será determinado exclusivamente no <strong>O único critério da empresa</strong>. A BizUply não tem obrigação legal ou financeira de emitir reembolsos sob quaisquer circunstâncias. O Usuário renuncia expressamente a qualquer direito de solicitar estornos, abrir reivindicações de reembolso através de provedores de pagamento ou exigir a restituição por qualquer meio.",
+    "p3": "7.3. O Usuário reconhece e concorda que qualquer reembolso, crédito ou ajuste será determinado exclusivamente no <strong>O único critério da empresa</strong>. A Bizuply não tem obrigação legal ou financeira de emitir reembolsos sob quaisquer circunstâncias. O Usuário renuncia expressamente a qualquer direito de solicitar estornos, abrir reivindicações de reembolso através de provedores de pagamento ou exigir a restituição por qualquer meio.",
     "p4": "7.4. Em casos de suspensão, restrição ou remoção de conta devido a uma violação destes termos, uso indevido, conduta abusiva ou atividade ilegal, a Empresa reserva-se o direito de <strong>encerrar a assinatura do Usuário imediatamente</strong> Sem aviso prévio. Nesses casos, <strong>sem reembolso, crédito ou compensação</strong> serão fornecidos para o restante do período de assinatura.",
     "p5": "7.5. A Empresa pode modificar, suspender ou descontinuar recursos ou serviços pagos a qualquer momento e sem responsabilidade, desde que tais ações não violem as obrigações de faturamento ativas sob as leis de proteção ao consumidor dos EUA aplicáveis.",
     "trialsTitle": "Períodos de julgamento, renovações e cancelamentos",
@@ -14886,7 +14879,7 @@
   },
   "s8": {
     "h": "8. Limitação de Responsabilidade",
-    "p1": "8.1. Os serviços prestados pela BizUply são oferecidos exclusivamente <strong>\"como está\" e \"como disponível\"</strong>. A Empresa não faz representações ou garantias de qualquer tipo, expressas ou implícitas, incluindo, mas não se limitando a garantias de comercialização, adequação a um propósito específico, precisão, confiabilidade ou não violação.",
+    "p1": "8.1. Os serviços prestados pela Bizuply são oferecidos exclusivamente <strong>\"como está\" e \"como disponível\"</strong>. A Empresa não faz representações ou garantias de qualquer tipo, expressas ou implícitas, incluindo, mas não se limitando a garantias de comercialização, adequação a um propósito específico, precisão, confiabilidade ou não violação.",
     "p2": "8.2. A Empresa não garante que a plataforma ou seus serviços serão ininterruptos, seguros, livres de erros ou continuamente disponíveis. O acesso pode ser afetado por fatores além do controle razoável da Empresa, incluindo, mas não limitado a manutenção, atualizações, falhas de sistema de terceiros ou interrupções de rede.",
     "p3": "8.3. Até o limite máximo permitido por lei, a Companhia, seus funcionários, funcionários, parceiros e afiliados não serão responsáveis por quaisquer danos indiretos, incidentais, especiais, consequenciais, punitivos ou exemplares decorrentes ou relacionados a:",
     "list": [
@@ -14897,7 +14890,7 @@
       "Qualquer ato, omissão ou negligência de prestadores de serviços terceirizados."
     ],
     "p4": "8.4. Em qualquer caso, a responsabilidade total agregada da Empresa, seja em contrato, ato ilícito, negligência ou de outra forma, não deve exceder o valor total pago pelo Usuário à Empresa durante o período de vigência do contrato. <strong>trinta (30) dias</strong> Antes do evento dar origem à reivindicação.",
-    "p5": "8.5. O Usuário reconhece que a BizUply não fornece aconselhamento legal, financeiro ou fiscal. Qualquer decisão de negócios feita através da plataforma é de responsabilidade exclusiva do Usuário.",
+    "p5": "8.5. O Usuário reconhece que a Bizuply não fornece aconselhamento legal, financeiro ou fiscal. Qualquer decisão de negócios feita através da plataforma é de responsabilidade exclusiva do Usuário.",
     "p6": "8.6. A Empresa não será responsável por interrupções ou danos causados por fatores externos, incluindo, mas não limitado a ataques cibernéticos, falhas de hardware ou software, interrupções de provedores de serviços de Internet, falhas de datacenter ou integrações de terceiros.",
     "p7": "8.7. Certas jurisdições não permitem a exclusão ou limitação de certos danos ou responsabilidade. Nesses casos, a responsabilidade da Companhia será limitada ao mínimo permitido pela lei aplicável."
   },
@@ -14909,19 +14902,19 @@
   },
   "s10": {
     "h": "10. Propriedade Intelectual",
-    "p1": "10.1. Todos os direitos de propriedade intelectual e relacionados à plataforma, incluindo, mas não limitado a, código de software, arquitetura, algoritmos, bancos de dados, interfaces de usuário, desenhos, texto, gráficos, marcas registradas, nomes comerciais, marcas de serviço, vídeos e outros conteúdos, coletivamente \"BizUply Materials\", são e permanecerão como propriedade exclusiva da BizUply ou de seus licenciadores.",
+    "p1": "10.1. Todos os direitos de propriedade intelectual e relacionados à plataforma, incluindo, mas não limitado a, código de software, arquitetura, algoritmos, bancos de dados, interfaces de usuário, desenhos, texto, gráficos, marcas registradas, nomes comerciais, marcas de serviço, vídeos e outros conteúdos, coletivamente \"Bizuply Materials\", são e permanecerão como propriedade exclusiva da Bizuply ou de seus licenciadores.",
     "p2": "10.2. Exceto quando expressamente permitido por escrito pela Companhia, nenhuma parte do Site, do Aplicativo ou do Sistema pode ser copiada, modificada, distribuída, republicada, exibida, transmitida, engenharia reversa, descompilada ou explorada para qualquer finalidade comercial ou não comercial.",
     "p3": "10.3. Os usuários recebem uma licença limitada, não exclusiva, intransferível e revogável para acessar e usar a plataforma exclusivamente para fins comerciais legais, de acordo com estes termos.",
     "p4": "10.4. Todos os logotipos, marcas e marcas registradas de terceiros que aparecem na plataforma são de propriedade de seus respectivos proprietários. Sua inclusão não implica endosso ou afiliação.",
     "p5": "10.5. Empresas ou usuários que carregam ou fornecem conteúdo para a plataforma representam que possuem ou obtiveram todos os direitos, licenças e permissões necessárias para tal conteúdo, e que não infringe a propriedade intelectual ou direitos de propriedade de terceiros.",
-    "p6": "10.6. Qualquer feedback, ideias ou sugestões fornecidas pelos usuários à Empresa podem ser usados livremente pela BizUply para melhoria de produtos, sem obrigação ou compensação ao Usuário."
+    "p6": "10.6. Qualquer feedback, ideias ou sugestões fornecidas pelos usuários à Empresa podem ser usados livremente pela Bizuply para melhoria de produtos, sem obrigação ou compensação ao Usuário."
   },
   "s11": {
     "h": "11. Acessibilidade",
     "p1": "11.1. A empresa quer que a plataforma seja utilizável por pessoas com deficiência. Uma auditoria de conformidade com WCAG 2.1 nível AA não foi concluída, e este rascunho não afirma essa conformidade. Em 6 de novembro de 2026, páginas públicas em hebraico e em inglês foram verificadas na largura de desktop e em 390 pixels quanto a idioma, direção e rolagem horizontal, e uma correção de contraste foi feita. Não houve passagem completa com leitor de tela nem revisão de cada modelo. Quem precisar de ajuda pode escrever para support@bizuply.com. O nome e o telefone de um coordenador não foram fornecidos. A ADA, a Lei Europeia de Acessibilidade, a Equality Act britânica de 2010 e as regras israelenses de acessibilidade e a Norma 5568 podem aplicar-se somente quando suas próprias condições forem cumpridas. Esta seção não decide que alguma se aplique.",
     "p2": "11.2. A empresa trabalha continuamente para melhorar os recursos de acessibilidade e a experiência do usuário em todos os dispositivos e navegadores suportados.",
-    "p3": "11.3. Se os usuários encontrarem barreiras de acessibilidade ou precisarem de assistência, eles podem entrar em contato com o <strong>support@BizUply.com</strong>. A Companhia fará esforços razoáveis para revisar e atender ao pedido dentro de um prazo comercialmente razoável, sujeito à viabilidade tecnológica.",
-    "p4": "11.4. O BizUply pode oferecer acomodações de acessibilidade, como ampliação de texto, alterações de contraste de cores, compatibilidade com o leitor de tela e modos de navegação simplificados, quando relevante."
+    "p3": "11.3. Se os usuários encontrarem barreiras de acessibilidade ou precisarem de assistência, eles podem entrar em contato com o <strong>support@Bizuply.com</strong>. A Companhia fará esforços razoáveis para revisar e atender ao pedido dentro de um prazo comercialmente razoável, sujeito à viabilidade tecnológica.",
+    "p4": "11.4. O Bizuply pode oferecer acomodações de acessibilidade, como ampliação de texto, alterações de contraste de cores, compatibilidade com o leitor de tela e modos de navegação simplificados, quando relevante."
   },
   "s12": {
     "h": "12. Mudanças, terminação e suspensão",
@@ -14940,10 +14933,10 @@
   },
   "s13": {
     "h": "13. Renúncia de reivindicações, reembolsos e limitação de ações",
-    "p1": "13.1. O Usuário renuncia irrevogavelmente, na medida máxima permitida pela lei aplicável, a qualquer reivindicação, demanda, processo legal, solicitação de reembolso, estorno ou causa de ação contra a BizUply, sua empresa-mãe, subsidiárias, afiliadas, diretores, diretores, funcionários, agentes e licenciadores, decorrentes ou relacionados ao uso da plataforma, aos serviços, pagamentos, faturamento ou qualquer outro envolvimento com a Empresa.",
-    "p2": "13.2. O usuário reconhece e concorda que <strong>Todos os pagamentos feitos à BizUply são finais e não reembolsáveis</strong>. Nenhum reembolso, crédito ou compensação será fornecido para cancelamento antecipado, insatisfação, tempo de inatividade, problemas técnicos ou interrupção do uso dos serviços. Qualquer reembolso ou crédito, no todo ou em parte, como uma questão de boa vontade, será determinado exclusivamente no <strong>O único critério da empresa</strong>, e a Companhia não terá nenhuma obrigação de qualquer tipo de fornecer tais reembolsos sob quaisquer circunstâncias.",
-    "p3": "13.3. O Usuário renuncia expressa e irrevogavelmente ao direito de iniciar, participar ou ajudar em qualquer <strong>ação coletiva, ação coletiva, processo representativo, ou reivindicação de grupo</strong> contra a BizUply, suas afiliadas ou representantes. Qualquer disputa ou reivindicação será tratada. <strong>Em uma base individual apenas</strong>.",
-    "p4": "13.4. Esta renúncia inclui, sem limitação, qualquer reivindicação por negligência, violação de contrato, deturpação, perda de lucros, interrupção de negócios, danos à reputação ou qualquer outro dano alegado direto, indireto ou consequencial. O Usuário entende e concorda plenamente que ao usar a plataforma, eles liberam a BizUply de qualquer responsabilidade ou responsabilidade por resultados financeiros ou comerciais decorrentes do uso ou uso indevido dos serviços.",
+    "p1": "13.1. O Usuário renuncia irrevogavelmente, na medida máxima permitida pela lei aplicável, a qualquer reivindicação, demanda, processo legal, solicitação de reembolso, estorno ou causa de ação contra a Bizuply, sua empresa-mãe, subsidiárias, afiliadas, diretores, diretores, funcionários, agentes e licenciadores, decorrentes ou relacionados ao uso da plataforma, aos serviços, pagamentos, faturamento ou qualquer outro envolvimento com a Empresa.",
+    "p2": "13.2. O usuário reconhece e concorda que <strong>Todos os pagamentos feitos à Bizuply são finais e não reembolsáveis</strong>. Nenhum reembolso, crédito ou compensação será fornecido para cancelamento antecipado, insatisfação, tempo de inatividade, problemas técnicos ou interrupção do uso dos serviços. Qualquer reembolso ou crédito, no todo ou em parte, como uma questão de boa vontade, será determinado exclusivamente no <strong>O único critério da empresa</strong>, e a Companhia não terá nenhuma obrigação de qualquer tipo de fornecer tais reembolsos sob quaisquer circunstâncias.",
+    "p3": "13.3. O Usuário renuncia expressa e irrevogavelmente ao direito de iniciar, participar ou ajudar em qualquer <strong>ação coletiva, ação coletiva, processo representativo, ou reivindicação de grupo</strong> contra a Bizuply, suas afiliadas ou representantes. Qualquer disputa ou reivindicação será tratada. <strong>Em uma base individual apenas</strong>.",
+    "p4": "13.4. Esta renúncia inclui, sem limitação, qualquer reivindicação por negligência, violação de contrato, deturpação, perda de lucros, interrupção de negócios, danos à reputação ou qualquer outro dano alegado direto, indireto ou consequencial. O Usuário entende e concorda plenamente que ao usar a plataforma, eles liberam a Bizuply de qualquer responsabilidade ou responsabilidade por resultados financeiros ou comerciais decorrentes do uso ou uso indevido dos serviços.",
     "p5": "13.5. Na medida permitida por lei, qualquer reclamação ou causa de ação decorrente ou relacionada a estes termos deve ser apresentada dentro do prazo de validade. <strong>1 (um) ano</strong> depois que a reivindicação surgiu, caso contrário, será barrada permanentemente. Após esse período, o Usuário não terá o direito de tomar qualquer ação legal ou financeira contra a Companhia.",
     "mandatoryScope": "13.6. As renúncias desta seção 13, inclusive a renúncia a ação coletiva ou de classe, e a cláusula de arbitragem da seção 14, não são apresentadas como exigíveis contra todos os clientes em todos os países. Elas operam apenas na medida em que a lei que protege imperativamente esse cliente as permita. O cliente conserva qualquer direito que essa lei não permita que este contrato elimine. O texto de renúncia acima é mantido como a posição da empresa onde essa lei o permite."
   },
@@ -14957,13 +14950,13 @@
   },
   "s15": {
     "h": "15. Detalhes de contato",
-    "intro": "Para perguntas, perguntas, avisos legais ou solicitações relacionadas à privacidade, entre em contato com a BizUply em:",
+    "intro": "Para perguntas, perguntas, avisos legais ou solicitações relacionadas à privacidade, entre em contato com a Bizuply em:",
     "list": [
-      "<strong>E-mail:</strong> support@BizUply.com",
+      "<strong>E-mail:</strong> support@Bizuply.com",
       "<strong>Endereço comercial:</strong> Nenhum endereço é indicado. Nenhum foi verificado. A empresa é a Bizuply LLC, constituída em Delaware, Estados Unidos. O número do registro em Delaware e a sede não foram fornecidos."
     ],
     "p1": "A Companhia se esforça para responder a todas as perguntas dentro de um prazo razoável, normalmente dentro de um prazo razoável. <strong>5-10 dias úteis</strong>.",
-    "p2": "Estes termos constituem o acordo integral entre o Usuário e a BizUply em relação ao uso da plataforma, e substituem qualquer entendimento prévio oral ou escrito. Se qualquer disposição for considerada inexequível, as restantes disposições permanecerão em pleno vigor e efeito.",
+    "p2": "Estes termos constituem o acordo integral entre o Usuário e a Bizuply em relação ao uso da plataforma, e substituem qualquer entendimento prévio oral ou escrito. Se qualquer disposição for considerada inexequível, as restantes disposições permanecerão em pleno vigor e efeito.",
     "lastUpdatedLabel": "Última atualização",
     "lastUpdatedValue": "Outubro 2025"
   },
@@ -15403,7 +15396,7 @@
     "headline": "Abra uma conta no",
     "businessSignupTitle": "Cadastro como empresa",
     "paidSubtitle": "Preencha os dados e continue para o pagamento — a conta só é criada depois do pagamento",
-    "freeSubtitle": "Crie uma conta empresarial no BizUply e comece a gerenciar tudo em um só lugar",
+    "freeSubtitle": "Crie uma conta empresarial no Bizuply e comece a gerenciar tudo em um só lugar",
     "accountTypeTitle": "Tipo de conta: dono do negócio",
     "accountTypeHint": "Definido automaticamente — não é preciso escolher. Clientes, CRM, agendamentos, site e ferramentas de negócio",
     "selectedPlan": "Plano selecionado: {{plan}}",
@@ -15430,7 +15423,7 @@
     "identity": {
       "title": "Continuar para o pagamento",
       "subtitlePaid": "Verifique com Google, Microsoft ou e-mail — depois pague. Os dados do negócio são preenchidos após o pagamento.",
-      "subtitleFree": "Crie sua conta BizUply",
+      "subtitleFree": "Crie sua conta Bizuply",
       "checkoutNote": "Pagamento seguro com Stripe. Sem senha antes do pagamento.",
       "continueEmail": "Continuar com e-mail",
       "sendCode": "Enviar código de verificação",
@@ -16005,7 +15998,7 @@
       "urlSlug": "URL (slug)",
       "siteWideNote": "Estas configurações valem para o site inteiro, não só esta página. O favicon aparece na aba do navegador e as imagens são o padrão de todas as páginas.",
       "siteIdentity": "Identidade do site",
-      "siteIdentityHint": "Favicon e logo — exclusivos do seu negócio, não do sistema BizUply",
+      "siteIdentityHint": "Favicon e logo — exclusivos do seu negócio, não do sistema Bizuply",
       "favicon": "Favicon",
       "faviconHint": "ICO, PNG ou JPG — recomenda-se 32×32 ou 64×64 pixels",
       "businessLogo": "Logo do negócio",
@@ -16665,7 +16658,7 @@
       "pasteCodeFirst": "Cole o código de verificação do Google antes de salvar",
       "codeTooShort": "O código de verificação parece curto demais — cole a tag inteira ou o content do Google",
       "needVerify": "É preciso concluir a verificação no Google Search Console",
-      "intro": "A BizUply prepara o site para a verificação e orienta você. A verificação em si é feita diretamente com o Google — não sabemos se você clicou em Verify.",
+      "intro": "A Bizuply prepara o site para a verificação e orienta você. A verificação em si é feita diretamente com o Google — não sabemos se você clicou em Verify.",
       "customDomainActive": "Domínio personalizado ativo",
       "useYourDomain": "Use o endereço do seu domínio (",
       "notBizuply": ") — não o endereço",
@@ -16688,7 +16681,7 @@
       "chooseMethod": "Escolher método de verificação",
       "chooseMethodText": "Escolha como o Google vai verificar que o site é seu. As duas opções funcionam — Meta é recomendada por ser mais simples.",
       "metaTitle": "Verificar com uma Meta Tag",
-      "metaSubtitle": "Cole um código curto do Google. A BizUply o coloca no site.",
+      "metaSubtitle": "Cole um código curto do Google. A Bizuply o coloca no site.",
       "fileTitle": "Verificar com um arquivo do Google",
       "fileSubtitle": "Envie o arquivo HTML que o Google disponibiliza para download.",
       "techTerms": "Termos técnicos: Meta Tag · arquivo de verificação HTML",
@@ -16705,21 +16698,21 @@
       "fileContentPh": "Ou cole aqui todo o conteúdo do arquivo do Google",
       "fileReadySave": "O arquivo de verificação está pronto para ser salvo",
       "afterSaveFile": "Depois de salvar e publicar, o arquivo deve abrir em:",
-      "saveInBizuply": "Salvar na BizUply",
+      "saveInBizuply": "Salvar na Bizuply",
       "saveInBizuplyText": "Clique em \"Salvar\" na parte de baixo da janela e depois publique o site se ele ainda não estiver publicado. Sem salvar e publicar, o Google não verá o código de verificação.",
       "backToGoogle": "Voltar ao Google e clicar em Verify",
-      "backToGoogleText": "Quando a verificação estiver pronta no site, volte à janela do Google e clique em Verify. A BizUply não conclui a verificação por você.",
+      "backToGoogleText": "Quando a verificação estiver pronta no site, volte à janela do Google e clique em Verify. A Bizuply não conclui a verificação por você.",
       "doneBack": "Terminei — voltar ao Google",
       "submitSitemap": "Enviar um Sitemap ao Google",
       "submitSitemapText": "Quando a verificação no Google for bem-sucedida, envie um mapa do site: no Search Console vá a Sitemaps, cole o endereço completo abaixo e clique em Enviar.",
       "copySitemap": "Copiar endereço do Sitemap",
-      "readinessChecks": "Verificações de prontidão no site (BizUply)",
+      "readinessChecks": "Verificações de prontidão no site (Bizuply)",
       "recheck": "Verificar de novo",
-      "readinessHint": "Verificamos só o que a BizUply controla: disponibilidade do site, robots, sitemap e o código/arquivo de verificação. Não verificamos se o Google verificou ou indexou.",
+      "readinessHint": "Verificamos só o que a Bizuply controla: disponibilidade do site, robots, sitemap e o código/arquivo de verificação. Não verificamos se o Google verificou ou indexou.",
       "passed": "Passou",
       "failed": "Falhou",
       "clickRecheck": "Clique em \"Verificar de novo\" para revisar o site.",
-      "footer": "A verificação é feita diretamente com o Google. A BizUply prepara o site e orienta você. Não há conexão automática com o Google Search Console nesta etapa.",
+      "footer": "A verificação é feita diretamente com o Google. A Bizuply prepara o site e orienta você. Não há conexão automática com o Google Search Console nesta etapa.",
       "siteAvailable": "O site público está disponível",
       "robotsAvailable": "robots.txt está disponível",
       "sitemapAvailable": "sitemap.xml está disponível",
@@ -16732,7 +16725,7 @@
       "htmlCheckFailed": "Não conseguimos verificar o HTML do site",
       "noFileUploaded": "Nenhum arquivo de verificação enviado",
       "fileAtUrl": "O arquivo está no endereço do site ({{status}})",
-      "fileViaBizuply": "O arquivo está disponível via BizUply. Se a verificação falhou por permissões do navegador, confira o link manualmente.",
+      "fileViaBizuply": "O arquivo está disponível via Bizuply. Se a verificação falhou por permissões do navegador, confira o link manualmente.",
       "siteNotFound": "O site não foi encontrado / não está publicado",
       "unavailable": "Indisponível"
     },
@@ -17429,7 +17422,7 @@
       },
       "accessibility": {
         "label": "Menu de acessibilidade",
-        "description": "Botão flutuante + menu de acessibilidade da BizUply — sem UserWay"
+        "description": "Botão flutuante + menu de acessibilidade da Bizuply — sem UserWay"
       },
       "smart-bot": {
         "label": "Bot inteligente flutuante",
@@ -18571,7 +18564,7 @@
     "savedToast": "O site foi salvo com sucesso"
   },
   "partnerNav": {
-    "brand": "Parceiro BizUply",
+    "brand": "Parceiro Bizuply",
     "dashboard": "Painel do parceiro",
     "overview": "Visão geral",
     "customers": "Clientes",
@@ -18650,7 +18643,7 @@
     "version": "Versão",
     "internal": "Treino interno do parceiro",
     "clientFacing": "Voltado ao cliente",
-    "hubTraining": "Aprender BizUply",
+    "hubTraining": "Aprender Bizuply",
     "hubSales": "Vendas",
     "hubMarketing": "Marketing",
     "hubVideos": "Vídeos",
@@ -18667,7 +18660,7 @@
     "duration": "{{n}} min",
     "readyForProduction": "Pronto para produção",
     "academyKicker": "Academia de parceiros",
-    "academyTitle": "Academia BizUply",
+    "academyTitle": "Academia Bizuply",
     "academyHint": "Doze módulos em ordem. Cada aula cobre uma área do produto.",
     "moduleN": "Módulo {{n}}",
     "videoReady": "Vídeo pronto",
@@ -18776,7 +18769,7 @@
     "customers": "Clientes",
     "earlyAccess": "Acesso antecipado",
     "guidedDemos": "Demos guiadas",
-    "calendar": "Calendário BizUply",
+    "calendar": "Calendário Bizuply",
     "automations": "Automações de administrador",
     "managedWhatsapp": "Gerenciado WhatsApp",
     "users": "Usuários",
@@ -19204,7 +19197,7 @@
         },
         "expert_website_build_1490_ils": {
           "name": "Site criado por um especialista",
-          "description": "Site profissional criado por um especialista da BizUply"
+          "description": "Site profissional criado por um especialista da Bizuply"
         },
         "store_products_upload_490_ils": {
           "name": "Envio de produtos (até 20)",
@@ -20495,9 +20488,9 @@
       "editHint": "Edite as perguntas e opções no editor do site, no bloco \"Encontrar serviço\"."
     },
     "a11y": {
-      "title": "Ferramentas de acessibilidade da BizUply",
+      "title": "Ferramentas de acessibilidade da Bizuply",
       "description": "Um menu de acessibilidade profissional integrado — sem UserWay e sem taxa externa por site. Ativa automaticamente em todas as páginas.",
-      "intro": "O plugin da BizUply — controle total no código, sem limite de sites e sem embed de fornecedor externo. Atalho para visitantes: Ctrl+U.",
+      "intro": "O plugin da Bizuply — controle total no código, sem limite de sites e sem embed de fornecedor externo. Atalho para visitantes: Ctrl+U.",
       "menuSide": "O menu sempre abre à esquerda. Só a posição do botão flutuante pode ser alterada.",
       "buttonPosition": "Posição do botão flutuante",
       "bottomLeft": "Inferior esquerdo",
@@ -20559,7 +20552,7 @@
       },
       "portal": {
         "label": "Área pessoal",
-        "description": "Login de clientes do site e páginas privadas do editor — não é uma conta BizUply"
+        "description": "Login de clientes do site e páginas privadas do editor — não é uma conta Bizuply"
       },
       "store": {
         "label": "Gestão da loja",
@@ -21386,7 +21379,7 @@
       "handmadeDesign": "Design artesanal"
     },
     "profileBuild": {
-      "seoTitle": "Um perfil público do negócio | BizUply",
+      "seoTitle": "Um perfil público do negócio | Bizuply",
       "seoDesc": "O perfil público é como outro negócio pode encontrar o seu. Um encontro não é uma parceria verificada nem uma venda.",
       "badge": "Uma plataforma de crescimento para negócios modernos",
       "heroTitle": "Um perfil público para o negócio",
@@ -21396,7 +21389,7 @@
       "statMeta": "Lead Ads aprovado",
       "statWebsite": "Site",
       "statWebsiteHint": "Modelos e formulários",
-      "dashBadge": "Painel BizUply",
+      "dashBadge": "Painel Bizuply",
       "dashTitle": "Crescimento de hoje",
       "live": "Ao vivo",
       "newInquiries": "Novos pedidos",
@@ -21409,7 +21402,7 @@
       "tomorrowAt": "Amanhã às 11:30",
       "metaLead": "Lead da Meta",
       "leadAdsForm": "Formulário de Lead Ads",
-      "whyJoin": "Por que entrar no BizUply",
+      "whyJoin": "Por que entrar no Bizuply",
       "whyTitle": "Tudo o que o negócio precisa para crescer com inteligência",
       "cardWhatTitle": "O que você recebe",
       "cardWhat1": "Um site de negócio a partir de um modelo pronto",
@@ -21427,7 +21420,7 @@
       "cardSteps3": "Comece a receber pedidos",
       "cardSteps4": "Deixe o sistema trabalhar por você",
       "ctaEyebrow": "Comece a crescer hoje",
-      "ctaTitle": "Entre no BizUply e transforme o negócio num motor de crescimento.",
+      "ctaTitle": "Entre no Bizuply e transforme o negócio num motor de crescimento.",
       "ctaBody": "Gira leads, site, colaborações, horários e lembretes — numa só plataforma.",
       "manageGallery": "Gestão da galeria",
       "galleryPhotos": "Fotos da galeria",
@@ -22050,28 +22043,28 @@
   },
   "settings": {
     "system": {
-      "title": "Configurações do sistema BizUply",
-      "subtitle": "Saiba como o sistema BizUply funciona e como gerenciar as configurações da plataforma.",
+      "title": "Configurações do sistema Bizuply",
+      "subtitle": "Saiba como o sistema Bizuply funciona e como gerenciar as configurações da plataforma.",
       "items": {
         "whatAre": {
-          "question": "O que são as configurações do sistema no BizUply?",
-          "answer": "As configurações do sistema permitem gerenciar a configuração central do BizUply, incluindo preferências, permissões e ferramentas internas que afetam o negócio."
+          "question": "O que são as configurações do sistema no Bizuply?",
+          "answer": "As configurações do sistema permitem gerenciar a configuração central do Bizuply, incluindo preferências, permissões e ferramentas internas que afetam o negócio."
         },
         "whereManage": {
           "question": "Onde se gerenciam as preferências do negócio e da conta?",
           "answer": "Você pode gerenciar o perfil do negócio, contato, visibilidade e preferências gerais pelo painel. As mudanças valem em tempo real em toda a plataforma."
         },
         "whichTools": {
-          "question": "Quais ferramentas fazem parte do sistema BizUply?",
-          "answer": "O BizUply inclui construtor de site, painel e análises, CRM, colaborações, um consultor de IA e ferramentas internas de configuração."
+          "question": "Quais ferramentas fazem parte do sistema Bizuply?",
+          "answer": "O Bizuply inclui construtor de site, painel e análises, CRM, colaborações, um consultor de IA e ferramentas internas de configuração."
         },
         "dataSecurity": {
-          "question": "Como o BizUply trata segurança e privacidade?",
-          "answer": "O BizUply é feito com práticas fortes de segurança: controle de acesso, tratamento seguro de dados e proteções em nível de sistema."
+          "question": "Como o Bizuply trata segurança e privacidade?",
+          "answer": "O Bizuply é feito com práticas fortes de segurança: controle de acesso, tratamento seguro de dados e proteções em nível de sistema."
         },
         "permissions": {
           "question": "É possível controlar permissões e acesso no sistema?",
-          "answer": "Sim. O BizUply dá acesso controlado aos recursos conforme a conta e a configuração do negócio. Permissões extras podem depender do seu plano."
+          "answer": "Sim. O Bizuply dá acesso controlado aos recursos conforme a conta e a configuração do negócio. Permissões extras podem depender do seu plano."
         },
         "changeImpact": {
           "question": "Como as mudanças do sistema afetam o painel e as ferramentas?",
@@ -22083,7 +22076,7 @@
         },
         "autoUpdates": {
           "question": "Os recursos do sistema atualizam automaticamente?",
-          "answer": "Sim. O BizUply publica melhorias e atualizações de forma regular e automática para estabilidade, desempenho e novos recursos."
+          "answer": "Sim. O Bizuply publica melhorias e atualizações de forma regular e automática para estabilidade, desempenho e novos recursos."
         }
       }
     }
@@ -22145,7 +22138,7 @@
       "invalidLink": "Este link de reserva é inválido ou expirou.",
       "introCall": "Chamada inicial",
       "slotTaken": "Não foi possível marcar. Pode já estar ocupado.",
-      "calendarBrand": "Agenda BizUply",
+      "calendarBrand": "Agenda Bizuply",
       "newBooking": "Nova reserva",
       "chooseIntro": "Escolha uma hora para a chamada inicial",
       "loadingSlots": "A carregar horários…",
@@ -22525,13 +22518,13 @@
       "open": "Abrir menu de acessibilidade",
       "close": "Fechar menu de acessibilidade",
       "title": "Menu de acessibilidade (Ctrl+U)",
-      "subtitle": "Ferramentas de acessibilidade integradas da BizUply",
+      "subtitle": "Ferramentas de acessibilidade integradas da Bizuply",
       "options": "Opções de acessibilidade",
       "dragHint": "Arraste para qualquer lugar da página",
       "titleShort": "Menu de acessibilidade (Ctrl+U)",
       "fontSize": "Tamanho do texto",
       "reset": "Redefinir todas as configurações de acessibilidade",
-      "powered": "Desenvolvido pela BizUply · sem custo externo",
+      "powered": "Desenvolvido pela Bizuply · sem custo externo",
       "highlightLinks": "Destacar links",
       "highlightLinksHint": "Destaca todos os links",
       "contrast": "+ Contraste",
@@ -22794,7 +22787,7 @@
       "leadName": "Nome do lead",
       "leadSource": "Origem do lead",
       "variable": "Variável {{key}}",
-      "managedNumber": "Número BizUply gerido",
+      "managedNumber": "Número Bizuply gerido",
       "preview": "Pré-visualização",
       "from": "De: {{label}}",
       "to": "Para: {{label}}",
@@ -22935,7 +22928,7 @@
       "studioHeadline": "Estúdio Noa — momentos que ficam",
       "bookConsult": "Marcar uma consulta",
       "readyTitle": "A sua demo pessoal está pronta",
-      "readyBody": "Em poucos minutos verá como a BizUply junta a gestão do negócio.",
+      "readyBody": "Em poucos minutos verá como a Bizuply junta a gestão do negócio.",
       "start": "Começar a demo",
       "exploreAlone": "Vou explorar sozinho",
       "finishTitle": "Terminar a demo?",
@@ -22954,7 +22947,7 @@
       "waitAction": "A demo avança quando fizer a ação marcada",
       "nudge": "Para continuar a demo, faça primeiro a ação marcada.",
       "helloName": "Olá {{name}}",
-      "redeemBody": "Em poucos minutos verá como a BizUply junta a gestão — sem uma lista longa de módulos.",
+      "redeemBody": "Em poucos minutos verá como a Bizuply junta a gestão — sem uma lista longa de módulos.",
       "openFailed": "Não foi possível abrir a demo.",
       "expiredTitle": "Esta ligação da demo já não está ativa",
       "expiredBody": "A demo expirou. Se quiser vê-la de novo, peça-nos uma nova ligação.",
@@ -23212,7 +23205,7 @@
         },
         "auto-wrap": {
           "title": "Funciona sozinho",
-          "instruction": "Quando chega um novo lead, o BizUply envia um email de acordo com a automação que você salvou. Na demonstração, nenhum email real é enviado e nenhum dado real do cliente é criado."
+          "instruction": "Quando chega um novo lead, o Bizuply envia um email de acordo com a automação que você salvou. Na demonstração, nenhum email real é enviado e nenhum dado real do cliente é criado."
         },
         "collab-intro": {
           "title": "Parcerias",
@@ -23384,15 +23377,15 @@
       "introBody": "Queremos perceber o que da demo encaixa e o que importa antes da proposta.",
       "introHint": "Dez perguntas curtas ajudam-nos a ajustar o passo seguinte.",
       "introTime": "Cerca de 2 minutos • nenhuma pergunta é obrigatória",
-      "qRelevant": "O que da BizUply é mais relevante para si?",
+      "qRelevant": "O que da Bizuply é mais relevante para si?",
       "otherRelevant": "O que mais é relevante?",
       "specificNote": "Há algo concreto do que escolheu que importa mais?",
       "qGoals": "O que é mais importante melhorar agora?",
       "otherGoals": "O que mais é importante melhorar?",
-      "qTool": "Usam hoje um sistema ou ferramenta que queiram substituir pela BizUply?",
+      "qTool": "Usam hoje um sistema ou ferramenta que queiram substituir pela Bizuply?",
       "whichTool": "Que sistema ou ferramenta usam hoje?",
       "toolPh": "Ex.: Excel, agenda, WhatsApp, um CRM ou outra ferramenta.",
-      "qTransfer": "Há informação ou conteúdo que queiram passar para a BizUply?",
+      "qTransfer": "Há informação ou conteúdo que queiram passar para a Bizuply?",
       "otherTransfer": "Que outra informação é importante mover?",
       "hasFile": "Têm um ficheiro Excel/CSV com os dados?",
       "qAuto": "O que gostaria que acontecesse automaticamente?",
@@ -24190,7 +24183,7 @@
       "alreadyActive": "As notificações já estão ativas pelo ícone no ecrã inicial.",
       "iosSafari": "No iPhone, o Push só funciona no Safari depois de adicionar ao ecrã inicial e abrir pelo ícone. Chrome/Edge não são suportados.",
       "unsupported": "Este navegador não suporta Push. Tente Chrome / Edge / Firefox atualizado.",
-      "iosInstall": "No iPhone deve adicionar o BizUply ao ecrã inicial (Safari → Partilhar → Adicionar ao ecrã inicial) e abrir pelo ícone."
+      "iosInstall": "No iPhone deve adicionar o Bizuply ao ecrã inicial (Safari → Partilhar → Adicionar ao ecrã inicial) e abrir pelo ícone."
     },
     "hours": {
       "loading": "A carregar...",

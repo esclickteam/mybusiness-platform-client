@@ -15,7 +15,7 @@ test("UTF-8 JWT payload keeps Hebrew business names", () => {
     JSON.stringify({
       role: "partner",
       managedBusinessName: "סטודיו נועה",
-      partnerName: "BizUply Partner Demo",
+      partnerName: "Bizuply Partner Demo",
     }),
     "utf8"
   ).toString("base64url");
@@ -23,5 +23,5 @@ test("UTF-8 JWT payload keeps Hebrew business names", () => {
   const decoded = decodeJwtPayload(token);
   assert.equal(decoded.role, "partner");
   assert.equal(decoded.managedBusinessName, "סטודיו נועה");
-  assert.equal(decoded.partnerName, "BizUply Partner Demo");
+  assert.equal(decoded.partnerName, "Bizuply Partner Demo");
 });

@@ -84,7 +84,7 @@ describe("whatsapp host", () => {
   });
 
   it("serves page heads with og:image, and unknown paths as noindex 404s without a canonical", async () => {
-    const shell = '<!doctype html><html><head><title>BizUply</title><link rel="canonical" href="https://bizuply.com" /></head><body><div id="root"></div></body></html>';
+    const shell = '<!doctype html><html><head><title>Bizuply</title><link rel="canonical" href="https://bizuply.com" /></head><body><div id="root"></div></body></html>';
     const realFetch = globalThis.fetch;
     globalThis.fetch = (async () => new Response(shell, { status: 200, headers: { "content-type": "text/html" } })) as typeof fetch;
     try {

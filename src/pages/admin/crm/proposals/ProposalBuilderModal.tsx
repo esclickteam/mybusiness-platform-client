@@ -643,7 +643,7 @@ export default function ProposalBuilderModal({
             <SecondaryButton
               onClick={() => {
                 const text = encodeURIComponent(
-                  `היי, הכנו לך הצעה מותאמת ב-BizUply:\n${issued.publicUrl}`
+                  `היי, הכנו לך הצעה מותאמת ב-Bizuply:\n${issued.publicUrl}`
                 );
                 window.open(`https://wa.me/?text=${text}`, "_blank");
               }}

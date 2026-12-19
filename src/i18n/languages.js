@@ -1,5 +1,5 @@
 /**
- * Canonical UI locales for the BizUply dashboard.
+ * Canonical UI locales for the Bizuply dashboard.
  * Website/project content language is independent and must not use this list
  * as a hard constraint on customer-site copy.
  */

@@ -14,8 +14,10 @@ describe("pricing package locales", () => {
       const monthly = catalogs[locale].pricing.packages.monthly.features;
       const yearly = catalogs[locale].pricing.packages.yearly.features;
       expect(Object.keys(website)).toHaveLength(10);
-      expect(Object.keys(monthly)).toHaveLength(14);
-      expect(Object.keys(yearly)).toHaveLength(9);
+      expect(Object.keys(monthly)).toHaveLength(8);
+      expect(Object.keys(yearly)).toHaveLength(8);
+      expect(monthly[5]).toBeTruthy();
+      expect(yearly[5]).toBe(monthly[5]);
       expect(Object.keys(catalogs[locale].pricing.packages.crm_only.features)).toHaveLength(5);
       expect(Object.keys(catalogs[locale].pricing.packages.whatsapp_api.features)).toHaveLength(4);
       expect(catalogs[locale].pricing.packages.whatsapp_api.metaLink).toBeTruthy();
@@ -35,8 +37,9 @@ describe("pricing package locales", () => {
   it("keeps contact and addon copy market-agnostic via interpolation", () => {
     expect(en.pricing.websiteContactMessage).toContain("{{price}}");
     expect(es.pricing.websiteContactMessage).toContain("{{price}}");
-    expect(en.pricing.websiteAddon.label).toContain("{{price}}");
+    expect(en.pricing.websiteAddon.label).toContain("included");
     expect(es.pricing.websiteAddon.label).not.toContain("₪550");
+    expect(en.pricing.websiteAddon.label).not.toContain("$99");
     expect(en.pricing.packages.yearly.note).toContain("{{savings}}");
   });
 

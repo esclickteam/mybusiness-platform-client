@@ -236,7 +236,7 @@ export default function IntroCallSummaryModal({
     <AdminModal
       open={open}
       onClose={onClose}
-      eyebrow="יומן BizUply"
+      eyebrow="יומן Bizuply"
       title="סיכום שיחת היכרות"
       subtitle={`${booking.serviceName || "שיחה ראשונית"} · ${israelWeekday(booking.startAt)}`}
       size="xl"

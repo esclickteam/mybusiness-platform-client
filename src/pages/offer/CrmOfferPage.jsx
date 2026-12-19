@@ -117,7 +117,7 @@ export default function CrmOfferPage() {
       className="min-h-screen bg-gradient-to-b from-slate-50 to-white flex items-center justify-center px-4 py-12"
     >
       <Helmet>
-        <title>{t("leftover.offerCrm.seoTitle", "CRM only — BizUply")}</title>
+        <title>{t("leftover.offerCrm.seoTitle", "CRM only — Bizuply")}</title>
         <meta name="robots" content="noindex,nofollow" />
         <meta name="googlebot" content="noindex,nofollow" />
       </Helmet>

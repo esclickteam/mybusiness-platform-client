@@ -315,7 +315,7 @@ export function buildWhatsAppPreviewModel(args: {
 }): WhatsAppPreviewModel {
   const senderLabel = String(
     args.senderLabel ||
-      i18n.t("leftover.waPreview.managedNumber", "Managed BizUply number")
+      i18n.t("leftover.waPreview.managedNumber", "Managed Bizuply number")
   ).trim();
   const recipientLabel = recipientLabelForPreview(
     args.recipientType,

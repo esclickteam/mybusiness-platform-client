@@ -46,7 +46,7 @@ export default function TrialExpiredModal() {
 
         {/* 💬 Description */}
         <p className="trial-text">
-          Upgrade now to keep using <strong>BizUply’s</strong> smart automations,
+          Upgrade now to keep using <strong>Bizuply’s</strong> smart automations,
           CRM, and AI tools.
         </p>
 
@@ -78,7 +78,7 @@ export default function TrialExpiredModal() {
 
         {/* 💜 Footer */}
         <p className="note">
-          We’re glad you tried <strong>BizUply</strong>.  
+          We’re glad you tried <strong>Bizuply</strong>.  
           Let’s keep your business running smoothly 🚀
         </p>
       </div>

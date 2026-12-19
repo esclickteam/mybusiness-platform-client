@@ -438,7 +438,7 @@ export default function AdSetLevelEditor({
                 value={adSet.dataset}
                 onChange={(e) => onChange({ dataset: e.target.value })}
               >
-                <option value="BizUply Pixel">
+                <option value="Bizuply Pixel">
                   {t("metaCampaigns.adsManager.chrome.bizuplyPixel")}
                 </option>
                 <option value="No dataset">

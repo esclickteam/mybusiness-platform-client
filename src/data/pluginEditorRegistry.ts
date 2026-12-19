@@ -43,7 +43,7 @@ export const PLUGIN_EDITOR_ACTIONS: Record<string, PluginEditorAction> = {
     pluginKey: "accessibility",
     kind: "overlay",
     label: "תפריט נגישות",
-    description: "כפתור צף + תפריט נגישות מקצועי של BizUply — ללא UserWay",
+    description: "כפתור צף + תפריט נגישות מקצועי של Bizuply — ללא UserWay",
   },
   "smart-bot": {
     pluginKey: "smart-bot",

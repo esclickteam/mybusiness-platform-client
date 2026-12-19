@@ -446,7 +446,7 @@ export default function PublicIntroBookingPage() {
           <div className="min-w-0 flex-1 text-center">
             <p className="inline-flex items-center justify-center gap-1.5 text-xs font-bold text-[#7C4DFF]">
               <Calendar className="h-3.5 w-3.5" />
-              {t("public.booking.calendarBrand", "יומן BizUply")}
+              {t("public.booking.calendarBrand", "יומן Bizuply")}
             </p>
             <h1 className="mt-1 text-xl font-black text-[#1E1B4B] sm:text-2xl">
               {t("public.booking.newBooking", "תיאום חדש")}

@@ -765,7 +765,7 @@ export default function BusinessDashboardLayout() {
                   ) : hideBizuplyChrome ? null : (
                     <img
                       src={sidebarCollapsed && !isMobile ? "/brand/mark.png" : "/bizuply logo.png"}
-                      alt="BizUply Logo"
+                      alt="Bizuply Logo"
                       className={`
                       object-contain
                       ${

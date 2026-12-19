@@ -50,7 +50,7 @@ describe("TemplateVisualEditor persisted chrome", () => {
   it("keeps saved visual copy over localized template defaults", () => {
     const defaults = {
       heroTitle: "Welcome",
-      brandName: "BizUply",
+      brandName: "Bizuply",
       __content: { "home.hero.h1": { text: "Welcome" } },
     };
     const saved = {

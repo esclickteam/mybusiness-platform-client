@@ -19,7 +19,7 @@ type Props = {
 /**
  * Fallback password-recovery screens for a published site that has not added
  * designed "forgot password" / "new password" pages yet. Site members only —
- * this never touches the BizUply platform account.
+ * this never touches the Bizuply platform account.
  */
 export default function SitePortalPasswordView({
   mode,

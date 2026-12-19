@@ -44,7 +44,7 @@ export function BrandMark({ size = "md" }: { size?: "sm" | "md" }) {
   }
   return (
     <span className={`${text} font-black tracking-tight text-slate-900`}>
-      BizUply
+      Bizuply
     </span>
   );
 }

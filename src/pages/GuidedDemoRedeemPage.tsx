@@ -144,7 +144,7 @@ export default function GuidedDemoRedeemPage() {
         <p className="mt-3 text-sm font-semibold leading-7 text-slate-600">
           {t(
             "leftover.guided.redeemBody",
-            "In a few minutes you will see how BizUply brings business management together in one place — without a long module list."
+            "In a few minutes you will see how Bizuply brings business management together in one place — without a long module list."
           )}
         </p>
         <div className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3">
