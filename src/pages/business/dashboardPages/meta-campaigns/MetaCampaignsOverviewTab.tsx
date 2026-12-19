@@ -583,7 +583,7 @@ export default function MetaCampaignsOverviewTab() {
 
   if (loading) {
     return (
-      <div className="flex min-h-[40vh] flex-col items-center justify-center gap-3">
+      <div className="flex min-h-[40vh] flex-col items-center justify-center gap-3" data-demo-loading="true">
         <BizuplyLoader />
         <p className="text-sm font-bold text-slate-500">
           {t("metaCampaigns.empty.loadingFromMeta")}

@@ -49,18 +49,18 @@ describe("guided demo hand orientation", () => {
 
 describe("guided demo intro categories", () => {
   it("shows a short visual set instead of a long checklist", () => {
-    expect(INTRO_CATEGORIES).toHaveLength(8);
+    expect(INTRO_CATEGORIES).toHaveLength(7);
     expect(INTRO_CATEGORIES.map((item) => item.title)).toEqual([
       "Dashboard",
       "CRM and leads",
-      "Meetings and calendar",
-      "Automations",
-      "Growth tools",
-      "Website builder",
-      "WhatsApp API",
       "Meta campaigns",
+      "WhatsApp API",
+      "Automations",
+      "Website builder",
+      "Help center",
     ]);
     expect(INTRO_CATEGORIES.map((item) => item.title)).not.toContain("עמוד עסקי");
+    expect(INTRO_CATEGORIES.map((item) => item.moduleKey)).not.toContain("collab");
   });
 });
 

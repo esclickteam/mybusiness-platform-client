@@ -426,8 +426,41 @@ export default function CRMLeadsWorkspace({
     Boolean(state.dateTo),
   ].filter(Boolean).length;
 
+  const pendingDemoTarget = useRef("");
+  useEffect(() => {
+    const openForTarget = (target: string) => {
+      const match = (prefix: string) =>
+        leads.find((lead) => String(lead.email || "").toLowerCase().startsWith(prefix));
+      if (
+        target === "crm-lead-card-sarah" ||
+        target === "crm-status-select" ||
+        target === "crm-activity-text" ||
+        target === "crm-activity-submit"
+      ) {
+        const sarah = match("sarah.cohen@");
+        if (sarah) openLead(sarah._id);
+      }
+      if (target === "crm-lead-card-daniel" || target === "crm-lead-card-maya") {
+        const daniel = match("daniel.cohen@");
+        if (daniel) openLead(daniel._id);
+      }
+    };
+    const onStep = (event: Event) => {
+      const target = String((event as CustomEvent).detail?.step?.target || "");
+      pendingDemoTarget.current = target;
+      openForTarget(target);
+    };
+    if (pendingDemoTarget.current) openForTarget(pendingDemoTarget.current);
+    window.addEventListener("guided-demo:step-change", onStep);
+    return () => window.removeEventListener("guided-demo:step-change", onStep);
+  }, [leads]);
+
   return (
-    <div className="crm-leads" dir={getTextDirection(i18n.language)}>
+    <div
+      className="crm-leads"
+      dir={getTextDirection(i18n.language)}
+      data-demo-loading={loading && !leads.length ? "true" : undefined}
+    >
       {error && <div className="crm-notice is-error">{error}</div>}
       {notice && <div className="crm-notice is-ok">{notice}</div>}
 
@@ -788,6 +821,7 @@ export default function CRMLeadsWorkspace({
                       draggable
                       onDragStart={(event) => event.dataTransfer.setData("text/lead-id", lead._id)}
                       onClick={() => openLead(lead._id)}
+                      data-demo-target={leadDemoTarget(lead)}
                       className="crm-kanban-card cursor-pointer text-xs font-bold"
                     >
                       <p className="line-clamp-1">{lead.fullName || lead.name}</p>
@@ -864,7 +898,7 @@ export default function CRMLeadsWorkspace({
                 </tr>
               ) : leads.length ? (
                 leads.map((lead) => (
-                  <tr key={lead._id} className="border-t border-slate-100 hover:bg-slate-50">
+                  <tr key={lead._id} data-demo-target={leadDemoTarget(lead)} className="border-t border-slate-100 hover:bg-slate-50">
                     <td className="p-2">
                       <input type="checkbox" checked={selected.includes(lead._id)} onChange={() => toggleSelect(lead._id)} />
                     </td>
@@ -972,6 +1006,13 @@ export default function CRMLeadsWorkspace({
 
     </div>
   );
+}
+
+function leadDemoTarget(lead: WorkspaceLead) {
+  const email = String(lead.email || "").toLowerCase();
+  if (email.startsWith("sarah.cohen@")) return "crm-lead-card-sarah";
+  if (email.startsWith("daniel.cohen@")) return "crm-lead-card-daniel";
+  return undefined;
 }
 
 function formatDeal(amount: number, currency = "ILS", locale = "he") {

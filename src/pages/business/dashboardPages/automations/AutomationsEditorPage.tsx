@@ -75,7 +75,7 @@ export default function AutomationsEditorPage() {
 
   if (loading) {
     return (
-      <div className="ax-empty">
+      <div className="ax-empty" data-demo-loading="true">
         <Loader2 className="mx-auto mb-2 h-5 w-5 animate-spin" />
         {t("automations.editorPage.loading", "Loading automation...")}
       </div>

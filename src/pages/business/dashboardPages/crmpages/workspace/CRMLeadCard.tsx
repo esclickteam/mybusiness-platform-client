@@ -109,6 +109,15 @@ export default function CRMLeadCard({
   }, [onClose]);
 
   useEffect(() => {
+    const onStep = (event: Event) => {
+      const target = String((event as CustomEvent).detail?.step?.target || "");
+      if (target === "crm-activity-text" || target === "crm-activity-submit") setTab("activity");
+    };
+    window.addEventListener("guided-demo:step-change", onStep);
+    return () => window.removeEventListener("guided-demo:step-change", onStep);
+  }, []);
+
+  useEffect(() => {
     let cancelled = false;
     const requestedId = leadId;
     const switched = seenLeadId.current !== requestedId;
@@ -298,6 +307,7 @@ export default function CRMLeadCard({
               value={status}
               onChange={(event) => void changeStatus(event.target.value)}
               className="crm-status-select"
+              data-demo-target="crm-status-select"
             >
               {["new", "contacted", "in_progress", "interested", "quote", "negotiation", "converted", "lost", "old"].map(
                 (value) => (
@@ -482,6 +492,7 @@ export default function CRMLeadCard({
                   <textarea
                     rows={4}
                     value={note}
+                    data-demo-target="crm-activity-text"
                     onChange={(event) => setNote(event.target.value)}
                     placeholder={t("crm.leads.drawer.notePlaceholder")}
                   />
@@ -623,6 +634,7 @@ export default function CRMLeadCard({
               unsavedLabel={t("crm.workspace.unsaved")}
               cancelLabel={t("crm.common.cancel")}
               saveLabel={t("crm.workspace.saveNote")}
+              saveTarget="crm-activity-submit"
               onCancel={() => setNote("")}
               onSave={() => void addActivity("note", note).then(() => setNote(""))}
             />
@@ -701,6 +713,7 @@ function FormBar({
   unsavedLabel,
   cancelLabel,
   saveLabel,
+  saveTarget,
   onCancel,
   onSave,
 }: {
@@ -709,6 +722,7 @@ function FormBar({
   unsavedLabel: string;
   cancelLabel: string;
   saveLabel: string;
+  saveTarget?: string;
   onCancel: () => void;
   onSave: () => void;
 }) {
@@ -719,7 +733,7 @@ function FormBar({
         <button type="button" className="crm-cancel" onClick={onCancel}>
           {cancelLabel}
         </button>
-        <button type="button" className="crm-save" onClick={onSave} disabled={saving}>
+        <button type="button" className="crm-save" data-demo-target={saveTarget} onClick={onSave} disabled={saving}>
           {saveLabel}
         </button>
       </div>

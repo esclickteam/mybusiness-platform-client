@@ -317,6 +317,7 @@ export default function HelpCenter() {
                   <Search size={22} className="pointer-events-none absolute end-5 text-slate-400" />
                   <input
                     ref={searchInputRef}
+                    data-demo-target="help-center-search"
                     type="text"
                     placeholder={t("helpCenter.searchPlaceholder")}
                     value={searchTerm}
@@ -568,7 +569,7 @@ export default function HelpCenter() {
 
         {!isSearching && (
           <>
-            <section className="mt-10">
+            <section className="mt-10" data-demo-target="help-center-topics">
               <div className="flex items-end justify-between gap-4">
                 <div>
                   <div className="inline-flex items-center gap-2 text-violet-600">

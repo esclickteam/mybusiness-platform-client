@@ -134,10 +134,12 @@ function RouteHandles({
 }
 
 function FlowNodeShell({
+  id,
   type,
   data,
   selected,
 }: {
+  id?: string;
   type: AutomationNodeType;
   data: Record<string, unknown>;
   selected?: boolean;
@@ -193,6 +195,7 @@ function FlowNodeShell({
 
   return (
     <div
+      data-demo-target={id ? `automation-node-${id}` : undefined}
       className={[
         "af-node",
         `af-node--${type}`,
@@ -302,9 +305,10 @@ function FlowNodeShell({
 }
 
 function makeNode(type: AutomationNodeType) {
-  return memo(function AutomationNode({ data, selected }: NodeProps) {
+  return memo(function AutomationNode({ id, data, selected }: NodeProps) {
     return (
       <FlowNodeShell
+        id={id}
         type={type}
         data={(data || {}) as Record<string, unknown>}
         selected={selected}
