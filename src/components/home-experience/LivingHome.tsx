@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { HOME_FAQ } from "../../lib/homeFaq.mjs";
 import { getGuide } from "../../lib/guidesMarketing.mjs";
 import { PRICING_PAGE_PACKAGES } from "../../data/pricingPackagesData";
+import { applyLiveSalesCatalog, fetchLiveSalesCatalog } from "../../data/liveSalesPackages";
 import "./livingHome.css";
 
 const MEDIA = "/demo-media/home/screens";
@@ -378,6 +379,17 @@ export default function LivingHome({ language }: { language: string }) {
   const he = locale === "he";
   const [solution, setSolution] = useState(0);
   const [faqOpen, setFaqOpen] = useState(0);
+  const [plans, setPlans] = useState(PRICING_PAGE_PACKAGES);
+
+  useEffect(() => {
+    let cancelled = false;
+    fetchLiveSalesCatalog().then((catalog) => {
+      if (!cancelled) setPlans(applyLiveSalesCatalog(PRICING_PAGE_PACKAGES, catalog));
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
   const faqs = ((HOME_FAQ as Record<string, [string, string][]>)[locale] || HOME_FAQ.en).slice(0, 6);
   const guides = GUIDES.map((slug) => ({ slug, article: getGuide(slug, locale) })).filter((item) => item.article?.h1);
 
@@ -643,7 +655,7 @@ export default function LivingHome({ language }: { language: string }) {
           <h2>{copy.priceT}</h2>
           <p>{copy.priceD}</p>
           <div className="lv-plans">
-            {PRICING_PAGE_PACKAGES.map((plan) => (
+            {plans.map((plan) => (
               <article className="lv-plan" key={plan.type}>
                 <h3>{he ? plan.nameHe : plan.nameEn}</h3>
                 <b>${plan.price}</b>

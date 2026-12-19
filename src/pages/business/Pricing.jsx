@@ -9,6 +9,7 @@ import { marketingPublicUrl } from "../../lib/localePath.mjs";
 import "../../styles/publicStage.css";
 import API from "../../api";
 import { visiblePricingPagePackages } from "../../data/pricingPackagesData";
+import { applyLiveSalesCatalog, fetchLiveSalesCatalog } from "../../data/liveSalesPackages";
 import {
   isRetiredBusinessPricingLine,
   stripRetiredBusinessCopy,
@@ -30,6 +31,7 @@ const META_WHATSAPP_PRICING_URL =
   "https://developers.facebook.com/documentation/business-messaging/whatsapp/pricing/";
 
 function displayedPackagePrice(pkg, billingMarket) {
+  if (pkg.livePrice) return pkg.price;
   if (pkg.type === "website") return billingMarket.prices.websiteAnnual;
   if (pkg.type === "yearly") return planAmount("yearly", billingMarket);
   if (pkg.type === "crm_only") return planAmount("crm_only", billingMarket);
@@ -51,13 +53,24 @@ export default function Plans() {
   const [searchParams] = useSearchParams();
   const reduceMotion = useReducedMotion();
   const billingMarket = useBillingMarket();
+  const [liveCatalog, setLiveCatalog] = useState(null);
+
+  useEffect(() => {
+    let cancelled = false;
+    fetchLiveSalesCatalog().then((catalog) => {
+      if (!cancelled) setLiveCatalog(catalog);
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
   const formattedWebsitePrice = formatPlanPrice(
     billingMarket.prices.websiteAnnual,
     billingMarket.currency,
     i18n.language
   );
   const yearlySavings = formatPlanPrice(
-    billingMarket.prices.businessMonthly * 2,
+    liveCatalog?.yearlySavings || billingMarket.prices.businessMonthly * 2,
     billingMarket.currency,
     i18n.language
   );
@@ -84,7 +97,7 @@ export default function Plans() {
 
   const handleCheckout = async (plan) => {
     if (plan.externalHref) {
-      window.location.assign(plan.type === "whatsapp_api" ? SIGN_UP_URL : plan.externalHref);
+      window.location.assign(plan.externalHref || SIGN_UP_URL);
       return;
     }
     // Guests: business registration (fixed as בעל עסק) → Stripe → account only after payment
@@ -180,12 +193,15 @@ export default function Plans() {
 
   const packages = useMemo(
     () =>
-      visiblePricingPagePackages().map((pkg) => {
+      applyLiveSalesCatalog(visiblePricingPagePackages(), liveCatalog).map((pkg) => {
         const tx = (suffix, _he, en) =>
           t(`pricing.packages.${pkg.type}.${suffix}`, {
             defaultValue: en,
           });
-        const regionalPrice = displayedPackagePrice(pkg, billingMarket);
+        const livePrice = Boolean(
+          liveCatalog?.packages?.some((item) => item.key === pkg.type)
+        );
+        const regionalPrice = displayedPackagePrice({ ...pkg, livePrice }, billingMarket);
         return {
           ...pkg,
           price: regionalPrice,
@@ -215,7 +231,7 @@ export default function Plans() {
             .map((line) => stripRetiredBusinessCopy(line)),
         };
       }),
-    [billingMarket, t, yearlySavings]
+    [billingMarket, liveCatalog, t, yearlySavings]
   );
 
 

@@ -7,6 +7,7 @@ import {
   PRICING_PAGE_PACKAGES,
   visiblePricingPagePackages,
 } from "./pricingPackagesData";
+import { applyLiveSalesCatalog } from "./liveSalesPackages";
 
 describe("pricing page cards", () => {
   it("keeps the existing prices and adds CRM and WhatsApp only on the pricing page", () => {
@@ -47,6 +48,25 @@ describe("pricing page cards", () => {
     const whatsapp = PRICING_PAGE_PACKAGES.find((item) => item.type === "whatsapp_api");
     expect(whatsapp?.noteEn).toContain("separately");
     expect(whatsapp?.noteEn).toContain("no free trial");
+  });
+
+  it("uses the live catalog amounts when the site catalog loads", () => {
+    const updated = applyLiveSalesCatalog(PRICING_PAGE_PACKAGES, {
+      yearlySavings: 118,
+      packages: [
+        { key: "monthly", title: "Bizuply Business חודשי", cadence: "לחודש", currency: "USD", amount: 59, purchaseUrl: "https://bizuply.com/register?plan=monthly" },
+        { key: "yearly", title: "Bizuply Business שנתי", cadence: "לשנה", currency: "USD", amount: 590, purchaseUrl: "https://bizuply.com/register?plan=yearly" },
+        { key: "crm_only", title: "CRM בלבד", cadence: "לחודש", currency: "USD", amount: 39, purchaseUrl: "https://bizuply.com/register?plan=crm_only" },
+        { key: "whatsapp_api", title: "WhatsApp Business API", cadence: "לחודש למספר מחובר", currency: "USD", amount: 29, purchaseUrl: "https://whatsapp.bizuply.com/get-started#request-access" },
+      ],
+    });
+    expect(updated.map((item) => [item.type, item.price])).toEqual([
+      ["monthly", 59],
+      ["yearly", 590],
+      ["crm_only", 39],
+      ["whatsapp_api", 29],
+    ]);
+    expect(updated.find((item) => item.type === "whatsapp_api")?.externalHref).toContain("get-started");
   });
 
   it("translates the yearly price label on the CRM page", () => {
