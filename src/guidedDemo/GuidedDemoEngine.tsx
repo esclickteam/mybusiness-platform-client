@@ -185,6 +185,8 @@ export default function GuidedDemoEngine() {
   const cardRef = useRef<HTMLDivElement | null>(null);
   const retryRef = useRef(0);
   const skipLockRef = useRef(false);
+  const ackLockRef = useRef(false);
+  const ackAtRef = useRef(0);
   const initialInputRef = useRef("");
 
   useEffect(() => {
@@ -354,6 +356,7 @@ export default function GuidedDemoEngine() {
   useEffect(() => {
     setHandHidden(false);
     skipLockRef.current = false;
+    ackLockRef.current = false;
     retryRef.current += 1;
     initialInputRef.current = "";
     setInputReady(false);
@@ -387,6 +390,18 @@ export default function GuidedDemoEngine() {
       rect.right > hole.left &&
       rect.top < hole.top + hole.height &&
       rect.bottom > hole.top;
+    if (window.innerWidth < 720) {
+      const targetMid = hole.top + hole.height / 2;
+      const height = Math.max(rect.height, 180);
+      const top =
+        targetMid > window.innerHeight * 0.45
+          ? 8
+          : Math.max(8, window.innerHeight - height - 8);
+      if (Math.abs((cardPos.top || 0) - top) > 4 || cardPos.left !== 8) {
+        setCardPos({ top, left: 8, width: Math.min(rect.width, window.innerWidth - 16) });
+      }
+      return;
+    }
     if (!overlaps) return;
     const width = Math.max(rect.width, 280);
     const height = Math.max(rect.height, 240);
@@ -600,10 +615,16 @@ export default function GuidedDemoEngine() {
         event.clientY <= hole.top + hole.height;
       if ((key && key === step.target) || clickedHighlighted) {
         setHandHidden(true);
+        if (ackLockRef.current) return;
+        ackLockRef.current = true;
         if (SPECIAL_TARGETS.has(step.target)) {
           event.preventDefault();
           event.stopPropagation();
-          void runDemoSpecialAction(step);
+          void runDemoSpecialAction(step)
+            .then(() => demoProgress.completeStep("DEMO_CLICK", { target: step.target }))
+            .catch(() => {
+              ackLockRef.current = false;
+            });
           return;
         }
         if (kind === "navigation") {
@@ -613,7 +634,11 @@ export default function GuidedDemoEngine() {
           if (key === "website-publish") {
             goToMySites();
           }
-          void demoProgress.completeStep("DEMO_CLICK", { target: step.target });
+          void demoProgress.completeStep("DEMO_CLICK", { target: step.target }).catch(() => {
+            ackLockRef.current = false;
+          });
+        } else {
+          ackLockRef.current = false;
         }
         return;
       }
@@ -718,13 +743,16 @@ export default function GuidedDemoEngine() {
       const message = String(data.get("message") || "").trim();
       void submitGuidedDemoWebsiteLead({ name, phone, message }).then(() => {
         pushToast("הפנייה נשמרה בדמו ונכנסה ל-CRM. לא נשלחה הודעה אמיתית.", "success");
+        if (step?.target === "website-lead-form") {
+          void demoProgress.completeStep("DEMO_ACKNOWLEDGE");
+        }
       }).catch(() => {
         pushToast("הפנייה נשארת בתוך הדמו.", "nudge");
       });
     };
     document.addEventListener("submit", onSubmit, true);
     return () => document.removeEventListener("submit", onSubmit, true);
-  }, [pushToast]);
+  }, [pushToast, step?.target]);
 
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
@@ -741,6 +769,21 @@ export default function GuidedDemoEngine() {
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
   }, [introOpen, isComplete, step?.id]);
+
+  function acknowledgeCurrent(event?: { preventDefault?: () => void; stopPropagation?: () => void }) {
+    event?.preventDefault?.();
+    event?.stopPropagation?.();
+    const now = Date.now();
+    if (ackLockRef.current || now - ackAtRef.current < 500) return;
+    ackLockRef.current = true;
+    ackAtRef.current = now;
+    const stepId = step?.id;
+    void demoProgress.completeStep("DEMO_ACKNOWLEDGE").then((session) => {
+      if (!session || session.currentStepId === stepId) ackLockRef.current = false;
+    }).catch(() => {
+      ackLockRef.current = false;
+    });
+  }
 
   async function handleExit() {
     try {
@@ -1113,7 +1156,7 @@ export default function GuidedDemoEngine() {
           role="status"
           aria-live="polite"
           className={[
-            "pointer-events-auto absolute z-[2147483004] rounded-2xl border border-violet-100 bg-white/95 p-4 shadow-xl backdrop-blur transition-all duration-200",
+            "pointer-events-auto absolute z-[2147483004] max-h-[46vh] overflow-y-auto rounded-2xl border border-violet-100 bg-white/95 p-4 shadow-xl backdrop-blur min-[720px]:max-h-none min-[720px]:overflow-visible",
             pageDir === "rtl" ? "text-right" : "text-left",
           ].join(" ")}
           style={
@@ -1177,7 +1220,8 @@ export default function GuidedDemoEngine() {
             {isAcknowledge(step) ? (
               <button
                 type="button"
-                onClick={() => void demoProgress.completeStep("DEMO_ACKNOWLEDGE")}
+                onPointerDown={(event) => acknowledgeCurrent(event)}
+                onClick={(event) => acknowledgeCurrent(event)}
                 className="rounded-xl px-4 py-2 text-xs font-black text-white"
                 style={{ background: BRAND }}
               >

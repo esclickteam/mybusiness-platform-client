@@ -2771,7 +2771,7 @@ export default function VisualEditorCanvas({
 
         <div
           className={[
-            "mx-auto overflow-hidden bg-white shadow-[0_24px_90px_rgba(15,23,42,0.18)] transition-all duration-300",
+            "mx-auto @container overflow-hidden bg-white shadow-[0_24px_90px_rgba(15,23,42,0.18)] transition-all duration-300",
             isPreviewMode || deviceMode !== "desktop"
               ? "rounded-[28px] ring-1 ring-black/10"
               : "",
