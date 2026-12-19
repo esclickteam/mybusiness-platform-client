@@ -390,38 +390,19 @@ export default function GuidedDemoEngine() {
       rect.right > hole.left &&
       rect.top < hole.top + hole.height &&
       rect.bottom > hole.top;
-    if (window.innerWidth < 720) {
-      const targetMid = hole.top + hole.height / 2;
-      const height = Math.max(rect.height, 180);
-      const top =
-        targetMid > window.innerHeight * 0.45
-          ? 8
-          : Math.max(8, window.innerHeight - height - 8);
-      if (Math.abs((cardPos.top || 0) - top) > 4 || cardPos.left !== 8) {
-        setCardPos({ top, left: 8, width: Math.min(rect.width, window.innerWidth - 16) });
-      }
-      return;
-    }
-    if (!overlaps) return;
-    const width = Math.max(rect.width, 280);
-    const height = Math.max(rect.height, 240);
-    const maxLeft = Math.max(8, window.innerWidth - width - 8);
-    const maxTop = Math.max(8, window.innerHeight - height - 8);
-    const corners = [
-      { top: 8, left: 8, width },
-      { top: 8, left: maxLeft, width },
-      { top: maxTop, left: 8, width },
-      { top: maxTop, left: maxLeft, width },
-    ];
-    const clear = corners.find(
-      (corner) =>
-        corner.left + width <= hole.left ||
-        hole.left + hole.width <= corner.left ||
-        corner.top + height <= hole.top ||
-        hole.top + hole.height <= corner.top
-    );
-    if (!clear || (clear.top === cardPos.top && clear.left === cardPos.left)) return;
-    setCardPos(clear);
+    if (!overlaps && window.innerWidth >= 720) return;
+    const height = Math.max(rect.height, 180);
+    const width = Math.min(rect.width, window.innerWidth - 16);
+    const left = Math.max(8, Math.min(cardPos.left || 8, window.innerWidth - width - 8));
+    const below = hole.top + hole.height + 12;
+    const above = hole.top - height - 12;
+    const top = below + height <= window.innerHeight - 8
+      ? below
+      : above >= 8
+        ? above
+        : Math.max(8, window.innerHeight - height - 8);
+    if (Math.abs((cardPos.top || 0) - top) <= 4 && Math.abs((cardPos.left || 0) - left) <= 4) return;
+    setCardPos({ top, left, width });
   }, [cardPos, hole, step?.id]);
 
   const skipMissingTarget = useCallback(
