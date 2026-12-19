@@ -36,6 +36,8 @@ import {
   subscribeStoreCatalogChanged,
 } from "../data/templates/shared/storeCatalogSync";
 import type { VisualDeviceMode } from "./visualEditorTypes";
+import { isGuidedDemoActive, readGuidedDemoLocaleLock } from "../../../../guidedDemo/sessionStore";
+import { NOA_STUDIO_SITE } from "../../../../guidedDemo/fixtures/noaStudioSite";
 import type { useVisualEditorState } from "./hooks/useVisualEditorState";
 import type { VisualLibraryPageTemplate } from "./library/visualLibraryTypes";
 import { buildPublicSiteUrl, getPublicSiteDomain } from "../../../../utils/publicSiteHost";
@@ -234,7 +236,11 @@ export default function VisualEditorShell({
     return buildPublicSiteUrl(slug);
   }, [linkedCustomDomain, siteSlug]);
 
+  const demoBrand = isGuidedDemoActive()
+    ? NOA_STUDIO_SITE[readGuidedDemoLocaleLock() || "he"]?.brandName
+    : "";
   const templateName =
+    demoBrand ||
     editor.templateName ||
     editor.renderer?.name ||
     editor.templateKey ||
@@ -430,7 +436,7 @@ export default function VisualEditorShell({
             className="truncate text-[11px] font-bold text-slate-500"
             title={siteUrlLabel}
           >
-            {siteUrlLabel}
+            {demoBrand || siteUrlLabel}
           </p>
         </div>
 
@@ -440,6 +446,7 @@ export default function VisualEditorShell({
               key={device.value}
               type="button"
               title={device.label}
+              data-demo-target={device.value === "mobile" ? "website-device-mobile" : undefined}
               onClick={() => editor.setDeviceMode?.(device.value)}
               className={[
                 "inline-flex h-11 items-center gap-2 rounded-xl px-3 text-sm font-black transition",

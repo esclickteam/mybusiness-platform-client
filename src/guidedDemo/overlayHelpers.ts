@@ -222,6 +222,8 @@ function controlHasLabel(el: Element) {
 function pickInnerControl(wrapper: Element): Element | null {
   const controls = Array.from(wrapper.querySelectorAll(CONTROL_SELECTOR));
   const usable = controls.filter((el) => {
+    if (el.matches(":disabled, [aria-disabled='true']")) return false;
+    if (el.getAttribute("role") === "switch") return false;
     const rect = el.getBoundingClientRect();
     return rect.width >= 20 && rect.height >= 18 && isStyleVisible(el) && hasMeaningfulContent(el);
   });

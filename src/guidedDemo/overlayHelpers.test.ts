@@ -147,6 +147,24 @@ describe("guided demo step kinds and holes", () => {
     expect(findDemoTarget("crm-activity-text", "input")).toBe(field);
   });
 
+  it("highlights the automation name instead of a disabled switch", () => {
+    document.body.innerHTML = `
+      <table><tbody><tr id="flow-row">
+        <td><a data-demo-target="automations-demo-flow" id="flow-name">ליד חדש</a></td>
+        <td><button role="switch" disabled id="flow-switch" aria-label="הפעלה">הפעלה</button></td>
+      </tr></tbody></table>
+    `;
+    const name = document.getElementById("flow-name") as HTMLElement;
+    const row = document.getElementById("flow-row") as HTMLElement;
+    const toggle = document.getElementById("flow-switch") as HTMLElement;
+    const rect = (top: number, left: number, width: number, height: number) =>
+      ({ top, left, width, height, right: left + width, bottom: top + height, x: left, y: top, toJSON() {} }) as DOMRect;
+    row.getBoundingClientRect = () => rect(120, 20, 900, 64);
+    name.getBoundingClientRect = () => rect(132, 32, 180, 28);
+    toggle.getBoundingClientRect = () => rect(136, 640, 36, 22);
+    expect(findDemoTarget("automations-demo-flow", "navigation")).toBe(name);
+  });
+
   it("prefers the visual editor publish button over other publish controls", () => {
     document.body.innerHTML = `
       <button data-demo-target="website-publish" id="studio-publish">פרסום</button>

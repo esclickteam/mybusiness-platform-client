@@ -7,7 +7,7 @@ import { resolveGuidedDemoModuleTitle, resolveGuidedDemoStepText } from "./resol
 import { demoProgress, runDemoSpecialAction, startDemoProgressBridge, stopDemoProgressBridge } from "./demoProgress";
 import { isGuidedDemoActive, readGuidedDemoSession, restorePreviousAuth, clearGuidedDemoLocal } from "./sessionStore";
 import { demoStepSuggestion, guardDemoText } from "./demoLocale";
-import { exitGuidedDemoSession, fetchGuidedDemoSession } from "../api/guidedDemoApi";
+import { exitGuidedDemoSession, fetchGuidedDemoSession, submitGuidedDemoWebsiteLead } from "../api/guidedDemoApi";
 import { useAuth } from "../context/AuthContext";
 import {
   calcHand,
@@ -25,7 +25,6 @@ import {
   readDemoInputValue,
   resetPageScroll,
   resolveStepKind,
-  resolveTemplateEditorPath,
   isWebsiteEditorPath,
   isWebsiteEditorStayStep,
   scrollTargetFullyVisible,
@@ -240,6 +239,7 @@ export default function GuidedDemoEngine() {
   const [cardPos, setCardPos] = useState<CardPos | null>(null);
   const [toast, setToast] = useState<ToastState>(null);
   const [introOpen, setIntroOpen] = useState(false);
+  const [trackPending, setTrackPending] = useState(false);
   const [tourMinimized, setTourMinimized] = useState(() => {
     if (typeof window === "undefined") return false;
     try {
@@ -306,7 +306,7 @@ export default function GuidedDemoEngine() {
     postDemoHidden &&
     questionnaireStatus !== "proposal_requested";
   const businessId = user?.businessId;
-  const showPanel = !introOpen && !isComplete && !!step && !tourMinimized && !finishConfirm;
+  const showPanel = !introOpen && !trackPending && !isComplete && !!step && !tourMinimized && !finishConfirm;
   const showWebsiteHero =
     showPanel &&
     !isWebsiteEditorPath(location.pathname) &&
@@ -371,26 +371,35 @@ export default function GuidedDemoEngine() {
   );
 
   const openSelectedTemplateEditor = useCallback(() => {
+    const siteId = String(session?.seed?.siteId || "").trim();
+    if (siteId && businessId) {
+      const editorPath = `/business/${businessId}/dashboard/website/sites/${siteId}/edit`;
+      if (!location.pathname.startsWith(editorPath)) {
+        navigate(`${editorPath}?template=studiora`);
+      }
+      return true;
+    }
     if (isWebsiteEditorPath(location.pathname)) return true;
-    const storedKey =
-      typeof window === "undefined"
-        ? ""
-        : window.localStorage.getItem("bizuply-selected-template-key") ||
-          window.localStorage.getItem("bizuply-selected-template-id") ||
-          "ido";
-    const dest = resolveTemplateEditorPath(location.pathname, businessId, storedKey);
-    if (dest) navigate(dest);
-    return Boolean(dest);
-  }, [businessId, location.pathname, navigate]);
+    return false;
+  }, [businessId, location.pathname, navigate, session?.seed?.siteId]);
 
   useEffect(() => {
     if (!step || introOpen || isComplete || tourMinimized) return;
+    const seededSiteId = String(session?.seed?.siteId || "").trim();
+    if (
+      step.id === "sales-site-open" &&
+      seededSiteId &&
+      location.pathname.includes(`/website/sites/${seededSiteId}/`)
+    ) {
+      void demoProgress.completeStep("DEMO_CLICK", { target: step.target, reason: "editor_open" });
+      return;
+    }
     if (isWebsiteEditorStayStep(step)) {
       if (!isWebsiteEditorPath(location.pathname)) openSelectedTemplateEditor();
       return;
     }
     goToStepRoute(step);
-  }, [step?.id, introOpen, isComplete, tourMinimized, location.pathname, goToStepRoute, openSelectedTemplateEditor]);
+  }, [step?.id, introOpen, isComplete, tourMinimized, location.pathname, goToStepRoute, openSelectedTemplateEditor, session?.seed?.siteId]);
 
   useEffect(() => {
     if (!step || introOpen || isComplete) return;
@@ -730,6 +739,27 @@ export default function GuidedDemoEngine() {
   }, [step?.id]);
 
   useEffect(() => {
+    if (!isGuidedDemoActive()) return undefined;
+    const onSubmit = (event: Event) => {
+      const form = (event.target as HTMLElement | null)?.closest?.("form[data-bizuply-crm-lead='true']");
+      if (!form) return;
+      event.preventDefault();
+      event.stopPropagation();
+      const data = new FormData(form as HTMLFormElement);
+      const name = String(data.get("name") || "").trim();
+      const phone = String(data.get("phone") || data.get("tel") || "").trim();
+      const message = String(data.get("message") || "").trim();
+      void submitGuidedDemoWebsiteLead({ name, phone, message }).then(() => {
+        pushToast("הפנייה נשמרה בדמו ונכנסה ל-CRM. לא נשלחה הודעה אמיתית.", "success");
+      }).catch(() => {
+        pushToast("הפנייה נשארת בתוך הדמו.", "nudge");
+      });
+    };
+    document.addEventListener("submit", onSubmit, true);
+    return () => document.removeEventListener("submit", onSubmit, true);
+  }, [pushToast]);
+
+  useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
       if (event.key !== "Escape") return;
       if (introOpen || isComplete) {
@@ -765,13 +795,18 @@ export default function GuidedDemoEngine() {
   }
 
   async function handleChooseTrack(track: "sales" | "detailed", moduleKey?: string) {
-    setIntroOpen(false);
+    setTrackPending(true);
     setTourMinimized(false);
-    const next = await demoProgress.report("DEMO_CHOOSE_TRACK", {
-      track,
-      moduleKey: moduleKey || "",
-    });
-    if (next) setSession(next);
+    try {
+      const next = await demoProgress.report("DEMO_CHOOSE_TRACK", {
+        track,
+        moduleKey: moduleKey || "",
+      });
+      if (next) setSession(next);
+    } finally {
+      setIntroOpen(false);
+      setTrackPending(false);
+    }
   }
 
   async function handleExploreAlone() {

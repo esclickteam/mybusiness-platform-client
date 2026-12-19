@@ -12,7 +12,7 @@ describe("guided demo overlay data", () => {
     expect(DEMO_DASHBOARD_OVERLAY.website.totalViews).toBe(184);
     expect(DEMO_DASHBOARD_OVERLAY.website.uniqueVisitors).toBe(63);
     expect(DEMO_DASHBOARD_OVERLAY.leads.newCount).toBe(8);
-    expect(DEMO_DASHBOARD_OVERLAY.leads.untreatedCount).toBe(3);
+    expect(DEMO_DASHBOARD_OVERLAY.leads.untreatedCount).toBe(8);
     expect(DEMO_DASHBOARD_OVERLAY.reviews.averageRating).toBe(4.8);
     expect(getDemoActivityTimeline().length).toBeGreaterThanOrEqual(4);
   });

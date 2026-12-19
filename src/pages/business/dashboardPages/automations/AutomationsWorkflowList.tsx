@@ -227,13 +227,13 @@ export default function AutomationsWorkflowList({
                 <tr
                   key={workflow._id}
                   className="ax-table__row"
-                  data-demo-target={workflow.recipeId === "lead_no_response" ? "automations-demo-flow" : undefined}
                   onClick={() => navigate(workflow._id)}
                 >
                   <td>
                     <Link
                       to={workflow._id}
                       className="ax-table__name"
+                      data-demo-target={workflow.recipeId === "lead_no_response" ? "automations-demo-flow" : undefined}
                       onClick={(event) => event.stopPropagation()}
                     >
                       {workflow.name ||
@@ -318,12 +318,14 @@ export default function AutomationsWorkflowList({
             <article
               key={workflow._id}
               className="ax-mobile-card"
-              data-demo-target={workflow.recipeId === "lead_no_response" ? "automations-demo-flow" : undefined}
               onClick={() => navigate(workflow._id)}
             >
               <div className="ax-mobile-card__top">
                 <div className="min-w-0">
-                  <h3 className="ax-mobile-card__name">
+                  <h3
+                    className="ax-mobile-card__name"
+                    data-demo-target={workflow.recipeId === "lead_no_response" ? "automations-demo-flow" : undefined}
+                  >
                     {workflow.name ||
                       t("automations.list.unnamed", "Untitled automation")}
                   </h3>

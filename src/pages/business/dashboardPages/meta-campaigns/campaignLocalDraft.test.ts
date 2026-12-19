@@ -31,6 +31,15 @@ describe("unpublished local drafts", () => {
     ).toBe(false);
   });
 
+  it("shows guided-demo campaign statuses without a live Meta toggle", () => {
+    const active = { id: "demo_leads_september", status: "ACTIVE", configuredStatus: "ACTIVE", demoData: true };
+    const paused = { id: "demo_retarget_visitors", status: "PAUSED", configuredStatus: "PAUSED", demoData: true };
+    expect(isUnpublishedLocalCampaign(active)).toBe(false);
+    expect(displayListStatus(active)).toBe("ACTIVE");
+    expect(displayListStatus(paused)).toBe("PAUSED");
+    expect(canToggleMetaDelivery(active)).toBe(false);
+  });
+
   it("keeps live Meta paused/active campaigns toggleable", () => {
     expect(
       isUnpublishedLocalCampaign({

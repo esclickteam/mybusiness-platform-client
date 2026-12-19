@@ -260,9 +260,13 @@ export default function DashboardOverview({
   const showComparison = filters.compareToPrevious;
   const numbersReady = Boolean(data);
 
+  const untreatedCount = demoMode
+    ? Math.max(data?.leads.untreatedCount || 0, demoKpis.leads.untreatedCount)
+    : data?.leads.untreatedCount || 0;
+
   const attention = buildAttentionItems({
     showLeads: surfaces.leads,
-    untreatedLeads: data?.leads.untreatedCount || 0,
+    untreatedLeads: untreatedCount,
     showAppointments: surfaces.appointments,
     upcomingAppointments: data?.appointments.futureCount || upcomingAppointments.length,
     showWhatsapp: surfaces.whatsapp && !demoMode,
@@ -348,10 +352,6 @@ export default function DashboardOverview({
   const newLeadCount = demoMode
     ? Math.max(data?.leads.newCount || 0, demoKpis.leads.newCount)
     : data?.leads.newCount || 0;
-  const untreatedCount = demoMode
-    ? Math.max(data?.leads.untreatedCount || 0, demoKpis.leads.untreatedCount)
-    : data?.leads.untreatedCount || 0;
-
   return (
     <div className="bx-command">
       <section className="bx-hero">
@@ -693,10 +693,9 @@ export default function DashboardOverview({
 
           <div>
             <h2>{t("overview.cmdAttention", "Needs attention")}</h2>
-            {attention.filter((item) => item.id !== "untreated" && item.id !== "appointments").length ? (
+            {attention.length ? (
               <div className="bx-attention">
                 {attention
-                  .filter((item) => item.id !== "untreated" && item.id !== "appointments")
                   .map((item) => (
                   <a
                     key={item.id}

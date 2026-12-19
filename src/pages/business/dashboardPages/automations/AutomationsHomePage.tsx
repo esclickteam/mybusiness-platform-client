@@ -28,6 +28,7 @@ import {
   isWhatsAppBillingGateCode,
   readWhatsAppBillingErrorCode,
 } from "../../../../api/whatsappBillingApi";
+import { isGuidedDemoActive } from "../../../../guidedDemo/sessionStore";
 import AutomationsWorkflowList from "./AutomationsWorkflowList";
 import CreateAutomationModal from "./CreateAutomationModal";
 import {
@@ -270,7 +271,15 @@ export default function AutomationsHomePage() {
         queryKey: automationQueryKeys.stats(businessId),
         refetchType: "active",
       });
-      toast.success(t("automations.toasts.statusUpdated"));
+      const turnedOn = status !== "active";
+      toast.success(
+        isGuidedDemoActive() && turnedOn
+          ? t(
+              "leftover.guided.automationDemoOn",
+              "Saved in the demo. A new message was added to Sarah's chat and was not sent to a real number."
+            )
+          : t("automations.toasts.statusUpdated")
+      );
     } catch (error: unknown) {
       const waCode = readWhatsAppBillingErrorCode(error);
       if (isWhatsAppBillingGateCode(waCode)) {
