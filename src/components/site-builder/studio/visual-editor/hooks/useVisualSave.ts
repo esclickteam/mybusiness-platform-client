@@ -290,7 +290,7 @@ function assertNoTemporaryMedia(label: string, payload: unknown) {
 
   if (!paths.length) return;
 
-  console.error("[BizUply Visual Save] temporary media blocked", {
+  console.error("[Bizuply Visual Save] temporary media blocked", {
     label,
     paths,
   });
@@ -1114,7 +1114,7 @@ function buildPublishedHtmlSnapshot(
 
     const html = clone.outerHTML.trim();
 
-    console.log("[BizUply Visual Save] selected HTML root", {
+    console.log("[Bizuply Visual Save] selected HTML root", {
       tagName: candidate.tagName,
       id: candidate.id || "",
       className: candidate.className || "",
@@ -1124,7 +1124,7 @@ function buildPublishedHtmlSnapshot(
     return html;
   }
 
-  console.error("[BizUply Visual Save] no meaningful HTML root found", {
+  console.error("[Bizuply Visual Save] no meaningful HTML root found", {
     candidateCount: candidates.length,
     canvasHtmlLength: canvasRoot.outerHTML.length,
   });
@@ -1138,14 +1138,14 @@ function logPayloadSize(label: string, payload: unknown) {
     const sizeMb = serialized.length / 1024 / 1024;
 
     console.log(
-      `[BizUply Visual Save] ${label} payload size: ${sizeMb.toFixed(2)}MB`,
+      `[Bizuply Visual Save] ${label} payload size: ${sizeMb.toFixed(2)}MB`,
       {
         bytes: serialized.length,
       },
     );
   } catch (error) {
     console.warn(
-      `[BizUply Visual Save] ${label} payload stringify failed`,
+      `[Bizuply Visual Save] ${label} payload stringify failed`,
       error,
     );
   }
@@ -1163,7 +1163,7 @@ function logSnapshotData(
     {},
   );
 
-  console.log(`[BizUply Visual Save] ${label}`, {
+  console.log(`[Bizuply Visual Save] ${label}`, {
     dataKeys: Object.keys(payload || {}),
     visualMapCounts: summary,
   });
@@ -1288,7 +1288,7 @@ export function useVisualSave({
     ) => {
       if (!onSave) {
         const message =
-          "[BizUply Visual Save] missing onSave handler";
+          "[Bizuply Visual Save] missing onSave handler";
 
         console.error(message);
         setSaveError(message);
@@ -1351,7 +1351,7 @@ export function useVisualSave({
         assertNoTemporaryMedia(status, payload);
         logPayloadSize(status, payload);
 
-        console.log("[BizUply Visual Save] outgoing payload", {
+        console.log("[Bizuply Visual Save] outgoing payload", {
           templateKey: renderer.key,
           status,
           published,
@@ -1362,7 +1362,7 @@ export function useVisualSave({
           htmlSnapshotMs: Math.round(tHtml - tData),
         });
         console.log(
-          `[BizUply Visual Save] save timing snapshotDataMs=${Math.round(tData - t0)} htmlSnapshotMs=${Math.round(tHtml - tData)} template=${renderer.key}`,
+          `[Bizuply Visual Save] save timing snapshotDataMs=${Math.round(tData - t0)} htmlSnapshotMs=${Math.round(tHtml - tData)} template=${renderer.key}`,
         );
 
         await onSave(payload);
@@ -1389,7 +1389,7 @@ export function useVisualSave({
         setSaveError(message);
 
         console.error(
-          `[BizUply Visual Save] ${status} failed`,
+          `[Bizuply Visual Save] ${status} failed`,
           error,
         );
 

@@ -37,7 +37,7 @@ function activeProductKeys(user) {
     .filter(Boolean);
 }
 
-/** True when entitlements/modules show a BizUply surface beyond WhatsApp API. */
+/** True when entitlements/modules show a Bizuply surface beyond WhatsApp API. */
 function hasBizuplySurface(user) {
   const keys = new Set(activeProductKeys(user));
   if (keys.has("business") || keys.has("crm") || keys.has("website")) return true;
@@ -78,7 +78,7 @@ export function isWhatsAppApiPortalUser(user) {
   }
 
   if (!hasWhatsAppApiEntitlement(user)) return false;
-  // subscriptionPlan still whatsapp_api after a BizUply buy — modules/entitlements decide.
+  // subscriptionPlan still whatsapp_api after a Bizuply buy — modules/entitlements decide.
   if (hasBizuplySurface(user)) return false;
   return String(user.subscriptionPlan || "") === WHATSAPP_API_PLAN;
 }

@@ -252,7 +252,7 @@ export const STORE_ORDER_CONFIRMATION_HTML = `<!DOCTYPE html>
           </tr>
           <tr>
             <td style="padding:18px 28px;background:#f9fafb;text-align:center;font-size:12px;color:#9ca3af;direction:rtl;" dir="rtl">
-              המייל נשלח מ-{{store.name}} באמצעות BizUply.
+              המייל נשלח מ-{{store.name}} באמצעות Bizuply.
             </td>
           </tr>
         </table>

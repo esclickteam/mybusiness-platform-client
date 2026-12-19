@@ -1,5 +1,5 @@
 /**
- * System-linked automation catalog for BizUply.
+ * System-linked automation catalog for Bizuply.
  * Maps real CRM / appointments / WhatsApp / AI capabilities to
  * clear Trigger → Result flows (no abstract "paths").
  */

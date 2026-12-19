@@ -112,7 +112,7 @@ const seed: ReadyWebsiteTemplateSeed = {
 export const spalcioTemplate: SpalcioTemplateDefinition = {
   id: "spalcio",
   name: "Spalcio",
-  author: "BizUply",
+  author: "Bizuply",
   priceLabel: "Included",
   category: "business",
   categoryLabel: "עסקים ושירותים",

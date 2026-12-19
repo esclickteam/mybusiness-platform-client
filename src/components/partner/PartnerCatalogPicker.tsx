@@ -32,8 +32,9 @@ type Props = {
 function hasWebsite(skus: string[]) {
   return skus.some(
     (sku) =>
-      sku === "website_addon" ||
       sku === "website_only" ||
+      sku === "monthly" ||
+      sku === "yearly" ||
       sku === "expert_website_build_1490_ils"
   );
 }
@@ -230,13 +231,6 @@ export default function PartnerCatalogPicker({
                           <p className="text-xs font-bold text-amber-700">
                             {t("partner.catalog.needsWebsite")}
                           </p>
-                          <button
-                            type="button"
-                            onClick={() => toggleSku("website_addon")}
-                            className="rounded-2xl border border-amber-200 bg-amber-50 px-3 py-2 text-xs font-black text-amber-800"
-                          >
-                            {t("partner.catalog.addWebsite")}
-                          </button>
                         </div>
                       ) : added ? (
                         <div className="mt-3 flex items-center justify-between">

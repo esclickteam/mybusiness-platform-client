@@ -335,7 +335,7 @@ export function AdminBizuplyBookFlow({
     <AdminModal
       open
       onClose={onClose}
-      eyebrow="יומן BizUply"
+      eyebrow="יומן Bizuply"
       title={title}
       subtitle={subtitle}
       footer={footer}

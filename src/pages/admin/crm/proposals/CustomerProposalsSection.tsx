@@ -156,7 +156,7 @@ export default function CustomerProposalsSection({
                     compact
                     onClick={() => {
                       const text = encodeURIComponent(
-                        `היי, הכנו לך הצעה מותאמת ב-BizUply:\n${row.publicUrl}`
+                        `היי, הכנו לך הצעה מותאמת ב-Bizuply:\n${row.publicUrl}`
                       );
                       window.open(`https://wa.me/?text=${text}`, "_blank");
                     }}

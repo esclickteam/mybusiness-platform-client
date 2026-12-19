@@ -337,7 +337,7 @@ export default function PostDemoFlow({ initialQuestionnaire, onDefer, onDone }: 
               </div>
             </>
           ) : (
-            <p className="text-sm font-bold text-[#6D28D9]">BizUply</p>
+            <p className="text-sm font-bold text-[#6D28D9]">Bizuply</p>
           )}
         </div>
 
@@ -371,7 +371,7 @@ export default function PostDemoFlow({ initialQuestionnaire, onDefer, onDone }: 
 
             {step === "1" ? (
               <QuestionBlock
-                title={t("leftover.guidedQ.qRelevant", "What from BizUply is most relevant to you?")}
+                title={t("leftover.guidedQ.qRelevant", "What from Bizuply is most relevant to you?")}
                 options={RELEVANT_OPTIONS}
                 values={answers.relevant.selections}
                 other={answers.relevant.other}
@@ -436,7 +436,7 @@ export default function PostDemoFlow({ initialQuestionnaire, onDefer, onDone }: 
             {step === "3" ? (
               <div>
                 <h2 className="text-xl font-black text-slate-950 sm:text-2xl">
-                  {t("leftover.guidedQ.qTool", "Are you using a system or tool today that you would like to replace with BizUply?")}
+                  {t("leftover.guidedQ.qTool", "Are you using a system or tool today that you would like to replace with Bizuply?")}
                 </h2>
                 <div className="mt-5">
                   <RadioGrid
@@ -474,7 +474,7 @@ export default function PostDemoFlow({ initialQuestionnaire, onDefer, onDone }: 
 
             {step === "4" ? (
               <QuestionBlock
-                title={t("leftover.guidedQ.qTransfer", "Is there information or content you want to move into BizUply?")}
+                title={t("leftover.guidedQ.qTransfer", "Is there information or content you want to move into Bizuply?")}
                 options={TRANSFER_OPTIONS}
                 values={answers.transfer.selections}
                 other={answers.transfer.other}

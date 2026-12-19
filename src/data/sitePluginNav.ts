@@ -176,7 +176,7 @@ export const SECTION_META: Record<
   portal: {
     label: "אזור אישי",
     description:
-      "התחברות ללקוחות האתר + עמודים פרטיים שנבנים בעורך — לא קשור לחשבון BizUply",
+      "התחברות ללקוחות האתר + עמודים פרטיים שנבנים בעורך — לא קשור לחשבון Bizuply",
     pluginKey: "client-portal",
   },
   store: {

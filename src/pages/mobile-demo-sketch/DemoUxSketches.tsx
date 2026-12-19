@@ -417,11 +417,11 @@ export default function DemoUxSketches() {
   return (
     <main className="ux2-page" lang="he" dir="rtl">
       <Helmet>
-        <title>סקיצות UX לחלונות ההדגמה | BizUply</title>
+        <title>סקיצות UX לחלונות ההדגמה | Bizuply</title>
         <meta name="robots" content="noindex, nofollow" />
       </Helmet>
       <header className="ux2-intro">
-        <p>BizUply</p>
+        <p>Bizuply</p>
         <h1>שתי חלופות ל־CRM</h1>
         <p>חמש הסקיצות שאושרו נשארו כמו שהן. ל־CRM יש שתי חלופות בתוך אותה קרוסלה: צינור נקי, או כרטיס לקוח מרכזי.</p>
       </header>

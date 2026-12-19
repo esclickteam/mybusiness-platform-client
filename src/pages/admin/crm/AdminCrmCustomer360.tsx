@@ -422,7 +422,7 @@ export default function AdminCrmCustomer360() {
                   )
                 }
               >
-                הפוך ללקוח / צור חשבון BizUply
+                הפוך ללקוח / צור חשבון Bizuply
               </PrimaryButton>
             )}
             <PrimaryButton onClick={() => openNewAppointment()}>+ תיאום חדש</PrimaryButton>
@@ -626,7 +626,7 @@ export default function AdminCrmCustomer360() {
           <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-slate-200 bg-white px-4 py-3">
             <div>
               <h3 className="text-sm font-bold text-slate-900">תיאומים</h3>
-              <p className="text-xs text-slate-500">כל פגישות יומן BizUply של הלקוח</p>
+              <p className="text-xs text-slate-500">כל פגישות יומן Bizuply של הלקוח</p>
             </div>
             <PrimaryButton compact onClick={() => openNewAppointment()}>+ תיאום חדש</PrimaryButton>
           </div>
@@ -882,7 +882,7 @@ export default function AdminCrmCustomer360() {
                   נציג משויך: {waConversation.assignedStaffName}
                 </p>
               ) : waWaiting ? (
-                <p className="mt-2 text-sm font-bold text-slate-500">בתור לנציג BizUply</p>
+                <p className="mt-2 text-sm font-bold text-slate-500">בתור לנציג Bizuply</p>
               ) : null}
               {waConversation.handoffAckStatus === "failed" && waConversation.handoffAckError ? (
                 <p className="mt-2 text-sm font-bold text-rose-700">

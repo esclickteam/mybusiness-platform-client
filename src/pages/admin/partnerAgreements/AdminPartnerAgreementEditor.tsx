@@ -283,7 +283,7 @@ export default function AdminPartnerAgreementEditor() {
   const [error, setError] = useState("");
   const [message, setMessage] = useState("");
   const [busy, setBusy] = useState(false);
-  const [legalCompanyName, setLegalCompanyName] = useState("BizUply LLC");
+  const [legalCompanyName, setLegalCompanyName] = useState("Bizuply LLC");
   const [bizSignature, setBizSignature] = useState<{ imageDataUrl: string; confirmed: boolean } | null>(restored?.signature || null);
   const [signConfirmed, setSignConfirmed] = useState(Boolean(restored?.signature?.confirmed));
   const [signingLinks, setSigningLinks] = useState<SigningLinkRow[]>([]);

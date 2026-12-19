@@ -11,6 +11,6 @@ const FAQ_KEYS = [
   "maximize",
 ];
 
-export default function BizUplyAdvisorFAQ() {
+export default function BizuplyAdvisorFAQ() {
   return <HelpFaqArticle ns="helpFaqs.advisor" keys={FAQ_KEYS} />;
 }

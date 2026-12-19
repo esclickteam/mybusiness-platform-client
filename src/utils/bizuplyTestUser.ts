@@ -1,5 +1,5 @@
 /**
- * Internal BizUply test account — can see WhatsApp + Meta Campaigns nav
+ * Internal Bizuply test account — can see WhatsApp + Meta Campaigns nav
  * while those modules stay hidden for all other business users.
  */
 export const BIZUPLY_TEST_USER_EMAIL = "test@bizuply.com";

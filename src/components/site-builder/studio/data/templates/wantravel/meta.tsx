@@ -81,7 +81,7 @@ export const wantravelTemplateSeed = {
 export const wantravelTemplate = {
   id: "wantravel",
   name: "Wantravel",
-  author: "BizUply",
+  author: "Bizuply",
   category: "business",
   categoryLabel: "עסקים",
   priceLabel: "פרימיום",

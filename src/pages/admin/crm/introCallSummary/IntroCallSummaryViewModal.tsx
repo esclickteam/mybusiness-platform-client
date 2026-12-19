@@ -32,7 +32,7 @@ export default function IntroCallSummaryViewModal({
     <AdminModal
       open={open}
       onClose={onClose}
-      eyebrow="יומן BizUply"
+      eyebrow="יומן Bizuply"
       title="סיכום שיחת היכרות"
       subtitle={
         booking?.startAt

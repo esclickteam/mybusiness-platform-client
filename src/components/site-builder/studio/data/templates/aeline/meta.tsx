@@ -9,7 +9,7 @@ import AelineThumbnail from "./thumbnail";
 export const aelineTemplate: StudioTemplateDefinition = {
   id: "aeline",
   name: "Aeline",
-  author: "BizUply",
+  author: "Bizuply",
   category: "business",
   categoryLabel: "עסקים",
   priceLabel: "חינם",

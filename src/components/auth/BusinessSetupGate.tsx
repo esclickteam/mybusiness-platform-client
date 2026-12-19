@@ -60,7 +60,7 @@ export default function BusinessSetupGate() {
       >
         <div className="text-start">
           <p className="text-[11px] font-black uppercase tracking-[0.18em] text-violet-600">
-            BizUply
+            Bizuply
           </p>
           <h2 id="biz-setup-title" className="mt-2 text-2xl font-black tracking-tight text-slate-900">
             {t("register.setup.title")}

@@ -708,7 +708,7 @@ export default function AdminCrmWhatsAppInbox() {
           ) : (
             <div className="flex h-full min-h-0 w-full flex-1 flex-col items-center justify-center bg-[#f0f2f5] text-center">
               <div className="max-w-sm px-6">
-                <p className="text-2xl font-black text-[#41525d]">WhatsApp של BizUply</p>
+                <p className="text-2xl font-black text-[#41525d]">WhatsApp של Bizuply</p>
                 <p className="mt-3 text-sm font-bold leading-6 text-[#667781]">
                   בחרו שיחה מהרשימה כדי לקרוא ולשלוח הודעות בזמן אמת, כמו ב-WhatsApp Web.
                 </p>

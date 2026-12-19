@@ -345,7 +345,7 @@ describe("BusinessWorkspaceNav restricted nav allowlist", () => {
     expect(navLink(OTHER_BUSINESS_ID, "website")).toBeNull();
     expect(navLink(OTHER_BUSINESS_ID, "billing")).toBeNull();
     expect(navLink(OTHER_BUSINESS_ID, "security")).toBeNull();
-    expect(navLink(OTHER_BUSINESS_ID, "BizUply")).toBeNull();
+    expect(navLink(OTHER_BUSINESS_ID, "Bizuply")).toBeNull();
     expect(whatsappLink(OTHER_BUSINESS_ID)).toHaveTextContent("WhatsApp API");
     expect(screen.queryByText("WhatsApp")).toBeNull();
     expect(screen.queryByText("WhatsApp and campaigns")).toBeNull();
@@ -514,7 +514,7 @@ describe("BusinessWorkspaceNav retired modules", () => {
 
     expect(navLink(OTHER_BUSINESS_ID, "collab")).toBeNull();
     expect(navLink(OTHER_BUSINESS_ID, "build")).toBeNull();
-    expect(navLink(OTHER_BUSINESS_ID, "BizUply")).toBeNull();
+    expect(navLink(OTHER_BUSINESS_ID, "Bizuply")).toBeNull();
     expect(
       document.querySelector(`a[href="/business/${OTHER_BUSINESS_ID}"]`)
     ).toBeNull();

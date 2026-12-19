@@ -118,7 +118,7 @@ export function canSeeRestrictedNav(businessId: unknown): boolean {
   return RESTRICTED_NAV_ALLOWED_BUSINESS_IDS.has(normalized);
 }
 
-/** Separate product. BizUply full access does not reveal it. */
+/** Separate product. Bizuply full access does not reveal it. */
 export function canSeeSecurityScanner(user: { securityScannerAccess?: boolean } | null | undefined): boolean {
   return user?.securityScannerAccess === true;
 }

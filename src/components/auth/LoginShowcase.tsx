@@ -29,7 +29,7 @@ export default function LoginShowcase({
           <span />
           <span />
           <span />
-          <strong>BizUply</strong>
+          <strong>Bizuply</strong>
         </div>
 
         <div className="auth-live__stage">

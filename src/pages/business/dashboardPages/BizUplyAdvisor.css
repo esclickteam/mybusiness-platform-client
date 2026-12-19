@@ -1,7 +1,7 @@
 /* =========================
-   BizUply – Main Container
+   Bizuply – Main Container
 ========================= */
-.BizUply-container {
+.Bizuply-container {
   padding: 3rem 2rem;
   background: transparent;
 
@@ -16,7 +16,7 @@
 /* =========================
    Header
 ========================= */
-.BizUply-header {
+.Bizuply-header {
   color: #111932;
   margin: 0 auto 1.5rem;   /* ✅ מרכז את הבלוק */
   text-align: center;      /* ✅ מרכז רק את הטקסט */
@@ -204,7 +204,7 @@
 ========================= */
 
 @media (max-width: 768px) {
-  .BizUply-container {
+  .Bizuply-container {
     padding: 18px 12px;   /* ✅ פחות “ענק” במובייל */
     flex: 1;              /* ✅ שומר על גובה בתוך flex */
     min-height: 0;        /* ✅ קריטי לגלילה במובייל */

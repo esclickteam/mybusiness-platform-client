@@ -71,7 +71,7 @@ function PulsecoreThumbnail() {
 export const pulsecoreTemplate: StudioTemplateDefinition = {
   id: "pulsecore",
   name: "PulseCore",
-  author: "BizUply",
+  author: "Bizuply",
   category: "fitness",
   categoryLabel: "פיטנס",
   priceLabel: "חינם",

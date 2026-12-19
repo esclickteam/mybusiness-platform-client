@@ -152,7 +152,7 @@ export async function notifyAdminStaffEvent(options: {
           ? `/admin/crm/customers/${alert.adminCustomerId}`
           : "/admin/support-chat");
     await showLocalNotification({
-      title: `BizUply · ${alert.title}`,
+      title: `Bizuply · ${alert.title}`,
       body: alert.body,
       url,
       tag:

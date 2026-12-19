@@ -10,7 +10,7 @@ const SHELL = `<!doctype html><html><head>
 <link href="https://bizuply.com/" rel="canonical">
 <meta name="apple-mobile-web-app-title" content="Bizuply">
 <meta name="application-name" content="Bizuply">
-<script type="application/ld+json">{"@type":"Organization","name":"Bizuply","alternateName":["ביזאפלי","BizUply"],"url":"https://bizuply.com"}</script>
+<script type="application/ld+json">{"@type":"Organization","name":"Bizuply","alternateName":["ביזאפלי","Bizuply"],"url":"https://bizuply.com"}</script>
 </head><body><div id="root">customer app shell</div></body></html>`;
 
 const CUSTOMER_HEAD = [

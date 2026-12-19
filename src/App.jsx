@@ -754,7 +754,7 @@ function PublicMiniSitePage() {
       }
 
       const nextPath = nextUrl.pathname || "/";
-      // Ignore internal BizUply app links that leaked into public site HTML.
+      // Ignore internal Bizuply app links that leaked into public site HTML.
       if (isInternalAppPath(nextPath)) {
         return;
       }

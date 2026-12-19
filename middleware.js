@@ -224,7 +224,7 @@ async function fetchWithTimeout(url, options = {}, timeoutMs = SEO_HEAD_TIMEOUT_
 function stripShellSeoTags(html) {
   let next = String(html || "");
 
-  // Remove existing BizUply shell SEO / social / schema / icons that would duplicate.
+  // Remove existing Bizuply shell SEO / social / schema / icons that would duplicate.
   next = next.replace(/<title\b[^>]*>[\s\S]*?<\/title>/gi, "");
   next = next.replace(
     /<meta\b[^>]*\bname=["']description["'][^>]*>/gi,

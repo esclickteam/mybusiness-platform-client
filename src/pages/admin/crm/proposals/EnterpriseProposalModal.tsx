@@ -281,7 +281,7 @@ export default function EnterpriseProposalModal({
             <SecondaryButton
               onClick={() => {
                 const text = encodeURIComponent(
-                  `היי, הכנו לך הצעה מותאמת אישית ב-BizUply:\n${issued.publicUrl}`
+                  `היי, הכנו לך הצעה מותאמת אישית ב-Bizuply:\n${issued.publicUrl}`
                 );
                 window.open(`https://wa.me/?text=${text}`, "_blank");
               }}

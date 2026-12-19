@@ -259,11 +259,11 @@ export default function DemoDirectionSketches() {
   return (
     <main className="dd-page" data-paused={paused ? "true" : "false"} lang="he" dir="rtl">
       <Helmet>
-        <title>סקיצות להדגמת המוצר | BizUply</title>
+        <title>סקיצות להדגמת המוצר | Bizuply</title>
         <meta name="robots" content="noindex, nofollow" />
       </Helmet>
       <header className="dd-top">
-        <p className="dd-brand">BizUply</p>
+        <p className="dd-brand">Bizuply</p>
         <h1>שתי סקיצות להדגמה</h1>
         <p className="dd-note">מסכים אמיתיים מחשבון ההדגמה. סקיצה לבחירה, לא הסרטון הסופי.</p>
         <div className="dd-switch" role="tablist" aria-label="בחירת סקיצה">

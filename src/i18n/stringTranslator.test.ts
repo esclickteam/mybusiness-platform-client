@@ -16,10 +16,10 @@ describe("stringTranslator", () => {
     const text = tOptions(
       i18n.t,
       "debt.stringTranslator.missing",
-      { defaultValue: "Hello {{name}}", name: "BizUply" },
-      "Hello BizUply"
+      { defaultValue: "Hello {{name}}", name: "Bizuply" },
+      "Hello Bizuply"
     );
     expect(typeof text).toBe("string");
-    expect(text.includes("BizUply") || text === "debt.stringTranslator.missing").toBe(true);
+    expect(text.includes("Bizuply") || text === "debt.stringTranslator.missing").toBe(true);
   });
 });

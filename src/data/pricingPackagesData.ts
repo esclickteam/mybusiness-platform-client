@@ -1,4 +1,4 @@
-/** BizUply service packages for the public pricing page (USD) */
+/** Bizuply service packages for the public pricing page (USD) */
 
 export type PricingPackage = {
   type: "website" | "monthly" | "yearly" | "crm_only" | "whatsapp_api";
@@ -7,7 +7,7 @@ export type PricingPackage = {
   /** Existing public page. Used when the card must not start a platform checkout. */
   externalHref?: string;
   highlighted: boolean;
-  /** Business packages can optionally add a yearly self-serve website subscription */
+  /** Website building is included in the business plans. Kept false so checkout never adds a paid add-on. */
   allowsWebsiteAddon: boolean;
   price: number;
   pricePeriodHe: string;
@@ -26,111 +26,84 @@ export type PricingPackage = {
   featuresEn: string[];
 };
 
-/** Yearly self-serve website add-on subscription for business packages (USD) */
+/** Historical add-on price. New checkouts must not sell this add-on. */
 export const WEBSITE_ADDON = {
   price: 99,
   currency: "USD",
-  labelHe: "$99 לשנה — בניית אתר עצמאי כתוספת לחבילה העסקית",
-  labelEn:
-    "$99 per year — self-serve website as a business-plan add-on",
-  hintHe:
-    "מתחדש אוטומטית מדי שנה, ניתן לבטל בכל עת · תבניות ועורך ויזואלי, מקושר ל-CRM — כולל דומיין חינם לשנה",
-  hintEn:
-    "Renews automatically every year, cancel anytime · templates and visual editor, linked to CRM — includes free domain for 1 year",
+  labelHe: "בניית אתרים כלולה בחבילה העסקית",
+  labelEn: "Website building is included in the business plan",
+  hintHe: "אין תוספת תשלום על בניית אתרים בחבילה החודשית או השנתית",
+  hintEn: "The monthly and yearly business plans include website building at no extra charge",
 } as const;
+
+const BUSINESS_FEATURES_HE = [
+  "דשבורד ואנליטיקה",
+  "מערכת CRM מלאה",
+  "ניהול לידים ולקוחות",
+  "אוטומציות ובוטים",
+  "ניהול קמפיינים ב-Meta",
+  "חיבור ותפעול WhatsApp ותיבת הודעות ללא דמי Bizuply נוספים, בהתאם לזכאות הקיימת. WhatsApp Business API הוא מנוי נפרד",
+  "מערכת לבניית אתרים",
+  "מרכז עזרה",
+];
+
+const BUSINESS_FEATURES_EN = [
+  "Dashboard and analytics",
+  "Full CRM",
+  "Lead and client management",
+  "Automations and bots",
+  "Meta campaign management",
+  "WhatsApp connection, operation, and inbox with no extra Bizuply fee, according to the existing eligibility. WhatsApp Business API is a separate subscription",
+  "Website building",
+  "Help center",
+];
 
 export const PRICING_PACKAGES: PricingPackage[] = [
   {
     type: "monthly",
     checkoutPlan: "monthly",
     highlighted: false,
-    allowsWebsiteAddon: true,
+    allowsWebsiteAddon: false,
     price: 59,
     pricePeriodHe: "לחודש",
     pricePeriodEn: "/month",
     nameHe: "חבילה עסקית חודשית",
-    nameEn: "Business monthly",
+    nameEn: "Monthly business plan",
     badgeHe: "גמיש",
     badgeEn: "Flexible",
     descriptionHe:
-      "גישה למערכת BizUply העסקית — CRM, תורים, אוטומציות ו־AI. ללא אתר כלול.",
+      "המערכת העסקית של Bizuply: דשבורד, CRM, אוטומציות, WhatsApp ובניית אתרים. WhatsApp Business API הוא מנוי נפרד.",
     descriptionEn:
-      "Access to the BizUply business system — CRM, appointments, automations, and AI. Website not included.",
+      "The Bizuply business system: dashboard, CRM, automations, WhatsApp, and website building. WhatsApp Business API is a separate subscription.",
     noteHe: "חיוב חודשי מתחדש",
     noteEn: "Renewing monthly billing",
     buttonHe: "התחילו חודשי",
     buttonEn: "Start monthly",
-    featuresHe: [
-      "CRM לניהול לידים ולקוחות",
-      "יומן תורים ושירותים",
-      "מערכת הודעות מובנית",
-      "ניהול ביקורות ודירוגים",
-      "אוטומציות חכמות",
-      "היועץ העסקי + אוטומציות AI",
-      "משימות, תיעוד שיחות והתראות",
-      "אנליטיקה ודשבורד ביצועים",
-      "אפשרות להוסיף נציגים אנושיים",
-      "אפשרות להוסיף בניית אתר בנפרד",
-      "חיבור חשבון WhatsApp Business אחרי אישור Meta, בלי תשלום נוסף לביזאפלי",
-      "WhatsApp Business API הוא מנוי נפרד: 29 דולר לחודש למספר",
-    ],
-    featuresEn: [
-      "CRM for leads and clients",
-      "Appointments calendar and services",
-      "Built-in messaging",
-      "Reviews and ratings management",
-      "Smart automations",
-      "BizUply AI advisor and insights",
-      "Tasks, call logging, and alerts",
-      "Analytics and performance dashboard",
-      "Option to add human agents",
-      "Option to add website building separately",
-      "WhatsApp Business connection after Meta approval, with no extra Bizuply fee",
-      "WhatsApp Business API is a separate subscription at $29 per number",
-    ],
+    featuresHe: BUSINESS_FEATURES_HE,
+    featuresEn: BUSINESS_FEATURES_EN,
   },
   {
     type: "yearly",
     checkoutPlan: "yearly",
     highlighted: true,
-    allowsWebsiteAddon: true,
+    allowsWebsiteAddon: false,
     price: 590,
     pricePeriodHe: "לשנה",
     pricePeriodEn: "/year",
     nameHe: "חבילה עסקית שנתית",
-    nameEn: "Business yearly",
+    nameEn: "Yearly business plan",
     badgeHe: "הכי משתלם",
     badgeEn: "Best value",
     descriptionHe:
-      "המערכת העסקית במחיר שנתי משתלם — CRM, תורים ו־AI. ללא אתר כלול.",
+      "אותן יכולות של החבילה העסקית החודשית, בתשלום שנתי מוזל. WhatsApp Business API הוא מנוי נפרד.",
     descriptionEn:
-      "The business system at a better yearly price — CRM, appointments, and AI. Website not included.",
+      "The same capabilities as the monthly business plan, at a discounted yearly price. WhatsApp Business API is a separate subscription.",
     noteHe: "חיוב שנתי מתחדש · חיסכון של $118 לעומת חודשי",
     noteEn: "Renewing yearly billing · save $118 vs monthly",
     buttonHe: "התחילו שנתי",
     buttonEn: "Start yearly",
-    featuresHe: [
-      "הכול מהחבילה העסקית החודשית",
-      "חיסכון שנתי משמעותי",
-      "גישה מלאה לכל המודולים העסקיים",
-      "CRM + תורים + AI",
-      "אוטומציות והתראות ללא הגבלה",
-      "דשבורד ביצועים ואנליטיקה",
-      "אפשרות להוסיף בניית אתר בנפרד",
-      "אפשרות להוסיף שירותים נוספים לעסק",
-      "חיבור WhatsApp Business כלול; מנוי ה־API נפרד",
-    ],
-    featuresEn: [
-      "Everything in the Business monthly package",
-      "Meaningful yearly savings",
-      "Full access to all business modules",
-      "CRM + appointments + AI",
-      "Automations and alerts without limits",
-      "Performance dashboard and analytics",
-      "Option to add website building separately",
-      "Option to add additional business services",
-      "WhatsApp Business connection is included; the API subscription is separate",
-    ],
+    featuresHe: BUSINESS_FEATURES_HE,
+    featuresEn: BUSINESS_FEATURES_EN,
   },
 ];
 
@@ -147,8 +120,8 @@ const EXTRA_PRICING_PACKAGES: PricingPackage[] = [
     nameEn: "CRM only",
     badgeHe: "לידים ולקוחות",
     badgeEn: "Leads and clients",
-    descriptionHe: "ניהול לידים ולקוחות. בלי תורים, אוטומציות או WhatsApp.",
-    descriptionEn: "Lead and client management. Appointments, automations, and WhatsApp are not included.",
+    descriptionHe: "ניהול לידים ולקוחות. אוטומציות, WhatsApp, קמפיינים ובניית אתרים אינם כלולים.",
+    descriptionEn: "Lead and client management. Automations, WhatsApp, campaigns, and website building are not included.",
     noteHe: "חיוב חודשי מתחדש",
     noteEn: "Renewing monthly billing",
     buttonHe: "בחירת CRM",
@@ -158,14 +131,14 @@ const EXTRA_PRICING_PACKAGES: PricingPackage[] = [
       "פרופילי לקוח, הערות והיסטוריית פעילות",
       "משימות המשך עם תאריך ושעה",
       "שדות מותאמים ברשומת הלקוח",
-      "תורים, אוטומציות ו־WhatsApp אינם כלולים",
+      "אוטומציות, WhatsApp, קמפיינים ובניית אתרים אינם כלולים",
     ],
     featuresEn: [
       "Lead list and the six lead statuses",
       "Customer profiles, notes, and activity history",
       "Follow-up tasks with a date and time",
       "Custom fields on the customer record",
-      "Appointments, automations, and WhatsApp are not included",
+      "Automations, WhatsApp, campaigns, and website building are not included",
     ],
   },
   {

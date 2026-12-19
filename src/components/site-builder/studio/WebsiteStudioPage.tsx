@@ -207,7 +207,7 @@ function studioDebug(label: string, payload?: unknown) {
   if (!isStudioTemplateDebugEnabled()) return;
 
   try {
-    console.log(`[BizUply Studio DEBUG] ${label}`, payload ?? "");
+    console.log(`[Bizuply Studio DEBUG] ${label}`, payload ?? "");
   } catch {
     /* noop */
   }
@@ -217,7 +217,7 @@ function studioWarn(label: string, payload?: unknown) {
   if (!isStudioTemplateDebugEnabled()) return;
 
   try {
-    console.warn(`[BizUply Studio WARN] ${label}`, payload ?? "");
+    console.warn(`[Bizuply Studio WARN] ${label}`, payload ?? "");
   } catch {
     /* noop */
   }
@@ -226,7 +226,7 @@ function studioWarn(label: string, payload?: unknown) {
 function studioError(label: string, payload?: unknown) {
   // Keep real errors visible even without the debug flag.
   try {
-    console.error(`[BizUply Studio ERROR] ${label}`, payload ?? "");
+    console.error(`[Bizuply Studio ERROR] ${label}`, payload ?? "");
   } catch {
     /* noop */
   }
@@ -246,7 +246,7 @@ function studioGroup(label: string, payload?: unknown) {
   if (!isStudioTemplateDebugEnabled()) return;
 
   try {
-    console.groupCollapsed(`[BizUply Studio] ${label}`);
+    console.groupCollapsed(`[Bizuply Studio] ${label}`);
     if (payload !== undefined) console.log(payload);
   } catch {
     /* noop */
@@ -1898,7 +1898,7 @@ function createGenericTemplatePages(
   const background = getSeedPaletteValue(seed, "background", "#ffffff");
   const text = getSeedPaletteValue(seed, "text", "#0f172a");
   const muted = getSeedPaletteValue(seed, "muted", "#64748b");
-  const name = escapeHtml(seed.name || "BizUply Template");
+  const name = escapeHtml(seed.name || "Bizuply Template");
   const title = escapeHtml(seed.heroTitle || seed.name || String(i18n.t("studio.seed.readyTitle")));
   const subtitle = escapeHtml(
     seed.heroSubtitle || seed.description || String(i18n.t("studio.seed.readySubtitle")),
@@ -4549,7 +4549,7 @@ function buildPublishedVisualPages(
       visualPayload.data,
     );
 
-    const css = `${page.css || ""}\n\n/* BizUply visual editor published CSS */\n${visualCss}`;
+    const css = `${page.css || ""}\n\n/* Bizuply visual editor published CSS */\n${visualCss}`;
 
     return {
       ...page,
@@ -6070,7 +6070,7 @@ const getSafeAppendTarget = (editor: Editor | null | undefined) => {
 
     if (!insertedCount) {
       console.warn(
-        "[BizUply] library page materialized with 0 sections",
+        "[Bizuply] library page materialized with 0 sections",
         pageTemplate.id,
         pageTemplate.sectionIds,
       );
@@ -8023,7 +8023,7 @@ const getSafeAppendTarget = (editor: Editor | null | undefined) => {
             css: [
               templateRuntimeCss,
               String(page.css || ""),
-              "/* BizUply visual editor live HTML CSS */",
+              "/* Bizuply visual editor live HTML CSS */",
               visualCss,
             ]
               .filter(Boolean)
@@ -8514,7 +8514,7 @@ const getSafeAppendTarget = (editor: Editor | null | undefined) => {
         stringifyMs: Math.round(tStringified - tCleaned),
         clientBeforeRequestMs: Math.round(tStringified - saveClientStartedAt),
       });
-      console.log("[BizUply Studio] save timing", {
+      console.log("[Bizuply Studio] save timing", {
         published,
         requestSizeMb: Number(requestSizeMb.toFixed(2)),
         buildPagesMs: Math.round(tPagesReady - saveClientStartedAt),
@@ -9550,7 +9550,7 @@ const getSafeAppendTarget = (editor: Editor | null | undefined) => {
                   <div className="flex h-14 shrink-0 items-center justify-between border-b border-slate-100 px-4">
                     <div className="min-w-0">
                       <p className="truncate text-xs font-black uppercase tracking-[0.18em] text-violet-600">
-                        BizUply Studio
+                        Bizuply Studio
                       </p>
                       <p className="truncate text-sm font-black text-slate-800">
                         {activePanel === "pages" ? t("studio.sitePages.manageTitle") : t("studio.addLayers.panelTitle")}

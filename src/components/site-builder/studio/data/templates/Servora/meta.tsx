@@ -9,7 +9,7 @@ import { servoraSeed } from "./servoraData";
 export const servoraTemplate = {
   id: "servora",
   name: "Servora",
-  author: "BizUply",
+  author: "Bizuply",
   category: "home-services",
   categoryLabel: "שירותי בית",
   priceLabel: "חינם",

@@ -327,7 +327,7 @@ export default function AdminBizuplyHours({
     <AdminModal
       open
       onClose={onClose}
-      eyebrow="יומן BizUply"
+      eyebrow="יומן Bizuply"
       title={tabLabels[tab]}
       subtitle={`שעון ישראל · 24 שעות · ${activeCount} ימים פעילים`}
       footer={footer}

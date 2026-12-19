@@ -1391,7 +1391,7 @@ export type TemplateReadiness = {
 export type WorkingContext = {
   recipes: AutomationRecipeSummary[];
   triggers: AutomationTriggerCatalogItem[];
-  /** BizUply-managed approved catalog templates (senderMode=bizuply_managed). */
+  /** Bizuply-managed approved catalog templates (senderMode=bizuply_managed). */
   waTemplates: Array<WhatsAppTemplate | ApprovedWhatsAppTemplate>;
   /** Platform-managed WhatsApp API is ready — businesses do not connect Meta themselves. */
   managedWaReady: boolean;

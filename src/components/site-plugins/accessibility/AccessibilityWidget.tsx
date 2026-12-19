@@ -410,7 +410,7 @@ export default function AccessibilityWidget({
               </div>
               <div className="bizuply-a11y-brand-chip">
                 <span aria-hidden="true">◆</span>
-                BizUply Accessibility
+                Bizuply Accessibility
               </div>
             </header>
 

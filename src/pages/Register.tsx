@@ -63,9 +63,7 @@ export default function Register() {
     searchParams.get("redirect") === "/pricing" &&
     Boolean(pendingPurchaseIntent);
   // Kept for plan-first redirect exception only (staged upsell).
-  const includeWebsiteAddon =
-    searchParams.get("websiteAddon") === "1" &&
-    (selectedPlan === "monthly" || selectedPlan === "yearly");
+  const includeWebsiteAddon = false;
   const checkoutCancelled = searchParams.get("checkout") === "cancel";
   const referralCode =
     searchParams.get("ref") || localStorage.getItem("affiliate_referral") || "";

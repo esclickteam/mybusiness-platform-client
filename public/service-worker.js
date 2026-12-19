@@ -142,7 +142,7 @@ function isLegacyGenericBanner(note) {
   return (
     tag === LEGACY_GENERIC_TAG ||
     body === LEGACY_GENERIC_BODY ||
-    title === "BizUply"
+    title === "Bizuply"
   );
 }
 
@@ -234,7 +234,7 @@ self.addEventListener("push", (event) => {
   const title = payload.title || "";
   const body = payload.body || "";
   // Data-only Web Push has no top-level title/body. A leftover SW, or an
-  // empty iOS push event, used to paint "BizUply / יש לך התראה חדשה".
+  // empty iOS push event, used to paint "Bizuply / יש לך התראה חדשה".
   if (!title || !body) {
     console.warn("[sw] PUSH dropped: missing title/body", {
       leadId: payload.leadId || null,

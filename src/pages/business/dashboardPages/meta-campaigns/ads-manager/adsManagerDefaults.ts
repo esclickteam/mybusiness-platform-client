@@ -42,7 +42,7 @@ export function createDefaultAdSet(campaignName: string): AdSetDraft {
     whatsappDisplayNumber: "",
     performanceGoal: "Maximize number of leads",
     costPerResultGoal: "None",
-    dataset: "BizUply Pixel",
+    dataset: "Bizuply Pixel",
     conversionEvent: "",
     attributionModel: "7-day click, 1-day view",
     dynamicCreative: false,

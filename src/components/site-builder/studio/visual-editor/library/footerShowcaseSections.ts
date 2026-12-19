@@ -66,7 +66,7 @@ const multiColumn = footer(
   [
     textNode(
       "logo",
-      "BizUply",
+      "Bizuply",
       {
         color: "#ffffff",
         fontSize: "28px",
@@ -112,7 +112,7 @@ const multiColumn = footer(
     ),
     textNode(
       "copyright",
-      "© 2026 BizUply. כל הזכויות שמורות.",
+      "© 2026 Bizuply. כל הזכויות שמורות.",
       { color: "rgba(255,255,255,.4)", fontSize: "13px" },
       absoluteLayout(45, 260, "400px", "22px", 20),
     ),
@@ -136,7 +136,7 @@ const minimalCentered = footer(
   [
     textNode(
       "logo",
-      "BizUply",
+      "Bizuply",
       {
         color: ink,
         fontSize: "32px",
@@ -164,7 +164,7 @@ const minimalCentered = footer(
     ),
     textNode(
       "copyright",
-      "© 2026 BizUply · תל אביב, ישראל",
+      "© 2026 Bizuply · תל אביב, ישראל",
       { color: "#b8bcc3", fontSize: "13px", textAlign: "center" },
       absoluteLayout(290, 200, "500px", "22px", 20),
     ),
@@ -205,7 +205,7 @@ const darkFullWidth = footer(
     ),
     textNode(
       "logo",
-      "BizUply",
+      "Bizuply",
       {
         color: "#ffffff",
         fontSize: "36px",
@@ -248,7 +248,7 @@ const darkFullWidth = footer(
     ),
     textNode(
       "copyright",
-      "© 2026 BizUply",
+      "© 2026 Bizuply",
       { color: "rgba(255,255,255,.4)", fontSize: "13px" },
       absoluteLayout(45, 310, "200px", "22px", 20),
     ),
@@ -266,7 +266,7 @@ const newsletterLinks = footer(
   [
     textNode(
       "logo",
-      "BizUply",
+      "Bizuply",
       { color: ink, fontSize: "26px", fontWeight: "700", letterSpacing: "-0.03em" },
       absoluteLayout(45, 45, "200px", "34px", 20),
     ),
@@ -330,7 +330,7 @@ const newsletterLinks = footer(
     ),
     textNode(
       "copyright",
-      "© 2026 BizUply · פרטיות · תנאים",
+      "© 2026 Bizuply · פרטיות · תנאים",
       { color: "#b8bcc3", fontSize: "13px" },
       absoluteLayout(45, 310, "500px", "22px", 20),
     ),
@@ -348,7 +348,7 @@ const logoSocial = footer(
   [
     textNode(
       "logo",
-      "BizUply",
+      "Bizuply",
       {
         color: "#1c1915",
         fontSize: "40px",
@@ -412,7 +412,7 @@ const logoSocial = footer(
     ),
     textNode(
       "copyright",
-      "© 2026 BizUply",
+      "© 2026 Bizuply",
       { color: "#c4b8a8", fontSize: "12px", textAlign: "center" },
       absoluteLayout(440, 320, "200px", "20px", 20),
     ),
@@ -458,7 +458,7 @@ const splitWithCta = footer(
     ),
     textNode(
       "logo",
-      "BizUply",
+      "Bizuply",
       { color: "#ffffff", fontSize: "24px", fontWeight: "700" },
       absoluteLayout(580, 60, "200px", "32px", 20),
     ),
@@ -485,7 +485,7 @@ const splitWithCta = footer(
     }),
     textNode(
       "copyright",
-      "© 2026 BizUply",
+      "© 2026 Bizuply",
       { color: "rgba(255,255,255,.35)", fontSize: "12px" },
       absoluteLayout(580, 310, "200px", "20px", 20),
     ),
@@ -503,7 +503,7 @@ const compactRow = footer(
   [
     textNode(
       "logo",
-      "BizUply",
+      "Bizuply",
       { color: ink, fontSize: "22px", fontWeight: "700", letterSpacing: "-0.03em" },
       absoluteLayout(45, 50, "150px", "30px", 20),
     ),
@@ -526,7 +526,7 @@ const compactRow = footer(
     ),
     textNode(
       "copyright",
-      "© 2026 BizUply · תל אביב, ישראל · כל הזכויות שמורות",
+      "© 2026 Bizuply · תל אביב, ישראל · כל הזכויות שמורות",
       { color: "#b8bcc3", fontSize: "12px" },
       absoluteLayout(45, 140, "600px", "20px", 20),
     ),
@@ -572,7 +572,7 @@ const magazineStyle = footer(
   [
     textNode(
       "eyebrow",
-      "BizUply · 2026",
+      "Bizuply · 2026",
       {
         color: "#726a60",
         fontSize: "12px",
@@ -583,7 +583,7 @@ const magazineStyle = footer(
     ),
     textNode(
       "logo",
-      "BizUply",
+      "Bizuply",
       {
         color: "#181715",
         fontSize: "48px",
@@ -640,7 +640,7 @@ const magazineStyle = footer(
     ),
     textNode(
       "copyright",
-      "© 2026 BizUply · תל אביב",
+      "© 2026 Bizuply · תל אביב",
       { color: "#9a9590", fontSize: "12px" },
       absoluteLayout(45, 440, "300px", "20px", 20),
     ),

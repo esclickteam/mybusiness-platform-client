@@ -1129,7 +1129,7 @@ describe("localizeBuiltInTemplateSeed", () => {
     expect(localizeBuiltInText("© 2026 כל הזכויות שמורות", "en")).not.toMatch(
       /[\u0590-\u05FF]/,
     );
-    expect(localizeBuiltInText("© 2026 BizUply. כל הזכויות שמורות.", "es")).toMatch(
+    expect(localizeBuiltInText("© 2026 Bizuply. כל הזכויות שמורות.", "es")).toMatch(
       /derechos reservados/i,
     );
     expect(
@@ -1331,7 +1331,7 @@ describe("localizeBuiltInTemplateSeed", () => {
     expect(localizeBuiltInText("העסק שלי", "en")).toBe("My business");
     expect(localizeBuiltInText("העסק שלי", "en")).not.toMatch(/[\u0590-\u05FF]/);
     expect(localizeBuiltInText("חולצה", "es")).toMatch(/Camisa/i);
-    expect(localizeBuiltInText("המייל נשלח מ-{{store.name}} באמצעות BizUply.", "pt-BR")).toMatch(/\{\{store\.name\}\}/);
+    expect(localizeBuiltInText("המייל נשלח מ-{{store.name}} באמצעות Bizuply.", "pt-BR")).toMatch(/\{\{store\.name\}\}/);
     expect(localizeBuiltInText("עיצוב · מיתוג · דיגיטל", "ar")).not.toMatch(/[\u0590-\u05FF]/);
   });
 

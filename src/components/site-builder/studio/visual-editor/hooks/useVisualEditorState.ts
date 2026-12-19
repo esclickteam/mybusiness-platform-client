@@ -639,7 +639,7 @@ async function uploadVisualMediaToCloudinary({
       }),
     });
   } catch (error) {
-    console.warn("[BizUply Visual Media] media asset save failed", error);
+    console.warn("[Bizuply Visual Media] media asset save failed", error);
   }
 
   return {
@@ -739,7 +739,7 @@ function syncTemplateMediaValue(
         [elementId]: src,
       };
     } else {
-      console.warn("[BizUply Visual Media] skipped direct template media sync", {
+      console.warn("[Bizuply Visual Media] skipped direct template media sync", {
         elementId,
         reason: "existing template value is object/array, not media string",
         currentType: Array.isArray(currentValue) ? "array" : typeof currentValue,
@@ -784,7 +784,7 @@ function syncTemplateMediaValue(
 
       next = writeNestedValuePreserveArrays(next, elementId, nextValue);
     } else {
-      console.warn("[BizUply Visual Media] skipped nested template media sync", {
+      console.warn("[Bizuply Visual Media] skipped nested template media sync", {
         elementId,
         lastKey,
         reason: "nested template value is object/array, not media string",
@@ -1834,7 +1834,7 @@ export function useVisualEditorState({
       const primaryId = String(elementId || selectedId || "").trim();
 
       if (!primaryId) {
-        console.warn("[BizUply Visual Media] updateImage missing elementId", {
+        console.warn("[Bizuply Visual Media] updateImage missing elementId", {
           payload,
           selectedElementId: selectedId,
           selectedElementType: selection.selectedElement?.type,
@@ -1846,7 +1846,7 @@ export function useVisualEditorState({
       const src = getVisualMediaSrcFromPayload(payload as Record<string, any>);
 
       if (!src) {
-        console.warn("[BizUply Visual Media] updateImage missing src", {
+        console.warn("[Bizuply Visual Media] updateImage missing src", {
           elementId: primaryId,
           payload,
           selectedElementId: selectedId,
@@ -1885,7 +1885,7 @@ export function useVisualEditorState({
         dataRef.current || {},
       );
 
-      console.log("[BizUply Visual Media] updateImage start", {
+      console.log("[Bizuply Visual Media] updateImage start", {
         primaryId,
         targetIds,
         src,
@@ -1998,7 +1998,7 @@ export function useVisualEditorState({
           }
         });
 
-        console.log("[BizUply Visual Media] updateImage wrote content", {
+        console.log("[Bizuply Visual Media] updateImage wrote content", {
           primaryId,
           targetIds,
           contentItemsById: targetIds.reduce<Record<string, any>>((acc, id) => {
@@ -2032,7 +2032,7 @@ export function useVisualEditorState({
         window.requestAnimationFrame(() => {
           const latestData = dataRef.current || {};
 
-          console.log("[BizUply Visual Media] updateImage apply to dom", {
+          console.log("[Bizuply Visual Media] updateImage apply to dom", {
             primaryId,
             targetIds,
             contentItemsById: targetIds.reduce<Record<string, any>>((acc, id) => {
@@ -2247,7 +2247,7 @@ export function useVisualEditorState({
             );
           }, 0);
         } catch (error) {
-          console.error("[BizUply Visual Media] upload failed", error);
+          console.error("[Bizuply Visual Media] upload failed", error);
 
           if (
             uploadSequenceRef.current.get(cleanElementId) === nextSequence
@@ -2353,7 +2353,7 @@ export function useVisualEditorState({
       const target = resolveMediaPickerTarget(elementId, options);
 
       if (!target.cleanElementId) {
-        console.warn("[BizUply Visual Media] openMediaModal missing elementId", {
+        console.warn("[Bizuply Visual Media] openMediaModal missing elementId", {
           elementId,
           mode,
           options,
@@ -2599,7 +2599,7 @@ export function useVisualEditorState({
       const context = resolveFormContext(requestedNode, root);
 
       if (!context) {
-        console.warn("[BizUply Form Builder] form context was not found", {
+        console.warn("[Bizuply Form Builder] form context was not found", {
           target:
             target instanceof HTMLElement
               ? target.getAttribute("data-visual-edit-id") || target.tagName
@@ -2615,7 +2615,7 @@ export function useVisualEditorState({
         findFormNodeByElementId(root, elementId);
 
       if (!elementId || !formNode) {
-        console.warn("[BizUply Form Builder] canonical form was not found", {
+        console.warn("[Bizuply Form Builder] canonical form was not found", {
           elementId,
         });
         return false;
@@ -3279,7 +3279,7 @@ export function useVisualEditorState({
 
       if (!src) {
         console.warn(
-          "[BizUply Pexels] addLibraryMedia missing src",
+          "[Bizuply Pexels] addLibraryMedia missing src",
           item,
         );
 
@@ -3706,7 +3706,7 @@ export function useVisualEditorState({
     ) => {
       const template = getSectionTemplateById(libraryId);
       if (!template) {
-        console.warn("[BizUply Visual Library] missing section", libraryId);
+        console.warn("[Bizuply Visual Library] missing section", libraryId);
         return "";
       }
 
@@ -4529,7 +4529,7 @@ export function useVisualEditorState({
         );
       }
 
-      console.log("[BizUply Visual Delete] marked for server save", {
+      console.log("[Bizuply Visual Delete] marked for server save", {
         elementId: id,
         selectedType: selectedElement?.type,
         bookingMount: isBookingMount,
@@ -4957,7 +4957,7 @@ export function useVisualEditorState({
       const libraryItem = ELEMENT_LIBRARY.find((item) => item.id === libraryId);
 
       if (!libraryItem) {
-        console.warn("[BizUply Visual Library] missing element", libraryId);
+        console.warn("[Bizuply Visual Library] missing element", libraryId);
         return "";
       }
 

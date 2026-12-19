@@ -11,7 +11,7 @@ const CYCLORA_PREVIEW_IMAGE =
 export const cycloraTemplate = {
   id: "cyclora",
   name: "סיקלורה",
-  author: "BizUply",
+  author: "Bizuply",
 
   category: "portfolio",
   categoryLabel: "פורטפוליו וסוכנות",

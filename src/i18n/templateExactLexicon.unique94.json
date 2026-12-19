@@ -65,11 +65,11 @@
     "pt-BR": ". Recebemos seu contato e retornaremos em breve.",
     "ar": ". تلقّينا تواصلكم وسنعود إليكم قريباً."
   },
-  "המייל נשלח מ-{{store.name}} באמצעות BizUply.": {
-    "en": "This email was sent from {{store.name}} via BizUply.",
-    "es": "Este correo se envió desde {{store.name}} a través de BizUply.",
-    "pt-BR": "Este e-mail foi enviado de {{store.name}} via BizUply.",
-    "ar": "أُرسل هذا البريد من {{store.name}} عبر BizUply."
+  "המייל נשלח מ-{{store.name}} באמצעות Bizuply.": {
+    "en": "This email was sent from {{store.name}} via Bizuply.",
+    "es": "Este correo se envió desde {{store.name}} a través de Bizuply.",
+    "pt-BR": "Este e-mail foi enviado de {{store.name}} via Bizuply.",
+    "ar": "أُرسل هذا البريد من {{store.name}} عبر Bizuply."
   },
   "העסק שלי": {
     "en": "My business",
