@@ -282,19 +282,19 @@ export default function TemplateVisualEditor({
   siteId,
 }: TemplateVisualEditorProps) {
   const baseData = React.useMemo(() => {
-    const defaultData = withGuidedDemoSiteContent(
-      renderer.key,
-      localizeBuiltInTemplateSeed(
-        cloneData(renderer.defaultData || {}) as Record<string, any>,
-        i18n.language,
-      ),
+    const defaultData = localizeBuiltInTemplateSeed(
+      cloneData(renderer.defaultData || {}) as Record<string, any>,
+      i18n.language,
     );
 
     const savedVisualData = extractVisualDataFromInitialData(
       cloneData(initialData || {}) as Record<string, any>,
     );
 
-    const merged = mergeVisualData(defaultData, savedVisualData);
+    const merged = withGuidedDemoSiteContent(
+      renderer.key,
+      mergeVisualData(defaultData, savedVisualData),
+    );
 
     // Drop stale store-bound image overrides so live catalog matches public.
     const withoutStoreOverrides =

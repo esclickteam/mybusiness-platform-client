@@ -1,3 +1,5 @@
+import { isGuidedDemoEntryPath } from "../lib/localePathCore.mjs";
+
 const PREV_TOKEN_KEY = "guidedDemo.prevToken";
 const PREV_USER_KEY = "guidedDemo.prevUser";
 const SESSION_KEY = "guidedDemo.session";
@@ -19,7 +21,9 @@ export function normalizeDemoLocale(value: unknown): DemoLocale | null {
 export function isGuidedDemoActive() {
   if (typeof window === "undefined") return false;
   try {
-    return sessionStorage.getItem(ACTIVE_KEY) === "1";
+    if (isGuidedDemoEntryPath(window.location.pathname)) return false;
+    if (sessionStorage.getItem(ACTIVE_KEY) === "1") return true;
+    return isGuidedDemoToken(localStorage.getItem("token"));
   } catch {
     return false;
   }
@@ -96,6 +100,9 @@ export function clearGuidedDemoLocal() {
   sessionStorage.removeItem(LOCALE_KEY);
   sessionStorage.removeItem(PREV_TOKEN_KEY);
   sessionStorage.removeItem(PREV_USER_KEY);
+  for (const key of Object.keys(sessionStorage)) {
+    if (key.startsWith("guidedDemo.tourMinimized.")) sessionStorage.removeItem(key);
+  }
 }
 
 export function decodeDemoJwt(token) {

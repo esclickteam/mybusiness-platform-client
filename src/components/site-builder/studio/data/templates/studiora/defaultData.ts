@@ -113,4 +113,18 @@ export const studioraDefaultData = {
   ctaText:
     "בין אם אתם מותג חדש שרוצה להתחיל נכון, או מותג קיים שצריך רענון — Studiora כאן כדי לקחת אתכם לשלב הבא.",
   ctaButton: "להתחיל פרויקט",
+
+  formEyebrow: "בריף פרויקט",
+  formTitle: "בואו נבנה משהו גדול.",
+  formSuccess: "תודה! קיבלנו את הפנייה ונחזור אלייך בהקדם.",
+  formNamePlaceholder: "שם / חברה",
+  formEmailPlaceholder: "אימייל",
+  formKindPlaceholder: "סוג הפרויקט",
+  formKindOne: "מיתוג וזהות",
+  formKindTwo: "עיצוב UI/UX",
+  formKindThree: "בניית אתר",
+  formKindFour: "קמפיין / מושן",
+  formIdeaPlaceholder: "ספרו לנו על הרעיון",
+  formBudgetPlaceholder: "תקציב משוער",
+  formProjectPlaceholder: "ספרו לנו על הפרויקט",
 };

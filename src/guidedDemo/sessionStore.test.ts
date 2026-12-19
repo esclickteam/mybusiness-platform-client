@@ -10,6 +10,7 @@ import {
 afterEach(() => {
   clearGuidedDemoLocal();
   sessionStorage.clear();
+  localStorage.removeItem("token");
 });
 
 describe("guided demo session store", () => {
@@ -36,6 +37,22 @@ describe("guided demo session store", () => {
     expect(readGuidedDemoLocaleLock()).toBe("en");
     expect(readGuidedDemoSession().locale).toBe("en");
     expect(readGuidedDemoSession().currentStepIndex).toBe(5);
+  });
+
+  it("stays active from a guided-demo access token when this tab has no tour storage", () => {
+    const payload = btoa(JSON.stringify({ isGuidedDemo: true, guidedDemoLocale: "he" }));
+    localStorage.setItem("token", `header.${payload}.sig`);
+    expect(isGuidedDemoActive()).toBe(true);
+    expect(readGuidedDemoLocaleLock()).toBe("he");
+  });
+
+  it("does not treat the invitation link itself as an already-open demo", () => {
+    const payload = btoa(JSON.stringify({ isGuidedDemo: true, guidedDemoLocale: "he" }));
+    localStorage.setItem("token", `header.${payload}.sig`);
+    sessionStorage.setItem("guidedDemo.active", "1");
+    window.history.pushState({}, "", "/demo/new-token");
+    expect(isGuidedDemoActive()).toBe(false);
+    window.history.pushState({}, "", "/");
   });
 
   it("takes the new locale when a different invitation is redeemed", () => {

@@ -35,6 +35,7 @@ import {
 } from "../utils/sessionGate";
 import { clearAdminActiveBusinessId } from "../utils/adminTenant";
 import { applyBizuplyWorkspaceOverlay } from "../utils/bizuplyWorkspace";
+import { isGuidedDemoEntryPath } from "../lib/localePathCore.mjs";
 import {
   applyManagedSessionToUser,
   clearManagedBusinessContext,
@@ -946,6 +947,16 @@ export function AuthProvider({ children }) {
 
         // Never redirect away from embed iframes (template/site card previews)
         if (isEmbedRoute(location.pathname)) {
+          if (!cancelled) {
+            setLoading(false);
+            setInitialized(true);
+          }
+          return;
+        }
+
+        // A new /demo/:token link must open its own sandbox. An existing
+        // business or admin session must not bounce this URL to the dashboard.
+        if (isGuidedDemoEntryPath(location.pathname)) {
           if (!cancelled) {
             setLoading(false);
             setInitialized(true);
