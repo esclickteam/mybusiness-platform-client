@@ -1,5 +1,6 @@
 /**
  * Public header. Five topics. Solution pages stay published and out of the header.
+ * SaaS systems (/saas) and the AI advisor (/agents) stay published and out of the header.
  * Company stays in the footer (About, contact, partners).
  * Industry URLs stay under Solutions.
  * Missing pages are omitted rather than linked:
@@ -30,7 +31,6 @@ const LABEL = {
   customersCol: pack("Customer management", "ניהול לקוחות", "Gestión de clientes", "Gestão de clientes", "إدارة العملاء"),
   marketingCol: pack("Marketing and communication", "שיווק ותקשורת", "Marketing y comunicación", "Marketing e comunicação", "التسويق والتواصل"),
   buildCol: pack("Websites and automations", "אתרים ואוטומציות", "Sitios y automatización", "Sites e automação", "المواقع والأتمتة"),
-  saasCol: pack("SaaS systems", "מערכות SaaS", "Sistemas SaaS", "Sistemas SaaS", "أنظمة SaaS"),
   supportCol: pack("Support", "תמיכה", "Soporte", "Suporte", "الدعم"),
   libraryCol: pack("Library", "הספרייה", "Biblioteca", "Biblioteca", "المكتبة"),
   toolsCol: pack("Tools", "כלים", "Herramientas", "Ferramentas", "أدوات"),
@@ -145,18 +145,6 @@ const ITEM = {
       "أوقات متاحة وخدمة والحجز على بطاقة العميل.",
     ),
   },
-  agents: {
-    to: "/agents",
-    icon: "ai",
-    label: pack("AI advisor", "יועץ AI", "Asesor de IA", "Consultor de IA", "مستشار الذكاء الاصطناعي"),
-    blurb: pack(
-      "The business plan includes the advisor and AI automations.",
-      "החבילה העסקית כוללת את היועץ ואוטומציות AI.",
-      "El plan de negocio incluye el asesor y las automatizaciones de IA.",
-      "O plano de negócios inclui o consultor e as automações de IA.",
-      "تشمل الخطة التجارية المستشار وأتمتة الذكاء الاصطناعي.",
-    ),
-  },
   automation: {
     to: "/automations",
     icon: "automation",
@@ -167,18 +155,6 @@ const ITEM = {
       "Un lead nuevo puede crear una tarea de seguimiento en el plan de negocio.",
       "Um lead novo pode criar uma tarefa de acompanhamento no plano de negócios.",
       "يمكن لعميل محتمل جديد أن ينشئ مهمة متابعة في الخطة التجارية.",
-    ),
-  },
-  systems: {
-    to: "/saas",
-    icon: "catalog",
-    label: pack("SaaS systems", "מערכות SaaS", "Sistemas SaaS", "Sistemas SaaS", "أنظمة SaaS"),
-    blurb: pack(
-      "Ready systems for a specific kind of business.",
-      "מערכות מוכנות לסוג עסק מסוים.",
-      "Sistemas listos para un tipo concreto de negocio.",
-      "Sistemas prontos para um tipo específico de negócio.",
-      "أنظمة جاهزة لنوع محدد من الأعمال.",
     ),
   },
   clinics: {
@@ -420,8 +396,7 @@ export function marketingNav(locale) {
       columns: [
         column("customers", LABEL.customersCol, ["crm", "appointments"], language),
         column("marketing", LABEL.marketingCol, ["whatsapp", "campaigns"], language),
-        column("build", LABEL.buildCol, ["websites", "automation", "agents"], language),
-        column("saas", LABEL.saasCol, ["systems"], language),
+        column("build", LABEL.buildCol, ["websites", "automation"], language),
       ],
     },
     {

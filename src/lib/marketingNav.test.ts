@@ -67,13 +67,21 @@ describe("marketingNav", () => {
     expect(hrefs).not.toContain("/support");
     expect(hrefs).not.toContain("/integrations");
     expect(hrefs.some((href) => href.startsWith("/solutions/"))).toBe(false);
-    expect(hrefs).toContain("/saas");
+    expect(hrefs).not.toContain("/saas");
+    expect(hrefs).not.toContain("/agents");
     expect(hrefs.filter((href) => href === "/automations")).toHaveLength(1);
     expect(marketingNav("en").find((group) => group.id === "products").columns.map((column) => column.id)).toEqual([
       "customers",
       "marketing",
       "build",
-      "saas",
+    ]);
+    expect(marketingNav("he").find((group) => group.id === "products").columns.flatMap((column) => column.links.map((link) => link.label))).toEqual([
+      "CRM",
+      "פגישות",
+      "WhatsApp Business API",
+      "שיווק וקמפיינים",
+      "בניית אתרים",
+      "אוטומציה עסקית",
     ]);
     expect(marketingNav("en").find((group) => group.id === "support").columns[0].links.map((link) => link.to)).toEqual([
       "/faq",
