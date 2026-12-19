@@ -356,7 +356,7 @@ export default function WhatsAppInboxTab() {
                   <span className="wa-inbox__name" dir={conv.recipientName ? undefined : "ltr"}>
                     {conv.recipientName || conv.phone}
                   </span>
-                  <span className="wa-inbox__preview">{conv.lastBody || "—"}</span>
+                  <span className="wa-inbox__preview">{conv.lastBody || "הודעה ללא תוכן זמין"}</span>
                 </span>
                 <span className="wa-inbox__time">
                   {conv.lastMessageAt
@@ -453,7 +453,7 @@ export default function WhatsAppInboxTab() {
                     </p>
                   ) : null}
                   <p className="whitespace-pre-wrap font-semibold text-[#111932]">
-                    {msg.body || msg.caption || (mediaUrl ? "" : "—")}
+                    {msg.body || msg.caption || (mediaUrl ? "" : "הודעה ללא תוכן זמין")}
                   </p>
                   <div className="wa-inbox__meta">
                     <span>

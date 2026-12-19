@@ -312,7 +312,7 @@ export default function WhatsAppHistoryTab() {
                         : undefined
                     }
                   >
-                    {log.body || "—"}
+                    {log.body || "הודעה ללא תוכן זמין"}
                   </p>
                   {log.templateName && (
                     <p
