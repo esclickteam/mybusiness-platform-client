@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { HOME_FAQ } from "../../lib/homeFaq.mjs";
 import { getGuide } from "../../lib/guidesMarketing.mjs";
 import { PRICING_PAGE_PACKAGES } from "../../data/pricingPackagesData";
+import { applyLiveSalesCatalog, fetchLiveSalesCatalog } from "../../data/liveSalesPackages";
 import "./experience.css";
 
 const GUIDES = ["what-is-a-crm", "meta-lead-ads-to-crm", "whatsapp-cloud-api-cost"];
@@ -148,7 +149,18 @@ export default function Experience({ language }: { language: string }) {
   const [faqOpen, setFaqOpen] = useState(0);
   const faqs = ((HOME_FAQ as Record<string, [string, string][]>)[locale] || HOME_FAQ.en).slice(0, 6);
   const guides = GUIDES.map((slug) => ({ slug, article: getGuide(slug, locale) })).filter((item) => item.article?.h1);
-  const yearly = PRICING_PAGE_PACKAGES.find((plan) => plan.type === "yearly");
+  const [plans, setPlans] = useState(PRICING_PAGE_PACKAGES);
+  const yearly = plans.find((plan) => plan.type === "yearly");
+
+  useEffect(() => {
+    let cancelled = false;
+    fetchLiveSalesCatalog().then((catalog) => {
+      if (!cancelled) setPlans(applyLiveSalesCatalog(PRICING_PAGE_PACKAGES, catalog));
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
   useEffect(() => {
     const root = document.querySelector<HTMLElement>(".xp");
@@ -287,7 +299,7 @@ export default function Experience({ language }: { language: string }) {
         <h2>{copy.prices}</h2>
         <p>{copy.pricesLead}</p>
         <div className="xp-plans">
-          {PRICING_PAGE_PACKAGES.map((plan) => (
+          {plans.map((plan) => (
             <article className="xp-plan" key={plan.type}>
               <h3>{he ? plan.nameHe : plan.nameEn}</h3>
               <b>${plan.price}</b>
