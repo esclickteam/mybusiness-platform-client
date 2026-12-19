@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import LanguageSwitcher from "./LanguageSwitcher";
 import { openCookieSettings } from "../lib/trackingConsent";
-import { coerceSupportedLanguage, getTextDirection, normalizeLanguage } from "../i18n/localeUtils";
+import { getTextDirection, normalizeLanguage } from "../i18n/localeUtils";
 import "../styles/MarketingFooter.css";
 
 type FooterLink = {
@@ -11,28 +11,11 @@ type FooterLink = {
   to: string;
 };
 
-const SECURITY_LABEL: Record<string, string> = {
-  en: "Website Security Scanner",
-  he: "סורק אבטחת אתרים",
-  es: "Escáner de seguridad web",
-  "pt-BR": "Scanner de segurança do site",
-  ar: "فاحص أمان المواقع",
-};
-
-const SCAN_LABEL: Record<string, string> = {
-  en: "AI website scan",
-  he: "סריקת אתר חכמה AI",
-  es: "Escaneo inteligente del sitio",
-  "pt-BR": "Varredura inteligente do site",
-  ar: "فحص ذكي للموقع",
-};
-
 export default function Footer() {
   const { t, i18n } = useTranslation();
   const year = new Date().getFullYear();
   const language = normalizeLanguage(i18n.language);
   const footerDir = getTextDirection(language);
-  const region = coerceSupportedLanguage(i18n.language);
   const logoAlt = language === "he" ? "ביזאפלי (Bizuply)" : "Bizuply";
 
   const columns: { title: string; links: FooterLink[] }[] = [
@@ -41,12 +24,6 @@ export default function Footer() {
       links: [
         { label: t("footer.platform"), to: "/platform" },
         { label: t("footer.crm"), to: "/crm" },
-        { label: SCAN_LABEL[region] || SCAN_LABEL.en, to: "/website-scan" },
-        {
-          label: region === "he" ? "סורק נראות AI" : region === "ar" ? "فاحص ظهور AI" : "AI Visibility Scanner",
-          to: "/products/ai-visibility-scanner",
-        },
-        { label: SECURITY_LABEL[region] || SECURITY_LABEL.en, to: "/security-scanner" },
         { label: t("footer.appointments"), to: "/appointments" },
         { label: t("footer.whatsapp"), to: "/whatsapp-api" },
         { label: t("footer.meta"), to: "/meta-campaigns" },
