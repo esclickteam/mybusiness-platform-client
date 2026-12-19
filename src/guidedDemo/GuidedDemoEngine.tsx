@@ -591,7 +591,14 @@ export default function GuidedDemoEngine() {
     const onClick = (event: MouseEvent) => {
       const targetEl = (event.target as HTMLElement)?.closest?.("[data-demo-target]");
       const key = targetEl?.getAttribute?.("data-demo-target");
-      if (key && key === step.target) {
+      const clickedHighlighted =
+        kind === "navigation" &&
+        Boolean(hole) &&
+        event.clientX >= hole.left &&
+        event.clientX <= hole.left + hole.width &&
+        event.clientY >= hole.top &&
+        event.clientY <= hole.top + hole.height;
+      if ((key && key === step.target) || clickedHighlighted) {
         setHandHidden(true);
         if (SPECIAL_TARGETS.has(step.target)) {
           event.preventDefault();
@@ -606,7 +613,7 @@ export default function GuidedDemoEngine() {
           if (key === "website-publish") {
             goToMySites();
           }
-          void demoProgress.completeStep("DEMO_CLICK", { target: key });
+          void demoProgress.completeStep("DEMO_CLICK", { target: step.target });
         }
         return;
       }
@@ -617,7 +624,7 @@ export default function GuidedDemoEngine() {
     };
     document.addEventListener("click", onClick, true);
     return () => document.removeEventListener("click", onClick, true);
-  }, [step?.id, step?.target, introOpen, isComplete, openSelectedTemplateEditor, goToMySites]);
+  }, [step?.id, step?.target, introOpen, isComplete, openSelectedTemplateEditor, goToMySites, hole, stepKind]);
 
   useEffect(() => {
     if (!step || introOpen || isComplete) return undefined;

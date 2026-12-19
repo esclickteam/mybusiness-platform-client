@@ -191,7 +191,7 @@ export function isTargetReady(el: Element | null) {
 export function scrollTargetFullyVisible(el: Element, headerOffset = DEMO_HEADER_OFFSET) {
   if (typeof window === "undefined") return;
   try {
-    el.scrollIntoView({ block: "nearest", inline: "nearest", behavior: "auto" });
+    el.scrollIntoView({ block: "center", inline: "nearest", behavior: "auto" });
   } catch {
     /* ignore */
   }
