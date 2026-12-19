@@ -3124,7 +3124,7 @@
         }
       },
       "monthly": {
-        "name": "Monthly business plan",
+        "name": "Bizuply Business monthly",
         "badge": "Flexible",
         "description": "The Bizuply business system: dashboard, CRM, automations, WhatsApp, and website building. WhatsApp Business API is a separate subscription.",
         "note": "Renewing monthly billing",
@@ -3142,10 +3142,10 @@
         }
       },
       "yearly": {
-        "name": "Yearly business plan",
+        "name": "Bizuply Business yearly",
         "badge": "Best value",
-        "description": "The same capabilities as the monthly business plan, at a discounted yearly price. WhatsApp Business API is a separate subscription.",
-        "note": "Renewing yearly billing · save {{savings}} vs monthly",
+        "description": "The same capabilities as Bizuply Business monthly, at a discounted yearly price. WhatsApp Business API is a separate subscription.",
+        "note": "Renewing yearly billing · save {{savings}} a year — equal to two months free",
         "button": "Start yearly",
         "pricePeriod": "/year",
         "features": {

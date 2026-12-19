@@ -3124,7 +3124,7 @@
         }
       },
       "monthly": {
-        "name": "חבילה עסקית חודשית",
+        "name": "Bizuply Business חודשי",
         "badge": "גמיש",
         "description": "המערכת העסקית של Bizuply: דשבורד, CRM, אוטומציות, WhatsApp ובניית אתרים. WhatsApp Business API הוא מנוי נפרד.",
         "note": "חיוב חודשי מתחדש",
@@ -3142,10 +3142,10 @@
         }
       },
       "yearly": {
-        "name": "חבילה עסקית שנתית",
+        "name": "Bizuply Business שנתי",
         "badge": "הכי משתלם",
-        "description": "אותן יכולות של החבילה העסקית החודשית, בתשלום שנתי מוזל. WhatsApp Business API הוא מנוי נפרד.",
-        "note": "חיוב שנתי מתחדש · חיסכון של {{savings}} לעומת חודשי",
+        "description": "אותן יכולות של Bizuply Business החודשי, בתשלום שנתי מוזל. WhatsApp Business API הוא מנוי נפרד.",
+        "note": "חיוב שנתי מתחדש · חיסכון של {{savings}} בשנה — כמו חודשיים ללא תשלום",
         "button": "התחילו שנתי",
         "pricePeriod": "לשנה",
         "features": {

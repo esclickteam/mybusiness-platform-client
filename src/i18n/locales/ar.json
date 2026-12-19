@@ -3129,7 +3129,7 @@
         }
       },
       "monthly": {
-        "name": "الباقة الشهرية للأعمال",
+        "name": "Bizuply Business شهري",
         "badge": "مرن",
         "description": "نظام Bizuply للأعمال: لوحة التحكم وCRM والأتمتة وWhatsApp وبناء المواقع. WhatsApp Business API اشتراك منفصل.",
         "note": "فوترة شهرية متجددة",
@@ -3147,10 +3147,10 @@
         }
       },
       "yearly": {
-        "name": "الباقة السنوية للأعمال",
+        "name": "Bizuply Business سنوي",
         "badge": "الأفضل قيمة",
-        "description": "نفس قدرات الباقة الشهرية للأعمال، بسعر سنوي مخفّض. WhatsApp Business API اشتراك منفصل.",
-        "note": "فوترة سنوية متجددة · وفّروا {{savings}} مقابل الشهري",
+        "description": "نفس قدرات Bizuply Business الشهري، بسعر سنوي مخفّض. WhatsApp Business API اشتراك منفصل.",
+        "note": "فوترة سنوية متجددة · وفّروا {{savings}} في السنة — أي شهران بلا دفع",
         "button": "ابدأوا سنوياً",
         "pricePeriod": "/سنة",
         "features": {

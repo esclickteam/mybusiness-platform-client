@@ -3129,7 +3129,7 @@
         }
       },
       "monthly": {
-        "name": "Plano empresarial mensal",
+        "name": "Bizuply Business mensal",
         "badge": "Flexível",
         "description": "O sistema empresarial da Bizuply: painel, CRM, automações, WhatsApp e criação de sites. WhatsApp Business API é uma assinatura separada.",
         "note": "Cobrança mensal renovável",
@@ -3147,10 +3147,10 @@
         }
       },
       "yearly": {
-        "name": "Plano empresarial anual",
+        "name": "Bizuply Business anual",
         "badge": "Melhor valor",
-        "description": "As mesmas capacidades do plano empresarial mensal, com preço anual reduzido. WhatsApp Business API é uma assinatura separada.",
-        "note": "Cobrança anual renovável · economize {{savings}} em relação ao mensal",
+        "description": "As mesmas capacidades do Bizuply Business mensal, com preço anual reduzido. WhatsApp Business API é uma assinatura separada.",
+        "note": "Cobrança anual renovável · economize {{savings}} por ano — equivale a dois meses grátis",
         "button": "Começar anual",
         "pricePeriod": "/ano",
         "features": {

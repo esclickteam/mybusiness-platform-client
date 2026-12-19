@@ -11,6 +11,12 @@ import {
 describe("pricing page cards", () => {
   it("keeps the existing prices and adds CRM and WhatsApp only on the pricing page", () => {
     expect(PRICING_PACKAGES.map((item) => item.price)).toEqual([59, 590]);
+    expect(PRICING_PACKAGES.map((item) => item.nameEn)).toEqual([
+      "Bizuply Business monthly",
+      "Bizuply Business yearly",
+    ]);
+    expect(PRICING_PACKAGES.find((item) => item.type === "yearly")?.noteEn).toContain("$118");
+    expect(PRICING_PACKAGES.find((item) => item.type === "yearly")?.noteEn).toContain("two months free");
     expect(PRICING_PAGE_PACKAGES.map((item) => [item.type, item.price])).toEqual([
       ["monthly", 59],
       ["yearly", 590],

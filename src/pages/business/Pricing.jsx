@@ -337,6 +337,12 @@ export default function Plans() {
                         </p>
                       ) : null}
 
+                      {plan.note ? (
+                        <p className="mt-3 text-sm font-semibold leading-6 text-slate-700">
+                          {plan.note}
+                        </p>
+                      ) : null}
+
                       <div className="mt-6 h-px bg-gradient-to-r from-transparent via-slate-200 to-transparent" />
 
                       <ul className="mt-6 grid gap-2.5">
