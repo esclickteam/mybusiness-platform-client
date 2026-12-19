@@ -201,7 +201,13 @@ export default function WhatsAppInboxTab() {
       setReply("");
       if ((result?.demoSafe || result?.dryRun) && result.log) {
         const optimistic = { ...result.log, status: "sending" };
+        const followUp = result.followUp;
         setMessages((prev) => [...prev, optimistic]);
+        if (followUp) {
+          window.setTimeout(() => {
+            setMessages((prev) => (prev.some((row) => row._id === followUp._id) ? prev : [...prev, followUp]));
+          }, 900);
+        }
         const id = optimistic._id;
         window.setTimeout(() => {
           setMessages((prev) =>
@@ -460,8 +466,23 @@ export default function WhatsAppInboxTab() {
                     </p>
                   ) : null}
                   <p className="whitespace-pre-wrap font-semibold text-[#111932]">
-                    {msg.body || msg.caption || (mediaUrl ? "" : "הודעה ללא תוכן זמין")}
+                    {msg.body || (msg.messageType === "interactive" ? "" : msg.caption) || (mediaUrl ? "" : "הודעה ללא תוכן זמין")}
                   </p>
+                  {msg.messageType === "interactive" && msg.caption ? (
+                    <div className="mt-2 flex flex-wrap gap-1">
+                      {String(msg.caption)
+                        .split("|")
+                        .filter(Boolean)
+                        .map((label) => (
+                          <span
+                            key={label}
+                            className="rounded-full border border-[#128C7E]/30 bg-white px-2.5 py-1 text-xs font-black text-[#075E54]"
+                          >
+                            {label}
+                          </span>
+                        ))}
+                    </div>
+                  ) : null}
                   <div className="wa-inbox__meta">
                     <span>
                       {msg.createdAt

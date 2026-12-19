@@ -19,6 +19,18 @@ const shared = {
   statNumberFour: "10+",
   phone: "+972-3-000-0000",
   email: "hello@noastudio.example",
+  heroImage:
+    "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1600&q=80",
+  workOneImage:
+    "https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=1200&q=80",
+  workTwoImage:
+    "https://images.unsplash.com/photo-1609220136736-443140cffec6?auto=format&fit=crop&w=1200&q=80",
+  workThreeImage:
+    "https://images.unsplash.com/photo-1544126592-807ade215a0b?auto=format&fit=crop&w=1200&q=80",
+  workFourImage:
+    "https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?auto=format&fit=crop&w=1200&q=80",
+  aboutImage:
+    "https://images.unsplash.com/photo-1554048612-b6a482bc67e5?auto=format&fit=crop&w=1400&q=80",
 };
 
 const en: SiteBundle = {
@@ -159,10 +171,10 @@ const he: SiteBundle = {
   reviewsEyebrow: "לקוחות מספרים",
   reviewsTitle: "מילים חמות מהלקוחות שלנו.",
   reviewOneText: "סשן רגוע ומדויק. הילדים הרגישו בנוח מהרגע הראשון.",
-  reviewOneName: "אמה ברוקס",
+  reviewOneName: "יעל אברהם",
   reviewOneRole: "צילומי משפחה",
   reviewTwoText: "קיבלנו גלריה מהממת אחרי צילומי טרום החתונה.",
-  reviewTwoName: "אוליבר חדד",
+  reviewTwoName: "עומר חדד",
   reviewTwoRole: "צילומי זוגות",
   reviewThreeText: "יחס אישי ואור טבעי מושלם. ממליצה בחום.",
   reviewThreeName: "מאיה לוי",

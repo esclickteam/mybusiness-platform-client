@@ -90,6 +90,11 @@ export async function reportGuidedDemoCta(cta) {
   return data;
 }
 
+export async function submitGuidedDemoWebsiteLead(payload) {
+  const { data } = await API.post("/guided-demo/session/website-lead", payload || {});
+  return data;
+}
+
 export async function sendGuidedDemoSandboxMessage(text) {
   const { data } = await API.post("/guided-demo/session/demo-message", { text });
   return data;

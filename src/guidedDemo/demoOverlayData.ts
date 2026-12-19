@@ -9,7 +9,7 @@ export const DEMO_DASHBOARD_OVERLAY = {
   },
   leads: {
     newCount: 8,
-    untreatedCount: 3,
+    untreatedCount: 8,
     quotedCount: 2,
     closedCount: 1,
     change: 22,

@@ -33,8 +33,14 @@ export function isLiveMetaObjectId(id?: string | null): boolean {
   return /^\d{8,}$/.test(String(id || "").trim());
 }
 
+function isDemoFixtureCampaign(row: CampaignStatusRow | null | undefined): boolean {
+  return Boolean((row as { demoData?: boolean; demoSafe?: boolean } | null | undefined)?.demoData
+    || (row as { demoSafe?: boolean } | null | undefined)?.demoSafe);
+}
+
 export function isUnpublishedLocalCampaign(row: CampaignStatusRow | null | undefined): boolean {
   if (!row) return true;
+  if (isDemoFixtureCampaign(row)) return false;
   if (row.localOnly) return true;
   const status = String(row.configuredStatus || row.status || "")
     .toUpperCase()
@@ -45,6 +51,7 @@ export function isUnpublishedLocalCampaign(row: CampaignStatusRow | null | undef
 }
 
 export function canToggleMetaDelivery(row: CampaignStatusRow | null | undefined): boolean {
+  if (isDemoFixtureCampaign(row)) return false;
   return !isUnpublishedLocalCampaign(row);
 }
 

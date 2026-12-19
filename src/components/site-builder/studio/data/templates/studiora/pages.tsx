@@ -216,7 +216,7 @@ function BookingModal({
             <span className="h-1.5 w-1.5 rounded-full bg-[#c3ff00]" />{tx("בריף פרויקט")}</p>
           <h3 className="mt-5 text-3xl font-black uppercase text-white">{tx("בואו נבנה משהו גדול.")}</h3>
           <p className="mt-3 text-sm leading-6 text-white/55">{getValue(data, "contactText")}</p>
-          <form className="mt-7 grid gap-4" data-bizuply-block="lead-form" data-bizuply-crm-lead="true" data-bizuply-form-builder="true" data-bizuply-form-skin="template" data-bizuply-form-id="studiora-contact" data-bizuply-success-message={tx("תודה! קיבלנו את הפנייה ונחזור אלייך בהקדם.")}>
+          <form className="mt-7 grid gap-4" data-bizuply-block="lead-form" data-bizuply-crm-lead="true" data-bizuply-form-builder="true" data-bizuply-form-skin="template" data-demo-target="website-lead-form" data-bizuply-form-id="studiora-contact" data-bizuply-success-message={tx("תודה! קיבלנו את הפנייה ונחזור אלייך בהקדם.")}>
             <input
               className="rounded-2xl border border-white/10 bg-white/5 px-5 py-4 text-start text-white outline-none transition placeholder:text-white/40 focus:border-[#c3ff00]"
               placeholder={tx("שם / חברה")}
@@ -273,7 +273,7 @@ function Hero({
           <span className="h-1.5 w-1.5 rounded-full bg-[#c3ff00]" />
           {getValue(data, "heroEyebrow")}
         </p>
-        <h1 className="max-w-5xl text-6xl font-black uppercase leading-[0.9] tracking-tight text-white md:text-8xl lg:text-[8.5rem]">
+        <h1 data-demo-target="website-headline" className="max-w-5xl text-6xl font-black uppercase leading-[0.9] tracking-tight text-white md:text-8xl lg:text-[8.5rem]">
           {getValue(data, "heroTitle")}
         </h1>
 
@@ -284,6 +284,7 @@ function Hero({
           <div className="flex flex-wrap gap-3 lg:justify-end">
             <button
               type="button"
+              data-demo-target="website-cta"
               onClick={openBooking}
               className="rounded-full bg-[#c3ff00] px-7 py-4 text-base font-bold text-[#0a0a0a] transition duration-300 hover:-translate-y-0.5 hover:bg-white"
             >
@@ -301,6 +302,7 @@ function Hero({
 
         <div className="mt-14 overflow-hidden rounded-[32px] border border-white/8">
           <img
+            data-demo-target="website-hero-image"
             src={getValue(data, "heroImage")}
             alt=""
             className="h-[420px] w-full object-cover md:h-[560px]"
@@ -577,7 +579,7 @@ function ContactSection({
             ))}
           </div>
         </div>
-        <form className="m-4 rounded-[28px] border border-white/8 bg-[#0a0a0a] p-6 lg:m-6 lg:p-8" data-bizuply-block="lead-form" data-bizuply-crm-lead="true" data-bizuply-form-builder="true" data-bizuply-form-skin="template" data-bizuply-form-id="studiora-contact-2" data-bizuply-success-message={tx("תודה! קיבלנו את הפנייה ונחזור אלייך בהקדם.")}>
+        <form className="m-4 rounded-[28px] border border-white/8 bg-[#0a0a0a] p-6 lg:m-6 lg:p-8" data-bizuply-block="lead-form" data-bizuply-crm-lead="true" data-bizuply-form-builder="true" data-bizuply-form-skin="template" data-demo-target="website-lead-form" data-bizuply-form-id="studiora-contact-2" data-bizuply-success-message={tx("תודה! קיבלנו את הפנייה ונחזור אלייך בהקדם.")}>
           <div className="grid gap-4">
             <input
               className="rounded-2xl border border-white/10 bg-white/5 px-5 py-4 text-start text-white outline-none transition placeholder:text-white/40 focus:border-[#c3ff00]"
