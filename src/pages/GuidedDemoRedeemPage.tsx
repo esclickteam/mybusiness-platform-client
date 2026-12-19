@@ -1,8 +1,8 @@
 import React, { useEffect, useRef, useState } from "react";
-import { Link, useNavigate, useParams } from "react-router-dom";
+import { Link, useParams } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { peekGuidedDemo, redeemGuidedDemo } from "../api/guidedDemoApi";
-import { backupCurrentAuth, writeGuidedDemoSession } from "../guidedDemo/sessionStore";
+import { backupCurrentAuth, clearGuidedDemoLocal, writeGuidedDemoSession } from "../guidedDemo/sessionStore";
 import { useAuth } from "../context/AuthContext";
 import BizuplyLoader from "../components/ui/BizuplyLoader";
 import { getTextDirection } from "../i18n/localeUtils";
@@ -11,7 +11,6 @@ import { normalizeLanguage } from "../i18n/languages";
 
 export default function GuidedDemoRedeemPage() {
   const { token = "" } = useParams<{ token: string }>();
-  const navigate = useNavigate();
   const { loginWithToken } = useAuth() as {
     loginWithToken: (user: unknown, token: string, opts?: { skipRedirect?: boolean }) => void;
   };
@@ -67,13 +66,14 @@ export default function GuidedDemoRedeemPage() {
     setBusy(true);
     setError("");
     try {
+      clearGuidedDemoLocal();
       backupCurrentAuth();
       const data = await redeemGuidedDemo(token);
       writeGuidedDemoSession(data.session);
       loginWithToken(data.user, data.accessToken, { skipRedirect: true });
       const businessId = data.user?.businessId;
       const first = data.session?.steps?.[0]?.route || "/dashboard/dashboard";
-      navigate(`/business/${businessId}${first}`, { replace: true });
+      window.location.replace(`/business/${businessId}${first}`);
     } catch (err: any) {
       const code = err?.response?.data?.code;
       if (code === "DEMO_EXPIRED" || code === "DEMO_REVOKED") {

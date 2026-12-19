@@ -63,7 +63,7 @@ function SectionTitle({
         <span className="h-1.5 w-1.5 rounded-full bg-[#c3ff00]" />
         {eyebrow}
       </p>
-      <h2 className="text-4xl font-black uppercase leading-[0.95] tracking-tight text-white md:text-6xl">
+      <h2 className="break-words text-3xl font-black uppercase leading-[0.95] tracking-tight text-white sm:text-4xl md:text-6xl">
         {title}
       </h2>
       {text ? (
@@ -115,7 +115,7 @@ function Header({
           <span className="grid h-11 w-11 place-items-center rounded-full bg-[#c3ff00] text-lg font-black text-[#0a0a0a] transition duration-300 group-hover:rotate-12">
             {getValue(data, "logoText")}
           </span>
-          <span className="text-xl font-black uppercase tracking-tight text-white">
+          <span className="max-w-[42vw] truncate text-base font-black uppercase tracking-tight text-white sm:max-w-none sm:text-xl">
             {getValue(data, "brandName")}
           </span>
         </button>
@@ -202,7 +202,7 @@ function BookingModal({
 
   return (
     <div className="fixed inset-0 z-[80] grid place-items-center bg-black/80 px-4 backdrop-blur-md">
-      <div className="relative w-full max-w-lg overflow-hidden rounded-[28px] border border-white/10 bg-[#111111] p-8 shadow-2xl">
+      <div className="relative max-h-[90vh] w-full max-w-lg overflow-y-auto rounded-[28px] border border-white/10 bg-[#111111] p-6 shadow-2xl sm:p-8">
         <div className="absolute -right-16 -top-16 h-48 w-48 rounded-full bg-[#c3ff00]/15 blur-3xl" />
         <button
           type="button"
@@ -213,28 +213,28 @@ function BookingModal({
         </button>
         <div className="relative z-10">
           <p className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.24em] text-[#c3ff00]">
-            <span className="h-1.5 w-1.5 rounded-full bg-[#c3ff00]" />{tx("בריף פרויקט")}</p>
-          <h3 className="mt-5 text-3xl font-black uppercase text-white">{tx("בואו נבנה משהו גדול.")}</h3>
+            <span className="h-1.5 w-1.5 rounded-full bg-[#c3ff00]" />{getValue(data, "formEyebrow")}</p>
+          <h3 className="mt-5 break-words text-2xl font-black uppercase text-white sm:text-3xl">{getValue(data, "formTitle")}</h3>
           <p className="mt-3 text-sm leading-6 text-white/55">{getValue(data, "contactText")}</p>
-          <form className="mt-7 grid gap-4" data-bizuply-block="lead-form" data-bizuply-crm-lead="true" data-bizuply-form-builder="true" data-bizuply-form-skin="template" data-demo-target="website-lead-form" data-bizuply-form-id="studiora-contact" data-bizuply-success-message={tx("תודה! קיבלנו את הפנייה ונחזור אלייך בהקדם.")}>
+          <form className="mt-7 grid gap-4" data-bizuply-block="lead-form" data-bizuply-crm-lead="true" data-bizuply-form-builder="true" data-bizuply-form-skin="template" data-demo-target="website-lead-form" data-bizuply-form-id="studiora-contact" data-bizuply-success-message={getValue(data, "formSuccess")}>
             <input
               className="rounded-2xl border border-white/10 bg-white/5 px-5 py-4 text-start text-white outline-none transition placeholder:text-white/40 focus:border-[#c3ff00]"
-              placeholder={tx("שם / חברה")}
+              placeholder={getValue(data, "formNamePlaceholder")}
              name="name" data-bizuply-form-field-id="name" type="text" autoComplete="name" />
             <input
               className="rounded-2xl border border-white/10 bg-white/5 px-5 py-4 text-start text-white outline-none transition placeholder:text-white/40 focus:border-[#c3ff00]"
-              placeholder={tx("אימייל")}
+              placeholder={getValue(data, "formEmailPlaceholder")}
              name="email" data-bizuply-form-field-id="email" type="email" autoComplete="email" />
             <select className="rounded-2xl border border-white/10 bg-white/5 px-5 py-4 text-start text-white outline-none transition focus:border-[#c3ff00]">
-              <option>{tx("סוג הפרויקט")}</option>
-              <option>{tx("מיתוג וזהות")}</option>
-              <option>{tx("עיצוב UI/UX")}</option>
-              <option>{tx("בניית אתר")}</option>
-              <option>{tx("קמפיין / מושן")}</option>
+              <option>{getValue(data, "formKindPlaceholder")}</option>
+              <option>{getValue(data, "formKindOne")}</option>
+              <option>{getValue(data, "formKindTwo")}</option>
+              <option>{getValue(data, "formKindThree")}</option>
+              <option>{getValue(data, "formKindFour")}</option>
             </select>
             <textarea
               className="min-h-24 rounded-2xl border border-white/10 bg-white/5 px-5 py-4 text-start text-white outline-none transition placeholder:text-white/40 focus:border-[#c3ff00]"
-              placeholder={tx("ספרו לנו על הרעיון")}
+              placeholder={getValue(data, "formIdeaPlaceholder")}
              name="message" data-bizuply-form-field-id="message"></textarea>
             <button
               type="submit"
@@ -273,7 +273,7 @@ function Hero({
           <span className="h-1.5 w-1.5 rounded-full bg-[#c3ff00]" />
           {getValue(data, "heroEyebrow")}
         </p>
-        <h1 data-demo-target="website-headline" className="max-w-5xl text-6xl font-black uppercase leading-[0.9] tracking-tight text-white md:text-8xl lg:text-[8.5rem]">
+        <h1 data-demo-target="website-headline" className="max-w-5xl break-words text-4xl font-black uppercase leading-[0.95] tracking-tight text-white sm:text-6xl md:text-7xl lg:text-8xl">
           {getValue(data, "heroTitle")}
         </h1>
 
@@ -305,7 +305,7 @@ function Hero({
             data-demo-target="website-hero-image"
             src={getValue(data, "heroImage")}
             alt=""
-            className="h-[420px] w-full object-cover md:h-[560px]"
+            className="h-64 w-full object-cover sm:h-[420px] md:h-[560px]"
           />
         </div>
 
@@ -413,7 +413,7 @@ function WorkSection({ data }: { data: Record<string, any> }) {
                 alt={work.title}
                 className={cx(
                   "w-full object-cover transition duration-700 group-hover:scale-105",
-                  work.big ? "h-[360px] md:h-[480px]" : "h-[360px]",
+                  work.big ? "h-56 sm:h-[360px] md:h-[480px]" : "h-56 sm:h-[360px]",
                 )}
               />
               <div className="absolute inset-0 bg-gradient-to-t from-[#0a0a0a] via-[#0a0a0a]/20 to-transparent" />
@@ -422,7 +422,7 @@ function WorkSection({ data }: { data: Record<string, any> }) {
                   <span className="inline-flex rounded-full bg-[#c3ff00] px-3 py-1 text-xs font-black uppercase text-[#0a0a0a]">
                     {work.tag}
                   </span>
-                  <h3 className="mt-3 text-3xl font-black uppercase text-white">{work.title}</h3>
+                  <h3 className="mt-3 break-words text-xl font-black uppercase text-white sm:text-2xl md:text-3xl">{work.title}</h3>
                 </div>
                 <span className="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-white text-[#0a0a0a] transition duration-500 group-hover:rotate-45">
                   ↗
@@ -579,23 +579,23 @@ function ContactSection({
             ))}
           </div>
         </div>
-        <form className="m-4 rounded-[28px] border border-white/8 bg-[#0a0a0a] p-6 lg:m-6 lg:p-8" data-bizuply-block="lead-form" data-bizuply-crm-lead="true" data-bizuply-form-builder="true" data-bizuply-form-skin="template" data-demo-target="website-lead-form" data-bizuply-form-id="studiora-contact-2" data-bizuply-success-message={tx("תודה! קיבלנו את הפנייה ונחזור אלייך בהקדם.")}>
+        <form className="m-4 rounded-[28px] border border-white/8 bg-[#0a0a0a] p-6 lg:m-6 lg:p-8" data-bizuply-block="lead-form" data-bizuply-crm-lead="true" data-bizuply-form-builder="true" data-bizuply-form-skin="template" data-demo-target="website-lead-form" data-bizuply-form-id="studiora-contact-2" data-bizuply-success-message={getValue(data, "formSuccess")}>
           <div className="grid gap-4">
             <input
               className="rounded-2xl border border-white/10 bg-white/5 px-5 py-4 text-start text-white outline-none transition placeholder:text-white/40 focus:border-[#c3ff00]"
-              placeholder={tx("שם / חברה")}
+              placeholder={getValue(data, "formNamePlaceholder")}
              name="name" data-bizuply-form-field-id="name" type="text" autoComplete="name" />
             <input
               className="rounded-2xl border border-white/10 bg-white/5 px-5 py-4 text-start text-white outline-none transition placeholder:text-white/40 focus:border-[#c3ff00]"
-              placeholder={tx("אימייל")}
+              placeholder={getValue(data, "formEmailPlaceholder")}
              name="email" data-bizuply-form-field-id="email" type="email" autoComplete="email" />
             <input
               className="rounded-2xl border border-white/10 bg-white/5 px-5 py-4 text-start text-white outline-none transition placeholder:text-white/40 focus:border-[#c3ff00]"
-              placeholder={tx("תקציב משוער")}
+              placeholder={getValue(data, "formBudgetPlaceholder")}
              name="other" data-bizuply-form-field-id="other" />
             <textarea
               className="min-h-32 rounded-2xl border border-white/10 bg-white/5 px-5 py-4 text-start text-white outline-none transition placeholder:text-white/40 focus:border-[#c3ff00]"
-              placeholder={tx("ספרו לנו על הפרויקט")}
+              placeholder={getValue(data, "formProjectPlaceholder")}
              name="message" data-bizuply-form-field-id="message"></textarea>
             <button
               type="submit"
@@ -625,7 +625,7 @@ function CtaFooter({
       <div className="mx-auto max-w-7xl rounded-[36px] bg-[#c3ff00] p-8 text-[#0a0a0a] lg:p-14">
         <div className="grid items-center gap-8 lg:grid-cols-[1.3fr_0.7fr]">
           <div>
-            <h2 className="max-w-3xl text-4xl font-black uppercase leading-[0.95] tracking-tight md:text-6xl">
+            <h2 className="max-w-3xl break-words text-3xl font-black uppercase leading-[0.95] tracking-tight sm:text-4xl md:text-6xl">
               {getValue(data, "ctaTitle")}
             </h2>
             <p className="mt-5 max-w-2xl text-lg font-medium leading-8 text-[#0a0a0a]/70">
@@ -655,7 +655,6 @@ function CtaFooter({
         <p>
           © {new Date().getFullYear()} {getValue(data, "brandName")}
         </p>
-        <p>{tx("תבנית Studiora · Bizuply Studio")}</p>
       </div>
     </footer>
   );
@@ -730,7 +729,7 @@ function SimplePage({
             <span className="h-1.5 w-1.5 rounded-full bg-[#c3ff00]" />
             {getValue(data, "brandName")}
           </p>
-          <h1 className="max-w-4xl text-6xl font-black uppercase leading-[0.9] tracking-tight text-white md:text-8xl">
+          <h1 className="max-w-4xl break-words text-4xl font-black uppercase leading-[0.95] tracking-tight text-white sm:text-6xl md:text-7xl">
             {getPageTitle(data, type)}
           </h1>
         </div>

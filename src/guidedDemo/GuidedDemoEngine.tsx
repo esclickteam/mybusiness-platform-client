@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import React, { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { useLocation, useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
@@ -365,8 +365,8 @@ export default function GuidedDemoEngine() {
 
   const layoutCard = useCallback(() => {
     const el = cardRef.current;
-    const h = el?.offsetHeight || 210;
-    const w = el?.offsetWidth || Math.min(420, window.innerWidth - 16);
+    const h = Math.max(el?.offsetHeight || 0, el?.scrollHeight || 0, 300);
+    const w = Math.max(el?.offsetWidth || 0, Math.min(420, window.innerWidth - 16));
     setCardPos(
       placeDemoCard(
         hole,
@@ -377,6 +377,37 @@ export default function GuidedDemoEngine() {
       )
     );
   }, [hole, step?.id]);
+
+  useLayoutEffect(() => {
+    const el = cardRef.current;
+    if (!el || !hole || !cardPos) return;
+    const rect = el.getBoundingClientRect();
+    const overlaps =
+      rect.left < hole.left + hole.width &&
+      rect.right > hole.left &&
+      rect.top < hole.top + hole.height &&
+      rect.bottom > hole.top;
+    if (!overlaps) return;
+    const width = Math.max(rect.width, 280);
+    const height = Math.max(rect.height, 240);
+    const maxLeft = Math.max(8, window.innerWidth - width - 8);
+    const maxTop = Math.max(8, window.innerHeight - height - 8);
+    const corners = [
+      { top: 8, left: 8, width },
+      { top: 8, left: maxLeft, width },
+      { top: maxTop, left: 8, width },
+      { top: maxTop, left: maxLeft, width },
+    ];
+    const clear = corners.find(
+      (corner) =>
+        corner.left + width <= hole.left ||
+        hole.left + hole.width <= corner.left ||
+        corner.top + height <= hole.top ||
+        hole.top + hole.height <= corner.top
+    );
+    if (!clear || (clear.top === cardPos.top && clear.left === cardPos.left)) return;
+    setCardPos(clear);
+  }, [cardPos, hole, step?.id]);
 
   const skipMissingTarget = useCallback(
     async (target?: string | null) => {

@@ -34,6 +34,7 @@ const APP_ROUTE_SEGMENTS = new Set([
   "marketer",
   "checkout",
   "guided-demo",
+  "demo",
   "change-password",
   "offer",
   "api",
@@ -41,6 +42,12 @@ const APP_ROUTE_SEGMENTS = new Set([
   "partner-materials",
   "onboarding",
 ]);
+
+/** Public entry for one guided-demo invitation. Must not be treated as the signed-in dashboard. */
+export function isGuidedDemoEntryPath(pathname) {
+  const { path } = splitMarketingLocale(pathname);
+  return /^\/demo\/[^/]+\/?$/.test(path);
+}
 
 export function isAppRoutePath(pathname) {
   const { path } = splitMarketingLocale(pathname);
