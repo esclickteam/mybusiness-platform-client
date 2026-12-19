@@ -27,6 +27,7 @@ import {
   resolveStepKind,
   isWebsiteEditorPath,
   isWebsiteEditorStayStep,
+  placeDemoCard,
   scrollTargetFullyVisible,
   targetLayoutKey,
   type HandPos,
@@ -74,86 +75,6 @@ function moduleProgress(session: any) {
       steps: modSteps,
     };
   });
-}
-
-function clamp(n: number, min: number, max: number) {
-  return Math.min(Math.max(n, min), max);
-}
-
-function overlaps(a: Hole, b: DOMRect, margin = 8) {
-  return !(
-    a.left + a.width + margin < b.left ||
-    b.right + margin < a.left ||
-    a.top + a.height + margin < b.top ||
-    b.bottom + margin < a.top
-  );
-}
-
-function placeCard(hole: Hole | null, cardW: number, cardH: number, preferBottom = false): CardPos {
-  const vw = window.innerWidth;
-  const vh = window.innerHeight;
-  const width = Math.min(cardW, vw - 16);
-  if (preferBottom || !hole) {
-    return { top: vh - cardH - 16, left: clamp((vw - width) / 2, 8, vw - width - 8), width };
-  }
-  const target = {
-    left: hole.left + 7,
-    top: hole.top + 7,
-    right: hole.left + hole.width - 7,
-    bottom: hole.top + hole.height - 7,
-    width: hole.width - 14,
-    height: hole.height - 14,
-  } as DOMRect;
-  const margin = 12;
-  const candidates: Array<{ side: string; score: number; pos: CardPos }> = [];
-  const sides = [
-    {
-      side: "right",
-      space: vw - target.right - margin,
-      pos: () => ({
-        left: target.right + margin,
-        top: clamp(target.top, 8, vh - cardH - 8),
-        width,
-      }),
-    },
-    {
-      side: "left",
-      space: target.left - margin,
-      pos: () => ({
-        left: target.left - width - margin,
-        top: clamp(target.top, 8, vh - cardH - 8),
-        width,
-      }),
-    },
-    {
-      side: "bottom",
-      space: vh - target.bottom - margin,
-      pos: () => ({
-        left: clamp(target.left + target.width / 2 - width / 2, 8, vw - width - 8),
-        top: target.bottom + margin,
-        width,
-      }),
-    },
-    {
-      side: "top",
-      space: target.top - margin,
-      pos: () => ({
-        left: clamp(target.left + target.width / 2 - width / 2, 8, vw - width - 8),
-        top: target.top - cardH - margin,
-        width,
-      }),
-    },
-  ];
-  for (const s of sides) {
-    const pos = s.pos();
-    const box: Hole = { ...pos, height: cardH };
-    if (pos.left >= 8 && pos.left + width <= vw - 8 && pos.top >= 8 && pos.top + cardH <= vh - 8) {
-      if (!overlaps(box, target)) candidates.push({ side: s.side, score: s.space, pos });
-    }
-  }
-  candidates.sort((a, b) => b.score - a.score);
-  if (candidates[0]) return candidates[0].pos;
-  return { top: clamp(target.bottom + margin, 8, vh - cardH - 8), left: clamp((vw - width) / 2, 8, vw - width - 8), width };
 }
 
 function nextStepInModule(session: any, step: any) {
@@ -446,7 +367,15 @@ export default function GuidedDemoEngine() {
     const el = cardRef.current;
     const h = el?.offsetHeight || 210;
     const w = el?.offsetWidth || Math.min(420, window.innerWidth - 16);
-    setCardPos(placeCard(hole, w, h, isWebsitePublishStep(step)));
+    setCardPos(
+      placeDemoCard(
+        hole,
+        w,
+        h,
+        { width: window.innerWidth, height: window.innerHeight },
+        isWebsitePublishStep(step)
+      )
+    );
   }, [hole, step?.id]);
 
   const skipMissingTarget = useCallback(

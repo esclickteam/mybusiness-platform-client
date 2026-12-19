@@ -30,6 +30,70 @@ function clamp(n: number, min: number, max: number) {
   return Math.min(Math.max(n, min), max);
 }
 
+export type CardPos = { top: number; left: number; width: number };
+
+function intersectionArea(
+  card: { left: number; top: number; width: number; height: number },
+  target: { left: number; top: number; right: number; bottom: number }
+) {
+  const width = Math.max(0, Math.min(card.left + card.width, target.right) - Math.max(card.left, target.left));
+  const height = Math.max(0, Math.min(card.top + card.height, target.bottom) - Math.max(card.top, target.top));
+  return width * height;
+}
+
+/** Keep the tour card on screen and off the highlighted control. */
+export function placeDemoCard(
+  hole: Hole | null,
+  cardW: number,
+  cardH: number,
+  viewport: { width: number; height: number },
+  preferBottom = false
+): CardPos {
+  const vw = viewport.width;
+  const vh = viewport.height;
+  const width = Math.min(cardW, Math.max(160, vw - 16));
+  const maxLeft = Math.max(8, vw - width - 8);
+  const maxTop = Math.max(8, vh - cardH - 8);
+  const pinnedBottom = {
+    top: maxTop,
+    left: clamp((vw - width) / 2, 8, maxLeft),
+    width,
+  };
+  if (preferBottom || !hole) return pinnedBottom;
+
+  const target = {
+    left: hole.left,
+    top: hole.top,
+    right: hole.left + hole.width,
+    bottom: hole.top + hole.height,
+  };
+  const gap = 16;
+  const seeds = [
+    { left: target.right + gap, top: target.top },
+    { left: target.left - width - gap, top: target.top },
+    { left: target.left + (target.right - target.left) / 2 - width / 2, top: target.bottom + gap },
+    { left: target.left + (target.right - target.left) / 2 - width / 2, top: target.top - cardH - gap },
+    { left: 8, top: 8 },
+    { left: maxLeft, top: 8 },
+    { left: 8, top: maxTop },
+    { left: maxLeft, top: maxTop },
+  ];
+  let best: { area: number; distance: number; pos: CardPos } | null = null;
+  for (const seed of seeds) {
+    const pos = {
+      left: clamp(seed.left, 8, maxLeft),
+      top: clamp(seed.top, 8, maxTop),
+      width,
+    };
+    const area = intersectionArea({ ...pos, height: cardH }, target);
+    const distance = Math.abs(pos.left - target.left) + Math.abs(pos.top - target.top);
+    if (!best || area < best.area || (area === best.area && distance < best.distance)) {
+      best = { area, distance, pos };
+    }
+  }
+  return best?.pos || pinnedBottom;
+}
+
 function isGiantContainer(
   rect: Pick<DOMRect, "width" | "height">,
   vw: number,
