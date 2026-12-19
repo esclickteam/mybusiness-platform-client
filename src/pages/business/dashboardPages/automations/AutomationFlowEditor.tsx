@@ -2961,6 +2961,29 @@ function EditorInner({
                     })}
                   </>
                 ) : null}
+                {["send_whatsapp_session", "send_sales_plan_link", "send_whatsapp_list"].includes(
+                  String(selectedNode.data?.actionKey || "")
+                ) ? (
+                  <label>
+                    {t("automations.editor.messageBody")}
+                    <textarea
+                      value={String(selectedNode.data?.body || "")}
+                      disabled={readOnly}
+                      onChange={(event) => updateSelectedData({ body: event.target.value })}
+                    />
+                  </label>
+                ) : null}
+                {String(selectedNode.data?.actionKey || "") === "send_whatsapp_list" ? (
+                  <label>
+                    {t("automations.editor.listButtonLabel")}
+                    <input
+                      value={String(selectedNode.data?.buttonLabel || "")}
+                      maxLength={20}
+                      disabled={readOnly}
+                      onChange={(event) => updateSelectedData({ buttonLabel: event.target.value })}
+                    />
+                  </label>
+                ) : null}
                 {String(selectedNode.data?.actionKey || "") === "wait_for_reply" ? (
                   <label>
                     {t("automations.editor.replyTimeoutHours")}
