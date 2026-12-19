@@ -91,7 +91,18 @@ export function placeDemoCard(
       best = { area, distance, pos };
     }
   }
-  return best?.pos || pinnedBottom;
+  const chosen = best?.pos || pinnedBottom;
+  const stillCovers = intersectionArea({ ...chosen, height: cardH }, target) > 0;
+  if (!stillCovers) return chosen;
+  const below = clamp(target.bottom + gap, 8, maxTop);
+  if (intersectionArea({ ...chosen, top: below, height: cardH }, target) === 0) {
+    return { ...chosen, top: below };
+  }
+  const above = clamp(target.top - cardH - gap, 8, maxTop);
+  if (intersectionArea({ ...chosen, top: above, height: cardH }, target) === 0) {
+    return { ...chosen, top: above };
+  }
+  return chosen;
 }
 
 function isGiantContainer(
