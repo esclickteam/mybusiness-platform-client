@@ -94,6 +94,7 @@ export default function CRMLeadCard({
   const [dealAmount, setDealAmount] = useState("");
   const [customValues, setCustomValues] = useState<Record<string, unknown>>({});
   const [status, setStatus] = useState("new");
+  const [stages, setStages] = useState<Array<{ key: string; label: string }>>([]);
   const [company, setCompany] = useState("");
   const [reloadToken, setReloadToken] = useState(0);
   const seenLeadId = useRef("");
@@ -152,6 +153,7 @@ export default function CRMLeadCard({
         setStatus(next.status || "new");
         setCustomValues(next.customValues || {});
         setFields(settings.leadCustomFields || []);
+        setStages(settings.pipelineStages || []);
         setTimeline(events);
         setDeals(dealRows);
       } catch (err) {
@@ -229,9 +231,12 @@ export default function CRMLeadCard({
   const name = lead.fullName || lead.name || t("crm.common.unnamedClient");
   const personalDirty =
     JSON.stringify(customValues) !== JSON.stringify(lead.customValues || {});
-  const statusLabel = t(`crm.leads.statuses.${lead.status || "new"}`, {
-    defaultValue: lead.status || "new",
-  });
+  const stageLabel = stages.find((stage) => stage.key === lead.stageKey)?.label || "";
+  const statusLabel =
+    stageLabel ||
+    t(`crm.leads.statuses.${lead.status || "new"}`, {
+      defaultValue: lead.status || "new",
+    });
 
   return (
     <div
@@ -732,6 +737,7 @@ function TimelineItem({ event, locale }: { event: TimelineEvent; locale: string 
     call: t("crm.workspace.logCall"),
     meeting: t("crm.workspace.meeting"),
     whatsapp_received: t("crm.workspace.whatsappReceived"),
+    whatsapp: t("crm.workspace.whatsappSent"),
   };
   const typeLabel = typeLabels[event.type] || event.type || t("crm.workspace.tabs.activity");
 

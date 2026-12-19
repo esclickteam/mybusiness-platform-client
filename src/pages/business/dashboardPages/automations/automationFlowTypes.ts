@@ -184,6 +184,9 @@ const ACTION_OPTION_DEFS: Array<Omit<ActionOption, "label">> = [
   { value: "create_crm_note", supported: true },
   { value: "whatsapp_template", supported: true },
   { value: "send_whatsapp_buttons", supported: true },
+  { value: "send_whatsapp_session", supported: true },
+  { value: "send_whatsapp_list", supported: true },
+  { value: "send_sales_plan_link", supported: true },
   { value: "wait_for_reply", supported: true },
   { value: "create_product_demo_link", supported: true },
   { value: "prepare_rep_demo", supported: true },
@@ -540,6 +543,27 @@ function buildRawFlowActionPalette(
       "send_whatsapp_buttons",
       t("automations.catalog.actionShort.send_whatsapp_buttons"),
       t("automations.catalog.actionDesc.send_whatsapp_buttons"),
+      true,
+      t
+    ),
+    actionItem(
+      "send_whatsapp_session",
+      t("automations.catalog.actionShort.send_whatsapp_session"),
+      t("automations.catalog.actionDesc.send_whatsapp_session"),
+      true,
+      t
+    ),
+    actionItem(
+      "send_whatsapp_list",
+      t("automations.catalog.actionShort.send_whatsapp_list"),
+      t("automations.catalog.actionDesc.send_whatsapp_list"),
+      true,
+      t
+    ),
+    actionItem(
+      "send_sales_plan_link",
+      t("automations.catalog.actionShort.send_sales_plan_link"),
+      t("automations.catalog.actionDesc.send_sales_plan_link"),
       true,
       t
     ),
@@ -950,7 +974,13 @@ export function nodeSummary(
   }
   if (type === "action") {
     const key = String(data.actionKey || "");
-    if (key === "send_whatsapp_buttons" || key === "wait_for_reply") {
+    if (
+      key === "send_whatsapp_buttons" ||
+      key === "send_whatsapp_session" ||
+      key === "send_whatsapp_list" ||
+      key === "send_sales_plan_link" ||
+      key === "wait_for_reply"
+    ) {
       return String(data.label || t(`automations.catalog.actions.${key}`));
     }
     if (key.startsWith("ai_")) {
