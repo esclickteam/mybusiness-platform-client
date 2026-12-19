@@ -966,7 +966,8 @@
         "wait_for_reply": "Wait for the customer's reply",
         "create_product_demo_link": "Create a product demo link",
         "prepare_rep_demo": "Schedule a demo with a rep",
-        "mark_whatsapp_opt_out": "Mark the lead as opted out of WhatsApp"
+        "mark_whatsapp_opt_out": "Mark the lead as opted out of WhatsApp",
+        "verify_sales_purchase": "Verify the selected plan purchase"
       },
       "actionShort": {
         "whatsapp_template": "WhatsApp",
@@ -1000,7 +1001,8 @@
         "wait_for_reply": "Wait for reply",
         "create_product_demo_link": "Demo link",
         "prepare_rep_demo": "Rep demo",
-        "mark_whatsapp_opt_out": "Opt out"
+        "mark_whatsapp_opt_out": "Opt out",
+        "verify_sales_purchase": "Verify purchase"
       },
       "actionDesc": {
         "whatsapp_template": "Sends a message template",
@@ -1034,7 +1036,8 @@
         "wait_for_reply": "Waits for a button click or a free-text reply",
         "create_product_demo_link": "Creates a real product demo link",
         "prepare_rep_demo": "Books from the live calendar or creates a callback task",
-        "mark_whatsapp_opt_out": "Stops future WhatsApp messages to this lead"
+        "mark_whatsapp_opt_out": "Stops future WhatsApp messages to this lead",
+        "verify_sales_purchase": "Checks that the selected plan purchase is verified"
       },
       "conditions": {
         "no_response": "No contact was made",

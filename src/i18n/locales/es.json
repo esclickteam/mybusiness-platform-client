@@ -968,7 +968,8 @@
         "wait_for_reply": "Esperar la respuesta del cliente",
         "create_product_demo_link": "Crear un enlace de demo",
         "prepare_rep_demo": "Agendar una demo con un representante",
-        "mark_whatsapp_opt_out": "Marcar que el lead no quiere WhatsApp"
+        "mark_whatsapp_opt_out": "Marcar que el lead no quiere WhatsApp",
+        "verify_sales_purchase": "Verificar la compra del plan elegido"
       },
       "actionShort": {
         "whatsapp_template": "WhatsApp",
@@ -1002,7 +1003,8 @@
         "wait_for_reply": "Esperar respuesta",
         "create_product_demo_link": "Enlace de demo",
         "prepare_rep_demo": "Demo con representante",
-        "mark_whatsapp_opt_out": "Baja"
+        "mark_whatsapp_opt_out": "Baja",
+        "verify_sales_purchase": "Verificar compra"
       },
       "actionDesc": {
         "whatsapp_template": "Envía una plantilla de mensaje",
@@ -1036,7 +1038,8 @@
         "wait_for_reply": "Espera un botón o una respuesta libre",
         "create_product_demo_link": "Crea un enlace real de demo",
         "prepare_rep_demo": "Usa el calendario real o crea una tarea de devolución",
-        "mark_whatsapp_opt_out": "Detiene futuros mensajes de WhatsApp a este lead"
+        "mark_whatsapp_opt_out": "Detiene futuros mensajes de WhatsApp a este lead",
+        "verify_sales_purchase": "Comprueba que la compra del plan elegido está verificada"
       },
       "conditions": {
         "no_response": "No se hizo contacto",
