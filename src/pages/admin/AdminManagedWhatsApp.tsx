@@ -275,6 +275,19 @@ function ManagedConnectionHealthPanel({
           {copy.expectedSystemUser}: 61596026369073
         </div>
         <div>
+          {copy.systemUserIdentity}:{" "}
+          {health?.systemUserIdentity?.sameUser === true
+            ? copy.systemUserSame
+            : health?.systemUserIdentity?.sameUser === false
+              ? copy.systemUserDifferent
+              : copy.systemUserUnproven}
+        </div>
+        {health?.systemUserIdentity?.reason ? (
+          <div style={{ color: "#64748b", fontSize: 12 }}>
+            {health.systemUserIdentity.reason}
+          </div>
+        ) : null}
+        <div>
           {copy.tokenValidity}: {formatTokenValidity(health, copy)}
         </div>
         <div>
@@ -833,8 +846,12 @@ export default function AdminManagedWhatsApp() {
   );
   const usSummary = fixedConnections.find((c) => c.connectionId === US_CONNECTION_ID);
   const usReady = isManagedConnectionReady(usSummary);
-  const canSend = usSummary?.sendReady === true;
-  const sendBlocked = connectionReady && usSummary?.sendPermissionOk === false;
+  const liveSendPermissionOk =
+    typeof status?.health?.sendPermissionOk === "boolean"
+      ? status.health.sendPermissionOk
+      : usSummary?.sendPermissionOk;
+  const canSend = usSummary?.sendReady === true && liveSendPermissionOk !== false;
+  const sendBlocked = connectionReady && liveSendPermissionOk === false;
   const showIlCredentialForm = false;
   // Show USA detail + PIN whenever credentials exist or active status needs registration —
   // never hide the PIN form behind a misleading "Not connected" card state.
@@ -1413,9 +1430,11 @@ export default function AdminManagedWhatsApp() {
                 health={status.health}
                 connectionReady={Boolean(status.connection?.connectionReady)}
                 sendPermissionOk={
-                  status.connections?.find(
-                    (conn) => conn.connectionId === US_CONNECTION_ID
-                  )?.sendPermissionOk
+                  typeof status.health?.sendPermissionOk === "boolean"
+                    ? status.health.sendPermissionOk
+                    : status.connections?.find(
+                        (conn) => conn.connectionId === US_CONNECTION_ID
+                      )?.sendPermissionOk
                 }
                 copy={copy}
               />
