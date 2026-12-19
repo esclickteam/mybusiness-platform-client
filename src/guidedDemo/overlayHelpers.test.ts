@@ -13,6 +13,7 @@ import {
   isWebsiteEditorStayStep,
   isWebsiteHeadlineStep,
   isWebsitePublishStep,
+  placeDemoCard,
 } from "./overlayHelpers";
 
 describe("guided demo hand orientation", () => {
@@ -231,5 +232,31 @@ describe("website editor stay", () => {
     expect(isWebsiteHeadlineStep({ target: "website-headline" })).toBe(true);
     expect(isWebsitePublishStep({ id: "site-publish" })).toBe(true);
     expect(isWebsitePublishStep({ target: "website-publish" })).toBe(true);
+  });
+});
+
+describe("placeDemoCard", () => {
+  const viewport = { width: 1440, height: 900 };
+  const card = { width: 420, height: 280 };
+
+  function overlaps(pos: { top: number; left: number; width: number }, hole: { top: number; left: number; width: number; height: number }) {
+    const cardBox = { left: pos.left, top: pos.top, right: pos.left + pos.width, bottom: pos.top + card.height };
+    const target = { left: hole.left, top: hole.top, right: hole.left + hole.width, bottom: hole.top + hole.height };
+    const width = Math.max(0, Math.min(cardBox.right, target.right) - Math.max(cardBox.left, target.left));
+    const height = Math.max(0, Math.min(cardBox.bottom, target.bottom) - Math.max(cardBox.top, target.top));
+    return width * height;
+  }
+
+  it("does not cover a wide row when the old centered fallback would", () => {
+    const hole = { top: 430, left: 80, width: 1280, height: 52 };
+    const pos = placeDemoCard(hole, card.width, card.height, viewport);
+    expect(overlaps(pos, hole)).toBe(0);
+    expect(pos.top + card.height).toBeLessThanOrEqual(viewport.height - 8);
+  });
+
+  it("keeps the card clear of a control on the right edge", () => {
+    const hole = { top: 480, left: 1180, width: 180, height: 36 };
+    const pos = placeDemoCard(hole, card.width, card.height, viewport);
+    expect(overlaps(pos, hole)).toBe(0);
   });
 });

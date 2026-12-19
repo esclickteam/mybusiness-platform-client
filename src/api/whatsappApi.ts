@@ -2012,6 +2012,7 @@ export async function replyWhatsAppConversation(
   return data as {
     success: boolean;
     log: WhatsAppMessageLog;
+    followUp?: WhatsAppMessageLog | null;
     providerMessageId?: string;
     demoSafe?: boolean;
     dryRun?: boolean;
