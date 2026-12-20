@@ -969,7 +969,8 @@
         "create_product_demo_link": "إنشاء رابط عرض توضيحي",
         "prepare_rep_demo": "جدولة عرض مع مندوب",
         "mark_whatsapp_opt_out": "تعليم العميل كرافض لواتساب",
-        "verify_sales_purchase": "التحقق من شراء الخطة المختارة"
+        "verify_sales_purchase": "التحقق من شراء الخطة المختارة",
+        "send_sms": "إرسال SMS"
       },
       "actionShort": {
         "whatsapp_template": "واتساب",
@@ -1004,7 +1005,8 @@
         "create_product_demo_link": "رابط العرض",
         "prepare_rep_demo": "عرض مع مندوب",
         "mark_whatsapp_opt_out": "إلغاء",
-        "verify_sales_purchase": "التحقق من الشراء"
+        "verify_sales_purchase": "التحقق من الشراء",
+        "send_sms": "SMS"
       },
       "actionDesc": {
         "whatsapp_template": "يرسل قالب رسالة",
@@ -1039,7 +1041,8 @@
         "create_product_demo_link": "ينشئ رابط عرض حقيقي",
         "prepare_rep_demo": "يستخدم التقويم الفعلي أو ينشئ مهمة معاودة اتصال",
         "mark_whatsapp_opt_out": "يوقف رسائل واتساب المستقبلية لهذا العميل",
-        "verify_sales_purchase": "يتحقق من أن شراء الخطة المختارة مؤكد"
+        "verify_sales_purchase": "يتحقق من أن شراء الخطة المختارة مؤكد",
+        "send_sms": "يرسل SMS إلى العميل المحتمل. اسم المرسل يُضبط على الخادم"
       },
       "conditions": {
         "no_response": "لم يتم التواصل",
@@ -5402,6 +5405,23 @@
         "logCall": "تسجيل مكالمة",
         "whatsappReceived": "رسالة WhatsApp واردة",
         "whatsappSent": "رسالة WhatsApp صادرة",
+        "smsTitle": "إرسال SMS",
+        "smsPlaceholder": "نص الرسالة",
+        "smsSender": "اسم المرسل: Bizuply",
+        "smsSend": "إرسال SMS",
+        "smsQueued": "تم تسليم الرسالة للمزود",
+        "smsFailed": "تعذر إرسال الرسالة",
+        "smsDisabled": "الإرسال الحي غير مفعّل على الخادم بعد",
+        "smsSent": "رسالة SMS صادرة",
+        "smsReceived": "رسالة SMS واردة",
+        "smsStatus": {
+          "claimed": "قيد التجهيز",
+          "queued": "في الانتظار",
+          "sent": "أُرسلت",
+          "delivered": "تم التسليم",
+          "failed": "فشلت",
+          "received": "واردة"
+        },
         "callNote": "ملخص المكالمة",
         "meeting": "اجتماع",
         "meetingTitle": "عنوان الاجتماع",

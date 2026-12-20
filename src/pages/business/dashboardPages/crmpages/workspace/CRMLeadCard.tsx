@@ -19,9 +19,11 @@ import {
   createDeal,
   createMeeting,
   fetchDeals,
+  fetchSmsCapability,
   fetchTimeline,
   fetchWorkspaceSettings,
   logCall,
+  sendLeadSms,
   patchLead,
   type CrmDeal,
   type LeadCustomField,
@@ -29,6 +31,11 @@ import {
   type WorkspaceLead,
 } from "./crmWorkspaceApi";
 import { leadSourceLabel } from "./leadSourceLabel";
+import { getBusinessIdFromPath } from "../../../../../utils/adminTenant";
+import {
+  getBizuplyWorkspaceMode,
+  getCachedBizuplyWorkspace,
+} from "../../../../../utils/bizuplyWorkspace";
 
 type TabKey =
   | "overview"
@@ -82,6 +89,10 @@ export default function CRMLeadCard({
   const [notice, setNotice] = useState("");
   const [saving, setSaving] = useState(false);
   const [note, setNote] = useState("");
+  const [smsText, setSmsText] = useState("");
+  const [smsAvailable, setSmsAvailable] = useState(false);
+  const [smsLive, setSmsLive] = useState(false);
+  const [smsSending, setSmsSending] = useState(false);
   const [taskText, setTaskText] = useState("");
   const [taskDue, setTaskDue] = useState("");
   const [callNote, setCallNote] = useState("");
@@ -107,6 +118,31 @@ export default function CRMLeadCard({
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
   }, [onClose]);
+
+  useEffect(() => {
+    const cached = getCachedBizuplyWorkspace();
+    const pathId = getBusinessIdFromPath();
+    const internal = Boolean(
+      cached?.internalWorkspace &&
+        cached.businessId &&
+        getBizuplyWorkspaceMode() === "workspace" &&
+        (!pathId || pathId === cached.businessId)
+    );
+    if (!internal) return undefined;
+    let cancelled = false;
+    fetchSmsCapability()
+      .then((capability) => {
+        if (cancelled) return;
+        setSmsAvailable(Boolean(capability?.available));
+        setSmsLive(Boolean(capability?.liveSendEnabled));
+      })
+      .catch(() => {
+        if (!cancelled) setSmsAvailable(false);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
   useEffect(() => {
     const onStep = (event: Event) => {
@@ -486,6 +522,45 @@ export default function CRMLeadCard({
 
           {tab === "activity" && (
             <div className="crm-pane">
+              {smsAvailable ? (
+                <section className="crm-composer">
+                  <label className="crm-field">
+                    <span>{t("crm.workspace.smsTitle")}</span>
+                    <textarea
+                      rows={3}
+                      value={smsText}
+                      onChange={(event) => setSmsText(event.target.value)}
+                      placeholder={t("crm.workspace.smsPlaceholder")}
+                    />
+                  </label>
+                  <p className="text-xs font-bold text-slate-500">{t("crm.workspace.smsSender")}</p>
+                  <button
+                    type="button"
+                    className="crm-secondary"
+                    disabled={!smsLive || smsSending || !smsText.trim()}
+                    onClick={() => {
+                      const requestId =
+                        typeof crypto !== "undefined" && crypto.randomUUID
+                          ? crypto.randomUUID()
+                          : `sms_${Date.now()}`;
+                      setSmsSending(true);
+                      void sendLeadSms(lead._id, smsText.trim(), requestId)
+                        .then(async () => {
+                          setSmsText("");
+                          setTimeline(await fetchTimeline(lead._id));
+                          flash(t("crm.workspace.smsQueued"));
+                        })
+                        .catch((sendError: unknown) => {
+                          setError(getApiErrorMessage(sendError, t("crm.workspace.smsFailed")));
+                        })
+                        .finally(() => setSmsSending(false));
+                    }}
+                  >
+                    {smsSending ? t("crm.common.saving") : t("crm.workspace.smsSend")}
+                  </button>
+                  {!smsLive ? <p className="text-xs font-bold text-slate-500">{t("crm.workspace.smsDisabled")}</p> : null}
+                </section>
+              ) : null}
               <section className="crm-composer">
                 <label className="crm-field">
                   <span>{t("crm.common.note")}</span>
@@ -752,13 +827,17 @@ function TimelineItem({ event, locale }: { event: TimelineEvent; locale: string 
     meeting: t("crm.workspace.meeting"),
     whatsapp_received: t("crm.workspace.whatsappReceived"),
     whatsapp: t("crm.workspace.whatsappSent"),
+    sms: t("crm.workspace.smsSent"),
+    sms_received: t("crm.workspace.smsReceived"),
   };
+  const statusKey = event.smsStatus ? `crm.workspace.smsStatus.${event.smsStatus}` : "";
+  const statusLabel = statusKey && t(statusKey) !== statusKey ? t(statusKey) : "";
   const typeLabel = typeLabels[event.type] || event.type || t("crm.workspace.tabs.activity");
 
   return (
     <li>
       <p className="crm-timeline-meta">
-        <span>{typeLabel}</span>
+        <span>{typeLabel}{statusLabel ? ` · ${statusLabel}` : ""}</span>
         <time>{valid ? when.toLocaleString(locale) : ""}</time>
         <span>{event.actor || t("crm.common.systemUser")}</span>
         {event.callOutcome ? <span>{t(`crm.workspace.callOutcomes.${event.callOutcome}`)}</span> : null}

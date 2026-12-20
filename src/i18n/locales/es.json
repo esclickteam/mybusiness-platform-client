@@ -969,7 +969,8 @@
         "create_product_demo_link": "Crear un enlace de demo",
         "prepare_rep_demo": "Agendar una demo con un representante",
         "mark_whatsapp_opt_out": "Marcar que el lead no quiere WhatsApp",
-        "verify_sales_purchase": "Verificar la compra del plan elegido"
+        "verify_sales_purchase": "Verificar la compra del plan elegido",
+        "send_sms": "Enviar SMS"
       },
       "actionShort": {
         "whatsapp_template": "WhatsApp",
@@ -1004,7 +1005,8 @@
         "create_product_demo_link": "Enlace de demo",
         "prepare_rep_demo": "Demo con representante",
         "mark_whatsapp_opt_out": "Baja",
-        "verify_sales_purchase": "Verificar compra"
+        "verify_sales_purchase": "Verificar compra",
+        "send_sms": "SMS"
       },
       "actionDesc": {
         "whatsapp_template": "Envía una plantilla de mensaje",
@@ -1039,7 +1041,8 @@
         "create_product_demo_link": "Crea un enlace real de demo",
         "prepare_rep_demo": "Usa el calendario real o crea una tarea de devolución",
         "mark_whatsapp_opt_out": "Detiene futuros mensajes de WhatsApp a este lead",
-        "verify_sales_purchase": "Comprueba que la compra del plan elegido está verificada"
+        "verify_sales_purchase": "Comprueba que la compra del plan elegido está verificada",
+        "send_sms": "Envía un SMS al lead. El nombre del remitente se define en el servidor"
       },
       "conditions": {
         "no_response": "No se hizo contacto",
@@ -5402,6 +5405,23 @@
         "logCall": "Registrar llamada",
         "whatsappReceived": "Mensaje de WhatsApp entrante",
         "whatsappSent": "Mensaje de WhatsApp saliente",
+        "smsTitle": "Enviar SMS",
+        "smsPlaceholder": "Mensaje para el lead",
+        "smsSender": "Remitente: Bizuply",
+        "smsSend": "Enviar SMS",
+        "smsQueued": "El SMS se entregó al proveedor",
+        "smsFailed": "No se pudo enviar el SMS",
+        "smsDisabled": "El envío en vivo todavía no está activado en el servidor",
+        "smsSent": "SMS saliente",
+        "smsReceived": "SMS entrante",
+        "smsStatus": {
+          "claimed": "Preparando",
+          "queued": "En cola",
+          "sent": "Enviado",
+          "delivered": "Entregado",
+          "failed": "Fallido",
+          "received": "Recibido"
+        },
         "callNote": "Resumen de la llamada",
         "meeting": "Reunión",
         "meetingTitle": "Título de la reunión",
