@@ -115,7 +115,25 @@ export type TimelineEvent = {
   actor?: string;
   text?: string;
   callOutcome?: string;
+  smsStatus?: string;
 };
+
+export async function fetchSmsCapability() {
+  const { data } = await API.get("/crm/workspace/sms/capability");
+  return data as { success: boolean; available: boolean; sender: string; liveSendEnabled: boolean };
+}
+
+export async function sendLeadSms(leadId: string, text: string, clientRequestId: string) {
+  const { data } = await API.post(`/crm/workspace/leads/${leadId}/sms`, {
+    text,
+    clientRequestId,
+  });
+  return data as {
+    success: boolean;
+    deduplicated?: boolean;
+    message?: { id: string; status: string; providerMessageId: string; from: string };
+  };
+}
 
 export async function fetchWorkspaceSettings() {
   const { data } = await API.get("/crm/workspace/settings");

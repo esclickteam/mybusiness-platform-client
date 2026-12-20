@@ -168,6 +168,8 @@ export type ActionOption = {
   customerVisible?: boolean;
   /** Duplicate UI key; kept for label lookup of existing graphs. */
   aliasOf?: string;
+  /** Shown only inside the internal Bizuply workspace. */
+  internalOnly?: boolean;
 };
 
 const ACTION_OPTION_DEFS: Array<Omit<ActionOption, "label">> = [
@@ -192,6 +194,7 @@ const ACTION_OPTION_DEFS: Array<Omit<ActionOption, "label">> = [
   { value: "prepare_rep_demo", supported: true },
   { value: "mark_whatsapp_opt_out", supported: true },
   { value: "verify_sales_purchase", supported: true },
+  { value: "send_sms", supported: true, internalOnly: true, customerVisible: false },
   {
     value: "send_whatsapp",
     supported: true,
@@ -252,9 +255,15 @@ export function isCustomerFacingAction(option: ActionOption): boolean {
 }
 
 export function listCustomerActionOptions(
-  t: TranslateFn = i18n.t.bind(i18n)
+  t: TranslateFn = i18n.t.bind(i18n),
+  options: { internalWorkspace?: boolean } = {}
 ): ActionOption[] {
-  return getActionOptions(t).filter(isCustomerFacingAction);
+  return getActionOptions(t).filter((option) => {
+    if (option.internalOnly) {
+      return Boolean(options.internalWorkspace) && option.supported === true && !option.aliasOf;
+    }
+    return isCustomerFacingAction(option);
+  });
 }
 
 export function findActionOption(
@@ -267,9 +276,10 @@ export function findActionOption(
 /** Inspector choices: unique supported actions, plus the current key if a legacy graph still uses it. */
 export function listInspectorActionOptions(
   currentKey?: string,
-  t: TranslateFn = i18n.t.bind(i18n)
+  t: TranslateFn = i18n.t.bind(i18n),
+  options: { internalWorkspace?: boolean } = {}
 ): ActionOption[] {
-  const visible = listCustomerActionOptions(t);
+  const visible = listCustomerActionOptions(t, options);
   const current = String(currentKey || "").trim();
   if (!current || visible.some((entry) => entry.value === current)) {
     return visible;
@@ -389,6 +399,10 @@ function actionItem(
 ): PaletteItem {
   const defaults: Record<string, unknown> = { label, actionKey: key, templateId: "" };
   if (key.startsWith("ai_")) { Object.assign(defaults, { criteria: t("automations.catalog.palette.aiCriteriaDefault"), scoreMin: 1, scoreMax: 10, threshold: 7, createTask: true, extraInstructions: "" }); }
+  if (key === "send_sms") {
+    defaults.body = "";
+    defaults.from = "Bizuply";
+  }
   if (key === "send_gmail" || key === "send_outlook" || key === "send_email") {
     defaults.recipientType = "lead_email";
     defaults.subject = "";
@@ -604,6 +618,13 @@ function buildRawFlowActionPalette(
       t
     ),
     actionItem(
+      "send_sms",
+      t("automations.catalog.actionShort.send_sms"),
+      t("automations.catalog.actionDesc.send_sms"),
+      true,
+      t
+    ),
+    actionItem(
       "create_task",
       t("automations.catalog.actionShort.create_task"),
       t("automations.catalog.actionDesc.create_task"),
@@ -780,19 +801,26 @@ function applyActionSupport(item: PaletteItem): PaletteItem {
   return { ...item, supported, comingSoon: false };
 }
 
-function isCustomerFacingPaletteItem(item: PaletteItem): boolean {
+function isCustomerFacingPaletteItem(
+  item: PaletteItem,
+  options: { internalWorkspace?: boolean } = {}
+): boolean {
   if (item.type !== "action") return true;
   const option = findActionOption(item.key);
   if (!option) return item.supported !== false;
+  if (option.internalOnly) {
+    return Boolean(options.internalWorkspace) && option.supported === true;
+  }
   return isCustomerFacingAction(option);
 }
 
 export function getFlowActionPalette(
-  t: TranslateFn = i18n.t.bind(i18n)
+  t: TranslateFn = i18n.t.bind(i18n),
+  options: { internalWorkspace?: boolean } = {}
 ): PaletteItem[] {
   return buildRawFlowActionPalette(t)
     .map(applyActionSupport)
-    .filter(isCustomerFacingPaletteItem);
+    .filter((item) => isCustomerFacingPaletteItem(item, options));
 }
 
 export const FLOW_ACTION_PALETTE: PaletteItem[] = getFlowActionPalette();
@@ -987,6 +1015,7 @@ export function nodeSummary(
       key === "send_whatsapp_session" ||
       key === "send_whatsapp_list" ||
       key === "send_sales_plan_link" ||
+      key === "send_sms" ||
       key === "wait_for_reply"
     ) {
       return String(data.label || t(`automations.catalog.actions.${key}`));

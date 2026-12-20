@@ -967,7 +967,8 @@
         "create_product_demo_link": "Create a product demo link",
         "prepare_rep_demo": "Schedule a demo with a rep",
         "mark_whatsapp_opt_out": "Mark the lead as opted out of WhatsApp",
-        "verify_sales_purchase": "Verify the selected plan purchase"
+        "verify_sales_purchase": "Verify the selected plan purchase",
+        "send_sms": "Send an SMS"
       },
       "actionShort": {
         "whatsapp_template": "WhatsApp",
@@ -1002,7 +1003,8 @@
         "create_product_demo_link": "Demo link",
         "prepare_rep_demo": "Rep demo",
         "mark_whatsapp_opt_out": "Opt out",
-        "verify_sales_purchase": "Verify purchase"
+        "verify_sales_purchase": "Verify purchase",
+        "send_sms": "SMS"
       },
       "actionDesc": {
         "whatsapp_template": "Sends a message template",
@@ -1037,7 +1039,8 @@
         "create_product_demo_link": "Creates a real product demo link",
         "prepare_rep_demo": "Books from the live calendar or creates a callback task",
         "mark_whatsapp_opt_out": "Stops future WhatsApp messages to this lead",
-        "verify_sales_purchase": "Checks that the selected plan purchase is verified"
+        "verify_sales_purchase": "Checks that the selected plan purchase is verified",
+        "send_sms": "Sends an SMS to the lead. The sender name is set on the server"
       },
       "conditions": {
         "no_response": "No contact was made",
@@ -4690,6 +4693,23 @@
       "logCall": "Log call",
       "whatsappReceived": "Incoming WhatsApp message",
       "whatsappSent": "Outgoing WhatsApp message",
+      "smsTitle": "Send SMS",
+      "smsPlaceholder": "Message to the lead",
+      "smsSender": "Sender name: Bizuply",
+      "smsSend": "Send SMS",
+      "smsQueued": "The SMS was handed to the provider",
+      "smsFailed": "The SMS could not be sent",
+      "smsDisabled": "Live sending is not armed on the server yet",
+      "smsSent": "Outgoing SMS",
+      "smsReceived": "Incoming SMS",
+      "smsStatus": {
+        "claimed": "Preparing",
+        "queued": "Queued",
+        "sent": "Sent",
+        "delivered": "Delivered",
+        "failed": "Failed",
+        "received": "Received"
+      },
       "callNote": "Call summary",
       "meeting": "Meeting",
       "meetingTitle": "Meeting title",

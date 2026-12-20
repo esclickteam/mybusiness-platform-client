@@ -4,6 +4,7 @@ import {
   ACTION_OPTIONS,
   FLOW_ACTION_PALETTE,
   findActionOption,
+  getFlowActionPalette,
   isCustomerFacingAction,
   listCustomerActionOptions,
   listInspectorActionOptions,
@@ -106,6 +107,18 @@ describe("automation action catalog", () => {
     const legacy = listInspectorActionOptions("send_email");
     expect(legacy.some((row) => row.value === "send_email")).toBe(true);
     expect(legacy.filter((row) => row.value === "send_email")).toHaveLength(1);
+  });
+
+  it("keeps SMS out of customer workspaces and shows it for the internal workspace", () => {
+    expect(paletteActionKeys()).not.toContain("send_sms");
+    expect(listCustomerActionOptions().some((row) => row.value === "send_sms")).toBe(false);
+    const internal = getFlowActionPalette(i18n.t.bind(i18n), { internalWorkspace: true })
+      .filter((item) => item.type === "action")
+      .map((item) => item.key);
+    expect(internal).toContain("send_sms");
+    expect(listCustomerActionOptions(i18n.t.bind(i18n), { internalWorkspace: true }).some(
+      (row) => row.value === "send_sms"
+    )).toBe(true);
   });
 
   it("keeps alias rows only for label lookup of existing graphs", () => {

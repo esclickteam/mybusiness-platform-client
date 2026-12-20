@@ -4,10 +4,11 @@ import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
 
 const apiGet = vi.fn();
+const apiPost = vi.fn();
 vi.mock("@api", () => ({
   default: {
     get: (...args: unknown[]) => apiGet(...args),
-    post: vi.fn(),
+    post: (...args: unknown[]) => apiPost(...args),
     patch: vi.fn(),
     put: vi.fn(),
     delete: vi.fn(),
@@ -113,6 +114,8 @@ const sampleLead = {
 describe("CRMLeadsWorkspace isolated UI", () => {
   beforeEach(() => {
     sessionStorage.clear();
+    localStorage.removeItem("bizuplyAdminWorkspaceMode");
+    localStorage.removeItem("bizuplyWorkspaceContext");
     vi.clearAllMocks();
     window.confirm = vi.fn(() => true);
     fetchWorkspaceLeads.mockResolvedValue({
@@ -201,6 +204,43 @@ describe("CRMLeadsWorkspace isolated UI", () => {
     expect(await screen.findByText("עיצוב")).toBeInTheDocument();
     fireEvent.click(screen.getByText("crm.workspace.tabs.activity"));
     expect(screen.getByText("crm.workspace.logCall")).toBeInTheDocument();
+  });
+
+  it("shows manual SMS for the internal workspace and keeps the sender on the server", async () => {
+    localStorage.setItem("bizuplyAdminWorkspaceMode", "workspace");
+    localStorage.setItem(
+      "bizuplyWorkspaceContext",
+      JSON.stringify({ businessId: "64f0000000000000000000aa", internalWorkspace: true })
+    );
+    apiGet.mockImplementation((url: string) => {
+      if (String(url).includes("/sms/capability")) {
+        return Promise.resolve({
+          data: { available: true, sender: "Bizuply", liveSendEnabled: true },
+        });
+      }
+      return Promise.resolve({
+        data: { lead: { ...sampleLead, details: [], activities: [] } },
+      });
+    });
+    apiPost.mockResolvedValue({
+      data: { success: true, message: { status: "queued", from: "Bizuply" } },
+    });
+    renderWorkspace();
+    fireEvent.click(await screen.findByText("Ada Lovelace"));
+    fireEvent.click(await screen.findByText("crm.workspace.tabs.activity"));
+    expect(await screen.findByText("crm.workspace.smsSender")).toBeInTheDocument();
+    fireEvent.change(screen.getByPlaceholderText("crm.workspace.smsPlaceholder"), {
+      target: { value: "שלום" },
+    });
+    fireEvent.click(screen.getByText("crm.workspace.smsSend"));
+    await waitFor(() => {
+      expect(apiPost).toHaveBeenCalledWith(
+        "/crm/workspace/leads/64f0000000000000000000aa/sms",
+        expect.objectContaining({ text: "שלום", clientRequestId: expect.any(String) })
+      );
+    });
+    const body = JSON.stringify(apiPost.mock.calls);
+    expect(body).not.toMatch(/TELNYX_API_KEY|KEY_/);
   });
 
   it("shows an incoming WhatsApp activity separately from a note", async () => {

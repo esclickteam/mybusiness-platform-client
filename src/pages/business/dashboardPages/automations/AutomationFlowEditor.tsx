@@ -49,6 +49,7 @@ import {
   shouldIgnoreCanvasPickerClose,
 } from "./automation-builder/toolbarAddStep";
 import { toast } from "react-toastify";
+import { isBizuplyWorkspaceBusinessId } from "../../../../utils/bizuplyWorkspace";
 import { Link, useLocation, useNavigate, useSearchParams } from "react-router-dom";
 import {
   Loader2,
@@ -536,7 +537,11 @@ function EditorInner({
 }: Props) {
   const { t } = useTranslation();
   const dir = useLocaleDir();
-  const FLOW_ACTION_PALETTE = useMemo(() => getFlowActionPalette(t), [t]);
+  const internalWorkspace = isBizuplyWorkspaceBusinessId(businessId);
+  const FLOW_ACTION_PALETTE = useMemo(
+    () => getFlowActionPalette(t, { internalWorkspace }),
+    [t, internalWorkspace]
+  );
   const TYPE_META = useMemo(() => getTypeMeta(t), [t]);
   const CONDITION_OPTIONS = useMemo(() => getConditionOptions(t), [t]);
   const DELAY_UNITS = useMemo(() => getDelayUnits(t), [t]);
@@ -2915,7 +2920,8 @@ function EditorInner({
                   >
                     {listInspectorActionOptions(
                       String(selectedNode.data?.actionKey || ""),
-                      t
+                      t,
+                      { internalWorkspace }
                     ).map((o) => (
                       <option key={o.value} value={o.value}>
                         {o.label}
@@ -2961,7 +2967,7 @@ function EditorInner({
                     })}
                   </>
                 ) : null}
-                {["send_whatsapp_session", "send_sales_plan_link", "send_whatsapp_list"].includes(
+                {["send_whatsapp_session", "send_sales_plan_link", "send_whatsapp_list", "send_sms"].includes(
                   String(selectedNode.data?.actionKey || "")
                 ) ? (
                   <label>

@@ -967,7 +967,8 @@
         "create_product_demo_link": "קישור להדגמה במערכת",
         "prepare_rep_demo": "תיאום הדגמה עם נציג",
         "mark_whatsapp_opt_out": "סימון הסרה מוואטסאפ",
-        "verify_sales_purchase": "אימות רכישה"
+        "verify_sales_purchase": "אימות רכישה",
+        "send_sms": "שליחת SMS"
       },
       "actionShort": {
         "whatsapp_template": "וואטסאפ",
@@ -1002,7 +1003,8 @@
         "create_product_demo_link": "קישור הדגמה",
         "prepare_rep_demo": "הדגמה עם נציג",
         "mark_whatsapp_opt_out": "הסרה",
-        "verify_sales_purchase": "אימות רכישה"
+        "verify_sales_purchase": "אימות רכישה",
+        "send_sms": "SMS"
       },
       "actionDesc": {
         "whatsapp_template": "שולח תבנית הודעה",
@@ -1037,7 +1039,8 @@
         "create_product_demo_link": "יוצר קישור הדגמה אמיתי מהמערכת",
         "prepare_rep_demo": "קובע לפי היומן החי או יוצר משימת חזרה",
         "mark_whatsapp_opt_out": "מפסיק הודעות וואטסאפ עתידיות לליד",
-        "verify_sales_purchase": "בודק שהרכישה של המסלול שנבחר אומתה במערכת"
+        "verify_sales_purchase": "בודק שהרכישה של המסלול שנבחר אומתה במערכת",
+        "send_sms": "שולח SMS לליד. שם השולח נקבע בשרת"
       },
       "conditions": {
         "no_response": "לא נוצר קשר",
@@ -4690,6 +4693,23 @@
       "logCall": "תיעוד שיחה",
       "whatsappReceived": "הודעת WhatsApp נכנסת",
       "whatsappSent": "הודעת WhatsApp יוצאת",
+      "smsTitle": "שליחת SMS",
+      "smsPlaceholder": "תוכן ההודעה לליד",
+      "smsSender": "שם השולח: Bizuply",
+      "smsSend": "שליחת SMS",
+      "smsQueued": "ה-SMS נשלח לטיפול",
+      "smsFailed": "שליחת ה-SMS נכשלה",
+      "smsDisabled": "השליחה החיה עדיין לא הופעלה בשרת",
+      "smsSent": "הודעת SMS יוצאת",
+      "smsReceived": "הודעת SMS נכנסת",
+      "smsStatus": {
+        "claimed": "בהכנה",
+        "queued": "בתור",
+        "sent": "נשלח",
+        "delivered": "נמסר",
+        "failed": "נכשל",
+        "received": "התקבל"
+      },
       "callNote": "סיכום שיחה",
       "meeting": "פגישה",
       "meetingTitle": "כותרת פגישה",
