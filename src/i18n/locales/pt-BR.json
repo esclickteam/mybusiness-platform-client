@@ -3153,7 +3153,7 @@
       "monthly": {
         "name": "Bizuply Business mensal",
         "badge": "Flexível",
-        "description": "O sistema empresarial da Bizuply: painel, CRM, automações, WhatsApp e criação de sites. WhatsApp Business API é uma assinatura separada.",
+        "description": "O sistema empresarial da Bizuply: painel, CRM, automações, criação de sites e conexão de WhatsApp incluída no preço. O plano independente de WhatsApp Business API é só para os módulos de API.",
         "note": "Cobrança mensal renovável",
         "button": "Começar mensal",
         "pricePeriod": "/mês",
@@ -3163,7 +3163,7 @@
           "2": "Gestão de leads e clientes",
           "3": "Automações e bots",
           "4": "Gestão de campanhas na Meta",
-          "5": "Conexão e operação do WhatsApp e caixa de mensagens sem taxa extra da Bizuply, conforme a elegibilidade existente. WhatsApp Business API é uma assinatura separada",
+          "5": "A conexão do WhatsApp e a caixa de entrada estão incluídas, sem taxa extra da Bizuply. Não é o plano independente de WhatsApp Business API. As cobranças de mensagens da Meta não estão incluídas",
           "6": "Criação de sites",
           "7": "Central de ajuda"
         }
@@ -3171,7 +3171,7 @@
       "yearly": {
         "name": "Bizuply Business anual",
         "badge": "Melhor valor",
-        "description": "As mesmas capacidades do Bizuply Business mensal, com preço anual reduzido. WhatsApp Business API é uma assinatura separada.",
+        "description": "As mesmas capacidades do Bizuply Business mensal, incluindo a conexão do WhatsApp, com preço anual reduzido. O plano independente de WhatsApp Business API é um produto separado.",
         "note": "Cobrança anual renovável · economize {{savings}} por ano — equivale a dois meses grátis",
         "button": "Começar anual",
         "pricePeriod": "/ano",
@@ -3181,7 +3181,7 @@
           "2": "Gestão de leads e clientes",
           "3": "Automações e bots",
           "4": "Gestão de campanhas na Meta",
-          "5": "Conexão e operação do WhatsApp e caixa de mensagens sem taxa extra da Bizuply, conforme a elegibilidade existente. WhatsApp Business API é uma assinatura separada",
+          "5": "A conexão do WhatsApp e a caixa de entrada estão incluídas, sem taxa extra da Bizuply. Não é o plano independente de WhatsApp Business API. As cobranças de mensagens da Meta não estão incluídas",
           "6": "Criação de sites",
           "7": "Central de ajuda"
         }
@@ -3204,16 +3204,16 @@
       "whatsapp_api": {
         "name": "WhatsApp Business API",
         "badge": "Por número",
-        "description": "Assinatura da Bizuply para um número de WhatsApp conectado. As cobranças de mensagens da Meta não estão incluídas.",
+        "description": "Plano independente de US$ 29 por mês para cada número conectado, na mesma conta. CRM, automações e sites não estão incluídos. As cobranças de mensagens da Meta não estão incluídas.",
         "note": "A Meta cobra as mensagens entregues à parte, conforme a categoria e o país do destinatário. Não há teste grátis.",
         "button": "Abrir a assinatura do WhatsApp",
         "pricePeriod": "/mês por número",
         "metaLink": "Preços de mensagens da Meta",
         "features": {
-          "0": "Uma assinatura cobre um número conectado",
-          "1": "API, modelos, caixa de entrada e painel",
-          "2": "Outro número precisa da própria assinatura",
-          "3": "As cobranças da Meta não estão incluídas nos US$ 29"
+          "0": "US$ 29 por mês para cada número, na mesma assinatura",
+          "1": "Painel, API, caixa de entrada, modelos, números, chaves e webhooks",
+          "2": "Outro número soma US$ 29 à mesma assinatura, sem uma segunda assinatura",
+          "3": "CRM, automações, campanhas e sites não estão incluídos. As cobranças da Meta não estão incluídas"
         }
       }
     },
@@ -15449,7 +15449,7 @@
     "planYearly": "Plano de negócios - anualmente, faturado uma vez por ano",
     "planWebsite": "Só site — cobrança anual com renovação automática",
     "planCrm": "Somente CRM faturamento mensal",
-    "planWhatsapp": "WhatsApp Business API — US$ 29 por mês para cada número conectado",
+    "planWhatsapp": "WhatsApp Business API independente — US$ 29 por mês para cada número conectado, na mesma assinatura. Não é a conexão incluída no Business. As cobranças da Meta não estão incluídas",
     "heroOs": "sistema operacional",
     "heroBusiness": "do negócio",
     "headline": "Abra uma conta no",

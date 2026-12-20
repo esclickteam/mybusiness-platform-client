@@ -43,9 +43,10 @@ describe("pricing page cards", () => {
 
   it("says the Business connection is included and the API subscription is separate", () => {
     const monthly = PRICING_PACKAGES.find((item) => item.type === "monthly");
-    expect(monthly?.featuresEn.join(" ")).toContain("no extra Bizuply fee");
-    expect(monthly?.featuresEn.join(" ")).toContain("separate subscription");
     const whatsapp = PRICING_PAGE_PACKAGES.find((item) => item.type === "whatsapp_api");
+    expect(monthly?.featuresEn.join(" ")).toContain("no extra Bizuply fee");
+    expect(monthly?.featuresEn.join(" ")).toContain("not the standalone WhatsApp Business API");
+    expect(whatsapp?.featuresEn.join(" ")).toContain("same subscription");
     expect(whatsapp?.noteEn).toContain("separately");
     expect(whatsapp?.noteEn).toContain("no free trial");
   });
