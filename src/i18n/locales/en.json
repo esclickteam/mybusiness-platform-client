@@ -4789,6 +4789,7 @@
         "phone": "Phone",
         "email": "Email",
         "status": "Status",
+        "automation": "Automation",
         "source": "Source",
         "campaign": "Campaign",
         "form": "Form",
@@ -4796,6 +4797,14 @@
         "createdAt": "Created",
         "updatedAt": "Updated",
         "dealValue": "Deal value"
+      },
+      "automation": {
+        "active": "Active",
+        "waiting": "Waiting",
+        "completed": "Completed",
+        "paused": "Paused",
+        "failed": "Failed",
+        "not_started": "Not started"
       },
       "fieldTypes": {
         "text": "Text",

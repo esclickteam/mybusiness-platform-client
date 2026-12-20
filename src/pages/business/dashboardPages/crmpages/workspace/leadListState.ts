@@ -26,6 +26,7 @@ export const DEFAULT_COLUMNS = [
   "phone",
   "email",
   "status",
+  "automation",
   "dealValue",
   "source",
   "campaign",
@@ -90,8 +91,16 @@ export function loadLeadListState(businessId?: string): LeadListState {
     return {
       ...EMPTY_LEAD_LIST_STATE,
       ...parsed,
-      visibleColumns: insertColumnAfter(withDealValueColumn(parsed.visibleColumns), "company", "name"),
-      columnOrder: insertColumnAfter(mergeColumnOrder(parsed.columnOrder), "company", "name"),
+      visibleColumns: insertColumnAfter(
+        insertColumnAfter(withDealValueColumn(parsed.visibleColumns), "company", "name"),
+        "automation",
+        "status"
+      ),
+      columnOrder: insertColumnAfter(
+        insertColumnAfter(mergeColumnOrder(parsed.columnOrder), "company", "name"),
+        "automation",
+        "status"
+      ),
     };
   } catch {
     return { ...EMPTY_LEAD_LIST_STATE };

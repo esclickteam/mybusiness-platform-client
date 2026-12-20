@@ -33,6 +33,7 @@ import {
   type WorkspaceLead,
 } from "./crmWorkspaceApi";
 import { leadSourceLabel } from "./leadSourceLabel";
+import { automationRunLabel } from "./automationRunLabel";
 
 type TabKey =
   | "overview"
@@ -386,6 +387,9 @@ export default function CRMLeadCard({
             <span className="crm-chip">{lead.email || t("crm.common.noEmail")}</span>
             <span className="crm-chip">{leadSourceLabel(lead, t) || "—"}</span>
             <span className={`crm-status-pill is-${lead.status || "new"}`}>{statusLabel}</span>
+            <span className={`crm-automation is-${automationRunLabel(lead.automationRun, t).state}`}>
+              {automationRunLabel(lead.automationRun, t).text}
+            </span>
           </div>
           <div className="crm-file-actions">
             {lead.phone && (
@@ -471,6 +475,7 @@ export default function CRMLeadCard({
                 <Fact label={t("crm.common.phone")} value={lead.phone} ltr />
                 <Fact label={t("crm.common.email")} value={lead.email} />
                 <Fact label={t("crm.common.status")} value={statusLabel} />
+                <Fact label={t("crm.workspace.cols.automation", { defaultValue: "אוטומציה" })} value={automationRunLabel(lead.automationRun, t).text} />
                 <Fact label={t("crm.leads.table.agent")} value={lead.assignedToName || t("crm.leads.unassignedAgent")} />
                 <Fact label={t("crm.leads.table.source")} value={leadSourceLabel(lead, t)} />
               </div>
