@@ -4703,6 +4703,23 @@
       "smsQueued": "The SMS was handed to the provider",
       "smsFailed": "The SMS could not be sent",
       "smsDisabled": "Live sending is not armed on the server yet",
+      "smsButton": "SMS",
+      "smsPhone": "Phone number",
+      "smsUseApproved": "Approved text",
+      "smsConsentRecorded": "SMS consent is recorded",
+      "smsConsentMissing": "No recorded SMS consent",
+      "smsConsentOptedOut": "This lead opted out of SMS",
+      "smsConsentChannel": "How consent was given",
+      "smsConsentChannels": {
+        "call": "Phone call",
+        "written": "In writing",
+        "in_person": "In person"
+      },
+      "smsConsentNote": "What was agreed",
+      "smsConsentNotePlaceholder": "Who agreed, when, and in which words",
+      "smsRecordConsent": "Record consent",
+      "smsConsentSaved": "Consent was saved on the lead",
+      "smsConsentRequired": "Sending stays closed until consent that was actually given is recorded",
       "smsSent": "Outgoing SMS",
       "smsReceived": "Incoming SMS",
       "smsStatus": {

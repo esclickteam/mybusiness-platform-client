@@ -5,6 +5,7 @@ import {
   ExternalLink,
   Mail,
   MessageCircle,
+  MessageSquare,
   Phone,
   Plus,
   X,
@@ -23,6 +24,7 @@ import {
   fetchTimeline,
   fetchWorkspaceSettings,
   logCall,
+  recordLeadSmsConsent,
   sendLeadSms,
   patchLead,
   type CrmDeal,
@@ -31,11 +33,6 @@ import {
   type WorkspaceLead,
 } from "./crmWorkspaceApi";
 import { leadSourceLabel } from "./leadSourceLabel";
-import { getBusinessIdFromPath } from "../../../../../utils/adminTenant";
-import {
-  getBizuplyWorkspaceMode,
-  getCachedBizuplyWorkspace,
-} from "../../../../../utils/bizuplyWorkspace";
 
 type TabKey =
   | "overview"
@@ -67,6 +64,21 @@ function whatsappHref(phone?: string) {
   return digits ? `https://wa.me/${digits}` : "";
 }
 
+function smsConsentState(lead: WorkspaceLead | null) {
+  if (lead?.smsOptOut) return "opted_out" as const;
+  const consent = lead?.smsConsent;
+  const note = String(consent?.note || "").trim();
+  const channel = String(consent?.channel || "");
+  if (
+    consent?.granted &&
+    note.length >= 8 &&
+    (channel === "call" || channel === "written" || channel === "in_person")
+  ) {
+    return "recorded" as const;
+  }
+  return "missing" as const;
+}
+
 export default function CRMLeadCard({
   leadId,
   agents,
@@ -89,10 +101,15 @@ export default function CRMLeadCard({
   const [notice, setNotice] = useState("");
   const [saving, setSaving] = useState(false);
   const [note, setNote] = useState("");
+  const [smsOpen, setSmsOpen] = useState(false);
   const [smsText, setSmsText] = useState("");
+  const [approvedSmsText, setApprovedSmsText] = useState("");
   const [smsAvailable, setSmsAvailable] = useState(false);
   const [smsLive, setSmsLive] = useState(false);
   const [smsSending, setSmsSending] = useState(false);
+  const [smsRecording, setSmsRecording] = useState(false);
+  const [smsChannel, setSmsChannel] = useState("call");
+  const [smsConsentNote, setSmsConsentNote] = useState("");
   const [taskText, setTaskText] = useState("");
   const [taskDue, setTaskDue] = useState("");
   const [callNote, setCallNote] = useState("");
@@ -113,28 +130,25 @@ export default function CRMLeadCard({
 
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
-      if (event.key === "Escape") onClose();
+      if (event.key !== "Escape") return;
+      if (smsOpen) {
+        setSmsOpen(false);
+        return;
+      }
+      onClose();
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [onClose]);
+  }, [onClose, smsOpen]);
 
   useEffect(() => {
-    const cached = getCachedBizuplyWorkspace();
-    const pathId = getBusinessIdFromPath();
-    const internal = Boolean(
-      cached?.internalWorkspace &&
-        cached.businessId &&
-        getBizuplyWorkspaceMode() === "workspace" &&
-        (!pathId || pathId === cached.businessId)
-    );
-    if (!internal) return undefined;
     let cancelled = false;
     fetchSmsCapability()
       .then((capability) => {
         if (cancelled) return;
         setSmsAvailable(Boolean(capability?.available));
         setSmsLive(Boolean(capability?.liveSendEnabled));
+        setApprovedSmsText(String(capability?.approvedText || ""));
       })
       .catch(() => {
         if (!cancelled) setSmsAvailable(false);
@@ -142,7 +156,7 @@ export default function CRMLeadCard({
     return () => {
       cancelled = true;
     };
-  }, []);
+  }, [leadId]);
 
   useEffect(() => {
     const onStep = (event: Event) => {
@@ -176,6 +190,7 @@ export default function CRMLeadCard({
       setCompany("");
       setTimeline([]);
       setDeals([]);
+      setSmsOpen(false);
     }
 
     (async () => {
@@ -255,6 +270,57 @@ export default function CRMLeadCard({
     [deals]
   );
 
+  const recordConsent = async () => {
+    if (!recordReady || !lead) return;
+    setSmsRecording(true);
+    setError("");
+    try {
+      const saved = await recordLeadSmsConsent(lead._id, smsChannel, smsConsentNote.trim());
+      setLead((current) =>
+        current
+          ? {
+              ...current,
+              smsOptOut: Boolean(saved.smsOptOut),
+              smsConsent: {
+                granted: saved.smsConsent?.granted !== false,
+                channel: saved.smsConsent?.channel || smsChannel,
+                note: saved.smsConsent?.note || smsConsentNote.trim(),
+                recordedAt: saved.smsConsent?.recordedAt || new Date().toISOString(),
+                recordedBy: saved.smsConsent?.recordedBy || "",
+              },
+            }
+          : current
+      );
+      setSmsConsentNote("");
+      setTimeline(await fetchTimeline(lead._id));
+      flash(t("crm.workspace.smsConsentSaved"));
+    } catch (err) {
+      setError(getApiErrorMessage(err, t("crm.workspace.smsFailed")));
+    } finally {
+      setSmsRecording(false);
+    }
+  };
+
+  const sendSms = async () => {
+    if (!recordReady || !lead || !smsText.trim()) return;
+    const requestId =
+      typeof crypto !== "undefined" && crypto.randomUUID ? crypto.randomUUID() : `sms_${Date.now()}`;
+    setSmsSending(true);
+    setError("");
+    try {
+      await sendLeadSms(lead._id, smsText.trim(), requestId);
+      setSmsText("");
+      setSmsOpen(false);
+      setTab("activity");
+      setTimeline(await fetchTimeline(lead._id));
+      flash(t("crm.workspace.smsQueued"));
+    } catch (err) {
+      setError(getApiErrorMessage(err, t("crm.workspace.smsFailed")));
+    } finally {
+      setSmsSending(false);
+    }
+  };
+
   if (!recordReady || !lead) {
     return (
       <div
@@ -325,6 +391,11 @@ export default function CRMLeadCard({
                 <MessageCircle className="h-3.5 w-3.5" /> {t("crm.common.whatsapp")}
               </a>
             )}
+            {smsAvailable && lead.phone ? (
+              <button type="button" className="quick-btn" onClick={() => setSmsOpen(true)}>
+                <MessageSquare className="h-3.5 w-3.5" /> {t("crm.workspace.smsButton")}
+              </button>
+            ) : null}
             {lead.email && (
               <a className="quick-btn" href={`mailto:${lead.email}`}>
                 <Mail className="h-3.5 w-3.5" /> {t("crm.common.email")}
@@ -522,45 +593,6 @@ export default function CRMLeadCard({
 
           {tab === "activity" && (
             <div className="crm-pane">
-              {smsAvailable ? (
-                <section className="crm-composer">
-                  <label className="crm-field">
-                    <span>{t("crm.workspace.smsTitle")}</span>
-                    <textarea
-                      rows={3}
-                      value={smsText}
-                      onChange={(event) => setSmsText(event.target.value)}
-                      placeholder={t("crm.workspace.smsPlaceholder")}
-                    />
-                  </label>
-                  <p className="text-xs font-bold text-slate-500">{t("crm.workspace.smsSender")}</p>
-                  <button
-                    type="button"
-                    className="crm-secondary"
-                    disabled={!smsLive || smsSending || !smsText.trim()}
-                    onClick={() => {
-                      const requestId =
-                        typeof crypto !== "undefined" && crypto.randomUUID
-                          ? crypto.randomUUID()
-                          : `sms_${Date.now()}`;
-                      setSmsSending(true);
-                      void sendLeadSms(lead._id, smsText.trim(), requestId)
-                        .then(async () => {
-                          setSmsText("");
-                          setTimeline(await fetchTimeline(lead._id));
-                          flash(t("crm.workspace.smsQueued"));
-                        })
-                        .catch((sendError: unknown) => {
-                          setError(getApiErrorMessage(sendError, t("crm.workspace.smsFailed")));
-                        })
-                        .finally(() => setSmsSending(false));
-                    }}
-                  >
-                    {smsSending ? t("crm.common.saving") : t("crm.workspace.smsSend")}
-                  </button>
-                  {!smsLive ? <p className="text-xs font-bold text-slate-500">{t("crm.workspace.smsDisabled")}</p> : null}
-                </section>
-              ) : null}
               <section className="crm-composer">
                 <label className="crm-field">
                   <span>{t("crm.common.note")}</span>
@@ -768,6 +800,162 @@ export default function CRMLeadCard({
           )}
         </div>
         </div>
+        {smsOpen ? (
+          <SmsComposeDialog
+            phone={lead.phone || ""}
+            text={smsText}
+            approvedText={approvedSmsText}
+            live={smsLive}
+            sending={smsSending}
+            recording={smsRecording}
+            consentState={smsConsentState(lead)}
+            consent={lead.smsConsent}
+            channel={smsChannel}
+            consentNote={smsConsentNote}
+            onText={setSmsText}
+            onChannel={setSmsChannel}
+            onConsentNote={setSmsConsentNote}
+            onUseApproved={() => setSmsText(approvedSmsText)}
+            onRecord={() => void recordConsent()}
+            onSend={() => void sendSms()}
+            onClose={() => setSmsOpen(false)}
+          />
+        ) : null}
+      </div>
+    </div>
+  );
+}
+
+function SmsComposeDialog({
+  phone,
+  text,
+  approvedText,
+  live,
+  sending,
+  recording,
+  consentState,
+  consent,
+  channel,
+  consentNote,
+  onText,
+  onChannel,
+  onConsentNote,
+  onUseApproved,
+  onRecord,
+  onSend,
+  onClose,
+}: {
+  phone: string;
+  text: string;
+  approvedText: string;
+  live: boolean;
+  sending: boolean;
+  recording: boolean;
+  consentState: "missing" | "recorded" | "opted_out";
+  consent?: WorkspaceLead["smsConsent"];
+  channel: string;
+  consentNote: string;
+  onText: (value: string) => void;
+  onChannel: (value: string) => void;
+  onConsentNote: (value: string) => void;
+  onUseApproved: () => void;
+  onRecord: () => void;
+  onSend: () => void;
+  onClose: () => void;
+}) {
+  const { t } = useTranslation();
+  const canSend = live && consentState === "recorded" && Boolean(text.trim()) && !sending;
+  const statusKey =
+    consentState === "recorded"
+      ? "crm.workspace.smsConsentRecorded"
+      : consentState === "opted_out"
+        ? "crm.workspace.smsConsentOptedOut"
+        : "crm.workspace.smsConsentMissing";
+
+  return (
+    <div
+      className="crm-sms-layer"
+      role="presentation"
+      onMouseDown={(event) => {
+        event.stopPropagation();
+        if (event.target === event.currentTarget) onClose();
+      }}
+    >
+      <div
+        className="crm-sms-dialog"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="crm-sms-title"
+        onMouseDown={(event) => event.stopPropagation()}
+      >
+        <div className="crm-sms-dialog-head">
+          <h3 id="crm-sms-title">{t("crm.workspace.smsTitle")}</h3>
+          <button type="button" className="crm-close" onClick={onClose}>
+            {t("crm.common.close")}
+          </button>
+        </div>
+        <p className="crm-sms-fact">
+          <span>{t("crm.workspace.smsPhone")}</span>
+          <strong dir="ltr">{phone}</strong>
+        </p>
+        <p className="crm-sms-fact">
+          <span>{t("crm.workspace.smsSender")}</span>
+        </p>
+        <p className={`crm-sms-consent is-${consentState}`}>{t(statusKey)}</p>
+        {consentState === "recorded" ? (
+          <p className="crm-sms-note">
+            {t(`crm.workspace.smsConsentChannels.${consent?.channel || "call"}`)}
+            {consent?.note ? ` · ${consent.note}` : ""}
+          </p>
+        ) : null}
+        {consentState === "missing" ? (
+          <div className="crm-sms-consent-form">
+            <label className="crm-field">
+              <span>{t("crm.workspace.smsConsentChannel")}</span>
+              <select value={channel} onChange={(event) => onChannel(event.target.value)}>
+                <option value="call">{t("crm.workspace.smsConsentChannels.call")}</option>
+                <option value="written">{t("crm.workspace.smsConsentChannels.written")}</option>
+                <option value="in_person">{t("crm.workspace.smsConsentChannels.in_person")}</option>
+              </select>
+            </label>
+            <label className="crm-field">
+              <span>{t("crm.workspace.smsConsentNote")}</span>
+              <textarea
+                rows={3}
+                value={consentNote}
+                onChange={(event) => onConsentNote(event.target.value)}
+                placeholder={t("crm.workspace.smsConsentNotePlaceholder")}
+              />
+            </label>
+            <button
+              type="button"
+              className="crm-secondary"
+              disabled={recording || consentNote.trim().length < 8}
+              onClick={onRecord}
+            >
+              {recording ? t("crm.common.saving") : t("crm.workspace.smsRecordConsent")}
+            </button>
+          </div>
+        ) : null}
+        <label className="crm-field">
+          <span>{t("crm.workspace.smsPlaceholder")}</span>
+          <textarea
+            rows={6}
+            value={text}
+            onChange={(event) => onText(event.target.value)}
+            placeholder={t("crm.workspace.smsPlaceholder")}
+          />
+        </label>
+        <div className="crm-sms-actions">
+          <button type="button" className="crm-secondary" disabled={!approvedText} onClick={onUseApproved}>
+            {t("crm.workspace.smsUseApproved")}
+          </button>
+          <button type="button" className="quick-btn" disabled={!canSend} onClick={onSend}>
+            {sending ? t("crm.common.saving") : t("crm.workspace.smsSend")}
+          </button>
+        </div>
+        {!live ? <p className="crm-sms-note">{t("crm.workspace.smsDisabled")}</p> : null}
+        {consentState !== "recorded" ? <p className="crm-sms-note">{t("crm.workspace.smsConsentRequired")}</p> : null}
       </div>
     </div>
   );

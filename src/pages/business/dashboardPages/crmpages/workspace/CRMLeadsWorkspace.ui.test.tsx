@@ -1,6 +1,6 @@
 import React from "react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
 
 const apiGet = vi.fn();
@@ -206,41 +206,75 @@ describe("CRMLeadsWorkspace isolated UI", () => {
     expect(screen.getByText("crm.workspace.logCall")).toBeInTheDocument();
   });
 
-  it("shows manual SMS for the internal workspace and keeps the sender on the server", async () => {
-    localStorage.setItem("bizuplyAdminWorkspaceMode", "workspace");
-    localStorage.setItem(
-      "bizuplyWorkspaceContext",
-      JSON.stringify({ businessId: "64f0000000000000000000aa", internalWorkspace: true })
-    );
+  it("shows an SMS button beside call and WhatsApp and sends only after recorded consent", async () => {
+    let consented = false;
+    const approved = "היי, כאן צוות Bizuply";
     apiGet.mockImplementation((url: string) => {
       if (String(url).includes("/sms/capability")) {
         return Promise.resolve({
-          data: { available: true, sender: "Bizuply", liveSendEnabled: true },
+          data: { available: true, sender: "Bizuply", liveSendEnabled: true, approvedText: approved },
         });
       }
       return Promise.resolve({
-        data: { lead: { ...sampleLead, details: [], activities: [] } },
+        data: {
+          lead: {
+            ...sampleLead,
+            details: [],
+            activities: [],
+            smsConsent: consented
+              ? { granted: true, channel: "call", note: "אישר בשיחה לקבל SMS", recordedBy: "נועה" }
+              : undefined,
+          },
+        },
       });
     });
-    apiPost.mockResolvedValue({
-      data: { success: true, message: { status: "queued", from: "Bizuply" } },
+    apiPost.mockImplementation((url: string) => {
+      if (String(url).includes("/sms-consent")) {
+        consented = true;
+        return Promise.resolve({
+          data: {
+            success: true,
+            smsOptOut: false,
+            smsConsent: { granted: true, channel: "call", note: "אישר בשיחה לקבל SMS", recordedBy: "נועה" },
+          },
+        });
+      }
+      return Promise.resolve({
+        data: { success: true, message: { status: "queued", from: "Bizuply" } },
+      });
     });
     renderWorkspace();
     fireEvent.click(await screen.findByText("Ada Lovelace"));
-    fireEvent.click(await screen.findByText("crm.workspace.tabs.activity"));
-    expect(await screen.findByText("crm.workspace.smsSender")).toBeInTheDocument();
-    fireEvent.change(screen.getByPlaceholderText("crm.workspace.smsPlaceholder"), {
-      target: { value: "שלום" },
+    expect(await screen.findByText("crm.common.call")).toBeInTheDocument();
+    expect(screen.getByText("crm.common.whatsapp")).toBeInTheDocument();
+    fireEvent.click(await screen.findByText("crm.workspace.smsButton"));
+    const dialog = await screen.findByRole("dialog", { name: "crm.workspace.smsTitle" });
+    expect(within(dialog).getByText("0501111111")).toBeInTheDocument();
+    expect(within(dialog).getByText("crm.workspace.smsSender")).toBeInTheDocument();
+    expect(within(dialog).getByText("crm.workspace.smsConsentMissing")).toBeInTheDocument();
+    fireEvent.click(within(dialog).getByText("crm.workspace.smsUseApproved"));
+    expect(within(dialog).getByDisplayValue(approved)).toBeInTheDocument();
+    expect(within(dialog).getByText("crm.workspace.smsSend")).toBeDisabled();
+    fireEvent.change(within(dialog).getByPlaceholderText("crm.workspace.smsConsentNotePlaceholder"), {
+      target: { value: "אישר בשיחה לקבל SMS" },
     });
-    fireEvent.click(screen.getByText("crm.workspace.smsSend"));
+    fireEvent.click(within(dialog).getByText("crm.workspace.smsRecordConsent"));
+    await waitFor(() => {
+      expect(apiPost).toHaveBeenCalledWith(
+        "/crm/workspace/leads/64f0000000000000000000aa/sms-consent",
+        expect.objectContaining({ channel: "call", note: "אישר בשיחה לקבל SMS" })
+      );
+    });
+    fireEvent.click(await within(dialog).findByText("crm.workspace.smsSend"));
     await waitFor(() => {
       expect(apiPost).toHaveBeenCalledWith(
         "/crm/workspace/leads/64f0000000000000000000aa/sms",
-        expect.objectContaining({ text: "שלום", clientRequestId: expect.any(String) })
+        expect.objectContaining({ text: approved, clientRequestId: expect.any(String) })
       );
     });
-    const body = JSON.stringify(apiPost.mock.calls);
-    expect(body).not.toMatch(/TELNYX_API_KEY|KEY_/);
+    expect(JSON.stringify(apiPost.mock.calls)).not.toMatch(/TELNYX_API_KEY|KEY_/);
+    expect(screen.queryByText("crm.workspace.smsSend")).not.toBeInTheDocument();
+    expect(await screen.findByText("crm.workspace.tabs.activity")).toBeInTheDocument();
   });
 
   it("shows an incoming WhatsApp activity separately from a note", async () => {

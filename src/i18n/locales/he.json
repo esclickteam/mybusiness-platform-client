@@ -4703,6 +4703,23 @@
       "smsQueued": "ה-SMS נשלח לטיפול",
       "smsFailed": "שליחת ה-SMS נכשלה",
       "smsDisabled": "השליחה החיה עדיין לא הופעלה בשרת",
+      "smsButton": "SMS",
+      "smsPhone": "מספר הטלפון",
+      "smsUseApproved": "הנוסח המאושר",
+      "smsConsentRecorded": "יש הסכמה מתועדת לקבלת SMS",
+      "smsConsentMissing": "אין הסכמה מתועדת לקבלת SMS",
+      "smsConsentOptedOut": "הליד ביקש הסרה מ-SMS",
+      "smsConsentChannel": "איך ההסכמה התקבלה",
+      "smsConsentChannels": {
+        "call": "שיחת טלפון",
+        "written": "בכתב",
+        "in_person": "פגישה"
+      },
+      "smsConsentNote": "פירוט ההסכמה שהתקבלה",
+      "smsConsentNotePlaceholder": "מי אישר, מתי, ובאילו מילים",
+      "smsRecordConsent": "תיעוד ההסכמה",
+      "smsConsentSaved": "ההסכמה תועדה בכרטיס",
+      "smsConsentRequired": "אפשר לשלוח רק אחרי תיעוד הסכמה שהתקבלה בפועל",
       "smsSent": "הודעת SMS יוצאת",
       "smsReceived": "הודעת SMS נכנסת",
       "smsStatus": {
