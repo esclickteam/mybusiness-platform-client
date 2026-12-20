@@ -916,6 +916,9 @@
       "messageBody": "الرسالة",
       "buttonTitle": "زر {{n}}",
       "replyTimeoutHours": "ساعات انتظار الرد",
+      "replyPhrases": "عبارات الرد، مفصولة بفواصل",
+      "noteText": "نص الملاحظة",
+      "notificationText": "نص التنبيه",
       "listButtonLabel": "زر القائمة",
       "undo": "تراجع",
       "redo": "إعادة"

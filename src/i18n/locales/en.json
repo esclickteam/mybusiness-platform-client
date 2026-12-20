@@ -914,6 +914,9 @@
       "messageBody": "Message",
       "buttonTitle": "Button {{n}}",
       "replyTimeoutHours": "Hours to wait for a reply",
+      "replyPhrases": "Reply phrases, separated by commas",
+      "noteText": "Note text",
+      "notificationText": "Notification text",
       "listButtonLabel": "List button",
       "undo": "Undo",
       "redo": "Redo"
