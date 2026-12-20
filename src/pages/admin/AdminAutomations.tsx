@@ -84,6 +84,9 @@ export default function AdminAutomations() {
   const [publishMessageText, setPublishMessageText] = useState("");
   const [publishError, setPublishError] = useState("");
   const [salesStatus, setSalesStatus] = useState<SalesStatus | null>(null);
+  const [testScenario, setTestScenario] = useState("buttons");
+  const [testRunning, setTestRunning] = useState(false);
+  const [testMessage, setTestMessage] = useState("");
 
   useEffect(() => {
     let cancelled = false;
@@ -119,6 +122,63 @@ export default function AdminAutomations() {
       setPublishError("לא ניתן לקרוא את מצב אוטומציית המכירה");
     });
   }, [businessId, loadSalesStatus]);
+
+  const runSalesTest = async (scenario: string) => {
+    const confirmed = window.confirm(
+      "להריץ את מסלול הבדיקה על 0526850711 בגרסה שכבר פורסמה? לא תפורסם גרסה חדשה, היסטוריית ההרצות תישמר, ולידים אחרים לא יאופסו."
+    );
+    if (!confirmed) return;
+    setTestRunning(true);
+    setTestMessage("");
+    setPublishError("");
+    try {
+      const response = await API.post("/admin/platform-automations/bizuply-meta-sales-test-run", {
+        scenario,
+        reset: true,
+      });
+      const data = response.data || {};
+      if (!data.ok) {
+        setPublishError("הרצת הבדיקה לא התחילה.");
+      } else {
+        setTestMessage(
+          `הרצת בדיקה התחילה על גרסה ${data.versionNumber ?? ""} עבור 0526850711. מסלול: ${scenario}. הרצות בדיקה קודמות שבוטלו: ${(data.cancelled || []).length}. טיימרים שבוטלו: ${data.timersRemoved || 0}. לא פורסמה גרסה חדשה.`
+        );
+      }
+      await loadSalesStatus();
+    } catch (error: unknown) {
+      const data = (error as { response?: { data?: { error?: string; code?: string } } })?.response?.data;
+      setPublishError(data?.error || data?.code || "הרצת הבדיקה לא התחילה.");
+    } finally {
+      setTestRunning(false);
+    }
+  };
+
+  const stopSalesTest = async () => {
+    const confirmed = window.confirm(
+      "לבטל את הרצות הבדיקה הפעילות ואת הטיימרים של 0526850711? היסטוריית ההרצות תישמר, וגרסת המכירה תישאר פעילה."
+    );
+    if (!confirmed) return;
+    setTestRunning(true);
+    setTestMessage("");
+    setPublishError("");
+    try {
+      const response = await API.post("/admin/platform-automations/bizuply-meta-sales-test-stop");
+      const data = response.data || {};
+      if (!data.ok) {
+        setPublishError("ניקוי הרצת הבדיקה לא הושלם.");
+      } else {
+        setTestMessage(
+          `הרצות הבדיקה הפעילות של 0526850711 בוטלו: ${(data.cancelled || []).length}. טיימרים שבוטלו: ${data.timersRemoved || 0}. גרסה ${data.versionNumber ?? ""} נשארה פעילה.`
+        );
+      }
+      await loadSalesStatus();
+    } catch (error: unknown) {
+      const data = (error as { response?: { data?: { error?: string; code?: string } } })?.response?.data;
+      setPublishError(data?.error || data?.code || "ניקוי הרצת הבדיקה לא הושלם.");
+    } finally {
+      setTestRunning(false);
+    }
+  };
 
   const publishSales = async () => {
     const confirmed = window.confirm(
@@ -160,6 +220,46 @@ export default function AdminAutomations() {
           מעדכן את האוטומציה הקיימת בלבד. הרצה שהשלב שלה לא קיים בגרסה החדשה נשארת על הגרסה הקודמת.
         </span>
       </div>
+      <div className="mb-4 flex flex-wrap items-center gap-3" dir="rtl">
+        <label className="text-sm font-semibold text-slate-700" htmlFor="sales-test-scenario">
+          בדיקה ל-0526850711
+        </label>
+        <select
+          id="sales-test-scenario"
+          className="rounded-full border border-slate-300 bg-white px-3 py-2 text-sm"
+          value={testScenario}
+          onChange={(event) => setTestScenario(event.target.value)}
+          disabled={testRunning}
+        >
+          <option value="buttons">כפתורים</option>
+          <option value="question">שאלה חופשית</option>
+          <option value="plans">התאמת חבילה</option>
+          <option value="demo">הדגמה</option>
+          <option value="purchase">רכישה</option>
+          <option value="human">העברה לנציג</option>
+        </select>
+        <button
+          type="button"
+          className="rounded-full border border-[#075E54] px-4 py-2 text-sm font-bold text-[#075E54] disabled:opacity-60"
+          disabled={testRunning || !businessId}
+          onClick={() => void runSalesTest(testScenario)}
+        >
+          {testRunning ? "מריץ…" : "הרצת מסלול הבדיקה"}
+        </button>
+        <button
+          type="button"
+          className="rounded-full border border-slate-300 px-4 py-2 text-sm font-bold text-slate-700 disabled:opacity-60"
+          disabled={testRunning || !businessId}
+          onClick={() => void stopSalesTest()}
+        >
+          סיום וניקוי בדיקה
+        </button>
+      </div>
+      {testMessage ? (
+        <p className="mb-4 rounded-xl bg-sky-50 px-4 py-3 text-sm font-semibold text-sky-950" dir="rtl">
+          {testMessage}
+        </p>
+      ) : null}
       {publishMessageText ? (
         <p className="mb-4 rounded-xl bg-emerald-50 px-4 py-3 text-sm font-semibold text-emerald-950" dir="rtl">
           {publishMessageText}
