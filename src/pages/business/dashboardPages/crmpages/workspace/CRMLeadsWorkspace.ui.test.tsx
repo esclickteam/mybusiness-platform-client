@@ -206,7 +206,42 @@ describe("CRMLeadsWorkspace isolated UI", () => {
     expect(screen.getByText("crm.workspace.logCall")).toBeInTheDocument();
   });
 
-  it("shows an SMS button beside call and WhatsApp and sends only after recorded consent", async () => {
+  it("sends one Facebook inquiry SMS without a manual consent form", async () => {
+    const approved = "היי, כאן צוות Bizuply";
+    apiGet.mockImplementation((url: string) => {
+      if (String(url).includes("/sms/capability")) {
+        return Promise.resolve({
+          data: { available: true, sender: "Bizuply", liveSendEnabled: true, approvedText: approved },
+        });
+      }
+      return Promise.resolve({
+        data: { lead: { ...sampleLead, source: "meta_lead_ads", details: [], activities: [] } },
+      });
+    });
+    apiPost.mockResolvedValue({
+      data: { success: true, message: { status: "queued", from: "Bizuply" } },
+    });
+    renderWorkspace();
+    fireEvent.click(await screen.findByText("Ada Lovelace"));
+    fireEvent.click(await screen.findByText("crm.workspace.smsButton"));
+    const dialog = await screen.findByRole("dialog", { name: "crm.workspace.smsTitle" });
+    expect(within(dialog).getByText("0501111111")).toBeInTheDocument();
+    expect(within(dialog).getByText("crm.workspace.smsSender")).toBeInTheDocument();
+    expect(within(dialog).queryByText("crm.workspace.smsConsentMissing")).not.toBeInTheDocument();
+    expect(within(dialog).queryByText("crm.workspace.smsRecordConsent")).not.toBeInTheDocument();
+    fireEvent.click(within(dialog).getByText("crm.workspace.smsUseApproved"));
+    expect(within(dialog).getByDisplayValue(approved)).toBeInTheDocument();
+    fireEvent.click(within(dialog).getByText("crm.workspace.smsSend"));
+    await waitFor(() => {
+      expect(apiPost).toHaveBeenCalledWith(
+        "/crm/workspace/leads/64f0000000000000000000aa/sms",
+        expect.objectContaining({ text: approved, clientRequestId: expect.any(String) })
+      );
+    });
+    expect(JSON.stringify(apiPost.mock.calls)).not.toMatch(/sms-consent|TELNYX_API_KEY|KEY_/);
+  });
+
+  it("still requires recorded consent before SMS to a lead who did not come from Facebook", async () => {
     let consented = false;
     const approved = "היי, כאן צוות Bizuply";
     apiGet.mockImplementation((url: string) => {
@@ -219,6 +254,8 @@ describe("CRMLeadsWorkspace isolated UI", () => {
         data: {
           lead: {
             ...sampleLead,
+            source: "website",
+            provider: "manual",
             details: [],
             activities: [],
             smsConsent: consented
