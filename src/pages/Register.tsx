@@ -28,7 +28,7 @@ declare global {
   }
 }
 
-type PricingPlan = "monthly" | "yearly" | "website" | "crm_only";
+type PricingPlan = "monthly" | "yearly" | "website" | "crm_only" | "whatsapp_api";
 type Step = "identity" | "otp";
 
 const PLAN_LABEL_KEYS: Record<PricingPlan, string> = {
@@ -36,10 +36,11 @@ const PLAN_LABEL_KEYS: Record<PricingPlan, string> = {
   yearly: "register.planYearly",
   website: "register.planWebsite",
   crm_only: "register.planCrm",
+  whatsapp_api: "register.planWhatsapp",
 };
 
 function parsePlan(value: string | null): PricingPlan | null {
-  if (value === "monthly" || value === "yearly" || value === "crm_only") {
+  if (value === "monthly" || value === "yearly" || value === "crm_only" || value === "whatsapp_api") {
     return value;
   }
   return null;

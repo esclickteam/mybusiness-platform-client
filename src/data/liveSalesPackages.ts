@@ -41,7 +41,6 @@ export function applyLiveSalesCatalog<T extends Pick<PricingPackage, "type" | "p
     return {
       ...pkg,
       price: live.amount,
-      ...(live.purchaseUrl && pkg.type === "whatsapp_api" ? { externalHref: live.purchaseUrl } : {}),
     };
   });
 }

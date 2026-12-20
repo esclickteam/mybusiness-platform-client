@@ -3,7 +3,7 @@
 export type PricingPackage = {
   type: "website" | "monthly" | "yearly" | "crm_only" | "whatsapp_api";
   /** Existing checkout plan key. Null means this card does not start a platform checkout. */
-  checkoutPlan: "monthly" | "yearly" | "website" | "crm_only" | null;
+  checkoutPlan: "monthly" | "yearly" | "website" | "crm_only" | "whatsapp_api" | null;
   /** Existing public page. Used when the card must not start a platform checkout. */
   externalHref?: string;
   highlighted: boolean;
@@ -143,8 +143,7 @@ const EXTRA_PRICING_PACKAGES: PricingPackage[] = [
   },
   {
     type: "whatsapp_api",
-    checkoutPlan: null,
-    externalHref: "https://whatsapp.bizuply.com/get-started#request-access",
+    checkoutPlan: "whatsapp_api",
     highlighted: false,
     allowsWebsiteAddon: false,
     price: 29,

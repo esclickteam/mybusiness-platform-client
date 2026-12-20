@@ -27,7 +27,6 @@ const PORTAL_BLOCKED_WHATSAPP_SEGMENTS = new Set([
   "compose",
   "lists",
   "history",
-  "inbox",
 ]);
 
 function activeProductKeys(user) {

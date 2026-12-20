@@ -101,6 +101,29 @@ export function portalSubscriptionState(access: WhatsAppApiSubscriptionAccess | 
 }
 
 /** `unavailable` is true where the subscription API is not deployed (404). */
+export type WhatsAppNumberSummary = {
+  pricePerNumberUsd: number;
+  metaChargesIncluded: boolean;
+  includedNumbers: number;
+  numbers: Array<{ phoneNumberId: string; displayPhoneNumber?: string; role: string }>;
+};
+
+export async function getWhatsAppNumberSummary(businessId: string) {
+  const { data } = await API.get<WhatsAppNumberSummary & { success: boolean }>(
+    "/whatsapp-api/numbers",
+    { params: { businessId } }
+  );
+  return data;
+}
+
+export async function addWhatsAppNumberSeat(businessId: string) {
+  const { data } = await API.post<{ success: boolean; includedNumbers: number }>(
+    "/whatsapp-api/numbers/seat",
+    { businessId }
+  );
+  return data;
+}
+
 export function useWhatsAppApiSubscription(businessId: string | null | undefined, enabled = true) {
   const [result, setResult] = useState<{
     businessId: string;

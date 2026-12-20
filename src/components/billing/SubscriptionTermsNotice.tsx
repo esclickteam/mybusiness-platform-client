@@ -8,13 +8,14 @@ import annexAr from "../../legal-annex/ar.json";
 import { billingMarketFromCountry, planAmount, type BillingMarket } from "../../billing/billingMarkets";
 import { getIntlLocale } from "../../i18n/localeUtils";
 
-type Plan = "monthly" | "yearly" | "website" | "crm_only";
+type Plan = "monthly" | "yearly" | "website" | "crm_only" | "whatsapp_api";
 
 const INTERVAL: Record<Plan, "month" | "year"> = {
   monthly: "month",
   yearly: "year",
   website: "year",
   crm_only: "month",
+  whatsapp_api: "month",
 };
 
 export default function SubscriptionTermsNotice({

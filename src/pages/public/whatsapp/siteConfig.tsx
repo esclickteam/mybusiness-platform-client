@@ -16,7 +16,9 @@ export const SIGN_IN_URL = STAGING_CLIENT_URL
   ? `${STAGING_CLIENT_URL}/whatsapp-api/login`
   : "https://whatsapp.bizuply.com/login";
 export const WHATSAPP_SITE_URL = STAGING_CLIENT_URL ? `${STAGING_CLIENT_URL}/whatsapp-api` : "https://whatsapp.bizuply.com";
-export const SIGN_UP_URL = `${WHATSAPP_SITE_URL}/get-started#request-access`;
+const MAIN_APP_URL = STAGING_CLIENT_URL || "https://bizuply.com";
+/** Same registration and Stripe checkout as Business and CRM. The product site stays informational. */
+export const SIGN_UP_URL = `${MAIN_APP_URL}/register?plan=whatsapp_api`;
 export const PRIVACY_URL = "https://bizuply.com/privacy";
 export const TERMS_URL = "https://bizuply.com/terms";
 export const ACCESSIBILITY_URL = "https://bizuply.com/accessibility";
@@ -82,6 +84,14 @@ type SiteLinkProps = Omit<React.AnchorHTMLAttributes<HTMLAnchorElement>, "href">
 
 export function SiteLink({ to, children, ...rest }: SiteLinkProps) {
   const href = useSiteHref();
+  if (to === "/get-started" || to.startsWith("/get-started#") || /^https?:\/\//.test(to)) {
+    const external = to === "/get-started" || to.startsWith("/get-started#") ? SIGN_UP_URL : to;
+    return (
+      <a href={external} {...rest}>
+        {children}
+      </a>
+    );
+  }
   return (
     <Link to={href(to)} {...rest}>
       {children}

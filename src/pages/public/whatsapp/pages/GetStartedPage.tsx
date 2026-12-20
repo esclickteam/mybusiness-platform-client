@@ -5,9 +5,8 @@ import { useLocation } from "react-router-dom";
 import { coerceSupportedLanguage } from "../../../../i18n/localeUtils";
 import { useWhatsAppApiAuthConfig } from "../../../../components/whatsappApiAuth/authConfig";
 import ContactRequestForm from "../ContactRequestForm";
-import SignupCheckoutForm from "../SignupCheckoutForm";
 import { getStartedCopy, type Actor } from "../getStartedCopy";
-import { META_BUSINESS_VERIFICATION_URL, SIGN_IN_URL, SUPPORT_EMAIL } from "../siteConfig";
+import { META_BUSINESS_VERIFICATION_URL, SIGN_IN_URL, SIGN_UP_URL, SUPPORT_EMAIL } from "../siteConfig";
 import { Callout, SectionHead } from "../ui";
 
 const ACTOR_TONE: Record<Actor, string> = { you: "is-info", meta: "is-warn", bizuply: "is-ok" };
@@ -145,7 +144,18 @@ export default function GetStartedPage() {
             </div>
           )}
           <div className="wa-card">
-            {selfServe ? <SignupCheckoutForm config={authConfig} /> : <ContactRequestForm defaultIntent="connect" />}
+            {selfServe ? (
+              <>
+                <h2 className="wa-h3">{c.form.title}</h2>
+                <p className="wa-lead">{c.form.sub}</p>
+                <p>{c.signup.pay}</p>
+                <a className="wa-btn wa-btn-primary" href={SIGN_UP_URL}>
+                  {c.form.continue}
+                </a>
+              </>
+            ) : (
+              <ContactRequestForm defaultIntent="connect" />
+            )}
           </div>
         </div>
       </section>

@@ -76,6 +76,7 @@ import { isInvistimoAdminBusiness } from "../../../../utils/invistimoAdmin";
 import WhatsAppInvistimoSharePanel from "./WhatsAppInvistimoSharePanel";
 import InvistimoCutoverReadinessPanel from "./InvistimoCutoverReadinessPanel";
 import { isInvistimoShareTenant } from "./invistimoAccountSharePolicy";
+import WhatsAppExtraNumberCard from "./portal/WhatsAppExtraNumberCard";
 
 type OutletCtx = { businessId: string | null };
 
@@ -1130,6 +1131,11 @@ export default function WhatsAppSettingsTab() {
         <p className="mt-1 text-sm font-medium text-slate-500">
           {t("whatsapp.settings.subtitle")}
         </p>
+        {isStandaloneApiAccount && businessId ? (
+          <div className="mt-4">
+            <WhatsAppExtraNumberCard businessId={businessId} connected={Boolean(linked)} />
+          </div>
+        ) : null}
 
         {/*
           INVISTIMO account-share must be visible while Bizuply still shows

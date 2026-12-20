@@ -254,10 +254,11 @@ export function stripeLookupKeyForPlan(
 }
 
 export function planAmount(
-  plan: "website" | "monthly" | "yearly" | "crm_only" | "website_staff",
+  plan: "website" | "monthly" | "yearly" | "crm_only" | "website_staff" | "whatsapp_api",
   market: BillingMarket
 ): number {
   if (plan === "website") return market.prices.websiteAnnual;
+  if (plan === "whatsapp_api") return 29;
   if (plan === "crm_only") return market.prices.crmMonthly;
   if (plan === "website_staff") return market.prices.websiteStaffBuild;
   if (plan === "yearly") return market.prices.businessMonthly * 10;
