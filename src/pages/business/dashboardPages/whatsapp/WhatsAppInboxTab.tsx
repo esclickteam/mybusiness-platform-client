@@ -27,6 +27,7 @@ import {
   type WhatsAppQuickReply,
 } from "../../../../api/whatsappApi";
 import { fetchAgents } from "../crmpages/workspace/crmWorkspaceApi";
+import { resumeSalesAutomation } from "../../../../api/automationWorkflowApi";
 import { btnSecondary, cardBase } from "../../../../styles/bizuplyUi";
 import GuidedDemoSandboxButton from "../../../../guidedDemo/GuidedDemoSandboxButton";
 import { isGuidedDemoActive } from "../../../../guidedDemo/sessionStore";
@@ -56,6 +57,7 @@ export default function WhatsAppInboxTab() {
   const [messagesReadyFor, setMessagesReadyFor] = useState("");
   const [reply, setReply] = useState("");
   const [sending, setSending] = useState(false);
+  const [resuming, setResuming] = useState(false);
   const [clearing, setClearing] = useState(false);
   const [query, setQuery] = useState("");
   const [listFilter, setListFilter] = useState<InboxListFilter>("all");
@@ -518,6 +520,26 @@ export default function WhatsAppInboxTab() {
               "Send a demo message — it is not sent to a real customer"
             )}
           </GuidedDemoSandboxButton>
+          {selected?.leadId && businessId ? (
+            <button
+              type="button"
+              className="mb-2 text-xs font-bold text-[#075E54]"
+              disabled={resuming}
+              onClick={() => {
+                setResuming(true);
+                void resumeSalesAutomation(businessId, selected.leadId || "")
+                  .then(() => {
+                    toast.success(t("whatsapp.inbox.automationResumed", "השיחה חזרה לטיפול האוטומציה"));
+                  })
+                  .catch(() => {
+                    toast.error(t("whatsapp.inbox.automationResumeFailed", "אין אוטומציה מושהית בשיחה הזו"));
+                  })
+                  .finally(() => setResuming(false));
+              }}
+            >
+              {t("whatsapp.inbox.resumeAutomation", "החזרת השיחה לאוטומציה")}
+            </button>
+          ) : null}
           <p className={`wa-inbox__window ${sessionOpen ? "is-open" : "is-closed"}`}>
             {sessionOpen
               ? t("whatsapp.inbox.windowOpen", { time: sessionClosesLabel })

@@ -189,6 +189,7 @@ const ACTION_OPTION_DEFS: Array<Omit<ActionOption, "label">> = [
   { value: "send_whatsapp_session", supported: true },
   { value: "send_whatsapp_list", supported: true },
   { value: "send_sales_plan_link", supported: true },
+  { value: "answer_sales_question", supported: true, internalOnly: true },
   { value: "wait_for_reply", supported: true },
   { value: "create_product_demo_link", supported: true },
   { value: "prepare_rep_demo", supported: true },
@@ -572,6 +573,13 @@ function buildRawFlowActionPalette(
       "send_whatsapp_list",
       t("automations.catalog.actionShort.send_whatsapp_list"),
       t("automations.catalog.actionDesc.send_whatsapp_list"),
+      true,
+      t
+    ),
+    actionItem(
+      "answer_sales_question",
+      t("automations.catalog.actionShort.answer_sales_question"),
+      t("automations.catalog.actionDesc.answer_sales_question"),
       true,
       t
     ),

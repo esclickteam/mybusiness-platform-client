@@ -2967,7 +2967,7 @@ function EditorInner({
                     })}
                   </>
                 ) : null}
-                {["send_whatsapp_session", "send_sales_plan_link", "send_whatsapp_list", "send_sms"].includes(
+                {["send_whatsapp_session", "send_sales_plan_link", "send_whatsapp_list", "send_sms", "answer_sales_question"].includes(
                   String(selectedNode.data?.actionKey || "")
                 ) ? (
                   <label>
@@ -2976,6 +2976,16 @@ function EditorInner({
                       value={String(selectedNode.data?.body || "")}
                       disabled={readOnly}
                       onChange={(event) => updateSelectedData({ body: event.target.value })}
+                    />
+                  </label>
+                ) : null}
+                {String(selectedNode.data?.actionKey || "") === "answer_sales_question" ? (
+                  <label>
+                    {t("automations.editor.aiInstructions", "הנחיות למענה")}
+                    <textarea
+                      value={String(selectedNode.data?.instructions || "")}
+                      disabled={readOnly}
+                      onChange={(event) => updateSelectedData({ instructions: event.target.value })}
                     />
                   </label>
                 ) : null}

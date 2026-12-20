@@ -60,6 +60,13 @@ export type WorkspaceLead = {
   openDealCurrency?: string;
   message?: string;
   details?: { label: string; value: string }[];
+  salesAssist?: {
+    need?: string;
+    recommendedPlanTitle?: string;
+    stage?: string;
+    pauseReason?: string;
+    nextFollowupAt?: string | null;
+  };
   activities?: Array<Record<string, unknown>>;
   assignmentHistory?: Array<Record<string, unknown>>;
   documents?: Array<{ name: string; url: string; createdAt?: string }>;
