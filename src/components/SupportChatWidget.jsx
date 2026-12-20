@@ -5,6 +5,7 @@ import { Bot } from "lucide-react";
 const ChatBot = React.lazy(() => import("./ChatBot"));
 import { isPublicSalesPath } from "./bizi/biziPublic";
 import BiziDock from "./bizi/BiziDock";
+import { isGuidedDemoActive } from "../guidedDemo/sessionStore";
 
 function isBizuplyPublicBookingPath(pathname = "") {
   const parts = String(pathname || "")
@@ -81,7 +82,7 @@ export default function SupportChatWidget() {
     setPanelKey((k) => k + 1);
   }, []);
 
-  if (isBizuplyPublicBookingPath(location.pathname)) {
+  if (isBizuplyPublicBookingPath(location.pathname) || isGuidedDemoActive()) {
     return null;
   }
 
