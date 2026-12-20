@@ -1,6 +1,7 @@
-import React, { useEffect, useState } from "react";
+import React, { useCallback, useEffect, useState } from "react";
 import { Route, Routes } from "react-router-dom";
 import { useTranslation } from "react-i18next";
+import { useQueryClient } from "@tanstack/react-query";
 import API from "../../api";
 import AutomationsLayout from "../business/dashboardPages/automations/AutomationsLayout";
 import AutomationsHomePage from "../business/dashboardPages/automations/AutomationsHomePage";
@@ -14,6 +15,50 @@ import { ADMIN_AUTOMATIONS_BASE } from "../business/dashboardPages/automations/a
 type PlatformContext = {
   businessId?: string;
 };
+
+type SalesRun = {
+  executionId?: string;
+  status?: string;
+  current?: string;
+};
+
+type SalesStatus = {
+  ok?: boolean;
+  active?: boolean;
+  versionNumber?: number | null;
+  publishedAt?: string | null;
+  description?: string;
+  phoneLock?: boolean;
+  newLeadsFollowPublishedVersion?: boolean;
+  descriptionRepaired?: boolean;
+  phoneLockRemoved?: boolean;
+  moved?: SalesRun[];
+  kept?: SalesRun[];
+  runsOnPublishedVersion?: SalesRun[];
+  runsOnEarlierVersions?: SalesRun[];
+  messagesSent?: number;
+};
+
+function formatIsrael(value?: string | null) {
+  if (!value) return "";
+  const date = new Date(value);
+  if (Number.isNaN(date.getTime())) return "";
+  return new Intl.DateTimeFormat("he-IL", {
+    timeZone: "Asia/Jerusalem",
+    day: "numeric",
+    month: "numeric",
+    year: "numeric",
+    hour: "2-digit",
+    minute: "2-digit",
+  }).format(date);
+}
+
+function publishMessage(data: SalesStatus) {
+  const when = formatIsrael(data.publishedAt);
+  const moved = data.moved?.length || 0;
+  const kept = data.kept?.length || 0;
+  return `אוטומציית המכירה פורסמה. גרסה ${data.versionNumber ?? ""}. מועד הפרסום: ${when || "עכשיו"}. הרצות שעברו לגרסה החדשה: ${moved}. הרצות שנשארו על הגרסה הקודמת: ${kept}.`;
+}
 
 const COPY = {
   he: {
@@ -34,8 +79,11 @@ export default function AdminAutomations() {
   const copy = english ? COPY.en : COPY.he;
   const [context, setContext] = useState<PlatformContext | null>(null);
   const [error, setError] = useState("");
+  const queryClient = useQueryClient();
   const [publishing, setPublishing] = useState(false);
-  const [publishReport, setPublishReport] = useState("");
+  const [publishMessageText, setPublishMessageText] = useState("");
+  const [publishError, setPublishError] = useState("");
+  const [salesStatus, setSalesStatus] = useState<SalesStatus | null>(null);
 
   useEffect(() => {
     let cancelled = false;
@@ -53,19 +101,45 @@ export default function AdminAutomations() {
 
   const businessId = String(context?.businessId || "");
 
+  const refreshAutomations = useCallback(() => {
+    void queryClient.invalidateQueries({ queryKey: ["automations", "workflows"] });
+    void queryClient.invalidateQueries({ queryKey: ["automations", "stats"] });
+    void queryClient.invalidateQueries({ queryKey: ["automations", "executions"] });
+  }, [queryClient]);
+
+  const loadSalesStatus = useCallback(async () => {
+    const response = await API.get("/admin/platform-automations/bizuply-meta-sales-status");
+    setSalesStatus(response.data || null);
+    refreshAutomations();
+  }, [refreshAutomations]);
+
+  useEffect(() => {
+    if (!businessId) return;
+    void loadSalesStatus().catch(() => {
+      setPublishError("לא ניתן לקרוא את מצב אוטומציית המכירה");
+    });
+  }, [businessId, loadSalesStatus]);
+
   const publishSales = async () => {
     const confirmed = window.confirm(
       "לפרסם גרסה חדשה של אוטומציית המכירה הקיימת? לא תיווצר אוטומציה נוספת ולא תישלח הודעה."
     );
     if (!confirmed) return;
     setPublishing(true);
-    setPublishReport("");
+    setPublishMessageText("");
+    setPublishError("");
     try {
       const response = await API.post("/admin/platform-automations/bizuply-meta-sales-publish");
-      setPublishReport(JSON.stringify(response.data || {}, null, 2));
-    } catch (publishError: unknown) {
-      const data = (publishError as { response?: { data?: unknown } })?.response?.data;
-      setPublishReport(typeof data === "string" ? data : JSON.stringify(data || { ok: false }, null, 2));
+      const data = (response.data || {}) as SalesStatus;
+      if (!data.ok) {
+        setPublishError("הפרסום לא הושלם.");
+      } else {
+        setPublishMessageText(publishMessage(data));
+      }
+      await loadSalesStatus();
+    } catch (error: unknown) {
+      const data = (error as { response?: { data?: { error?: string } } })?.response?.data;
+      setPublishError(data?.error || "הפרסום לא הושלם.");
     } finally {
       setPublishing(false);
     }
@@ -86,10 +160,53 @@ export default function AdminAutomations() {
           מעדכן את האוטומציה הקיימת בלבד. הרצה שהשלב שלה לא קיים בגרסה החדשה נשארת על הגרסה הקודמת.
         </span>
       </div>
-      {publishReport ? (
-        <pre className="mb-4 max-h-64 overflow-auto rounded-xl bg-slate-950 p-3 text-xs text-slate-100" dir="ltr">
-          {publishReport}
-        </pre>
+      {publishMessageText ? (
+        <p className="mb-4 rounded-xl bg-emerald-50 px-4 py-3 text-sm font-semibold text-emerald-950" dir="rtl">
+          {publishMessageText}
+        </p>
+      ) : null}
+      {publishError ? (
+        <p className="mb-4 rounded-xl bg-rose-50 px-4 py-3 text-sm font-semibold text-rose-900" dir="rtl">
+          {publishError}
+        </p>
+      ) : null}
+      {salesStatus?.ok ? (
+        <div className="mb-4 rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm text-slate-800" dir="rtl">
+          <p className="font-bold">
+            {salesStatus.active
+              ? `גרסה ${salesStatus.versionNumber} פעילה`
+              : "אין גרסה פעילה"}
+            {salesStatus.publishedAt ? ` · ${formatIsrael(salesStatus.publishedAt)}` : ""}
+          </p>
+          <p className="mt-1">{salesStatus.description}</p>
+          <p className="mt-1">
+            {salesStatus.phoneLock
+              ? "יש הגבלת מספרים בטריגר."
+              : "אין הגבלת מספרים. ליד Meta חדש עם הסכמה לוואטסאפ נכנס לגרסה הפעילה, לפי הרשאות השליחה."}
+          </p>
+          <p className="mt-1">
+            הרצות פעילות על הגרסה הנוכחית: {salesStatus.runsOnPublishedVersion?.length || 0}.
+            הרצות פעילות על גרסה קודמת: {salesStatus.runsOnEarlierVersions?.length || 0}.
+          </p>
+          {salesStatus.runsOnPublishedVersion?.length ? (
+            <ul className="mt-2 list-disc pr-5">
+              {salesStatus.runsOnPublishedVersion.map((run) => (
+                <li key={run.executionId}>
+                  {run.executionId} · {run.current || run.status}
+                </li>
+              ))}
+            </ul>
+          ) : null}
+          {salesStatus.runsOnEarlierVersions?.length ? (
+            <ul className="mt-2 list-disc pr-5 text-slate-600">
+              {salesStatus.runsOnEarlierVersions.map((run) => (
+                <li key={run.executionId}>
+                  נשארה על גרסה קודמת: {run.executionId} · {run.current || run.status}
+                </li>
+              ))}
+            </ul>
+          ) : null}
+        </div>
       ) : null}
       {error ? <p className="ax-empty">{error}</p> : null}
       {!error && !businessId ? <p className="ax-empty">{copy.loading}</p> : null}
