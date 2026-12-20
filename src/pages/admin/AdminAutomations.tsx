@@ -22,6 +22,15 @@ type SalesRun = {
   current?: string;
 };
 
+type KnowledgeEntry = {
+  key: string;
+  topic?: string;
+  planKey?: string;
+  phrases: string[];
+  answer: string;
+  enabled?: boolean;
+};
+
 type SalesStatus = {
   ok?: boolean;
   active?: boolean;
@@ -87,6 +96,9 @@ export default function AdminAutomations() {
   const [testScenario, setTestScenario] = useState("buttons");
   const [testRunning, setTestRunning] = useState(false);
   const [testMessage, setTestMessage] = useState("");
+  const [knowledge, setKnowledge] = useState<KnowledgeEntry[]>([]);
+  const [knowledgeMessage, setKnowledgeMessage] = useState("");
+  const [savingKnowledge, setSavingKnowledge] = useState(false);
 
   useEffect(() => {
     let cancelled = false;
@@ -180,6 +192,35 @@ export default function AdminAutomations() {
     }
   };
 
+  const loadKnowledge = useCallback(async () => {
+    const response = await API.get("/admin/platform-automations/bizuply-sales-knowledge");
+    const entries = (response.data?.entries || []) as KnowledgeEntry[];
+    setKnowledge(entries);
+  }, []);
+
+  useEffect(() => {
+    if (!businessId) return;
+    void loadKnowledge().catch(() => {
+      setKnowledgeMessage("לא ניתן לטעון את מאגר הידע");
+    });
+  }, [businessId, loadKnowledge]);
+
+  const saveKnowledge = async () => {
+    setSavingKnowledge(true);
+    setKnowledgeMessage("");
+    try {
+      const response = await API.put("/admin/platform-automations/bizuply-sales-knowledge", {
+        entries: knowledge,
+      });
+      setKnowledge((response.data?.entries || knowledge) as KnowledgeEntry[]);
+      setKnowledgeMessage("מאגר הידע נשמר. התשובות נכנסות לשיחה הבאה בלי פרסום גרסה.");
+    } catch {
+      setKnowledgeMessage("שמירת מאגר הידע לא הושלמה.");
+    } finally {
+      setSavingKnowledge(false);
+    }
+  };
+
   const publishSales = async () => {
     const confirmed = window.confirm(
       "לפרסם גרסה חדשה של אוטומציית המכירה הקיימת? לא תיווצר אוטומציה נוספת ולא תישלח הודעה."
@@ -255,6 +296,59 @@ export default function AdminAutomations() {
           סיום וניקוי בדיקה
         </button>
       </div>
+      <details className="mb-4 rounded-xl border border-slate-200 bg-white px-4 py-3" dir="rtl">
+        <summary className="cursor-pointer text-sm font-bold text-slate-800">מאגר הידע למכירה</summary>
+        <p className="mt-2 text-xs text-slate-500">
+          המחיר בתוך התשובה נלקח מהקטלוג באמצעות {"{{price}}"}. אפשר לערוך ניסוח, להוסיף מילות מפתח, או להוסיף שאלה חדשה.
+        </p>
+        <div className="mt-3 space-y-3">
+          {knowledge.map((entry, index) => (
+            <div key={`${entry.key}-${index}`} className="rounded-lg border border-slate-100 p-3">
+              <p className="text-xs font-bold text-slate-500">{entry.key}</p>
+              <input
+                className="mt-2 w-full rounded border border-slate-200 px-2 py-1 text-sm"
+                value={entry.phrases.join(", ")}
+                onChange={(event) => {
+                  const phrases = event.target.value.split(",").map((item) => item.trim()).filter(Boolean);
+                  setKnowledge((rows) => rows.map((row, rowIndex) => (rowIndex === index ? { ...row, phrases } : row)));
+                }}
+              />
+              <textarea
+                className="mt-2 w-full rounded border border-slate-200 px-2 py-1 text-sm"
+                rows={3}
+                value={entry.answer}
+                onChange={(event) => {
+                  const answer = event.target.value;
+                  setKnowledge((rows) => rows.map((row, rowIndex) => (rowIndex === index ? { ...row, answer } : row)));
+                }}
+              />
+            </div>
+          ))}
+        </div>
+        <div className="mt-3 flex flex-wrap gap-2">
+          <button
+            type="button"
+            className="rounded-full border border-slate-300 px-4 py-2 text-sm font-bold"
+            onClick={() =>
+              setKnowledge((rows) => [
+                ...rows,
+                { key: `custom_${rows.length + 1}`, topic: "custom", phrases: ["שאלה חדשה"], answer: "תשובה", enabled: true },
+              ])
+            }
+          >
+            הוספת שאלה
+          </button>
+          <button
+            type="button"
+            className="rounded-full bg-[#075E54] px-4 py-2 text-sm font-bold text-white disabled:opacity-60"
+            disabled={savingKnowledge || !businessId}
+            onClick={() => void saveKnowledge()}
+          >
+            {savingKnowledge ? "שומר…" : "שמירת מאגר הידע"}
+          </button>
+        </div>
+        {knowledgeMessage ? <p className="mt-2 text-sm font-semibold text-slate-700">{knowledgeMessage}</p> : null}
+      </details>
       {testMessage ? (
         <p className="mb-4 rounded-xl bg-sky-50 px-4 py-3 text-sm font-semibold text-sky-950" dir="rtl">
           {testMessage}
