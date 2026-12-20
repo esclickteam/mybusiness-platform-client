@@ -3148,7 +3148,7 @@
       "monthly": {
         "name": "Bizuply Business monthly",
         "badge": "Flexible",
-        "description": "The Bizuply business system: dashboard, CRM, automations, WhatsApp, and website building. WhatsApp Business API is a separate subscription.",
+        "description": "The Bizuply business system: dashboard, CRM, automations, website building, and a WhatsApp connection included in the price. The standalone WhatsApp Business API plan is for API modules only.",
         "note": "Renewing monthly billing",
         "button": "Start monthly",
         "pricePeriod": "/month",
@@ -3158,7 +3158,7 @@
           "2": "Lead and client management",
           "3": "Automations and bots",
           "4": "Meta campaign management",
-          "5": "WhatsApp connection, operation, and inbox with no extra Bizuply fee, according to the existing eligibility. WhatsApp Business API is a separate subscription",
+          "5": "WhatsApp connection and inbox are included, with no extra Bizuply fee. This is not the standalone WhatsApp Business API plan. Meta message charges are not included",
           "6": "Website building",
           "7": "Help center"
         }
@@ -3166,7 +3166,7 @@
       "yearly": {
         "name": "Bizuply Business yearly",
         "badge": "Best value",
-        "description": "The same capabilities as Bizuply Business monthly, at a discounted yearly price. WhatsApp Business API is a separate subscription.",
+        "description": "The same capabilities as Bizuply Business monthly, including the WhatsApp connection, at a discounted yearly price. The standalone WhatsApp Business API plan is a separate product.",
         "note": "Renewing yearly billing · save {{savings}} a year — equal to two months free",
         "button": "Start yearly",
         "pricePeriod": "/year",
@@ -3176,7 +3176,7 @@
           "2": "Lead and client management",
           "3": "Automations and bots",
           "4": "Meta campaign management",
-          "5": "WhatsApp connection, operation, and inbox with no extra Bizuply fee, according to the existing eligibility. WhatsApp Business API is a separate subscription",
+          "5": "WhatsApp connection and inbox are included, with no extra Bizuply fee. This is not the standalone WhatsApp Business API plan. Meta message charges are not included",
           "6": "Website building",
           "7": "Help center"
         }
@@ -3199,16 +3199,16 @@
       "whatsapp_api": {
         "name": "WhatsApp Business API",
         "badge": "Per number",
-        "description": "Bizuply subscription for one connected WhatsApp number. Meta messaging charges are not included.",
+        "description": "A standalone plan at $29 per month for each connected number, on the same account. CRM, automations, and website building are not included. Meta message charges are not included.",
         "note": "Meta charges delivered messages separately, by category and recipient country. There is no free trial.",
         "button": "Open WhatsApp signup",
         "pricePeriod": "/month per number",
         "metaLink": "Meta's message pricing",
         "features": {
-          "0": "One subscription covers one connected number",
-          "1": "API, templates, inbox, and dashboard",
-          "2": "Another number needs its own subscription",
-          "3": "Meta charges are not included in the $29"
+          "0": "$29 per month for each number, on the same subscription",
+          "1": "Dashboard, API, inbox, templates, numbers, keys, and webhooks",
+          "2": "Another number adds $29 to the same subscription, not a second subscription",
+          "3": "CRM, automations, campaigns, and website building are not included. Meta charges are not included"
         }
       }
     },
@@ -15410,7 +15410,7 @@
     "planYearly": "Business plan — yearly, billed once a year",
     "planWebsite": "Website only — billed yearly, renews automatically",
     "planCrm": "CRM only — monthly billing",
-    "planWhatsapp": "WhatsApp Business API — $29 per connected number each month",
+    "planWhatsapp": "Standalone WhatsApp Business API — $29 per month for each connected number, on the same subscription. This is not the WhatsApp connection included in Business. Meta charges are not included",
     "heroOs": "business OS",
     "heroBusiness": "",
     "headline": "Open an account for the",

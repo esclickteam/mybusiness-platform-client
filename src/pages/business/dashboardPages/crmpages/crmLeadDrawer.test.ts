@@ -17,7 +17,8 @@ describe("CRM lead drawer", () => {
     expect(panel).toContain("width: min(440px, 100%)");
     expect(panel).not.toContain("min(1180px");
     expect(card).toContain('role="dialog"');
-    expect(card).toContain('event.key === "Escape"');
+    expect(card).toContain('event.key !== "Escape"');
+    expect(card).toContain("onClose()");
     expect(card).toContain("event.target === event.currentTarget");
   });
 });
