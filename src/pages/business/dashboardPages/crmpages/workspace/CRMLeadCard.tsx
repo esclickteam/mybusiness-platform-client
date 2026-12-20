@@ -588,6 +588,14 @@ export default function CRMLeadCard({
 
           {tab === "form" && (
             <div className="crm-facts">
+              {lead.salesAssist?.recommendedPlanTitle || lead.salesAssist?.need || lead.salesAssist?.pauseReason ? (
+                <>
+                  <Fact label={t("crm.leads.drawer.salesNeed", "צורך שזוהה")} value={lead.salesAssist?.need} />
+                  <Fact label={t("crm.leads.drawer.recommendedPlan", "מסלול מומלץ")} value={lead.salesAssist?.recommendedPlanTitle} />
+                  <Fact label={t("crm.leads.drawer.salesStage", "שלב במכירה")} value={lead.salesAssist?.stage} />
+                  <Fact label={t("crm.leads.drawer.pauseReason", "סיבת השהיה")} value={lead.salesAssist?.pauseReason} />
+                </>
+              ) : null}
               {(lead.details || []).length ? (
                 (lead.details || []).map((detail, index) => (
                   <Fact key={`${detail.label}-${index}`} label={detail.label} value={detail.value} />

@@ -426,6 +426,12 @@ export async function retryAutomationExecution(
   return data?.execution as AutomationExecution;
 }
 
+export async function resumeSalesAutomation(businessId: string, leadId: string) {
+  assertAutomationWritesAllowed();
+  const { data } = await API.post(`/automations/sales/resume`, { businessId, leadId });
+  return data as { success: boolean; executionId?: string };
+}
+
 export async function cancelAutomationExecution(
   businessId: string,
   executionId: string
