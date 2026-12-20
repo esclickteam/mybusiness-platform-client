@@ -884,6 +884,40 @@
   font-weight: 800;
 }
 
+.crm-automation {
+  display: inline-flex;
+  max-width: 420px;
+  padding: 2px 8px;
+  border: 1px solid #e2e8f0;
+  background: #f8fafc;
+  color: #334155;
+  font-size: 11px;
+  font-weight: 800;
+  line-height: 1.4;
+}
+
+.crm-automation.is-active,
+.crm-automation.is-waiting {
+  background: #eef2ff;
+  color: #2541f5;
+}
+
+.crm-automation.is-completed {
+  background: #ecfdf3;
+  color: #027a48;
+}
+
+.crm-automation.is-paused {
+  background: #fffaeb;
+  color: #b54708;
+}
+
+.crm-automation.is-failed,
+.crm-automation.is-not_started {
+  background: #fff1f3;
+  color: #b42318;
+}
+
 .crm-close,
 .crm-dossier-head .quick-btn {
   display: inline-flex;

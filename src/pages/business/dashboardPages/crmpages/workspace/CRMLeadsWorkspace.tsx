@@ -42,6 +42,7 @@ import {
 } from "./crmWorkspaceApi";
 import CRMLeadCard from "./CRMLeadCard";
 import { leadSourceLabel } from "./leadSourceLabel";
+import { automationRunLabel } from "./automationRunLabel";
 import { summarizeLeadFunnel } from "./leadFunnelSummary";
 import "../crmDesign.css";
 import {
@@ -834,6 +835,9 @@ export default function CRMLeadsWorkspace({
                       <p className="mt-1 text-[10px] font-semibold text-slate-400">
                         {lead.assignedToName || t("crm.leads.unassignedAgent")} · {leadSourceLabel(lead, t) || "—"}
                       </p>
+                      <p className={`crm-automation is-${automationRunLabel(lead.automationRun, t).state}`}>
+                        {automationRunLabel(lead.automationRun, t).text}
+                      </p>
                     </article>
                   ))}
               </div>
@@ -1043,6 +1047,10 @@ function renderCell(lead: WorkspaceLead, column: string, locale: string, t: (key
           {t(`crm.leads.statuses.${lead.status || "new"}`, { defaultValue: lead.status })}
         </span>
       );
+    case "automation": {
+      const automation = automationRunLabel(lead.automationRun, t);
+      return <span className={`crm-automation is-${automation.state}`}>{automation.text}</span>;
+    }
     case "dealValue":
       return lead.openDealAmount
         ? formatDeal(lead.openDealAmount, lead.openDealCurrency, locale)

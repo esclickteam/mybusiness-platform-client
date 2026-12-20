@@ -5501,6 +5501,7 @@
           "phone": "الهاتف",
           "email": "البريد الإلكتروني",
           "status": "الحالة",
+          "automation": "الأتمتة",
           "source": "المصدر",
           "campaign": "الحملة",
           "form": "النموذج",
@@ -5508,6 +5509,14 @@
           "createdAt": "تاريخ الإنشاء",
           "updatedAt": "تاريخ التحديث",
           "dealValue": "قيمة الصفقة"
+        },
+        "automation": {
+          "active": "نشطة",
+          "waiting": "بانتظار",
+          "completed": "اكتملت",
+          "paused": "متوقفة",
+          "failed": "فشلت",
+          "not_started": "لم تبدأ"
         },
         "fieldTypes": {
           "text": "نص",

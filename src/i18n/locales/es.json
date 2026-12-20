@@ -5501,6 +5501,7 @@
           "phone": "Teléfono",
           "email": "Correo",
           "status": "Estado",
+          "automation": "Automatización",
           "source": "Origen",
           "campaign": "Campaña",
           "form": "Formulario",
@@ -5508,6 +5509,14 @@
           "createdAt": "Creado",
           "updatedAt": "Actualizado",
           "dealValue": "Valor del negocio"
+        },
+        "automation": {
+          "active": "Activa",
+          "waiting": "En espera",
+          "completed": "Completada",
+          "paused": "Pausada",
+          "failed": "Fallida",
+          "not_started": "No iniciada"
         },
         "fieldTypes": {
           "text": "Texto",

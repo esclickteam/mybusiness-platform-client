@@ -70,6 +70,13 @@ export type WorkspaceLead = {
   activities?: Array<Record<string, unknown>>;
   assignmentHistory?: Array<Record<string, unknown>>;
   documents?: Array<{ name: string; url: string; createdAt?: string }>;
+  automationRun?: {
+    state?: "active" | "waiting" | "completed" | "paused" | "failed" | "not_started" | "";
+    reason?: string;
+    message?: string;
+    executionId?: string;
+    updatedAt?: string | null;
+  };
   smsOptOut?: boolean;
   smsConsent?: {
     granted?: boolean;

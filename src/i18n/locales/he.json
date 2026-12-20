@@ -4789,6 +4789,7 @@
         "phone": "טלפון",
         "email": "אימייל",
         "status": "סטטוס",
+        "automation": "אוטומציה",
         "source": "מקור",
         "campaign": "קמפיין",
         "form": "טופס",
@@ -4796,6 +4797,14 @@
         "createdAt": "נוצר",
         "updatedAt": "עודכן",
         "dealValue": "ערך עסקה"
+      },
+      "automation": {
+        "active": "פעילה",
+        "waiting": "ממתינה",
+        "completed": "הושלמה",
+        "paused": "מושהית",
+        "failed": "נכשלה",
+        "not_started": "לא הופעלה"
       },
       "fieldTypes": {
         "text": "טקסט",
