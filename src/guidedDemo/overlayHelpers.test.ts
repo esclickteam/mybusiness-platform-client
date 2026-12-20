@@ -166,6 +166,33 @@ describe("guided demo step kinds and holes", () => {
     expect(findDemoTarget("automations-demo-flow", "navigation")).toBe(name);
   });
 
+  it("highlights the same automation name after the list order changes", () => {
+    document.body.innerHTML = `
+      <table><tbody>
+        <tr id="other-row">
+          <td><a id="other-name">קמפיין אחר</a></td>
+          <td><button role="switch" id="other-switch" data-demo-target="automations-demo-toggle" data-demo-workflow-id="other">הפעלה</button></td>
+        </tr>
+        <tr id="story-row">
+          <td><a id="story-name" data-demo-target="automations-demo-flow" data-demo-workflow-id="story">ליד חדש</a></td>
+          <td><button role="switch" id="story-switch" data-demo-target="automations-demo-toggle" data-demo-workflow-id="story">הפעלה</button></td>
+        </tr>
+      </tbody></table>
+    `;
+    const rect = (top: number, left: number, width: number, height: number) =>
+      ({ top, left, width, height, right: left + width, bottom: top + height, x: left, y: top, toJSON() {} }) as DOMRect;
+    const storyName = document.getElementById("story-name") as HTMLElement;
+    const otherSwitch = document.getElementById("other-switch") as HTMLElement;
+    const storySwitch = document.getElementById("story-switch") as HTMLElement;
+    storyName.getBoundingClientRect = () => rect(80, 32, 180, 28);
+    otherSwitch.getBoundingClientRect = () => rect(40, 640, 36, 22);
+    storySwitch.getBoundingClientRect = () => rect(88, 640, 36, 22);
+    sessionStorage.setItem("guidedDemo.salesWorkflowId", "story");
+    expect(findDemoTarget("automations-demo-flow", "navigation")).toBe(storyName);
+    expect(findDemoTarget("automations-demo-toggle", "navigation")).toBe(storySwitch);
+    sessionStorage.removeItem("guidedDemo.salesWorkflowId");
+  });
+
   it("prefers the visual editor publish button over other publish controls", () => {
     document.body.innerHTML = `
       <button data-demo-target="website-publish" id="studio-publish">פרסום</button>

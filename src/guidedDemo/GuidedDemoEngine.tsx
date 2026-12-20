@@ -445,6 +445,8 @@ export default function GuidedDemoEngine() {
       return undefined;
     }
 
+    setHole(null);
+    setHand(null);
     let cancelled = false;
     let ro: ResizeObserver | null = null;
     let removeScroll: (() => void) | undefined;
@@ -604,6 +606,10 @@ export default function GuidedDemoEngine() {
     const onClick = (event: MouseEvent) => {
       const targetEl = (event.target as HTMLElement)?.closest?.("[data-demo-target]");
       const key = targetEl?.getAttribute?.("data-demo-target");
+      const workflowId = targetEl?.getAttribute?.("data-demo-workflow-id");
+      if (workflowId && (key === "automations-demo-toggle" || key === "automations-demo-flow")) {
+        sessionStorage.setItem("guidedDemo.salesWorkflowId", workflowId);
+      }
       const clickedHighlighted =
         kind === "navigation" &&
         Boolean(hole) &&
@@ -754,9 +760,9 @@ export default function GuidedDemoEngine() {
       const sessionType = select?.selectedOptions?.[0]?.textContent?.trim() || "";
       void submitGuidedDemoWebsiteLead({ name, email, phone, message, sessionType }).then((result) => {
         const savedName = String(result?.name || name || "").trim();
-        const notice = savedName && savedName !== "פנייה מהאתר"
-          ? `הפנייה של ${savedName} נשמרה. היא מופיעה ברשימת ה-CRM ובשיחת הוואטסאפ המתאימה. לא נשלחה הודעה אמיתית.`
-          : "הפנייה נשמרה. היא מופיעה ברשימת ה-CRM ובשיחת הוואטסאפ המתאימה. לא נשלחה הודעה אמיתית.";
+        const notice = savedName
+          ? t("leftover.guided.leadSaved", { name: savedName })
+          : t("leftover.guided.leadSavedGeneric");
         setLeadNotice(notice);
         pushToast(notice, "success");
         let status = form.querySelector("[data-demo-form-status]");
@@ -769,12 +775,12 @@ export default function GuidedDemoEngine() {
         status.textContent = notice;
       }).catch(() => {
         leadSubmitLock.current = false;
-        pushToast("לא הצלחנו לשמור את הפנייה בדמו. אפשר לנסות שוב.", "nudge");
+        pushToast(t("leftover.guided.leadSaveFailed"), "nudge");
       });
     };
     document.addEventListener("submit", onSubmit, true);
     return () => document.removeEventListener("submit", onSubmit, true);
-  }, [i18n, pushToast]);
+  }, [i18n, pushToast, t]);
 
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {

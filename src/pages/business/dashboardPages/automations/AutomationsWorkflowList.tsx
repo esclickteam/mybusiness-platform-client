@@ -207,6 +207,10 @@ export default function AutomationsWorkflowList({
   const { t, i18n } = useTranslation();
   const navigate = useNavigate();
   const salesAnchorId = useMemo(() => guidedSalesAnchorId(workflows), [workflows]);
+  useEffect(() => {
+    if (!salesAnchorId) return;
+    sessionStorage.setItem("guidedDemo.salesWorkflowId", salesAnchorId);
+  }, [salesAnchorId]);
   const salesDemoTarget = (workflow: AutomationWorkflow, name: string) =>
     salesAnchorId && String(workflow._id) === salesAnchorId ? name : undefined;
 

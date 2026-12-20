@@ -4410,6 +4410,33 @@ export function useVisualEditorState({
     setIsPreviewMode((current) => !current);
   }, [selection]);
 
+  useEffect(() => {
+    const applyDemoStep = (step: { target?: string; route?: string } | null | undefined) => {
+      if (!step) return;
+      if (step.target === "website-lead-form") {
+        setIsInlineEditing(false);
+        setIsPreviewMode(true);
+        return;
+      }
+      if (String(step.route || "").includes("website")) setIsPreviewMode(false);
+    };
+    const onStep = (event: Event) => {
+      applyDemoStep((event as CustomEvent).detail?.step);
+    };
+    window.addEventListener("guided-demo:step-change", onStep);
+    try {
+      const raw = sessionStorage.getItem("guidedDemo.session");
+      if (raw) {
+        const session = JSON.parse(raw);
+        const step = (session.steps || []).find((item: { id?: string }) => item.id === session.currentStepId);
+        applyDemoStep(step);
+      }
+    } catch {
+      /* the tour card still explains the form if the session cannot be read */
+    }
+    return () => window.removeEventListener("guided-demo:step-change", onStep);
+  }, []);
+
   const openBackgroundMediaPicker = useCallback(
     (elementId: string) =>
       openMediaPicker(elementId, {
