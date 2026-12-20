@@ -19,6 +19,7 @@ export type PublicWhatsAppMessage = {
   /** Client-generated id for one send attempt (optimistic ↔ server upsert). */
   clientRequestId?: string;
   messageType?: string;
+  interactiveOptions?: string[];
   mimeType?: string;
   filename?: string;
   caption?: string;
