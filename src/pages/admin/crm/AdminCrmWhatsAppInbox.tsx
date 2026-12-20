@@ -700,6 +700,22 @@ export default function AdminCrmWhatsAppInbox() {
                 setContactError("");
                 setContactOpen(true);
               }}
+              onCustomerLinked={(customerId) => {
+                const id = String(customerId || "");
+                if (!id) return;
+                setSelected((prev) =>
+                  prev && prev.adminCustomerId !== id
+                    ? { ...prev, adminCustomerId: id, matchStatus: "linked", unresolved: false }
+                    : prev
+                );
+                setItems((prev) =>
+                  prev.map((row) =>
+                    selected && threadRowKey(row) === threadRowKey(selected) && row.adminCustomerId !== id
+                      ? { ...row, adminCustomerId: id, matchStatus: "linked", unresolved: false }
+                      : row
+                  )
+                );
+              }}
               onOpenSendDemo={(prefill) => {
                 setDemoPrefill(prefill || null);
                 setDemoOpen(true);
