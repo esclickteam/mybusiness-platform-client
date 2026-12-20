@@ -382,6 +382,23 @@ export function findDemoTarget(selector?: string | null, kind?: DemoStepKind): E
       if (form && isTargetReady(form as HTMLElement)) return form;
     }
   }
+  if (selector === "automations-demo-flow" || selector === "automations-demo-toggle") {
+    const preferredId =
+      typeof sessionStorage !== "undefined"
+        ? sessionStorage.getItem("guidedDemo.salesWorkflowId") || ""
+        : "";
+    const tagged = Array.from(document.querySelectorAll(`[data-demo-target="${selector}"]`));
+    const sameWorkflow = preferredId
+      ? tagged.filter((el) => el.getAttribute("data-demo-workflow-id") === preferredId)
+      : tagged;
+    const visible = (sameWorkflow.length ? sameWorkflow : tagged).filter((el) => {
+      if (selector === "automations-demo-flow" && el.matches("button, [role='switch']")) return false;
+      const rect = el.getBoundingClientRect();
+      if (rect.width <= 2 || rect.height <= 2) return false;
+      return isStyleVisible(el) && hasMeaningfulContent(el);
+    });
+    if (visible[0]) return visible[0];
+  }
   const matches = Array.from(document.querySelectorAll(`[data-demo-target="${selector}"]`));
   const pool = matches.filter((el) => {
     const rect = el.getBoundingClientRect();

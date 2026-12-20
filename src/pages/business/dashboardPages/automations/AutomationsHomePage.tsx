@@ -274,10 +274,7 @@ export default function AutomationsHomePage() {
       const turnedOn = status !== "active";
       toast.success(
         isGuidedDemoActive() && turnedOn
-          ? t(
-              "leftover.guided.automationDemoOn",
-              "Saved in the demo. A new message was added to Sarah's chat and was not sent to a real number."
-            )
+          ? t("leftover.guided.automationDemoOn")
           : t("automations.toasts.statusUpdated")
       );
     } catch (error: unknown) {
