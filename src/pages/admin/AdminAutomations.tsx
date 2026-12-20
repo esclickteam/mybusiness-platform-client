@@ -474,7 +474,7 @@ export default function AdminAutomations() {
           <p className="mt-1">
             {salesStatus.phoneLock
               ? "יש הגבלת מספרים בטריגר."
-              : "אין הגבלת מספרים. ליד Meta חדש עם הסכמה לוואטסאפ נכנס לגרסה הפעילה, לפי הרשאות השליחה."}
+              : "אין הגבלת מספרים. כל ליד Meta חדש נכנס לגרסה הפעילה. חלון פתוח נשלח כהודעה אישית, חלון סגור כתבנית מאושרת, והסרה עוצרת."}
           </p>
           <p className="mt-1">
             הרצות פעילות על הגרסה הנוכחית: {salesStatus.runsOnPublishedVersion?.length || 0}.
