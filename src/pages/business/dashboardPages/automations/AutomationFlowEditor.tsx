@@ -2991,19 +2991,101 @@ function EditorInner({
                   </label>
                 ) : null}
                 {String(selectedNode.data?.actionKey || "") === "wait_for_reply" ? (
-                  <label>
-                    {t("automations.editor.replyTimeoutHours")}
-                    <input
-                      type="number"
-                      min={1}
-                      max={72}
-                      value={Number(selectedNode.data?.timeoutHours) || 23}
-                      disabled={readOnly}
-                      onChange={(event) =>
-                        updateSelectedData({ timeoutHours: Number(event.target.value) || 23 })
-                      }
-                    />
-                  </label>
+                  <>
+                    <label>
+                      {t("automations.editor.replyTimeoutHours")}
+                      <input
+                        type="number"
+                        min={1}
+                        max={72}
+                        value={Number(selectedNode.data?.timeoutHours) || 23}
+                        disabled={readOnly}
+                        onChange={(event) =>
+                          updateSelectedData({ timeoutHours: Number(event.target.value) || 23 })
+                        }
+                      />
+                    </label>
+                    {Array.isArray(selectedNode.data?.paths)
+                      ? (selectedNode.data.paths as Array<{ id?: string; label?: string; phrases?: string[] }>).map(
+                          (path, index) => (
+                            <label key={path.id || index}>
+                              {path.label || path.id}
+                              <input
+                                value={Array.isArray(path.phrases) ? path.phrases.join(", ") : ""}
+                                disabled={readOnly}
+                                placeholder={t("automations.editor.replyPhrases")}
+                                onChange={(event) => {
+                                  const paths = (
+                                    selectedNode.data?.paths as Array<{
+                                      id?: string;
+                                      label?: string;
+                                      phrases?: string[];
+                                    }>
+                                  ).map((row, rowIndex) =>
+                                    rowIndex === index
+                                      ? {
+                                          ...row,
+                                          phrases: event.target.value
+                                            .split(",")
+                                            .map((item) => item.trim())
+                                            .filter(Boolean),
+                                          }
+                                      : row
+                                  );
+                                  updateSelectedData({ paths });
+                                }}
+                              />
+                            </label>
+                          )
+                        )
+                      : null}
+                  </>
+                ) : null}
+                {["create_crm_note", "internal_notification"].includes(
+                  String(selectedNode.data?.actionKey || "")
+                ) ? (
+                  <>
+                    {String(selectedNode.data?.actionKey || "") === "internal_notification" ? (
+                      <label>
+                        {t("automations.common.title")}
+                        <input
+                          value={String(selectedNode.data?.title || "")}
+                          disabled={readOnly}
+                          onChange={(event) => updateSelectedData({ title: event.target.value })}
+                        />
+                      </label>
+                    ) : null}
+                    <label>
+                      {String(selectedNode.data?.actionKey || "") === "create_crm_note"
+                        ? t("automations.editor.noteText")
+                        : t("automations.editor.notificationText")}
+                      <textarea
+                        value={String(selectedNode.data?.text || "")}
+                        disabled={readOnly}
+                        onChange={(event) => updateSelectedData({ text: event.target.value })}
+                      />
+                    </label>
+                  </>
+                ) : null}
+                {String(selectedNode.data?.actionKey || "") === "create_task" ? (
+                  <>
+                    <label>
+                      {t("automations.common.title")}
+                      <input
+                        value={String(selectedNode.data?.title || "")}
+                        disabled={readOnly}
+                        onChange={(event) => updateSelectedData({ title: event.target.value })}
+                      />
+                    </label>
+                    <label>
+                      {t("automations.editor.calendar.description")}
+                      <textarea
+                        value={String(selectedNode.data?.description || "")}
+                        disabled={readOnly}
+                        onChange={(event) => updateSelectedData({ description: event.target.value })}
+                      />
+                    </label>
+                  </>
                 ) : null}
                 {selectedAiTemplate ? (
                   <section className="af-ai-config">

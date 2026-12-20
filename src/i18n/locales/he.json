@@ -914,6 +914,9 @@
       "messageBody": "תוכן ההודעה",
       "buttonTitle": "כפתור {{n}}",
       "replyTimeoutHours": "שעות המתנה לתשובה",
+      "replyPhrases": "מילות זיהוי לתשובה, מופרדות בפסיק",
+      "noteText": "טקסט ההערה",
+      "notificationText": "טקסט ההתראה",
       "listButtonLabel": "כפתור הרשימה",
       "undo": "ביטול",
       "redo": "שחזור"
