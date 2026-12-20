@@ -63,6 +63,14 @@ export type WorkspaceLead = {
   activities?: Array<Record<string, unknown>>;
   assignmentHistory?: Array<Record<string, unknown>>;
   documents?: Array<{ name: string; url: string; createdAt?: string }>;
+  smsOptOut?: boolean;
+  smsConsent?: {
+    granted?: boolean;
+    channel?: string;
+    note?: string;
+    recordedAt?: string | null;
+    recordedBy?: string;
+  };
 };
 
 export type LeadListQuery = {
@@ -120,7 +128,25 @@ export type TimelineEvent = {
 
 export async function fetchSmsCapability() {
   const { data } = await API.get("/crm/workspace/sms/capability");
-  return data as { success: boolean; available: boolean; sender: string; liveSendEnabled: boolean };
+  return data as {
+    success: boolean;
+    available: boolean;
+    sender: string;
+    liveSendEnabled: boolean;
+    approvedText?: string;
+  };
+}
+
+export async function recordLeadSmsConsent(leadId: string, channel: string, note: string) {
+  const { data } = await API.post(`/crm/workspace/leads/${leadId}/sms-consent`, {
+    channel,
+    note,
+  });
+  return data as {
+    success: boolean;
+    smsOptOut?: boolean;
+    smsConsent?: WorkspaceLead["smsConsent"] & { state?: string };
+  };
 }
 
 export async function sendLeadSms(leadId: string, text: string, clientRequestId: string) {

@@ -1251,6 +1251,84 @@
   }
 }
 
+.crm-sms-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  background: rgba(17, 25, 50, 0.45);
+  padding: 12px;
+}
+
+.crm-sms-dialog {
+  display: flex;
+  width: min(560px, 100%);
+  max-height: min(92vh, 760px);
+  flex-direction: column;
+  gap: 12px;
+  overflow: auto;
+  background: #fff;
+  padding: 16px;
+  border: 1px solid rgba(37, 65, 245, 0.16);
+}
+
+.crm-sms-dialog-head,
+.crm-sms-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.crm-sms-dialog h3 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 800;
+}
+
+.crm-sms-dialog textarea,
+.crm-sms-dialog select {
+  width: 100%;
+}
+
+.crm-sms-fact,
+.crm-sms-consent,
+.crm-sms-note {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.crm-sms-fact {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.crm-sms-consent.is-recorded {
+  color: #0f7a3a;
+}
+
+.crm-sms-consent.is-missing,
+.crm-sms-consent.is-opted_out {
+  color: #9a3412;
+}
+
+.crm-sms-actions button {
+  min-height: 42px;
+  flex: 1 1 160px;
+}
+
+@media (min-width: 720px) {
+  .crm-sms-layer {
+    align-items: center;
+  }
+}
+
 @media (max-width: 720px) {
   .crm-summary {
     grid-template-columns: 1fr 1fr;

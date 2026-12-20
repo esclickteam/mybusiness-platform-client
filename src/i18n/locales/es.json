@@ -5415,6 +5415,23 @@
         "smsQueued": "El SMS se entregó al proveedor",
         "smsFailed": "No se pudo enviar el SMS",
         "smsDisabled": "El envío en vivo todavía no está activado en el servidor",
+        "smsButton": "SMS",
+        "smsPhone": "Teléfono",
+        "smsUseApproved": "Texto aprobado",
+        "smsConsentRecorded": "El consentimiento SMS está registrado",
+        "smsConsentMissing": "No hay consentimiento SMS registrado",
+        "smsConsentOptedOut": "El lead pidió no recibir SMS",
+        "smsConsentChannel": "Cómo se dio el consentimiento",
+        "smsConsentChannels": {
+          "call": "Llamada",
+          "written": "Por escrito",
+          "in_person": "En persona"
+        },
+        "smsConsentNote": "Detalle del consentimiento",
+        "smsConsentNotePlaceholder": "Quién aceptó, cuándo y con qué palabras",
+        "smsRecordConsent": "Registrar consentimiento",
+        "smsConsentSaved": "El consentimiento quedó en la ficha",
+        "smsConsentRequired": "El envío sigue cerrado hasta registrar un consentimiento real",
         "smsSent": "SMS saliente",
         "smsReceived": "SMS entrante",
         "smsStatus": {

@@ -5415,6 +5415,23 @@
         "smsQueued": "تم تسليم الرسالة للمزود",
         "smsFailed": "تعذر إرسال الرسالة",
         "smsDisabled": "الإرسال الحي غير مفعّل على الخادم بعد",
+        "smsButton": "SMS",
+        "smsPhone": "رقم الهاتف",
+        "smsUseApproved": "النص المعتمد",
+        "smsConsentRecorded": "موافقة الرسائل النصية موثّقة",
+        "smsConsentMissing": "لا توجد موافقة موثّقة للرسائل النصية",
+        "smsConsentOptedOut": "طلب العميل إيقاف الرسائل النصية",
+        "smsConsentChannel": "كيف وصلت الموافقة",
+        "smsConsentChannels": {
+          "call": "مكالمة",
+          "written": "كتابة",
+          "in_person": "لقاء"
+        },
+        "smsConsentNote": "تفاصيل الموافقة",
+        "smsConsentNotePlaceholder": "من وافق، ومتى، وبأي كلمات",
+        "smsRecordConsent": "توثيق الموافقة",
+        "smsConsentSaved": "تم حفظ الموافقة في البطاقة",
+        "smsConsentRequired": "الإرسال متاح فقط بعد توثيق موافقة وصلت فعلًا",
         "smsSent": "رسالة SMS صادرة",
         "smsReceived": "رسالة SMS واردة",
         "smsStatus": {
