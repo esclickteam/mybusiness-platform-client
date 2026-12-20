@@ -365,11 +365,14 @@ export default function GuidedDemoEngine() {
     setLeadNotice("");
     leadSubmitLock.current = false;
     setOverlayReady(false);
+    setHole(null);
+    setHand(null);
     if (step) {
       window.dispatchEvent(new CustomEvent("guided-demo:step-change", { detail: { step } }));
     }
   }, [step?.id]);
 
+  const layoutCardRef = useRef<() => void>(() => {});
   const layoutCard = useCallback(() => {
     const el = cardRef.current;
     const h = Math.max(el?.offsetHeight || 0, 180);
@@ -397,6 +400,7 @@ export default function GuidedDemoEngine() {
       return !overlaps && !offscreen ? prev : next;
     });
   }, [hole, step?.id]);
+  layoutCardRef.current = layoutCard;
 
   useLayoutEffect(() => {
     const el = cardRef.current;
@@ -445,8 +449,6 @@ export default function GuidedDemoEngine() {
       return undefined;
     }
 
-    setHole(null);
-    setHand(null);
     let cancelled = false;
     let ro: ResizeObserver | null = null;
     let removeScroll: (() => void) | undefined;
@@ -529,7 +531,7 @@ export default function GuidedDemoEngine() {
         setHole(null);
         setHand(null);
         setOverlayReady(true);
-        layoutCard();
+        layoutCardRef.current();
         return;
       }
 
@@ -587,7 +589,7 @@ export default function GuidedDemoEngine() {
       ro?.disconnect();
       removeScroll?.();
     };
-  }, [step?.id, step?.target, introOpen, isComplete, tourMinimized, location.pathname, layoutCard, goToStepRoute, skipMissingTarget]);
+  }, [step?.id, step?.target, introOpen, isComplete, tourMinimized, location.pathname, goToStepRoute, skipMissingTarget]);
 
   useEffect(() => {
     layoutCard();
