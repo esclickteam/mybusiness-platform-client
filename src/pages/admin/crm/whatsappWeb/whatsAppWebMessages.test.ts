@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
   applyStatusPatch,
+  templatesForManagedConnection,
   buildMessageFeed,
   bumpThreadList,
   connectionBadgeLabel,
@@ -285,5 +286,19 @@ describe("whatsAppWebMessages", () => {
     ]);
     expect(feed[0]).toMatchObject({ type: "date", label: "היום" });
     expect(dateSeparatorLabel(new Date())).toBe("היום");
+  });
+});
+
+describe("US template catalog", () => {
+  it("keeps every approved template returned for the US number", () => {
+    const rows = templatesForManagedConnection("US_MANAGED", [
+      { metaTemplateName: "bizuply_new_lead_he", name: "ליד חדש" },
+      { metaTemplateName: "partner_agreement_followup_v1", name: "מעקב" },
+      { metaTemplateName: "hello_il", name: "IL", managedConnectionId: "IL_MANAGED" },
+    ]);
+    expect(rows.map((row) => row.metaTemplateName)).toEqual([
+      "bizuply_new_lead_he",
+      "partner_agreement_followup_v1",
+    ]);
   });
 });

@@ -128,6 +128,7 @@ export default function WhatsAppWebThread({
   onBack,
   onOpenSendDemo,
   onAddContact,
+  onCustomerLinked,
 }: {
   customerId?: string | null;
   threadId?: string | null;
@@ -148,6 +149,7 @@ export default function WhatsAppWebThread({
   showConnectionCards?: boolean;
   onBack?: () => void;
   onAddContact?: () => void;
+  onCustomerLinked?: (customerId: string) => void;
   onOpenSendDemo?: (prefill?: {
     managedConnectionId?: string | null;
     phone?: string | null;
@@ -155,6 +157,8 @@ export default function WhatsAppWebThread({
     connectionCountry?: string | null;
   }) => void;
 }) {
+  const [resolvedCustomerId, setResolvedCustomerId] = useState<string | null>(null);
+  const activeCustomerId = customerId || resolvedCustomerId || null;
   const [data, setData] = useState<any>(null);
   const [messages, setMessages] = useState<PublicWhatsAppMessage[]>([]);
   const [error, setError] = useState("");
@@ -194,10 +198,17 @@ export default function WhatsAppWebThread({
   const sendingRef = useRef(false);
   const loadGenRef = useRef(0);
   const composerFocusedRef = useRef(false);
-  const customerIdRef = useRef(customerId);
+  const customerIdRef = useRef(activeCustomerId);
+  const onCustomerLinkedRef = useRef(onCustomerLinked);
   useEffect(() => {
-    customerIdRef.current = customerId;
-  }, [customerId]);
+    customerIdRef.current = activeCustomerId;
+  }, [activeCustomerId]);
+  useEffect(() => {
+    onCustomerLinkedRef.current = onCustomerLinked;
+  }, [onCustomerLinked]);
+  useEffect(() => {
+    setResolvedCustomerId(null);
+  }, [threadId, customerId]);
   const openedScrollKeyRef = useRef("");
   const failedPayloadsRef = useRef(new Map<string, Record<string, unknown>>());
   const { copy, dir } = useAdminWhatsAppCopy();
@@ -222,6 +233,11 @@ export default function WhatsAppWebThread({
     data?.bizuplyManaged?.templates || []
   );
   const selected = templates.find((t) => t.id === templateId);
+  const templateNeedsInput = Boolean(
+    selected?.variables?.length ||
+      selected?.headerVariables?.length ||
+      selected?.buttonVariables?.length
+  );
   const sendFromRow = useMemo(
     () =>
       managedConnections.find((conn) => conn.connectionId === effectiveSendFromId) ||
@@ -250,7 +266,7 @@ export default function WhatsAppWebThread({
       threadConnectionId !== effectiveSendFromId
   );
   const linkedCustomerId =
-    customerId ||
+    activeCustomerId ||
     data?.bizuplyManaged?.thread?.adminCustomerId ||
     data?.thread?.adminCustomerId ||
     null;
@@ -329,8 +345,8 @@ export default function WhatsAppWebThread({
 
   const loadMessages = useCallback(
     async (since?: string) => {
-      if (customerId) {
-        const { data: hist } = await adminCrmApi.whatsappMessages(customerId, {
+      if (activeCustomerId) {
+        const { data: hist } = await adminCrmApi.whatsappMessages(activeCustomerId, {
           since,
           limit: since ? 500 : 500,
         });
@@ -341,15 +357,26 @@ export default function WhatsAppWebThread({
           since,
           limit: since ? 500 : 500,
         });
-        if (hist.thread) {
+        const linkedId = hist.thread?.adminCustomerId
+          ? String(hist.thread.adminCustomerId)
+          : "";
+        if (linkedId) {
+          setResolvedCustomerId(linkedId);
+          onCustomerLinkedRef.current?.(linkedId);
+        }
+        if (hist.thread || hist.sessionWindowOpen != null) {
           setData((prev: any) => ({
             ...(prev || {}),
-            thread: hist.thread,
+            thread: hist.thread || prev?.thread,
             bizuplyManaged: {
               ...(prev?.bizuplyManaged || {}),
+              sessionWindowOpen:
+                hist.sessionWindowOpen ?? prev?.bizuplyManaged?.sessionWindowOpen,
+              lastInboundAt:
+                hist.lastInboundAt ?? prev?.bizuplyManaged?.lastInboundAt,
               thread: {
                 ...(prev?.bizuplyManaged?.thread || {}),
-                ...hist.thread,
+                ...(hist.thread || {}),
               },
             },
           }));
@@ -358,20 +385,20 @@ export default function WhatsAppWebThread({
       }
       return [];
     },
-    [customerId, threadId]
+    [activeCustomerId, threadId]
   );
 
   const load = useCallback(async () => {
     setError("");
-    const requestKey = `${customerId || ""}:${threadId || ""}`;
+    const requestKey = `${activeCustomerId || ""}:${threadId || ""}`;
     const generation = ++loadGenRef.current;
     try {
       const nextMessages = await loadMessages();
       if (generation !== loadGenRef.current) return;
       setMessages(nextMessages);
-      if (customerId) {
+      if (activeCustomerId) {
         const connectionId = threadConnectionId || undefined;
-        const { data: wa } = await adminCrmApi.whatsapp(customerId, {
+        const { data: wa } = await adminCrmApi.whatsapp(activeCustomerId, {
           managedConnectionId: connectionId,
         });
         if (generation !== loadGenRef.current) return;
@@ -388,7 +415,7 @@ export default function WhatsAppWebThread({
         );
         setTemplateId((prev) => (prev && catalogIds.has(prev) ? prev : ""));
         if ((wa.bizuplyManaged?.thread?.unreadCount || 0) > 0) {
-          await adminCrmApi.whatsappRead(customerId).catch(() => null);
+          await adminCrmApi.whatsappRead(activeCustomerId).catch(() => null);
         }
       }
       if (openedScrollKeyRef.current !== requestKey) {
@@ -399,14 +426,14 @@ export default function WhatsAppWebThread({
     } catch (err: any) {
       setError(err?.response?.data?.error || "WhatsApp failed to load");
     }
-  }, [customerId, loadMessages, scrollToBottom, threadConnectionId]);
+  }, [activeCustomerId, loadMessages, scrollToBottom, threadConnectionId]);
 
   useEffect(() => {
     load();
   }, [load]);
 
   useEffect(() => {
-    if (!customerId || !effectiveSendFromId) return;
+    if (!activeCustomerId || !effectiveSendFromId) return;
     let cancelled = false;
     setTemplateId("");
     setPreview("");
@@ -420,7 +447,7 @@ export default function WhatsAppWebThread({
         : prev
     );
     adminCrmApi
-      .whatsapp(customerId, { managedConnectionId: effectiveSendFromId })
+      .whatsapp(activeCustomerId, { managedConnectionId: effectiveSendFromId })
       .then(({ data: wa }) => {
         if (cancelled || !wa?.bizuplyManaged) return;
         const rows = templatesForManagedConnection(
@@ -442,12 +469,12 @@ export default function WhatsAppWebThread({
     return () => {
       cancelled = true;
     };
-  }, [customerId, effectiveSendFromId]);
+  }, [activeCustomerId, effectiveSendFromId]);
 
   const refreshTemplatesOnOpen = useRefreshOnOpen(async () => {
-    if (!customerId) return;
-    const requestedFor = customerId;
-    const { data: wa } = await adminCrmApi.whatsapp(customerId, {
+    if (!activeCustomerId) return;
+    const requestedFor = activeCustomerId;
+    const { data: wa } = await adminCrmApi.whatsapp(activeCustomerId, {
       managedConnectionId: effectiveSendFromId || threadConnectionId || undefined,
     });
     if (requestedFor !== customerIdRef.current || !wa?.bizuplyManaged) return;
@@ -592,7 +619,7 @@ export default function WhatsAppWebThread({
   }, [vars, selected]);
 
   const matchCtx = {
-    customerId: customerId || null,
+    customerId: activeCustomerId || null,
     threadId: threadId || null,
     phone: matchPhone,
     managedConnectionId: threadConnectionId || effectiveSendFromId || null,
@@ -638,12 +665,12 @@ export default function WhatsAppWebThread({
   });
 
   async function buildPreview() {
-    if (!customerId || !templateId) {
+    if (!activeCustomerId || !templateId) {
       setPreview(body);
       return;
     }
     try {
-      const { data: res } = await adminCrmApi.whatsappPreview(customerId, {
+      const { data: res } = await adminCrmApi.whatsappPreview(activeCustomerId, {
         templateId,
         vars: mappedVars,
         intent,
@@ -659,7 +686,7 @@ export default function WhatsAppWebThread({
   }
 
   async function send() {
-    if (!canSend || !customerId || sendingRef.current) return;
+    if (!canSend || !activeCustomerId || sendingRef.current) return;
     if (intent === "demo" && !canDemo) {
       onBanner("אין הרשאה לשליחת דמו");
       return;
@@ -685,7 +712,7 @@ export default function WhatsAppWebThread({
     let confirmedPreview = preview;
     if (!stagedFile && templateId && !confirmedPreview) {
       try {
-        const { data: res } = await adminCrmApi.whatsappPreview(customerId, {
+        const { data: res } = await adminCrmApi.whatsappPreview(activeCustomerId, {
           templateId,
           vars: mappedVars,
           intent,
@@ -745,7 +772,7 @@ export default function WhatsAppWebThread({
       let uploadedMedia: Record<string, unknown> | null = null;
       if (stagedFile) {
         const { data: uploadRes } = await adminCrmApi.whatsappUploadMedia(
-          customerId,
+          activeCustomerId,
           stagedFile.file
         );
         uploadedMedia = uploadRes.media || null;
@@ -783,7 +810,7 @@ export default function WhatsAppWebThread({
         payload.mediaPublicId = uploadedMedia.mediaPublicId;
       }
 
-      const { data: res } = await adminCrmApi.whatsappSend(customerId, payload);
+      const { data: res } = await adminCrmApi.whatsappSend(activeCustomerId, payload);
       if (res.message) {
         failedPayloadsRef.current.delete(optimistic.id);
         setMessages((prev) => {
@@ -823,7 +850,7 @@ export default function WhatsAppWebThread({
 
   async function retryMessage(messageId: string) {
     const stored = failedPayloadsRef.current.get(messageId);
-    if (!stored || !customerId || sendingRef.current) return;
+    if (!stored || !activeCustomerId || sendingRef.current) return;
     sendingRef.current = true;
     setSending(true);
     const clientRequestId =
@@ -831,7 +858,7 @@ export default function WhatsAppWebThread({
         ? crypto.randomUUID()
         : `req-${Date.now()}`;
     try {
-      const { data: res } = await adminCrmApi.whatsappSend(customerId, {
+      const { data: res } = await adminCrmApi.whatsappSend(activeCustomerId, {
         intent: stored.intent || "message",
         templateId: stored.templateId || null,
         body: stored.body || "",
@@ -874,7 +901,7 @@ export default function WhatsAppWebThread({
     );
   }
 
-  if (!data && customerId) {
+  if (!data && activeCustomerId) {
     return (
       <div className="flex h-full w-full items-center justify-center bg-[#efeae2] text-sm font-bold text-slate-500">
         {copy.loading}
@@ -1017,7 +1044,7 @@ export default function WhatsAppWebThread({
                 >
                   <WhatsAppMessageBody
                     message={item.message}
-                    customerId={customerId}
+                    customerId={activeCustomerId}
                     threadId={threadId}
                   />
                   {receivedOn ? (
@@ -1094,12 +1121,12 @@ export default function WhatsAppWebThread({
         {!canSend ? (
           <p className="mb-2 px-2 text-xs font-bold text-rose-700">אין הרשאה לשלוח WhatsApp.</p>
         ) : null}
-        {!customerId ? (
+        {!activeCustomerId ? (
           <p className="mb-2 px-2 text-xs font-bold text-amber-800">
             השיחה עדיין לא משויכת ללקוח — ניתן לקרוא, לא לשלוח.
           </p>
         ) : null}
-        {!composerSendReady && customerId ? (
+        {!composerSendReady && activeCustomerId ? (
           <p className="mb-2 px-2 text-xs font-bold text-rose-700">
             {needsRegistration ? (
               <>
@@ -1128,7 +1155,7 @@ export default function WhatsAppWebThread({
           >
             {sendFromLine || effectiveSendFromId || "—"}
           </span>
-          {customerId && canSend && !replyLocked ? (
+          {activeCustomerId && canSend && !replyLocked ? (
             <select
               className="min-h-9 rounded-full border-none bg-white px-3 text-sm font-bold"
               value={effectiveSendFromId || ""}
@@ -1157,7 +1184,7 @@ export default function WhatsAppWebThread({
               : ""}
           </p>
         ) : null}
-        {!sendFromMismatch && !sessionOpen && !templateId && customerId && canSend ? (
+        {!sendFromMismatch && !sessionOpen && !templateId && activeCustomerId && canSend ? (
           <p className="mb-2 px-2 text-xs font-bold text-amber-800">
             Session window closed on this connection — approved template required.
           </p>
@@ -1288,14 +1315,16 @@ export default function WhatsAppWebThread({
           </div>
         ) : null}
 
-        {preview ? (
-          <div className="mb-2 rounded-2xl bg-white px-3 py-2 text-sm whitespace-pre-wrap">{preview}</div>
+        {preview || (selected?.body && !templateNeedsInput) ? (
+          <div className="mb-2 rounded-2xl bg-white px-3 py-2 text-sm whitespace-pre-wrap">
+            {preview || selected?.body}
+          </div>
         ) : null}
 
         <WhatsAppMessageComposer
           body={body}
           onBodyChange={setBody}
-          disabled={!canSend || !customerId || !composerSendReady}
+          disabled={!canSend || !activeCustomerId || !composerSendReady}
           sending={sending}
           sessionOpen={sessionOpen}
           hasTemplate={Boolean(templateId)}

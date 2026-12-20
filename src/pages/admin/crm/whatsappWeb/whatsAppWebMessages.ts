@@ -128,22 +128,20 @@ export function normalizeManagedConnectionId(value?: string | null) {
     .toUpperCase();
 }
 
-/** Approved templates that may be offered on +1 210-944-4809. */
-export const US_MANAGED_APPROVED_TEMPLATE_NAMES = [
-  "bizuply_new_lead_he",
-  "bizuply_lead_followup_he",
-] as const;
-
+/**
+ * The server already returns the approved catalog for the selected number.
+ * Keep a row that is untagged or tagged to this connection. Do not hide
+ * approved US-account templates behind a local name list.
+ */
 export function templatesForManagedConnection<
-  T extends { name?: string; metaTemplateName?: string },
+  T extends { name?: string; metaTemplateName?: string; managedConnectionId?: string | null },
 >(managedConnectionId: string | null | undefined, templates: T[]): T[] {
-  if (normalizeManagedConnectionId(managedConnectionId) !== "US_MANAGED") {
-    return templates;
-  }
-  const allowed = new Set<string>(US_MANAGED_APPROVED_TEMPLATE_NAMES);
-  return templates.filter((row) =>
-    allowed.has(String(row.metaTemplateName || row.name || "").trim().toLowerCase())
-  );
+  const connectionId = normalizeManagedConnectionId(managedConnectionId);
+  if (!connectionId) return templates;
+  return templates.filter((row) => {
+    const rowConnection = normalizeManagedConnectionId(row.managedConnectionId);
+    return !rowConnection || rowConnection === connectionId;
+  });
 }
 
 export type ManagedSendStatus = {
