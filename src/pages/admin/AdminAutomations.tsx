@@ -34,6 +34,8 @@ export default function AdminAutomations() {
   const copy = english ? COPY.en : COPY.he;
   const [context, setContext] = useState<PlatformContext | null>(null);
   const [error, setError] = useState("");
+  const [publishing, setPublishing] = useState(false);
+  const [publishReport, setPublishReport] = useState("");
 
   useEffect(() => {
     let cancelled = false;
@@ -51,8 +53,44 @@ export default function AdminAutomations() {
 
   const businessId = String(context?.businessId || "");
 
+  const publishSales = async () => {
+    const confirmed = window.confirm(
+      "לפרסם גרסה חדשה של אוטומציית המכירה הקיימת? לא תיווצר אוטומציה נוספת ולא תישלח הודעה."
+    );
+    if (!confirmed) return;
+    setPublishing(true);
+    setPublishReport("");
+    try {
+      const response = await API.post("/admin/platform-automations/bizuply-meta-sales-publish");
+      setPublishReport(JSON.stringify(response.data || {}, null, 2));
+    } catch (publishError: unknown) {
+      const data = (publishError as { response?: { data?: unknown } })?.response?.data;
+      setPublishReport(typeof data === "string" ? data : JSON.stringify(data || { ok: false }, null, 2));
+    } finally {
+      setPublishing(false);
+    }
+  };
+
   return (
     <div className="admin-platform-automations">
+      <div className="mb-4 flex flex-wrap items-center gap-3">
+        <button
+          type="button"
+          className="rounded-full bg-[#075E54] px-4 py-2 text-sm font-bold text-white disabled:opacity-60"
+          disabled={publishing || !businessId}
+          onClick={() => void publishSales()}
+        >
+          {publishing ? "מפרסם…" : "פרסום גרסת המכירה"}
+        </button>
+        <span className="text-xs font-semibold text-slate-500">
+          מעדכן את האוטומציה הקיימת בלבד. הרצה שהשלב שלה לא קיים בגרסה החדשה נשארת על הגרסה הקודמת.
+        </span>
+      </div>
+      {publishReport ? (
+        <pre className="mb-4 max-h-64 overflow-auto rounded-xl bg-slate-950 p-3 text-xs text-slate-100" dir="ltr">
+          {publishReport}
+        </pre>
+      ) : null}
       {error ? <p className="ax-empty">{error}</p> : null}
       {!error && !businessId ? <p className="ax-empty">{copy.loading}</p> : null}
       {businessId ? (
