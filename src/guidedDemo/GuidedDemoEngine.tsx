@@ -368,17 +368,30 @@ export default function GuidedDemoEngine() {
 
   const layoutCard = useCallback(() => {
     const el = cardRef.current;
-    const h = Math.max(el?.offsetHeight || 0, el?.scrollHeight || 0, 300);
+    const h = Math.max(el?.offsetHeight || 0, 180);
     const w = Math.max(el?.offsetWidth || 0, Math.min(420, window.innerWidth - 16));
-    setCardPos(
-      placeDemoCard(
-        hole,
-        w,
-        h,
-        { width: window.innerWidth, height: window.innerHeight },
-        isWebsitePublishStep(step)
-      )
+    const next = placeDemoCard(
+      hole,
+      w,
+      h,
+      { width: window.innerWidth, height: window.innerHeight },
+      isWebsitePublishStep(step)
     );
+    setCardPos((prev) => {
+      if (!prev || !hole || !next) return next;
+      const width = prev.width || w;
+      const offscreen =
+        prev.left < 4 ||
+        prev.top < 4 ||
+        prev.left + width > window.innerWidth - 4 ||
+        prev.top + h > window.innerHeight - 4;
+      const overlaps =
+        prev.left < hole.left + hole.width &&
+        prev.left + width > hole.left &&
+        prev.top < hole.top + hole.height &&
+        prev.top + h > hole.top;
+      return !overlaps && !offscreen ? prev : next;
+    });
   }, [hole, step?.id]);
 
   useLayoutEffect(() => {
@@ -390,10 +403,10 @@ export default function GuidedDemoEngine() {
       rect.right > hole.left &&
       rect.top < hole.top + hole.height &&
       rect.bottom > hole.top;
-    if (!overlaps && window.innerWidth >= 720) return;
+    if (!overlaps) return;
     const height = Math.max(rect.height, 180);
     const width = Math.min(rect.width, window.innerWidth - 16);
-    const left = Math.max(8, Math.min(cardPos.left || 8, window.innerWidth - width - 8));
+    const left = Math.max(8, Math.min(rect.left, window.innerWidth - width - 8));
     const below = hole.top + hole.height + 12;
     const above = hole.top - height - 12;
     const top = below + height <= window.innerHeight - 8
@@ -401,7 +414,7 @@ export default function GuidedDemoEngine() {
       : above >= 8
         ? above
         : Math.max(8, window.innerHeight - height - 8);
-    if (Math.abs((cardPos.top || 0) - top) <= 4 && Math.abs((cardPos.left || 0) - left) <= 4) return;
+    if (Math.abs(rect.top - top) <= 4 && Math.abs(rect.left - left) <= 4) return;
     setCardPos({ top, left, width });
   }, [cardPos, hole, step?.id]);
 
