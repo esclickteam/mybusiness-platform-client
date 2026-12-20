@@ -64,6 +64,13 @@ function whatsappHref(phone?: string) {
   return digits ? `https://wa.me/${digits}` : "";
 }
 
+function isFacebookLeadInquiry(lead: WorkspaceLead | null) {
+  const inquiry = new Set(["meta_lead_ads", "facebook_lead_ads", "facebook"]);
+  const source = String(lead?.source || "").trim().toLowerCase();
+  const provider = String(lead?.provider || "").trim().toLowerCase();
+  return inquiry.has(source) || inquiry.has(provider);
+}
+
 function smsConsentState(lead: WorkspaceLead | null) {
   if (lead?.smsOptOut) return "opted_out" as const;
   const consent = lead?.smsConsent;
@@ -808,6 +815,7 @@ export default function CRMLeadCard({
             live={smsLive}
             sending={smsSending}
             recording={smsRecording}
+            inquiryReply={isFacebookLeadInquiry(lead)}
             consentState={smsConsentState(lead)}
             consent={lead.smsConsent}
             channel={smsChannel}
@@ -833,6 +841,7 @@ function SmsComposeDialog({
   live,
   sending,
   recording,
+  inquiryReply,
   consentState,
   consent,
   channel,
@@ -851,6 +860,7 @@ function SmsComposeDialog({
   live: boolean;
   sending: boolean;
   recording: boolean;
+  inquiryReply: boolean;
   consentState: "missing" | "recorded" | "opted_out";
   consent?: WorkspaceLead["smsConsent"];
   channel: string;
@@ -864,7 +874,13 @@ function SmsComposeDialog({
   onClose: () => void;
 }) {
   const { t } = useTranslation();
-  const canSend = live && consentState === "recorded" && Boolean(text.trim()) && !sending;
+  const coveredReply = inquiryReply && consentState !== "opted_out";
+  const canSend =
+    live &&
+    Boolean(text.trim()) &&
+    !sending &&
+    consentState !== "opted_out" &&
+    (coveredReply || consentState === "recorded");
   const statusKey =
     consentState === "recorded"
       ? "crm.workspace.smsConsentRecorded"
@@ -901,14 +917,14 @@ function SmsComposeDialog({
         <p className="crm-sms-fact">
           <span>{t("crm.workspace.smsSender")}</span>
         </p>
-        <p className={`crm-sms-consent is-${consentState}`}>{t(statusKey)}</p>
-        {consentState === "recorded" ? (
+        {coveredReply ? null : <p className={`crm-sms-consent is-${consentState}`}>{t(statusKey)}</p>}
+        {!coveredReply && consentState === "recorded" ? (
           <p className="crm-sms-note">
             {t(`crm.workspace.smsConsentChannels.${consent?.channel || "call"}`)}
             {consent?.note ? ` · ${consent.note}` : ""}
           </p>
         ) : null}
-        {consentState === "missing" ? (
+        {!coveredReply && consentState === "missing" ? (
           <div className="crm-sms-consent-form">
             <label className="crm-field">
               <span>{t("crm.workspace.smsConsentChannel")}</span>
@@ -955,7 +971,9 @@ function SmsComposeDialog({
           </button>
         </div>
         {!live ? <p className="crm-sms-note">{t("crm.workspace.smsDisabled")}</p> : null}
-        {consentState !== "recorded" ? <p className="crm-sms-note">{t("crm.workspace.smsConsentRequired")}</p> : null}
+        {!coveredReply && consentState !== "recorded" ? (
+          <p className="crm-sms-note">{t("crm.workspace.smsConsentRequired")}</p>
+        ) : null}
       </div>
     </div>
   );
