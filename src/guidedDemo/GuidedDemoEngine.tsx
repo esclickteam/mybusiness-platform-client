@@ -5,7 +5,7 @@ import { useTranslation } from "react-i18next";
 import { getTextDirection } from "../i18n/localeUtils";
 import { resolveGuidedDemoModuleTitle, resolveGuidedDemoStepText } from "./resolveGuidedDemoText";
 import { demoProgress, runDemoSpecialAction, startDemoProgressBridge, stopDemoProgressBridge } from "./demoProgress";
-import { isGuidedDemoActive, readGuidedDemoSession, restorePreviousAuth, clearGuidedDemoLocal } from "./sessionStore";
+import { isGuidedDemoActive, readGuidedDemoSession, readGuidedDemoLocaleLock, restorePreviousAuth, clearGuidedDemoLocal } from "./sessionStore";
 import { demoStepSuggestion, guardDemoText } from "./demoLocale";
 import { exitGuidedDemoSession, fetchGuidedDemoSession, submitGuidedDemoWebsiteLead } from "../api/guidedDemoApi";
 import { useAuth } from "../context/AuthContext";
@@ -180,6 +180,8 @@ export default function GuidedDemoEngine() {
   );
   const [finishConfirm, setFinishConfirm] = useState(false);
   const [inputReady, setInputReady] = useState(false);
+  const [leadNotice, setLeadNotice] = useState("");
+  const leadSubmitLock = useRef(false);
   const [overlayReady, setOverlayReady] = useState(false);
   const [postDemoHidden, setPostDemoHidden] = useState(false);
   const cardRef = useRef<HTMLDivElement | null>(null);
@@ -360,6 +362,8 @@ export default function GuidedDemoEngine() {
     retryRef.current += 1;
     initialInputRef.current = "";
     setInputReady(false);
+    setLeadNotice("");
+    leadSubmitLock.current = false;
     setOverlayReady(false);
     if (step) {
       window.dispatchEvent(new CustomEvent("guided-demo:step-change", { detail: { step } }));
@@ -726,27 +730,51 @@ export default function GuidedDemoEngine() {
 
   useEffect(() => {
     if (!isGuidedDemoActive()) return undefined;
+    const locale = readGuidedDemoLocaleLock();
+    if (locale && !String(i18n.language || "").toLowerCase().startsWith(locale)) {
+      void i18n.changeLanguage(locale);
+    }
+  }, [i18n]);
+
+  useEffect(() => {
+    if (!isGuidedDemoActive()) return undefined;
     const onSubmit = (event: Event) => {
       const form = (event.target as HTMLElement | null)?.closest?.("form[data-bizuply-crm-lead='true']");
       if (!form) return;
       event.preventDefault();
       event.stopPropagation();
+      if (leadSubmitLock.current) return;
+      leadSubmitLock.current = true;
       const data = new FormData(form as HTMLFormElement);
       const name = String(data.get("name") || "").trim();
+      const email = String(data.get("email") || "").trim();
       const phone = String(data.get("phone") || data.get("tel") || "").trim();
       const message = String(data.get("message") || "").trim();
-      void submitGuidedDemoWebsiteLead({ name, phone, message }).then(() => {
-        pushToast("הפנייה נשמרה בדמו ונכנסה ל-CRM. לא נשלחה הודעה אמיתית.", "success");
-        if (step?.target === "website-lead-form") {
-          void demoProgress.completeStep("DEMO_ACKNOWLEDGE");
+      const select = (form as HTMLFormElement).querySelector("select");
+      const sessionType = select?.selectedOptions?.[0]?.textContent?.trim() || "";
+      void submitGuidedDemoWebsiteLead({ name, email, phone, message, sessionType }).then((result) => {
+        const savedName = String(result?.name || name || "").trim();
+        const notice = savedName && savedName !== "פנייה מהאתר"
+          ? `הפנייה של ${savedName} נשמרה. היא מופיעה ברשימת ה-CRM ובשיחת הוואטסאפ המתאימה. לא נשלחה הודעה אמיתית.`
+          : "הפנייה נשמרה. היא מופיעה ברשימת ה-CRM ובשיחת הוואטסאפ המתאימה. לא נשלחה הודעה אמיתית.";
+        setLeadNotice(notice);
+        pushToast(notice, "success");
+        let status = form.querySelector("[data-demo-form-status]");
+        if (!status) {
+          status = document.createElement("p");
+          status.setAttribute("data-demo-form-status", "saved");
+          status.className = "mt-3 text-sm font-bold text-emerald-700";
+          form.appendChild(status);
         }
+        status.textContent = notice;
       }).catch(() => {
-        pushToast("הפנייה נשארת בתוך הדמו.", "nudge");
+        leadSubmitLock.current = false;
+        pushToast("לא הצלחנו לשמור את הפנייה בדמו. אפשר לנסות שוב.", "nudge");
       });
     };
     document.addEventListener("submit", onSubmit, true);
     return () => document.removeEventListener("submit", onSubmit, true);
-  }, [pushToast, step?.target]);
+  }, [i18n, pushToast]);
 
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
@@ -756,13 +784,17 @@ export default function GuidedDemoEngine() {
         return;
       }
       if (isAcknowledge(step)) {
+        if (step?.target === "website-lead-form" && !leadNotice) {
+          event.preventDefault();
+          return;
+        }
         event.preventDefault();
         void demoProgress.completeStep("DEMO_ACKNOWLEDGE");
       }
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [introOpen, isComplete, step?.id]);
+  }, [introOpen, isComplete, leadNotice, step?.id, step?.target]);
 
   function acknowledgeCurrent(event?: { preventDefault?: () => void; stopPropagation?: () => void }) {
     event?.preventDefault?.();
@@ -1170,6 +1202,9 @@ export default function GuidedDemoEngine() {
           </p>
           <h3 className="mt-2 text-base font-black text-slate-900">{stepText.title}</h3>
           <p className="mt-1 text-sm font-semibold leading-6 text-slate-600">{stepText.instruction}</p>
+          {leadNotice ? (
+            <p className="mt-2 rounded-xl bg-emerald-50 px-3 py-2 text-xs font-bold leading-5 text-emerald-800">{leadNotice}</p>
+          ) : null}
           {suggestedText ? (
             <p className="mt-2 rounded-xl bg-violet-50 px-3 py-2 text-xs font-bold text-violet-800">
               {t("leftover.guided.suggested", "Suggested text: {{value}}", { value: suggestedText })}
@@ -1211,7 +1246,7 @@ export default function GuidedDemoEngine() {
                 {t("leftover.guided.skipTour", "Skip tour")}
               </button>
             </div>
-            {isAcknowledge(step) ? (
+            {isAcknowledge(step) && (step?.target !== "website-lead-form" || leadNotice) ? (
               <button
                 type="button"
                 onPointerDown={(event) => acknowledgeCurrent(event)}
