@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Link, useNavigate } from "react-router-dom";
 import {
@@ -30,6 +30,17 @@ type Props = {
   onHistory: (workflow: AutomationWorkflow) => void;
   onDelete: (workflow: AutomationWorkflow) => void;
 };
+
+function guidedSalesAnchorId(workflows: AutomationWorkflow[]) {
+  const marked = workflows.find((workflow) => workflow.folder === "guided-sales");
+  if (marked?._id) return String(marked._id);
+  const story = workflows.find(
+    (workflow) =>
+      workflow.recipeId === "lead_no_response" &&
+      !String(workflow.name || "").startsWith("[Demo]")
+  );
+  return story?._id ? String(story._id) : "";
+}
 
 function RowActionsMenu({
   workflow,
@@ -195,6 +206,9 @@ export default function AutomationsWorkflowList({
 }: Props) {
   const { t, i18n } = useTranslation();
   const navigate = useNavigate();
+  const salesAnchorId = useMemo(() => guidedSalesAnchorId(workflows), [workflows]);
+  const salesDemoTarget = (workflow: AutomationWorkflow, name: string) =>
+    salesAnchorId && String(workflow._id) === salesAnchorId ? name : undefined;
 
   return (
     <>
@@ -233,7 +247,8 @@ export default function AutomationsWorkflowList({
                     <Link
                       to={workflow._id}
                       className="ax-table__name"
-                      data-demo-target={workflow.recipeId === "lead_no_response" ? "automations-demo-flow" : undefined}
+                      data-demo-target={salesDemoTarget(workflow, "automations-demo-flow")}
+                      data-demo-workflow-id={salesDemoTarget(workflow, String(workflow._id))}
                       onClick={(event) => event.stopPropagation()}
                     >
                       {workflow.name ||
@@ -264,9 +279,8 @@ export default function AutomationsWorkflowList({
                             ? t("automations.toolbar.pause")
                             : t("automations.toolbar.resume")
                         }
-                        data-demo-target={
-                          workflow.recipeId === "lead_no_response" ? "automations-demo-toggle" : undefined
-                        }
+                        data-demo-target={salesDemoTarget(workflow, "automations-demo-toggle")}
+                        data-demo-workflow-id={salesDemoTarget(workflow, String(workflow._id))}
                         className={`ax-switch${status === "active" ? " is-on" : ""}`}
                         disabled={readOnly || (status !== "active" && status !== "paused")}
                         title={writeBlockedTitle}
@@ -327,7 +341,8 @@ export default function AutomationsWorkflowList({
                 <div className="min-w-0">
                   <h3
                     className="ax-mobile-card__name"
-                    data-demo-target={workflow.recipeId === "lead_no_response" ? "automations-demo-flow" : undefined}
+                    data-demo-target={salesDemoTarget(workflow, "automations-demo-flow")}
+                    data-demo-workflow-id={salesDemoTarget(workflow, String(workflow._id))}
                   >
                     {workflow.name ||
                       t("automations.list.unnamed", "Untitled automation")}
@@ -360,9 +375,8 @@ export default function AutomationsWorkflowList({
                       ? t("automations.toolbar.pause")
                       : t("automations.toolbar.resume")
                   }
-                  data-demo-target={
-                    workflow.recipeId === "lead_no_response" ? "automations-demo-toggle" : undefined
-                  }
+                  data-demo-target={salesDemoTarget(workflow, "automations-demo-toggle")}
+                  data-demo-workflow-id={salesDemoTarget(workflow, String(workflow._id))}
                   className={`ax-switch${status === "active" ? " is-on" : ""}`}
                   disabled={readOnly || (status !== "active" && status !== "paused")}
                   title={writeBlockedTitle}

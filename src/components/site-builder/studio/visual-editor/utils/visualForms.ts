@@ -1,4 +1,5 @@
 import i18n from "../../../../../i18n/i18n";
+import { guidedDemoFormSuccess } from "../../../../../guidedDemo/demoSiteContent";
 import type {
   BizuplyFormConfig,
   BizuplyFormField,
@@ -1037,7 +1038,7 @@ export function applyFormBuilderConfigToFormNode(
   );
   formNode.setAttribute(
     "data-bizuply-success-message",
-    safeForm.successMessage || "",
+    guidedDemoFormSuccess() || safeForm.successMessage || "",
   );
   if (safeForm.redirectUrl) {
     formNode.setAttribute("data-bizuply-redirect-url", safeForm.redirectUrl);
