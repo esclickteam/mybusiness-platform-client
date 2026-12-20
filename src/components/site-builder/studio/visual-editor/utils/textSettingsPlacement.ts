@@ -146,9 +146,36 @@ export function placeTextSettingsPanel(input: {
     pad,
   );
 
-  return {
-    top: clamped.top,
-    left: clamped.left,
-    side,
+  const overlaps = (nextTop: number, nextLeft: number, box: { width: number; height: number }) =>
+    nextLeft < element.right &&
+    nextLeft + box.width > element.left &&
+    nextTop < element.bottom &&
+    nextTop + box.height > element.top;
+
+  if (!overlaps(clamped.top, clamped.left, panel)) {
+    return { top: clamped.top, left: clamped.left, side };
+  }
+
+  // A tall panel gets pulled back over the selection on a phone. Dock a
+  // shorter panel in the gap that actually clears the text.
+  const shortHeight = Math.min(
+    panel.height,
+    Math.max(180, Math.floor(viewport.height * 0.36)),
+  );
+  const shortPanel = {
+    width: Math.min(panel.width, Math.max(160, viewport.width - pad * 2)),
+    height: shortHeight,
   };
+  const docks: Array<{ side: TextSettingsPlacementSide; top: number; left: number }> = [
+    { side: "below", top: element.bottom + gap, left: pad },
+    { side: "above", top: element.top - gap - shortHeight, left: pad },
+  ];
+  for (const dock of docks) {
+    const next = clampPanelToViewport(dock, shortPanel, viewport, pad);
+    if (!overlaps(next.top, next.left, shortPanel)) {
+      return { top: next.top, left: next.left, side: dock.side };
+    }
+  }
+
+  return { top: clamped.top, left: clamped.left, side };
 }

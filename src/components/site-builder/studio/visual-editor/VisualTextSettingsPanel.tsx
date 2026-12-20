@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useRef, useState } from "react";
+import React, { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { getTextDirection } from "../../../../i18n/localeUtils";
 import {
@@ -279,6 +279,7 @@ export default function VisualTextSettingsPanel({
   const userDraggedRef = useRef(false);
   const lastPlacedIdRef = useRef("");
   const [position, setPosition] = useState({ top: 148, left: 24 });
+  const [positionReady, setPositionReady] = useState(false);
   const [placementSide, setPlacementSide] = useState<TextSettingsPlacementSide>("right");
   const [dragging, setDragging] = useState<null | { x: number; y: number; top: number; left: number }>(null);
   const [effectsOpen, setEffectsOpen] = useState(false);
@@ -356,8 +357,11 @@ export default function VisualTextSettingsPanel({
     return () => node.removeEventListener("click", reopen);
   }, [elementId, isText, node]);
 
-  useEffect(() => {
-    if (!open || !node || typeof window === "undefined") return;
+  useLayoutEffect(() => {
+    if (!open || !node || typeof window === "undefined") {
+      setPositionReady(false);
+      return;
+    }
 
     const placeBesideElement = () => {
       if (userDraggedRef.current) {
@@ -416,6 +420,7 @@ export default function VisualTextSettingsPanel({
       });
       setPosition({ top: placed.top, left: placed.left });
       setPlacementSide(placed.side);
+      setPositionReady(true);
     };
 
     placeBesideElement();
@@ -559,8 +564,8 @@ export default function VisualTextSettingsPanel({
         snapshotTextRange(node, elementId);
       }}
       onClick={(event) => event.stopPropagation()}
-      className="pointer-events-auto fixed z-[2147483001] flex w-[min(320px,calc(100vw-24px))] max-h-[calc(100vh-112px)] flex-col overflow-hidden rounded-xl border border-slate-200 bg-white text-start shadow-[0_18px_50px_rgba(15,23,42,0.18)]"
-      style={{ top: position.top, left: position.left }}
+      className="pointer-events-auto fixed z-[2147483001] flex w-[min(320px,calc(100vw-24px))] max-h-[42vh] flex-col overflow-hidden rounded-xl border border-slate-200 bg-white text-start shadow-[0_18px_50px_rgba(15,23,42,0.18)] min-[720px]:max-h-[calc(100vh-112px)]"
+      style={{ top: position.top, left: position.left, visibility: positionReady ? "visible" : "hidden" }}
     >
       <header
         className="flex cursor-grab items-center justify-between border-b border-slate-100 px-3 py-2 active:cursor-grabbing"

@@ -78,6 +78,23 @@ describe("placeTextSettingsPanel", () => {
     expect(clamped.left).toBeGreaterThanOrEqual(12);
   });
 
+  it("keeps a tall phone panel off the heading", () => {
+    const heading = { top: 280, left: 16, right: 370, bottom: 340, width: 354, height: 60 };
+    const placed = placeTextSettingsPanel({
+      element: heading,
+      panel: { width: 320, height: 680 },
+      viewport: { width: 390, height: 844 },
+    });
+    const height = Math.min(680, Math.max(180, Math.floor(844 * 0.36)));
+    const covers =
+      placed.left < heading.right &&
+      placed.left + 320 > heading.left &&
+      placed.top < heading.bottom &&
+      placed.top + height > heading.top;
+    expect(covers).toBe(false);
+    expect(placed.top).toBeGreaterThanOrEqual(88);
+  });
+
   it("treats offscreen elements as not in the viewport", () => {
     expect(
       isElementInViewport(
