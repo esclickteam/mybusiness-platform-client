@@ -25,9 +25,14 @@ type SalesRun = {
 type KnowledgeEntry = {
   key: string;
   topic?: string;
+  category?: string;
   planKey?: string;
   phrases: string[];
+  keywords?: string[];
   answer: string;
+  shortAnswer?: string;
+  action?: string;
+  offerJoin?: boolean;
   enabled?: boolean;
 };
 
@@ -97,6 +102,10 @@ export default function AdminAutomations() {
   const [testRunning, setTestRunning] = useState(false);
   const [testMessage, setTestMessage] = useState("");
   const [knowledge, setKnowledge] = useState<KnowledgeEntry[]>([]);
+  const [knowledgeQuery, setKnowledgeQuery] = useState("");
+  const [knowledgeProbe, setKnowledgeProbe] = useState("");
+  const [knowledgePlan, setKnowledgePlan] = useState("");
+  const [knowledgePreview, setKnowledgePreview] = useState("");
   const [knowledgeMessage, setKnowledgeMessage] = useState("");
   const [savingKnowledge, setSavingKnowledge] = useState(false);
 
@@ -221,6 +230,32 @@ export default function AdminAutomations() {
     }
   };
 
+  const previewKnowledge = async () => {
+    setKnowledgePreview("");
+    try {
+      const response = await API.post("/admin/platform-automations/bizuply-sales-knowledge/preview", {
+        text: knowledgeProbe,
+        selectedPlanKey: knowledgePlan,
+        entries: knowledge,
+      });
+      const data = response.data || {};
+      if (!data.matched) {
+        setKnowledgePreview("אין התאמה. השאלה תעבור להבהרה, ובפעם השנייה לנציג.");
+        return;
+      }
+      setKnowledgePreview(`${data.key} · ${data.action || "מענה"}\n${data.body || ""}`);
+    } catch {
+      setKnowledgePreview("בדיקת ההתאמה לא הושלמה.");
+    }
+  };
+
+  const visibleKnowledge = knowledge
+    .map((entry, index) => ({ entry, index }))
+    .filter(({ entry }) => {
+      const haystack = `${entry.key} ${entry.category || ""} ${entry.phrases.join(" ")} ${entry.shortAnswer || ""}`;
+      return haystack.includes(knowledgeQuery.trim());
+    });
+
   const publishSales = async () => {
     const confirmed = window.confirm(
       "לפרסם גרסה חדשה של אוטומציית המכירה הקיימת? לא תיווצר אוטומציה נוספת ולא תישלח הודעה."
@@ -299,23 +334,75 @@ export default function AdminAutomations() {
       <details className="mb-4 rounded-xl border border-slate-200 bg-white px-4 py-3" dir="rtl">
         <summary className="cursor-pointer text-sm font-bold text-slate-800">מאגר הידע למכירה</summary>
         <p className="mt-2 text-xs text-slate-500">
-          המחיר בתוך התשובה נלקח מהקטלוג באמצעות {"{{price}}"}. אפשר לערוך ניסוח, להוסיף מילות מפתח, או להוסיף שאלה חדשה.
+          המחיר נלקח מהקטלוג באמצעות {"{{price}}"} ו-{"{{price.monthly}}"}. אפשר לערוך, להשבית ולבדוק שאלה בלי לשלוח הודעה ובלי לפרסם גרסה.
         </p>
+        <div className="mt-3 flex flex-wrap gap-2">
+          <input
+            className="min-w-48 flex-1 rounded border border-slate-200 px-2 py-1 text-sm"
+            placeholder="חיפוש שאלה"
+            value={knowledgeQuery}
+            onChange={(event) => setKnowledgeQuery(event.target.value)}
+          />
+          <input
+            className="min-w-48 flex-1 rounded border border-slate-200 px-2 py-1 text-sm"
+            placeholder="ניסוח לבדיקה"
+            value={knowledgeProbe}
+            onChange={(event) => setKnowledgeProbe(event.target.value)}
+          />
+          <select
+            className="rounded border border-slate-200 px-2 py-1 text-sm"
+            value={knowledgePlan}
+            onChange={(event) => setKnowledgePlan(event.target.value)}
+          >
+            <option value="">בלי חבילה נבחרת</option>
+            <option value="whatsapp_api">WhatsApp</option>
+            <option value="crm_only">CRM</option>
+            <option value="monthly">Business חודשי</option>
+            <option value="yearly">Business שנתי</option>
+          </select>
+          <button type="button" className="rounded-full border border-slate-300 px-4 py-2 text-sm font-bold" onClick={() => void previewKnowledge()}>
+            בדיקת התאמה
+          </button>
+        </div>
+        {knowledgePreview ? <pre className="mt-2 whitespace-pre-wrap text-sm text-slate-700">{knowledgePreview}</pre> : null}
         <div className="mt-3 space-y-3">
-          {knowledge.map((entry, index) => (
+          {visibleKnowledge.map(({ entry, index }) => (
             <div key={`${entry.key}-${index}`} className="rounded-lg border border-slate-100 p-3">
-              <p className="text-xs font-bold text-slate-500">{entry.key}</p>
-              <input
-                className="mt-2 w-full rounded border border-slate-200 px-2 py-1 text-sm"
-                value={entry.phrases.join(", ")}
+              <label className="flex items-center gap-2 text-xs font-bold text-slate-500">
+                <input
+                  type="checkbox"
+                  checked={entry.enabled !== false}
+                  onChange={(event) => {
+                    const enabled = event.target.checked;
+                    setKnowledge((rows) => rows.map((row, rowIndex) => (rowIndex === index ? { ...row, enabled } : row)));
+                  }}
+                />
+                {entry.category || "שאלה"} · {entry.key}
+              </label>
+              <p className="mt-2 text-xs text-slate-400">ניסוחים, שורה לכל ניסוח</p>
+              <textarea
+                className="mt-1 w-full rounded border border-slate-200 px-2 py-1 text-sm"
+                rows={3}
+                value={entry.phrases.join("\n")}
                 onChange={(event) => {
-                  const phrases = event.target.value.split(",").map((item) => item.trim()).filter(Boolean);
+                  const phrases = event.target.value.split("\n").map((item) => item.trim()).filter(Boolean);
                   setKnowledge((rows) => rows.map((row, rowIndex) => (rowIndex === index ? { ...row, phrases } : row)));
                 }}
               />
+              <p className="mt-2 text-xs text-slate-400">תשובה קצרה לוואטסאפ</p>
               <textarea
-                className="mt-2 w-full rounded border border-slate-200 px-2 py-1 text-sm"
+                className="mt-1 w-full rounded border border-slate-200 px-2 py-1 text-sm"
                 rows={3}
+                value={entry.shortAnswer || ""}
+                onChange={(event) => {
+                  const shortAnswer = event.target.value;
+                  setKnowledge((rows) => rows.map((row, rowIndex) => (rowIndex === index ? { ...row, shortAnswer } : row)));
+                }}
+              />
+              <p className="mt-2 text-xs text-slate-400">תשובה מלאה</p>
+              <textarea
+                className="mt-1 w-full rounded border border-slate-200 px-2 py-1 text-sm"
+                rows={4}
                 value={entry.answer}
                 onChange={(event) => {
                   const answer = event.target.value;
@@ -332,7 +419,18 @@ export default function AdminAutomations() {
             onClick={() =>
               setKnowledge((rows) => [
                 ...rows,
-                { key: `custom_${rows.length + 1}`, topic: "custom", phrases: ["שאלה חדשה"], answer: "תשובה", enabled: true },
+                {
+                  key: `custom_${rows.length + 1}`,
+                  topic: "custom",
+                  category: "מותאם",
+                  phrases: ["שאלה חדשה", "ניסוח נוסף"],
+                  keywords: [],
+                  answer: "תשובה מלאה",
+                  shortAnswer: "תשובה קצרה",
+                  action: "",
+                  offerJoin: false,
+                  enabled: true,
+                },
               ])
             }
           >
