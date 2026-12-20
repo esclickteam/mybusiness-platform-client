@@ -20,12 +20,11 @@ import {
   AppWindow,
   Megaphone,
   MessageCircle,
+  Inbox,
   Workflow,
   Shield,
   PlugZap,
   Code2,
-  LineChart,
-  BookOpen,
   ExternalLink,
 } from "lucide-react";
 import { getTextDirection } from "../i18n/localeUtils";
@@ -41,8 +40,6 @@ import {
   hasWhatsAppApiProduct,
   homePathForProduct,
   isWhatsAppApiPortalUser,
-  WHATSAPP_API_DOCS_URL,
-  WHATSAPP_API_HELP_URL,
 } from "../utils/whatsappApiPortal";
 import { normalizeBusinessId } from "../utils/notificationNavigation";
 
@@ -452,37 +449,43 @@ export function useWorkspaceDestinations(tProp?: TFunction) {
   const apiPortalItems: NavItemConfig[] = [
     {
       labelKey: "whatsappApiPortal.nav.overview",
-      fallback: "Overview & setup",
+      fallback: "WhatsApp dashboard",
       to: `${whatsappBase}/overview`,
       icon: LayoutDashboard,
     },
     {
+      labelKey: "whatsappApiPortal.nav.api",
+      fallback: "WhatsApp API",
+      to: `${whatsappBase}/developers`,
+      icon: AppWindow,
+    },
+    {
+      labelKey: "whatsappApiPortal.nav.inbox",
+      fallback: "Message inbox",
+      to: `${whatsappBase}/inbox`,
+      icon: Inbox,
+    },
+    {
+      labelKey: "whatsappApiPortal.nav.templates",
+      fallback: "Message templates",
+      to: `${whatsappBase}/templates`,
+      icon: MessageCircle,
+    },
+    {
       labelKey: "whatsappApiPortal.nav.connection",
-      fallback: "Connection",
+      fallback: "Numbers and connections",
       to: `${whatsappBase}/connection`,
       icon: PlugZap,
     },
     {
       labelKey: "whatsappApiPortal.nav.developers",
-      fallback: "API & webhooks",
-      to: `${whatsappBase}/developers`,
+      fallback: "API keys and webhooks",
+      to: `${whatsappBase}/developers#api-keys`,
       icon: Code2,
     },
     {
-      labelKey: "whatsappApiPortal.nav.templates",
-      fallback: "Templates",
-      to: `${whatsappBase}/templates`,
-      icon: MessageCircle,
-    },
-    {
-      labelKey: "whatsappApiPortal.nav.analytics",
-      fallback: "Analytics",
-      to: `${whatsappBase}/performance`,
-      icon: LineChart,
-    },
-    {
       labelKey: "whatsappApiPortal.nav.billing",
-      fallback: "Billing & subscription",
+      fallback: "Billing and subscription",
       to: `${whatsappBase}/billing`,
       icon: CreditCard,
     },
@@ -490,20 +493,6 @@ export function useWorkspaceDestinations(tProp?: TFunction) {
       labelKey: "businessNav.helpCenter",
       fallback: "Help Center",
       to: `${basePath}/dashboard/help-center`,
-      icon: HelpCircle,
-    },
-    {
-      labelKey: "whatsappApiPortal.nav.docs",
-      fallback: "Documentation",
-      to: WHATSAPP_API_DOCS_URL,
-      href: WHATSAPP_API_DOCS_URL,
-      icon: BookOpen,
-    },
-    {
-      labelKey: "whatsappApiPortal.nav.support",
-      fallback: "Help & support",
-      to: WHATSAPP_API_HELP_URL,
-      href: WHATSAPP_API_HELP_URL,
       icon: HelpCircle,
     },
   ];

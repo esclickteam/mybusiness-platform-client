@@ -83,6 +83,7 @@ describe("isWhatsAppApiPortalPathAllowed", () => {
       "/whatsapp/templates",
       "/whatsapp/performance/overview",
       "/whatsapp/billing",
+      "/whatsapp/inbox",
       "/whatsapp/meta-costs",
       "/billing",
       "/help-center",
@@ -109,7 +110,6 @@ describe("isWhatsAppApiPortalPathAllowed", () => {
       "/meta-campaigns/overview",
       "/build",
       "/whatsapp/messages/compose",
-      "/whatsapp/inbox",
       "/whatsapp/lists",
     ]) {
       expect(isWhatsAppApiPortalPathAllowed(dash(rest))).toBe(false);
@@ -217,10 +217,10 @@ describe("no-access landing", () => {
   });
 
   it("lets lapsed API accounts stay only on portal screens inside the dashboard", () => {
-    for (const rest of ["/whatsapp/overview", "/whatsapp/billing", "/whatsapp/connection", "/billing"]) {
+    for (const rest of ["/whatsapp/overview", "/whatsapp/billing", "/whatsapp/connection", "/whatsapp/inbox", "/billing"]) {
       expect(isWhatsAppApiPortalDashboardPath(dash(rest))).toBe(true);
     }
-    for (const path of [dash(""), dash("/crm/leads"), dash("/whatsapp/inbox"), `/business/${BIZ}`, "/pricing", "/dashboard"]) {
+    for (const path of [dash(""), dash("/crm/leads"), dash("/whatsapp/messages/compose"), `/business/${BIZ}`, "/pricing", "/dashboard"]) {
       expect(isWhatsAppApiPortalDashboardPath(path)).toBe(false);
     }
   });

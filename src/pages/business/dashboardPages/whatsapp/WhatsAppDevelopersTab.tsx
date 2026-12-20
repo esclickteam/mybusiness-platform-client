@@ -110,7 +110,7 @@ export default function WhatsAppDevelopersTab() {
             />
             <WhatsAppChannelSettingsCard businessId={businessId} />
           </section>
-          <section className="space-y-2.5 border-t border-slate-200 pt-5">
+          <section id="api-keys" className="space-y-2.5 border-t border-slate-200 pt-5">
             <SectionHeader
               tone="external"
               icon={<KeyRound className="h-4 w-4" />}

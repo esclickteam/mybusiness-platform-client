@@ -27,8 +27,8 @@ describe("pricing page cards", () => {
     const crm = PRICING_PAGE_PACKAGES.find((item) => item.type === "crm_only");
     const whatsapp = PRICING_PAGE_PACKAGES.find((item) => item.type === "whatsapp_api");
     expect(crm?.checkoutPlan).toBe("crm_only");
-    expect(whatsapp?.checkoutPlan).toBeNull();
-    expect(whatsapp?.externalHref).toContain("whatsapp.bizuply.com");
+    expect(whatsapp?.checkoutPlan).toBe("whatsapp_api");
+    expect(whatsapp?.externalHref).toBeUndefined();
     expect(whatsapp?.price).toBe(PRICE_PER_NUMBER_USD);
     expect(planAmount("crm_only", BILLING_MARKETS.usa)).toBe(39);
     expect(planAmount("monthly", BILLING_MARKETS.usa)).toBe(59);
@@ -57,7 +57,7 @@ describe("pricing page cards", () => {
         { key: "monthly", title: "Bizuply Business חודשי", cadence: "לחודש", currency: "USD", amount: 59, purchaseUrl: "https://bizuply.com/register?plan=monthly" },
         { key: "yearly", title: "Bizuply Business שנתי", cadence: "לשנה", currency: "USD", amount: 590, purchaseUrl: "https://bizuply.com/register?plan=yearly" },
         { key: "crm_only", title: "CRM בלבד", cadence: "לחודש", currency: "USD", amount: 39, purchaseUrl: "https://bizuply.com/register?plan=crm_only" },
-        { key: "whatsapp_api", title: "WhatsApp Business API", cadence: "לחודש למספר מחובר", currency: "USD", amount: 29, purchaseUrl: "https://whatsapp.bizuply.com/get-started#request-access" },
+        { key: "whatsapp_api", title: "WhatsApp Business API", cadence: "לחודש למספר מחובר", currency: "USD", amount: 29, purchaseUrl: "https://bizuply.com/register?plan=whatsapp_api" },
       ],
     });
     expect(updated.map((item) => [item.type, item.price])).toEqual([
@@ -66,7 +66,8 @@ describe("pricing page cards", () => {
       ["crm_only", 39],
       ["whatsapp_api", 29],
     ]);
-    expect(updated.find((item) => item.type === "whatsapp_api")?.externalHref).toContain("get-started");
+    expect(updated.find((item) => item.type === "whatsapp_api")?.externalHref).toBeUndefined();
+    expect(updated.find((item) => item.type === "whatsapp_api")?.checkoutPlan).toBe("whatsapp_api");
   });
 
   it("translates the yearly price label on the CRM page", () => {

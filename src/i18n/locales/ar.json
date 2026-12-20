@@ -6989,6 +6989,7 @@
       "website": "الموقع فقط",
       "trial": "خطة المحاكمة",
       "crm_only": "CRM فقط",
+      "whatsapp_api": "WhatsApp Business API",
       "earlybird": "باقة الأعمال الشهرية (Early Bird)"
     },
     "statusLabels": {
@@ -15448,6 +15449,7 @@
     "planYearly": "خطة العمل - سنوياً ، يتم محاسبتها مرة واحدة في السنة",
     "planWebsite": "الموقع الإلكتروني فقط — فوترة سنوية تتجدد تلقائياً",
     "planCrm": "CRM فقط - الفوترة الشهرية",
+    "planWhatsapp": "WhatsApp Business API — ‏29$ شهريًا لكل رقم متصل",
     "heroOs": "نظام تشغيل الأعمال",
     "heroBusiness": "",
     "headline": "افتح حسابًا في",
@@ -25415,14 +25417,25 @@
       "connectFirst": "اربط رقم WhatsApp أولًا. تصبح مفاتيح API وWebhooks متاحة بعد ربط رقم."
     },
     "nav": {
-      "overview": "نظرة عامة وإعداد",
-      "connection": "الاتصال",
-      "developers": "API وWebhooks",
-      "templates": "القوالب",
+      "overview": "لوحة WhatsApp",
+      "api": "WhatsApp API",
+      "inbox": "صندوق الرسائل",
+      "connection": "الأرقام والربط",
+      "developers": "مفاتيح API وWebhooks",
+      "templates": "قوالب الرسائل",
       "analytics": "التحليلات",
       "billing": "الفوترة والاشتراك",
       "docs": "التوثيق",
       "support": "المساعدة والدعم"
+    },
+    "numbers": {
+      "title": "الأرقام المتصلة",
+      "body": "اشتراك 29$ شهريًا يغطي رقمًا متصلًا واحدًا. الرقم الإضافي يكلف 29$ شهريًا على نفس الاشتراك.",
+      "meta": "رسوم رسائل Meta غير مشمولة.",
+      "add": "إضافة رقم — 29$ شهريًا",
+      "adding": "تُضاف الرقم إلى هذا الاشتراك…",
+      "included": "{{count}} أرقام في هذا الاشتراك",
+      "sameSubscription": "يحدّث هذا الاشتراك الحالي. لا يفتح حسابًا ثانيًا ولا يحصّل الرقم المدفوع مرة أخرى."
     },
     "subscription": {
       "title": "اشتراك WhatsApp API",
@@ -25482,7 +25495,7 @@
       "completeTitle": "اكتمل الإعداد",
       "showSteps": "عرض خطوات الإعداد",
       "welcomeTitle": "مرحبًا بك في WhatsApp API من Bizuply",
-      "welcomeText": "اشتراكك جاهز. اتبع هذه الخطوات لإرسال رسالتك الأولى.",
+      "welcomeText": "اشتراكك جاهز. اربط الرقم عبر Meta Embedded Signup. رسوم رسائل Meta غير مشمولة في 29$.",
       "steps": {
         "subscription": {
           "title": "اشتراك WhatsApp API",

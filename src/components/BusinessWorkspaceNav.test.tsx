@@ -461,22 +461,19 @@ describe("BusinessWorkspaceNav WhatsApp API portal", () => {
     const wa = `/business/${OTHER_BUSINESS_ID}/dashboard/whatsapp`;
     expect(portalHrefs()).toEqual([
       `${wa}/overview`,
-      `${wa}/connection`,
       `${wa}/developers`,
+      `${wa}/inbox`,
       `${wa}/templates`,
-      `${wa}/performance`,
+      `${wa}/connection`,
+      `${wa}/developers#api-keys`,
       `${wa}/billing`,
       `/business/${OTHER_BUSINESS_ID}/dashboard/help-center`,
-      "https://whatsapp.bizuply.com/docs",
-      "https://whatsapp.bizuply.com/help",
     ]);
     for (const hidden of ["dashboard", "crm", "automations", "collab", "website", "global-club"]) {
       expect(navLink(OTHER_BUSINESS_ID, hidden)).toBeNull();
     }
     expect(navLink(OTHER_BUSINESS_ID, "help-center")).not.toBeNull();
-    const docs = document.querySelector('a[href="https://whatsapp.bizuply.com/docs"]');
-    expect(docs).toHaveAttribute("target", "_blank");
-    expect(docs).toHaveAttribute("rel", "noopener noreferrer");
+    expect(navLink(OTHER_BUSINESS_ID, "whatsapp/inbox")).not.toBeNull();
   });
 
   it("keeps the regular navigation for Business Plan customers", async () => {

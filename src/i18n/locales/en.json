@@ -6973,6 +6973,7 @@
       "website": "Website only",
       "trial": "Trial plan",
       "crm_only": "CRM only",
+      "whatsapp_api": "WhatsApp Business API",
       "earlybird": "Monthly business plan (Early Bird)"
     },
     "statusLabels": {
@@ -15409,6 +15410,7 @@
     "planYearly": "Business plan — yearly, billed once a year",
     "planWebsite": "Website only — billed yearly, renews automatically",
     "planCrm": "CRM only — monthly billing",
+    "planWhatsapp": "WhatsApp Business API — $29 per connected number each month",
     "heroOs": "business OS",
     "heroBusiness": "",
     "headline": "Open an account for the",
@@ -25369,14 +25371,25 @@
       "connectFirst": "Connect your WhatsApp number first. API keys and webhooks become available once a number is connected."
     },
     "nav": {
-      "overview": "Overview & setup",
-      "connection": "Connection",
-      "developers": "API & webhooks",
-      "templates": "Templates",
+      "overview": "WhatsApp dashboard",
+      "api": "WhatsApp API",
+      "inbox": "Message inbox",
+      "connection": "Numbers and connections",
+      "developers": "API keys and webhooks",
+      "templates": "Message templates",
       "analytics": "Analytics",
-      "billing": "Billing & subscription",
+      "billing": "Billing and subscription",
       "docs": "Documentation",
       "support": "Help & support"
+    },
+    "numbers": {
+      "title": "Connected numbers",
+      "body": "The $29 monthly subscription covers one connected number. Another number is $29 per month on this same subscription.",
+      "meta": "Meta messaging charges are not included.",
+      "add": "Add a number — $29/month",
+      "adding": "Adding the number to this subscription…",
+      "included": "{{count}} numbers on this subscription",
+      "sameSubscription": "This updates the current subscription. It does not open a second account or a second charge for the number you already pay for."
     },
     "subscription": {
       "title": "WhatsApp API subscription",
@@ -25436,7 +25449,7 @@
       "completeTitle": "Setup complete",
       "showSteps": "Show setup steps",
       "welcomeTitle": "Welcome to Bizuply WhatsApp API",
-      "welcomeText": "Your subscription is ready. Follow these steps to send your first message.",
+      "welcomeText": "Your subscription is ready. Connect the number with Meta Embedded Signup. Meta messaging charges are not included in the $29.",
       "steps": {
         "subscription": {
           "title": "WhatsApp API subscription",

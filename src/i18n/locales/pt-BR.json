@@ -6989,6 +6989,7 @@
       "website": "Apenas site",
       "trial": "Plano de julgamento",
       "crm_only": "Apenas CRM",
+      "whatsapp_api": "WhatsApp Business API",
       "earlybird": "Plano mensal de negócio (Early Bird)"
     },
     "statusLabels": {
@@ -15448,6 +15449,7 @@
     "planYearly": "Plano de negócios - anualmente, faturado uma vez por ano",
     "planWebsite": "Só site — cobrança anual com renovação automática",
     "planCrm": "Somente CRM faturamento mensal",
+    "planWhatsapp": "WhatsApp Business API — US$ 29 por mês para cada número conectado",
     "heroOs": "sistema operacional",
     "heroBusiness": "do negócio",
     "headline": "Abra uma conta no",
@@ -25415,14 +25417,25 @@
       "connectFirst": "Conecte primeiro seu número de WhatsApp. As chaves de API e os webhooks ficam disponíveis depois que um número é conectado."
     },
     "nav": {
-      "overview": "Visão geral e configuração",
-      "connection": "Conexão",
-      "developers": "API e webhooks",
-      "templates": "Modelos",
+      "overview": "Painel do WhatsApp",
+      "api": "WhatsApp API",
+      "inbox": "Caixa de mensagens",
+      "connection": "Números e conexões",
+      "developers": "Chaves de API e webhooks",
+      "templates": "Modelos de mensagem",
       "analytics": "Análises",
       "billing": "Cobrança e assinatura",
       "docs": "Documentação",
       "support": "Ajuda e suporte"
+    },
+    "numbers": {
+      "title": "Números conectados",
+      "body": "A assinatura de US$ 29 por mês cobre um número conectado. Outro número custa US$ 29 por mês na mesma assinatura.",
+      "meta": "As cobranças de mensagens da Meta não estão incluídas.",
+      "add": "Adicionar um número — US$ 29/mês",
+      "adding": "Adicionando o número a esta assinatura…",
+      "included": "{{count}} números nesta assinatura",
+      "sameSubscription": "Isso atualiza a assinatura atual. Não abre outra conta nem cobra de novo o número que já está pago."
     },
     "subscription": {
       "title": "Assinatura da WhatsApp API",
@@ -25482,7 +25495,7 @@
       "completeTitle": "Configuração concluída",
       "showSteps": "Mostrar etapas de configuração",
       "welcomeTitle": "Boas-vindas à Bizuply WhatsApp API",
-      "welcomeText": "Sua assinatura está pronta. Siga estas etapas para enviar sua primeira mensagem.",
+      "welcomeText": "Sua assinatura está pronta. Conecte o número com o Meta Embedded Signup. As cobranças de mensagens da Meta não estão incluídas nos US$ 29.",
       "steps": {
         "subscription": {
           "title": "Assinatura do WhatsApp API",

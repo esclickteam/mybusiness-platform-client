@@ -143,11 +143,11 @@ const EN: GetStartedCopy = {
     title: "Up and running in minutes.",
     lead: `$${PRICE}/month per WhatsApp number. Meta messaging charges are billed separately by Meta.`,
     methods: (names) => {
-      if (!names.length) return "Sign up with your email and a password.";
+      if (!names.length) return "Sign up on the main Bizuply site with an email code.";
       const list = names.length > 1 ? `${names.slice(0, -1).join(", ")} or ${names[names.length - 1]}` : names[0];
-      return `Sign up with ${list}, or with your email and a password.`;
+      return `Sign up on the main Bizuply site with ${list}, or with an email code.`;
     },
-    pay: "Pay securely with Stripe. Your WhatsApp API portal opens right away.",
+    pay: "Pay securely with Stripe, the same checkout as the other Bizuply plans. Meta messaging charges are not included.",
     details: "Add your business details and connect your number inside the portal.",
     requestTitle: "Request onboarding.",
     requestLead: `$${PRICE}/month per WhatsApp number. Meta messaging charges are additional. Send us your details and we'll reply by email with access and the next steps.`,
@@ -270,11 +270,11 @@ const HE: GetStartedCopy = {
     title: "מתחילים לעבוד תוך דקות.",
     lead: `${P} לחודש לכל מספר WhatsApp. עלויות ההודעות של Meta מחויבות בנפרד על ידי Meta.`,
     methods: (names) => {
-      if (!names.length) return "הירשמו עם אימייל וסיסמה.";
+      if (!names.length) return "ההרשמה היא באתר הראשי של Bizuply, עם קוד באימייל.";
       const list = names.length > 1 ? `${names.slice(0, -1).join(", ")} או ${names[names.length - 1]}` : names[0];
-      return `הירשמו עם ${list}, או עם אימייל וסיסמה.`;
+      return `ההרשמה היא באתר הראשי של Bizuply, עם ${list} או עם קוד באימייל.`;
     },
-    pay: "תשלום מאובטח דרך Stripe. פורטל ה-WhatsApp API נפתח מיד.",
+    pay: "התשלום מאובטח דרך Stripe, באותו תהליך של שאר החבילות. חיובי ההודעות של Meta אינם כלולים.",
     details: "הוסיפו את פרטי העסק וחברו את המספר מתוך הפורטל.",
     requestTitle: "בקשת הצטרפות.",
     requestLead: `${P} לחודש לכל מספר WhatsApp. עלויות ההודעות של Meta בנוסף. שלחו לנו את הפרטים ונחזור אליכם במייל עם גישה והשלבים הבאים.`,

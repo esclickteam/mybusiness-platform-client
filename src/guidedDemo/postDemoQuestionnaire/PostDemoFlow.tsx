@@ -8,7 +8,6 @@ import {
 } from "../../api/guidedDemoApi";
 import { visiblePricingPagePackages } from "../../data/pricingPackagesData";
 import { applyLiveSalesCatalog, fetchLiveSalesCatalog, type LiveSalesCatalog } from "../../data/liveSalesPackages";
-import { SIGN_UP_URL } from "../../pages/public/whatsapp/siteConfig";
 import {
   AUTOMATION_OPTIONS,
   BLOCKER_OPTIONS,
@@ -152,10 +151,7 @@ function JoinPlans() {
   function join(plan: (typeof ordered)[number]) {
     void reportGuidedDemoCta(`join_${plan.type}`);
     const live = liveCatalog?.packages.find((item) => item.key === plan.type);
-    const fallback =
-      plan.type === "whatsapp_api"
-        ? SIGN_UP_URL
-        : `/register?plan=${encodeURIComponent(plan.checkoutPlan || plan.type)}`;
+    const fallback = `/register?plan=${encodeURIComponent(plan.checkoutPlan || plan.type)}`;
     window.open(live?.purchaseUrl || fallback, "_blank", "noopener,noreferrer");
   }
 

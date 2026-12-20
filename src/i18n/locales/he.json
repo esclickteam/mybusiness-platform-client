@@ -6962,6 +6962,7 @@
       "website": "בניית אתר בלבד",
       "trial": "מסלול ניסיון",
       "crm_only": "CRM בלבד",
+      "whatsapp_api": "WhatsApp Business API",
       "earlybird": "חבילה עסקית חודשית (Early Bird)"
     },
     "statusLabels": {
@@ -15400,6 +15401,7 @@
     "planYearly": "חבילה עסקית שנתית — חיוב שנתי מתחדש",
     "planWebsite": "בניית אתר בלבד — חיוב שנתי, מתחדש אוטומטית",
     "planCrm": "CRM בלבד — חיוב חודשי מתחדש",
+    "planWhatsapp": "WhatsApp Business API — 29$ לחודש לכל מספר מחובר",
     "heroOs": "מערכת ההפעלה",
     "heroBusiness": "העסקית",
     "headline": "פתחו חשבון ל",
@@ -25360,14 +25362,25 @@
       "connectFirst": "יש לחבר קודם את מספר ה-WhatsApp. מפתחות API ו-Webhooks יהיו זמינים לאחר חיבור מספר."
     },
     "nav": {
-      "overview": "סקירה והגדרה",
-      "connection": "חיבור",
-      "developers": "API ו-Webhooks",
-      "templates": "תבניות",
+      "overview": "דשבורד וואטסאפ",
+      "api": "WhatsApp API",
+      "inbox": "תיבת הודעות",
+      "connection": "ניהול מספרים וחיבורים",
+      "developers": "מפתחות API ו-Webhooks",
+      "templates": "תבניות הודעה",
       "analytics": "אנליטיקה",
       "billing": "חיוב ומנוי",
       "docs": "תיעוד",
       "support": "עזרה ותמיכה"
+    },
+    "numbers": {
+      "title": "מספרים מחוברים",
+      "body": "המנוי של 29$ לחודש מכסה מספר מחובר אחד. מספר נוסף עולה 29$ לחודש על אותו מנוי.",
+      "meta": "חיובי ההודעות של Meta אינם כלולים.",
+      "add": "הוספת מספר — 29$ לחודש",
+      "adding": "מוסיפים את המספר למנוי הזה…",
+      "included": "{{count}} מספרים במנוי הזה",
+      "sameSubscription": "הפעולה מעדכנת את המנוי הקיים. היא לא פותחת חשבון שני ולא מחייבת שוב את המספר שכבר שולם."
     },
     "subscription": {
       "title": "מנוי WhatsApp API",
@@ -25427,7 +25440,7 @@
       "completeTitle": "ההגדרה הושלמה",
       "showSteps": "הצגת שלבי ההגדרה",
       "welcomeTitle": "ברוכים הבאים ל-WhatsApp API של Bizuply",
-      "welcomeText": "המנוי שלך מוכן. בצעו את השלבים הבאים כדי לשלוח את ההודעה הראשונה.",
+      "welcomeText": "המנוי מוכן. חברו את המספר דרך Meta Embedded Signup. חיובי ההודעות של Meta אינם כלולים ב־29 הדולר.",
       "steps": {
         "subscription": {
           "title": "מנוי WhatsApp API",

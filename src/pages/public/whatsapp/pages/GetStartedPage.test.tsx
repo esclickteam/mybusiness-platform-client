@@ -51,7 +51,7 @@ describe("GetStartedPage", () => {
     const { container } = renderPage();
     expect(screen.getByRole("heading", { level: 1, name: "חברו את מספר ה-WhatsApp שלכם." })).toBeInTheDocument();
     expect(screen.getByRole("heading", { name: "מתחילים לעבוד תוך דקות." })).toBeInTheDocument();
-    expect(screen.getByText("הירשמו עם Google או Microsoft, או עם אימייל וסיסמה.")).toBeInTheDocument();
+    expect(screen.getByText("ההרשמה היא באתר הראשי של Bizuply, עם Google או Microsoft או עם קוד באימייל.")).toBeInTheDocument();
     expect(screen.getAllByRole("heading", { name: "יצירת חשבון WhatsApp API" }).length).toBeGreaterThan(0);
 
     const walker = document.createTreeWalker(container, NodeFilter.SHOW_TEXT);
@@ -68,7 +68,7 @@ describe("GetStartedPage", () => {
     i18nState.language = "en";
     renderPage();
     expect(screen.getByRole("heading", { level: 1, name: "Connect your WhatsApp number." })).toBeInTheDocument();
-    expect(screen.getByText("Sign up with Google or Microsoft, or with your email and a password.")).toBeInTheDocument();
+    expect(screen.getByText("Sign up on the main Bizuply site with Google or Microsoft, or with an email code.")).toBeInTheDocument();
     expect(screen.getAllByRole("heading", { name: "Create your WhatsApp API account" }).length).toBeGreaterThan(0);
   });
 });
