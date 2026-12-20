@@ -127,6 +127,24 @@ export function normalizeManagedConnectionId(value?: string | null) {
     .toUpperCase();
 }
 
+/** Approved templates that may be offered on +1 210-944-4809. */
+export const US_MANAGED_APPROVED_TEMPLATE_NAMES = [
+  "bizuply_new_lead_he",
+  "bizuply_lead_followup_he",
+] as const;
+
+export function templatesForManagedConnection<
+  T extends { name?: string; metaTemplateName?: string },
+>(managedConnectionId: string | null | undefined, templates: T[]): T[] {
+  if (normalizeManagedConnectionId(managedConnectionId) !== "US_MANAGED") {
+    return templates;
+  }
+  const allowed = new Set<string>(US_MANAGED_APPROVED_TEMPLATE_NAMES);
+  return templates.filter((row) =>
+    allowed.has(String(row.metaTemplateName || row.name || "").trim().toLowerCase())
+  );
+}
+
 export type ManagedSendStatus = {
   sendReady?: boolean | null;
   phoneRegistered?: boolean | null;

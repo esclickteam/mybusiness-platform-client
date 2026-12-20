@@ -50,7 +50,14 @@ describe("WhatsAppNewMessageDialog outside the 24-hour window", () => {
     api.whatsappComposeContext.mockResolvedValue({
       data: {
         sessionWindowOpen: false,
-        templates: [{ id: "tpl-1", name: "Bizuply Partner Followup", languageLabel: "אנגלית" }],
+        templates: [
+          {
+            id: "tpl-1",
+            name: "bizuply_new_lead_he",
+            metaTemplateName: "bizuply_new_lead_he",
+            languageLabel: "עברית",
+          },
+        ],
       },
     });
     api.whatsappPreview.mockResolvedValue({
@@ -63,7 +70,7 @@ describe("WhatsAppNewMessageDialog outside the 24-hour window", () => {
     renderDialog();
     fireEvent.click(await screen.findByText("+573217404540"));
     const select = await screen.findByRole("combobox");
-    await screen.findByRole("option", { name: /Bizuply Partner Followup/ });
+    await screen.findByRole("option", { name: /bizuply_new_lead_he/ });
 
     expect(screen.getByText(copy.outsideWindow)).toBeTruthy();
     const sendButton = screen.getByRole("button", { name: copy.send }) as HTMLButtonElement;
@@ -77,6 +84,13 @@ describe("WhatsAppNewMessageDialog outside the 24-hour window", () => {
 
     fireEvent.click(sendButton);
     await waitFor(() => expect(api.whatsappSend).toHaveBeenCalledTimes(1));
+    expect(api.whatsappPreview).toHaveBeenCalledWith(
+      "cust-1",
+      expect.objectContaining({
+        templateId: "tpl-1",
+        managedConnectionId: "US_MANAGED",
+      })
+    );
     expect(api.whatsappSend).toHaveBeenCalledWith(
       "cust-1",
       expect.objectContaining({
@@ -85,6 +99,106 @@ describe("WhatsAppNewMessageDialog outside the 24-hour window", () => {
         previewConfirmed: true,
         managedConnectionId: "US_MANAGED",
         vars: { name: "Colombia" },
+      })
+    );
+  });
+});
+
+describe("WhatsAppNewMessageDialog sender switch", () => {
+  beforeEach(() => {
+    vi.clearAllMocks();
+    api.whatsappContacts.mockResolvedValue({
+      data: {
+        items: [
+          {
+            id: "c1",
+            companyName: "קולומביה",
+            contactPersonName: "קולומביה",
+            phone: "+573217404540",
+            adminCustomerId: "cust-1",
+          },
+        ],
+      },
+    });
+    api.whatsappComposeContext.mockImplementation(async (params: { managedConnectionId?: string }) => {
+      if (params.managedConnectionId === "US_MANAGED") {
+        return {
+          data: {
+            sessionWindowOpen: false,
+            templates: [
+              {
+                id: "us-1",
+                name: "bizuply_new_lead_he",
+                metaTemplateName: "bizuply_new_lead_he",
+              },
+              {
+                id: "us-2",
+                name: "bizuply_lead_followup_he",
+                metaTemplateName: "bizuply_lead_followup_he",
+              },
+              { id: "il-leaked", name: "hello_il", metaTemplateName: "hello_il" },
+            ],
+          },
+        };
+      }
+      return {
+        data: {
+          sessionWindowOpen: false,
+          templates: [{ id: "il-1", name: "תזכורת ישראלית", metaTemplateName: "hello_il" }],
+        },
+      };
+    });
+    api.whatsappPreview.mockResolvedValue({
+      data: { preview: { preview: "שלום", mapped: {} } },
+    });
+  });
+
+  it("loads templates for the selected number and clears the previous template", async () => {
+    render(
+      <WhatsAppNewMessageDialog
+        open
+        copy={copy}
+        dir="rtl"
+        connections={
+          [
+            { managedConnectionId: "IL_MANAGED", connectionLabel: "Israel", connectionFlag: "🇮🇱" },
+            {
+              managedConnectionId: "US_MANAGED",
+              connectionLabel: "USA",
+              connectionFlag: "🇺🇸",
+              businessDisplayPhone: "+1 210-944-4809",
+            },
+          ] as any
+        }
+        onClose={() => undefined}
+        onSent={() => undefined}
+      />
+    );
+
+    fireEvent.click(await screen.findByText("+573217404540"));
+    await screen.findByRole("option", { name: /תזכורת ישראלית/ });
+    const selects = screen.getAllByRole("combobox");
+    fireEvent.change(selects[1], { target: { value: "il-1" } });
+    expect((selects[1] as HTMLSelectElement).value).toBe("il-1");
+
+    fireEvent.change(selects[0], { target: { value: "US_MANAGED" } });
+
+    await waitFor(() => {
+      expect(screen.queryByRole("option", { name: /תזכורת ישראלית/ })).toBeNull();
+      expect(screen.queryByRole("option", { name: /hello_il/ })).toBeNull();
+    });
+    expect(screen.getByRole("option", { name: /bizuply_new_lead_he/ })).toBeTruthy();
+    expect(screen.getByRole("option", { name: /bizuply_lead_followup_he/ })).toBeTruthy();
+    const templateSelect = screen.getAllByRole("combobox")[1] as HTMLSelectElement;
+    expect(templateSelect.value).toBe("");
+
+    fireEvent.change(templateSelect, { target: { value: "us-1" } });
+    await waitFor(() => expect(api.whatsappPreview).toHaveBeenCalled());
+    expect(api.whatsappPreview).toHaveBeenCalledWith(
+      "cust-1",
+      expect.objectContaining({
+        templateId: "us-1",
+        managedConnectionId: "US_MANAGED",
       })
     );
   });

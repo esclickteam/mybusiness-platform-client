@@ -20,6 +20,7 @@ import {
   inboundEventMatches,
   mergeMessages,
   normalizeManagedConnectionId,
+  templatesForManagedConnection,
   outboundSentViaLabel,
   sendFromPhoneLabel,
   tickKind,
@@ -37,6 +38,7 @@ import { useRefreshOnOpen } from "./useRefreshOnOpen";
 type Template = {
   id: string;
   name: string;
+  metaTemplateName?: string;
   language: string;
   languageLabel?: string;
   status: string;
@@ -203,8 +205,6 @@ export default function WhatsAppWebThread({
     Boolean(resolveThreadConnectionId(threadConnection, initialManagedConnectionId))
   );
 
-  const templates: Template[] = data?.bizuplyManaged?.templates || [];
-  const selected = templates.find((t) => t.id === templateId);
   const sessionOpen = Boolean(data?.bizuplyManaged?.sessionWindowOpen);
   const sender = data?.bizuplyManaged?.sender || {};
   const senderConnectionId = normalizeManagedConnectionId(
@@ -217,6 +217,11 @@ export default function WhatsAppWebThread({
   );
   const effectiveSendFromId =
     normalizeManagedConnectionId(sendFromConnectionId) || threadConnectionId;
+  const templates: Template[] = templatesForManagedConnection(
+    effectiveSendFromId,
+    data?.bizuplyManaged?.templates || []
+  );
+  const selected = templates.find((t) => t.id === templateId);
   const sendFromRow = useMemo(
     () =>
       managedConnections.find((conn) => conn.connectionId === effectiveSendFromId) ||
@@ -400,14 +405,56 @@ export default function WhatsAppWebThread({
     load();
   }, [load]);
 
+  useEffect(() => {
+    if (!customerId || !effectiveSendFromId) return;
+    let cancelled = false;
+    setTemplateId("");
+    setPreview("");
+    setVars({});
+    setData((prev: any) =>
+      prev?.bizuplyManaged
+        ? {
+            ...prev,
+            bizuplyManaged: { ...prev.bizuplyManaged, templates: [] },
+          }
+        : prev
+    );
+    adminCrmApi
+      .whatsapp(customerId, { managedConnectionId: effectiveSendFromId })
+      .then(({ data: wa }) => {
+        if (cancelled || !wa?.bizuplyManaged) return;
+        const rows = templatesForManagedConnection(
+          effectiveSendFromId,
+          (wa.bizuplyManaged.templates || []) as Template[]
+        );
+        setData((prev: any) => ({
+          ...(prev || {}),
+          bizuplyManaged: {
+            ...(prev?.bizuplyManaged || {}),
+            templates: rows,
+            sessionWindowOpen: wa.bizuplyManaged.sessionWindowOpen,
+            managedConnectionId: wa.bizuplyManaged.managedConnectionId,
+            sender: wa.bizuplyManaged.sender || prev?.bizuplyManaged?.sender,
+          },
+        }));
+      })
+      .catch(() => undefined);
+    return () => {
+      cancelled = true;
+    };
+  }, [customerId, effectiveSendFromId]);
+
   const refreshTemplatesOnOpen = useRefreshOnOpen(async () => {
     if (!customerId) return;
     const requestedFor = customerId;
     const { data: wa } = await adminCrmApi.whatsapp(customerId, {
-      managedConnectionId: threadConnectionId || undefined,
+      managedConnectionId: effectiveSendFromId || threadConnectionId || undefined,
     });
     if (requestedFor !== customerIdRef.current || !wa?.bizuplyManaged) return;
-    const rows: Template[] = wa.bizuplyManaged.templates || [];
+    const rows: Template[] = templatesForManagedConnection(
+      effectiveSendFromId,
+      wa.bizuplyManaged.templates || []
+    );
     setData((prev: any) => ({
       ...(prev || {}),
       bizuplyManaged: {

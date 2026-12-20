@@ -3,7 +3,10 @@ import adminCrmApi from "../../../../api/adminCrmApi";
 import { useRefreshOnOpen } from "./useRefreshOnOpen";
 import type { AdminWhatsAppCopy } from "./adminWhatsAppInboxCopy";
 import type { WhatsAppInboxConnection } from "./whatsAppWebMessages";
-import { normalizeManagedConnectionId } from "./whatsAppWebMessages";
+import {
+  normalizeManagedConnectionId,
+  templatesForManagedConnection,
+} from "./whatsAppWebMessages";
 import { WhatsAppContactDialog, type WhatsAppContactDraft } from "./WhatsAppContactDialog";
 
 type Contact = {
@@ -22,6 +25,7 @@ type Template = {
   name: string;
   language?: string;
   languageLabel?: string;
+  metaTemplateName?: string;
   body?: string;
   variables?: string[];
   headerVariables?: string[];
@@ -113,11 +117,17 @@ export function WhatsAppNewMessageDialog({
 
   useEffect(() => {
     if (!open || !connectionId) return;
+    setTemplates([]);
+    setTemplateId("");
+    setPreview("");
+    setVars({});
     fetchComposeContext(selectedPhone, connectionId)
       .then((data) => {
         if (!data) return;
         setSessionOpen(Boolean(data.sessionWindowOpen));
-        setTemplates((data.templates || []) as Template[]);
+        setTemplates(
+          templatesForManagedConnection(connectionId, (data.templates || []) as Template[])
+        );
         setTemplateId("");
         setPreview("");
       })
@@ -131,7 +141,10 @@ export function WhatsAppNewMessageDialog({
     if (!open || !connectionId) return;
     const data = await fetchComposeContext(selectedPhone, connectionId);
     if (!data) return;
-    const rows = (data.templates || []) as Template[];
+    const rows = templatesForManagedConnection(
+      connectionId,
+      (data.templates || []) as Template[]
+    );
     setSessionOpen(Boolean(data.sessionWindowOpen));
     setTemplates(rows);
     if (templateId && !rows.some((row) => row.id === templateId)) {
