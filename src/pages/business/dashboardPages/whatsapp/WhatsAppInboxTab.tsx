@@ -539,7 +539,7 @@ export default function WhatsAppInboxTab() {
                   .finally(() => setResuming(false));
               }}
             >
-              {t("whatsapp.inbox.resumeAutomation", "החזרת השיחה לאוטומציה")}
+              {t("whatsapp.inbox.resumeAutomation", "החזרה לאוטומציה")}
             </button>
           ) : null}
           <p className={`wa-inbox__window ${sessionOpen ? "is-open" : "is-closed"}`}>

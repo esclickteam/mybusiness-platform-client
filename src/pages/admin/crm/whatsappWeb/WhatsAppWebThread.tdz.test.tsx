@@ -13,6 +13,7 @@ vi.mock("../../../../api/adminCrmApi", () => ({
       data: { bizuplyManaged: { templates: [], sender: {} } },
     }),
     whatsappRead: vi.fn().mockResolvedValue({}),
+    resumeSalesAutomation: vi.fn().mockResolvedValue({ data: { success: true } }),
   },
 }));
 

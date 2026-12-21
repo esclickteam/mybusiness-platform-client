@@ -34,6 +34,7 @@ import {
 } from "./crmWorkspaceApi";
 import { leadSourceLabel } from "./leadSourceLabel";
 import { automationRunLabel } from "./automationRunLabel";
+import { resumeSalesAutomation } from "../../../../../api/automationWorkflowApi";
 
 type TabKey =
   | "overview"
@@ -89,11 +90,13 @@ function smsConsentState(lead: WorkspaceLead | null) {
 
 export default function CRMLeadCard({
   leadId,
+  businessId,
   agents,
   onClose,
   onChanged,
 }: {
   leadId: string;
+  businessId?: string;
   agents: Array<{ _id: string; name: string }>;
   onClose: () => void;
   onChanged: () => void;
@@ -133,6 +136,7 @@ export default function CRMLeadCard({
   const [stages, setStages] = useState<Array<{ key: string; label: string }>>([]);
   const [company, setCompany] = useState("");
   const [reloadToken, setReloadToken] = useState(0);
+  const [resumingAutomation, setResumingAutomation] = useState(false);
   const seenLeadId = useRef("");
   const recordReady = Boolean(lead && String(lead._id) === String(leadId));
 
@@ -412,6 +416,32 @@ export default function CRMLeadCard({
                 <Mail className="h-3.5 w-3.5" /> {t("crm.common.email")}
               </a>
             )}
+            {businessId && automationRunLabel(lead.automationRun, t).state === "paused" ? (
+              <button
+                type="button"
+                className="quick-btn"
+                disabled={resumingAutomation}
+                onClick={() => {
+                  setResumingAutomation(true);
+                  setError("");
+                  void resumeSalesAutomation(businessId, String(lead._id))
+                    .then(() => {
+                      setNotice(t("crm.leads.resumeAutomationDone", "האוטומציה ממשיכה מהנקודה האחרונה"));
+                      setReloadToken((n) => n + 1);
+                      onChanged();
+                    })
+                    .catch((err) => {
+                      setError(
+                        getApiErrorMessage(err) ||
+                          t("crm.leads.resumeAutomationFailed", "אין אוטומציה מושהית לליד הזה")
+                      );
+                    })
+                    .finally(() => setResumingAutomation(false));
+                }}
+              >
+                {t("crm.leads.resumeAutomation", "החזרה לאוטומציה")}
+              </button>
+            ) : null}
             <button type="button" className="quick-btn" onClick={() => setTab("tasks")}>
               <CheckCircle2 className="h-3.5 w-3.5" /> {t("crm.common.task")}
             </button>

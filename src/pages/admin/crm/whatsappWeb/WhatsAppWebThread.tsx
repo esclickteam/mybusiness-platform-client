@@ -172,6 +172,7 @@ export default function WhatsAppWebThread({
   const [modules, setModules] = useState<string[]>(["dashboard", "crm"]);
   const [paymentPlan, setPaymentPlan] = useState("monthly");
   const [sending, setSending] = useState(false);
+  const [resumingAutomation, setResumingAutomation] = useState(false);
   const [stagedFile, setStagedFile] = useState<StagedWhatsAppFile | null>(null);
   const [unseen, setUnseen] = useState(0);
   const [sendFromConnectionId, setSendFromConnectionId] = useState(() =>
@@ -1142,6 +1143,33 @@ export default function WhatsAppWebThread({
               "ערוץ WhatsApp של Bizuply אינו זמין."
             )}
           </p>
+        ) : null}
+
+        {activeCustomerId && canSend ? (
+          <div className="mb-2 px-1">
+            <button
+              type="button"
+              className="rounded-full bg-white px-3 py-1 text-xs font-black text-[#075E54]"
+              disabled={resumingAutomation}
+              onClick={() => {
+                setResumingAutomation(true);
+                setError("");
+                void adminCrmApi
+                  .resumeSalesAutomation(activeCustomerId)
+                  .then(() => {
+                    onBanner("האוטומציה ממשיכה מהנקודה האחרונה");
+                  })
+                  .catch((err: any) => {
+                    onBanner(
+                      err?.response?.data?.error || "אין אוטומציה מושהית ללקוח הזה"
+                    );
+                  })
+                  .finally(() => setResumingAutomation(false));
+              }}
+            >
+              החזרה לאוטומציה
+            </button>
+          </div>
         ) : null}
 
         <div className="mb-2 flex flex-wrap items-center gap-2 px-1">
