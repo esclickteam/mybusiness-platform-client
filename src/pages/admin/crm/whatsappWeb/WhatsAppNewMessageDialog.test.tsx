@@ -104,7 +104,7 @@ describe("WhatsAppNewMessageDialog outside the 24-hour window", () => {
   });
 });
 
-describe("WhatsAppNewMessageDialog sender switch", () => {
+describe("WhatsAppNewMessageDialog US sender only", () => {
   beforeEach(() => {
     vi.clearAllMocks();
     api.whatsappContacts.mockResolvedValue({
@@ -153,7 +153,7 @@ describe("WhatsAppNewMessageDialog sender switch", () => {
     });
   });
 
-  it("loads templates for the selected number and clears the previous template", async () => {
+  it("ignores the Israeli number and loads US templates only", async () => {
     render(
       <WhatsAppNewMessageDialog
         open
@@ -176,20 +176,13 @@ describe("WhatsAppNewMessageDialog sender switch", () => {
     );
 
     fireEvent.click(await screen.findByText("+573217404540"));
-    await screen.findByRole("option", { name: /תזכורת ישראלית/ });
-    const selects = screen.getAllByRole("combobox");
-    fireEvent.change(selects[1], { target: { value: "il-1" } });
-    expect((selects[1] as HTMLSelectElement).value).toBe("il-1");
-
-    fireEvent.change(selects[0], { target: { value: "US_MANAGED" } });
-
     await waitFor(() => {
       expect(screen.queryByRole("option", { name: /תזכורת ישראלית/ })).toBeNull();
-      expect(screen.queryByRole("option", { name: /hello_il/ })).toBeNull();
     });
     expect(screen.getByRole("option", { name: /bizuply_new_lead_he/ })).toBeTruthy();
     expect(screen.getByRole("option", { name: /bizuply_lead_followup_he/ })).toBeTruthy();
-    const templateSelect = screen.getAllByRole("combobox")[1] as HTMLSelectElement;
+    expect(screen.queryByLabelText(copy.chooseSender)).toBeNull();
+    const templateSelect = screen.getByRole("combobox") as HTMLSelectElement;
     expect(templateSelect.value).toBe("");
 
     fireEvent.change(templateSelect, { target: { value: "us-1" } });

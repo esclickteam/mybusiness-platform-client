@@ -59,6 +59,28 @@ export type AdminWhatsAppCopy = {
   ambiguousPhone: string;
   messageSent: string;
   templateSent: string;
+  filterAll: string;
+  filterUnread: string;
+  filterManual: string;
+  filterAutomation: string;
+  filterFailed: string;
+  actions: string;
+  sendTemplate: string;
+  sendFollowUp: string;
+  sendDemo: string;
+  sendPayment: string;
+  resumeAutomation: string;
+  messageInfo: string;
+  deliveryStatus: string;
+  templateNameLabel: string;
+  messageId: string;
+  sentVia: string;
+  errorDetails: string;
+  more: string;
+  syncConversations: string;
+  search: string;
+  emptyChat: string;
+  usNumberOnly: string;
 };
 
 const en: AdminWhatsAppCopy = {
@@ -119,6 +141,28 @@ const en: AdminWhatsAppCopy = {
   ambiguousPhone: "This phone matches more than one CRM record. Open the existing conversation instead of sending a new one.",
   messageSent: "WhatsApp message sent",
   templateSent: "WhatsApp template sent",
+  filterAll: "All",
+  filterUnread: "Unread",
+  filterManual: "Manual",
+  filterAutomation: "Automation",
+  filterFailed: "Failed",
+  actions: "Actions",
+  sendTemplate: "Send template",
+  sendFollowUp: "Send follow-up",
+  sendDemo: "Send demo",
+  sendPayment: "Payment / upgrade link",
+  resumeAutomation: "Return to automation",
+  messageInfo: "Message info",
+  deliveryStatus: "Delivery",
+  templateNameLabel: "Template",
+  messageId: "Message ID",
+  sentVia: "Sent via",
+  errorDetails: "Error",
+  more: "More",
+  syncConversations: "Sync conversations",
+  search: "Search",
+  emptyChat: "Select a conversation to read and reply.",
+  usNumberOnly: "Bizuply US · +1 210-944-4809",
 };
 
 const he: AdminWhatsAppCopy = {
@@ -180,6 +224,28 @@ const he: AdminWhatsAppCopy = {
   ambiguousPhone: "מספר הטלפון משויך ליותר מרשומת CRM אחת. פתחו את השיחה הקיימת.",
   messageSent: "הודעת WhatsApp נשלחה",
   templateSent: "תבנית WhatsApp נשלחה",
+  filterAll: "הכול",
+  filterUnread: "לא נקראו",
+  filterManual: "טיפול ידני",
+  filterAutomation: "אוטומציה",
+  filterFailed: "נכשלו",
+  actions: "פעולות",
+  sendTemplate: "שליחת תבנית",
+  sendFollowUp: "שליחת מעקב",
+  sendDemo: "שליחת הדגמה",
+  sendPayment: "קישור תשלום / שדרוג",
+  resumeAutomation: "החזרה לאוטומציה",
+  messageInfo: "מידע על ההודעה",
+  deliveryStatus: "מסירה",
+  templateNameLabel: "תבנית",
+  messageId: "מזהה הודעה",
+  sentVia: "נשלח דרך",
+  errorDetails: "שגיאה",
+  more: "עוד",
+  syncConversations: "סנכרון שיחות",
+  search: "חיפוש",
+  emptyChat: "בחרו שיחה כדי לקרוא ולענות.",
+  usNumberOnly: "Bizuply US · +1 210-944-4809",
 };
 
 const es: AdminWhatsAppCopy = {
@@ -241,6 +307,28 @@ const es: AdminWhatsAppCopy = {
   ambiguousPhone: "Este teléfono coincide con más de un registro de CRM. Abre la conversación existente.",
   messageSent: "Mensaje de WhatsApp enviado",
   templateSent: "Plantilla de WhatsApp enviada",
+  filterAll: "Todas",
+  filterUnread: "No leídas",
+  filterManual: "Manual",
+  filterAutomation: "Automatización",
+  filterFailed: "Fallidas",
+  actions: "Acciones",
+  sendTemplate: "Enviar plantilla",
+  sendFollowUp: "Enviar seguimiento",
+  sendDemo: "Enviar demo",
+  sendPayment: "Enlace de pago / upgrade",
+  resumeAutomation: "Volver a la automatización",
+  messageInfo: "Info del mensaje",
+  deliveryStatus: "Entrega",
+  templateNameLabel: "Plantilla",
+  messageId: "ID del mensaje",
+  sentVia: "Enviado por",
+  errorDetails: "Error",
+  more: "Más",
+  syncConversations: "Sincronizar conversaciones",
+  search: "Buscar",
+  emptyChat: "Elige una conversación para leer y responder.",
+  usNumberOnly: "Bizuply US · +1 210-944-4809",
 };
 
 const ptBR: AdminWhatsAppCopy = {
@@ -302,6 +390,28 @@ const ptBR: AdminWhatsAppCopy = {
   ambiguousPhone: "Este telefone corresponde a mais de um registro do CRM. Abra a conversa existente.",
   messageSent: "Mensagem de WhatsApp enviada",
   templateSent: "Modelo de WhatsApp enviado",
+  filterAll: "Todas",
+  filterUnread: "Não lidas",
+  filterManual: "Manual",
+  filterAutomation: "Automação",
+  filterFailed: "Falharam",
+  actions: "Ações",
+  sendTemplate: "Enviar modelo",
+  sendFollowUp: "Enviar follow-up",
+  sendDemo: "Enviar demo",
+  sendPayment: "Link de pagamento / upgrade",
+  resumeAutomation: "Voltar à automação",
+  messageInfo: "Info da mensagem",
+  deliveryStatus: "Entrega",
+  templateNameLabel: "Modelo",
+  messageId: "ID da mensagem",
+  sentVia: "Enviado via",
+  errorDetails: "Erro",
+  more: "Mais",
+  syncConversations: "Sincronizar conversas",
+  search: "Buscar",
+  emptyChat: "Selecione uma conversa para ler e responder.",
+  usNumberOnly: "Bizuply US · +1 210-944-4809",
 };
 
 const ar: AdminWhatsAppCopy = {
@@ -363,6 +473,28 @@ const ar: AdminWhatsAppCopy = {
   ambiguousPhone: "يطابق هذا الرقم أكثر من سجل في نظام العملاء. افتح المحادثة الحالية.",
   messageSent: "تم إرسال رسالة واتساب",
   templateSent: "تم إرسال قالب واتساب",
+  filterAll: "الكل",
+  filterUnread: "غير مقروءة",
+  filterManual: "يدوي",
+  filterAutomation: "أتمتة",
+  filterFailed: "فشلت",
+  actions: "إجراءات",
+  sendTemplate: "إرسال قالب",
+  sendFollowUp: "إرسال متابعة",
+  sendDemo: "إرسال عرض",
+  sendPayment: "رابط دفع / ترقية",
+  resumeAutomation: "العودة إلى الأتمتة",
+  messageInfo: "معلومات الرسالة",
+  deliveryStatus: "التسليم",
+  templateNameLabel: "القالب",
+  messageId: "معرّف الرسالة",
+  sentVia: "أُرسلت عبر",
+  errorDetails: "خطأ",
+  more: "المزيد",
+  syncConversations: "مزامنة المحادثات",
+  search: "بحث",
+  emptyChat: "اختر محادثة للقراءة والرد.",
+  usNumberOnly: "Bizuply US · +1 210-944-4809",
 };
 
 const COPY: Record<string, AdminWhatsAppCopy> = {

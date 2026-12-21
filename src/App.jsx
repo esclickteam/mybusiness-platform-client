@@ -197,6 +197,9 @@ const AiAutomationTemplatesVisualPage = import.meta.env.DEV
 const WhatsAppHubVisualQaPage = import.meta.env.DEV
   ? lazy(() => import("./pages/dev/WhatsAppHubVisualQaPage"))
   : null;
+const AdminWhatsAppInboxVisualQaPage = import.meta.env.DEV
+  ? lazy(() => import("./pages/dev/AdminWhatsAppInboxVisualQaPage"))
+  : null;
 const DetailedTargetingVisualQaPage = import.meta.env.DEV
   ? lazy(() => import("./pages/dev/DetailedTargetingVisualQaPage"))
   : null;
@@ -1570,6 +1573,12 @@ export default function App() {
                           <Route
                             path="/dev/whatsapp-hub-qa"
                             element={<WhatsAppHubVisualQaPage />}
+                          />
+                        ) : null}
+                        {import.meta.env.DEV && AdminWhatsAppInboxVisualQaPage ? (
+                          <Route
+                            path="/dev/admin-whatsapp-inbox-qa"
+                            element={<AdminWhatsAppInboxVisualQaPage />}
                           />
                         ) : null}
                         {import.meta.env.DEV && DetailedTargetingVisualQaPage ? (

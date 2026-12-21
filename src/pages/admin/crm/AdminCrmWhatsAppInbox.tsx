@@ -3,13 +3,7 @@ import { useSearchParams } from "react-router-dom";
 import adminCrmApi from "../../../api/adminCrmApi";
 import AdminSendGuidedDemoModal from "../AdminSendGuidedDemoModal";
 import { preferredLocaleFromConnectionCountry } from "../../../guidedDemo/adminSendForm";
-import {
-  Badge,
-  SOURCE_LABELS,
-  WHATSAPP_INBOX_STATUS_LABELS,
-  waitingTimeLabel,
-} from "./adminCrmLabels";
-import { ErrorState, LoadingState, SecondaryButton } from "./AdminCrmUi";
+import { ErrorState, LoadingState } from "./AdminCrmUi";
 import WhatsAppFailedMessagesPanel from "./WhatsAppFailedMessagesPanel";
 import WhatsAppWebThread from "./whatsappWeb/WhatsAppWebThread";
 import { WhatsAppContactDialog, type WhatsAppContactDraft } from "./whatsappWeb/WhatsAppContactDialog";
@@ -21,8 +15,6 @@ import { useVisualViewportFrame } from "./whatsappWeb/useVisualViewportFrame";
 import { useAdminCrmWhatsAppRealtime } from "./whatsappWeb/useAdminCrmWhatsAppRealtime";
 import {
   bumpThreadList,
-  connectionBadgeLabel,
-  connectionChipLabel,
   FALLBACK_INBOX_CONNECTIONS,
   listTimeLabel,
   normalizeManagedConnectionId,
@@ -30,6 +22,13 @@ import {
   type PublicWhatsAppThread,
   type WhatsAppInboxConnection,
 } from "./whatsappWeb/whatsAppWebMessages";
+import {
+  filterInternalInboxConnections,
+  INTERNAL_INBOX_CONNECTION_ID,
+  isInternalInboxConnection,
+  threadMatchesQuickFilter,
+  type InboxQuickFilter,
+} from "./whatsappWeb/internalManagedInbox";
 
 type InboxItem = PublicWhatsAppThread & {
   assignedAdminName?: string;
@@ -43,8 +42,8 @@ type WhatsAppSyncSummary = {
   failed?: number;
 };
 
-/** Empty string = All connections. */
-type ConnectionFilter = "" | string;
+/** Internal inbox is pinned to the US managed number. */
+type ConnectionFilter = string;
 
 export default function AdminCrmWhatsAppInbox() {
   const [searchParams] = useSearchParams();
@@ -56,8 +55,10 @@ export default function AdminCrmWhatsAppInbox() {
   const [error, setError] = useState("");
   const [unresolvedOnly, setUnresolvedOnly] = useState(false);
   const [query, setQuery] = useState("");
-  const [connectionFilter, setConnectionFilter] = useState<ConnectionFilter>("");
-  const [phoneNumberFilter, setPhoneNumberFilter] = useState("");
+  const connectionFilter: ConnectionFilter = INTERNAL_INBOX_CONNECTION_ID;
+  const [quickFilter, setQuickFilter] = useState<InboxQuickFilter>("all");
+  const phoneNumberFilter = "";
+  const [menuOpen, setMenuOpen] = useState(false);
   const [connections, setConnections] = useState<WhatsAppInboxConnection[]>(
     FALLBACK_INBOX_CONNECTIONS
   );
@@ -74,6 +75,7 @@ export default function AdminCrmWhatsAppInbox() {
   const [syncSummary, setSyncSummary] = useState<WhatsAppSyncSummary | null>(null);
   const [newMessageOpen, setNewMessageOpen] = useState(false);
   const [contactOpen, setContactOpen] = useState(false);
+  const [contactCardOpen, setContactCardOpen] = useState(false);
   const [contactSaving, setContactSaving] = useState(false);
   const [contactError, setContactError] = useState("");
   const { copy, dir } = useAdminWhatsAppCopy();
@@ -97,10 +99,12 @@ export default function AdminCrmWhatsAppInbox() {
           unresolved: nextUnresolved ? "true" : undefined,
           q: q || undefined,
           limit: 500,
-          managedConnectionId,
+          managedConnectionId: managedConnectionId || INTERNAL_INBOX_CONNECTION_ID,
           phoneNumberId: nextPhoneNumberId || undefined,
         });
-        const nextItems = data.items || [];
+        const nextItems = (data.items || []).filter((row: InboxItem) =>
+          isInternalInboxConnection(row.managedConnectionId || INTERNAL_INBOX_CONNECTION_ID)
+        );
         setItems(nextItems);
         setUnreadTotal(data.unreadTotal || 0);
         setUnresolvedTotal(data.unresolvedTotal || 0);
@@ -152,7 +156,9 @@ export default function AdminCrmWhatsAppInbox() {
     adminCrmApi
       .whatsappInboxConnections()
       .then(({ data }) => {
-        const rows = (data.connections || []) as WhatsAppInboxConnection[];
+        const rows = filterInternalInboxConnections(
+          (data.connections || []) as WhatsAppInboxConnection[]
+        );
         if (rows.length) setConnections(rows);
       })
       .catch(() => null);
@@ -167,6 +173,9 @@ export default function AdminCrmWhatsAppInbox() {
       const eventConn = normalizeManagedConnectionId(
         payload.thread.managedConnectionId
       );
+      if (eventConn && !isInternalInboxConnection(eventConn)) {
+        return;
+      }
       const filterConn = normalizeManagedConnectionId(connectionFilter);
       if (filterConn && eventConn && filterConn !== eventConn) {
         return;
@@ -225,6 +234,9 @@ export default function AdminCrmWhatsAppInbox() {
       const eventConn = normalizeManagedConnectionId(
         payload.thread.managedConnectionId
       );
+      if (eventConn && !isInternalInboxConnection(eventConn)) {
+        return;
+      }
       const filterConn = normalizeManagedConnectionId(connectionFilter);
       if (filterConn && eventConn && filterConn !== eventConn) {
         return;
@@ -364,121 +376,116 @@ export default function AdminCrmWhatsAppInbox() {
     }
   }
 
-  function selectConnection(next: ConnectionFilter) {
-    setConnectionFilter(next);
-    setSelected(null);
-    setMobileChat(false);
-    void load(unresolvedOnly, query, next, phoneNumberFilter);
+  function selectQuickFilter(next: InboxQuickFilter) {
+    setQuickFilter(next);
   }
 
-  function selectPhoneNumber(nextPhoneNumberId: string) {
-    setPhoneNumberFilter(nextPhoneNumberId);
-    setSelected(null);
-    setMobileChat(false);
-    void load(unresolvedOnly, query, connectionFilter, nextPhoneNumberId);
-  }
-
-  const phoneNumberOptions = useMemo(
-    () => connections.filter((c) => Boolean(c.phoneNumberId)),
-    [connections]
+  const filtered = useMemo(
+    () => items.filter((row) => threadMatchesQuickFilter(row, quickFilter)),
+    [items, quickFilter]
   );
-
-  const filtered = useMemo(() => items, [items]);
   const selectedKey = selected ? threadRowKey(selected) : "";
 
   if (loading && !items.length) return <LoadingState />;
   if (error && !items.length) return <ErrorState message={error} onRetry={() => load()} />;
 
+  const quickFilters: Array<{ id: InboxQuickFilter; label: string }> = [
+    { id: "all", label: copy.filterAll },
+    { id: "unread", label: copy.filterUnread },
+    { id: "manual", label: copy.filterManual },
+    { id: "automation", label: copy.filterAutomation },
+    { id: "failed", label: copy.filterFailed },
+  ];
+
   return (
     <div
-      className="flex h-full min-h-0 flex-col overflow-hidden rounded-[24px] border border-purple-100 bg-white shadow-[0_18px_50px_rgba(124,77,255,0.06)]"
+      className="flex h-full min-h-0 flex-col overflow-hidden rounded-2xl border border-[#d1d7db] bg-white"
       dir={dir}
     >
       {banner ? (
-        <div className="shrink-0 border-b border-purple-100 bg-violet-50 px-4 py-2 text-sm font-bold text-[#2541F5]">
+        <div className="shrink-0 border-b border-[#e9edef] bg-[#f0f2f5] px-3 py-1.5 text-xs font-bold text-[#2541F5]">
           {banner}
         </div>
       ) : null}
-      <div className="flex min-h-0 min-w-0 flex-1">
+      <div className="relative flex min-h-0 min-w-0 flex-1">
         <aside
           className={[
-            "flex w-full shrink-0 flex-col border-purple-100 bg-white lg:w-[360px] lg:border-s",
+            "flex w-full shrink-0 flex-col border-[#e9edef] bg-white lg:w-[340px] lg:border-e",
             mobileChat ? "hidden lg:flex" : "flex",
           ].join(" ")}
         >
-          <div className="border-b border-[#e9edef] bg-[#f0f2f5] px-3 py-3">
-            <div className="mb-3 flex items-center justify-between gap-2">
-              <h2 className="text-base font-black text-[#111b21]">{copy.conversations}</h2>
-              <div className="flex items-center gap-2">
+          <div className="shrink-0 border-b border-[#e9edef] bg-[#f0f2f5] px-2.5 py-2">
+            <div className="mb-2 flex items-center justify-between gap-2">
+              <div className="min-w-0">
+                <h2 className="truncate text-sm font-black text-[#111b21]">{copy.conversations}</h2>
+                <p className="truncate text-[11px] font-bold text-[#667781]" dir="ltr">
+                  {copy.usNumberOnly}
+                </p>
+              </div>
+              <div className="flex items-center gap-1">
+                {unreadTotal ? (
+                  <span className="rounded-full bg-[#25d366] px-2 py-0.5 text-[11px] font-black text-white">
+                    {unreadTotal}
+                  </span>
+                ) : null}
                 <button
                   type="button"
-                  className="min-h-10 rounded-full bg-[#2541F5] px-3 text-xs font-black text-white"
+                  className="min-h-9 rounded-full bg-[#2541F5] px-3 text-xs font-black text-white"
                   onClick={() => setNewMessageOpen(true)}
                 >
                   {copy.newMessage}
                 </button>
-                <span className="rounded-full bg-violet-50 px-2 py-1 text-[11px] font-black text-violet-700">{unreadTotal}</span>
-                <span className="rounded-full bg-amber-50 px-2 py-1 text-[11px] font-black text-amber-800">{unresolvedTotal}</span>
+                <div className="relative">
+                  <button
+                    type="button"
+                    className="grid min-h-9 min-w-9 place-items-center rounded-full text-lg text-[#54656f] hover:bg-black/5"
+                    aria-label={copy.more}
+                    onClick={() => setMenuOpen((v) => !v)}
+                  >
+                    ⋮
+                  </button>
+                  {menuOpen ? (
+                    <div className="absolute end-0 top-10 z-20 min-w-[180px] rounded-xl border border-black/5 bg-white p-1 shadow-lg">
+                      <button
+                        type="button"
+                        className="block w-full rounded-lg px-3 py-2 text-start text-xs font-bold hover:bg-[#f0f2f5]"
+                        onClick={() => {
+                          setMenuOpen(false);
+                          void load(unresolvedOnly, query, connectionFilter, phoneNumberFilter);
+                        }}
+                      >
+                        {copy.search}
+                      </button>
+                      <button
+                        type="button"
+                        className="block w-full rounded-lg px-3 py-2 text-start text-xs font-bold hover:bg-[#f0f2f5]"
+                        disabled={syncing}
+                        onClick={() => {
+                          setMenuOpen(false);
+                          void syncConversations();
+                        }}
+                      >
+                        {syncing ? "…" : copy.syncConversations}
+                      </button>
+                      <button
+                        type="button"
+                        className="block w-full rounded-lg px-3 py-2 text-start text-xs font-bold hover:bg-[#f0f2f5]"
+                        onClick={() => {
+                          const next = !unresolvedOnly;
+                          setUnresolvedOnly(next);
+                          setMenuOpen(false);
+                          void load(next, query, connectionFilter, phoneNumberFilter);
+                        }}
+                      >
+                        {unresolvedOnly ? copy.filterAll : `${unresolvedTotal} ${copy.filterFailed}`}
+                      </button>
+                    </div>
+                  ) : null}
+                </div>
               </div>
             </div>
-            <div className="mb-2 flex flex-wrap gap-1.5" dir="ltr">
-              <button
-                type="button"
-                onClick={() => selectConnection("")}
-                className={[
-                  "rounded-full px-2.5 py-1 text-[11px] font-black transition",
-                  !connectionFilter
-                    ? "bg-[#111b21] text-white"
-                    : "bg-white text-[#54656f] ring-1 ring-[#d1d7db] hover:bg-[#f5f6f6]",
-                ].join(" ")}
-              >
-                {copy.allConnections}
-              </button>
-              {connections.map((conn) => {
-                const id = normalizeManagedConnectionId(conn.managedConnectionId);
-                const active = connectionFilter === id;
-                return (
-                  <button
-                    key={id}
-                    type="button"
-                    onClick={() => selectConnection(id)}
-                    className={[
-                      "rounded-full px-2.5 py-1 text-[11px] font-black transition",
-                      active
-                        ? "bg-[#111b21] text-white"
-                        : "bg-white text-[#54656f] ring-1 ring-[#d1d7db] hover:bg-[#f5f6f6]",
-                    ].join(" ")}
-                    title={conn.connectionLabel || id}
-                  >
-                    {connectionChipLabel(conn) || connectionBadgeLabel(conn)}
-                  </button>
-                );
-              })}
-            </div>
-            {phoneNumberOptions.length ? (
-              <label className="mb-2 block text-[10px] font-bold text-[#667781]" dir="ltr">
-                WhatsApp number
-                <select
-                  className="mt-1 min-h-9 w-full rounded-lg border-none bg-white px-2 text-[12px] font-bold text-[#111b21] outline-none"
-                  value={phoneNumberFilter}
-                  onChange={(e) => selectPhoneNumber(e.target.value)}
-                >
-                  <option value="">All numbers</option>
-                  {phoneNumberOptions.map((opt) => (
-                    <option key={opt.phoneNumberId} value={opt.phoneNumberId || ""}>
-                      {opt.phoneNumberLabel ||
-                        `${connectionBadgeLabel(opt)} ${
-                          opt.businessPhoneNumber ||
-                          opt.businessDisplayPhone ||
-                          opt.phoneNumberId
-                        }`}
-                    </option>
-                  ))}
-                </select>
-              </label>
-            ) : null}
             <input
-              className="min-h-10 w-full rounded-lg border-none bg-white px-3 text-sm outline-none"
+              className="min-h-9 w-full rounded-lg border-none bg-white px-3 text-sm outline-none"
               placeholder={copy.searchConversations}
               value={query}
               onChange={(e) => setQuery(e.target.value)}
@@ -487,52 +494,33 @@ export default function AdminCrmWhatsAppInbox() {
                   void load(unresolvedOnly, query, connectionFilter, phoneNumberFilter);
               }}
             />
-            <div className="mt-2 flex gap-2">
-              <SecondaryButton
-                className="!min-h-9 !rounded-lg !px-3 !text-xs"
-                onClick={() => {
-                  const next = !unresolvedOnly;
-                  setUnresolvedOnly(next);
-                  void load(next, query, connectionFilter, phoneNumberFilter);
-                }}
-              >
-                {unresolvedOnly ? "כל השיחות" : "לא משויכות"}
-              </SecondaryButton>
-              <SecondaryButton
-                className="!min-h-9 !rounded-lg !px-3 !text-xs"
-                onClick={() =>
-                  void load(unresolvedOnly, query, connectionFilter, phoneNumberFilter)
-                }
-              >
-                חיפוש
-              </SecondaryButton>
-              <SecondaryButton
-                className="!min-h-9 !rounded-lg !px-3 !text-xs"
-                onClick={() => void syncConversations()}
-                disabled={syncing}
-              >
-                {syncing ? "מסנכרן שיחות..." : "סנכרון שיחות"}
-              </SecondaryButton>
+            <div className="mt-2 flex gap-1 overflow-x-auto pb-0.5">
+              {quickFilters.map((item) => (
+                <button
+                  key={item.id}
+                  type="button"
+                  onClick={() => selectQuickFilter(item.id)}
+                  className={[
+                    "shrink-0 rounded-full px-2.5 py-1 text-[11px] font-black",
+                    quickFilter === item.id
+                      ? "bg-[#111b21] text-white"
+                      : "bg-white text-[#54656f] ring-1 ring-[#d1d7db]",
+                  ].join(" ")}
+                >
+                  {item.label}
+                </button>
+              ))}
             </div>
             {syncing || syncSummary ? (
-              <div className="mt-2 rounded-xl border border-violet-100 bg-violet-50 px-3 py-2 text-[11px] font-bold text-violet-800">
-                {syncing ? (
-                  <p>מסנכרן שיחות...</p>
-                ) : null}
-                {syncSummary ? (
-                  <p>
-                    נסרקו {syncSummary.scanned || 0} לקוחות · נמצאו{" "}
-                    {syncSummary.conversations || 0} שיחות · נוספו{" "}
-                    {syncSummary.messagesAdded || 0} הודעות · דולגו{" "}
-                    {syncSummary.skipped || 0}
-                    {Number(syncSummary.failed || 0) > 0
-                      ? ` · נכשלו ${syncSummary.failed}`
-                      : ""}
-                  </p>
-                ) : null}
-              </div>
+              <p className="mt-1 text-[10px] font-bold text-[#667781]">
+                {syncing
+                  ? copy.syncConversations
+                  : `${syncSummary?.conversations || 0} · +${syncSummary?.messagesAdded || 0}`}
+              </p>
             ) : null}
-            <WhatsAppFailedMessagesPanel managedConnectionId={connectionFilter} />
+            {quickFilter === "failed" ? (
+              <WhatsAppFailedMessagesPanel managedConnectionId={INTERNAL_INBOX_CONNECTION_ID} />
+            ) : null}
           </div>
           <div className="min-h-0 flex-1 overflow-y-auto">
             {!filtered.length ? (
@@ -541,18 +529,20 @@ export default function AdminCrmWhatsAppInbox() {
               filtered.map((row) => {
                 const rowKey = threadRowKey(row);
                 const active = Boolean(selectedKey && rowKey && selectedKey === rowKey);
-                const badge = connectionBadgeLabel(row);
                 const identity = conversationIdentity(row);
+                const failed =
+                  row.lastStatus === "failed" || row.handoffAckStatus === "failed";
                 return (
                   <button
                     key={rowKey || row.id}
                     type="button"
                     className={[
-                      "flex w-full items-center gap-3 border-b border-[#e9edef] px-3 py-3 text-right",
+                      "flex w-full items-center gap-3 border-b border-[#e9edef] px-3 py-2 text-start",
                       active ? "bg-[#f0f2f5]" : "bg-white hover:bg-[#f5f6f6]",
                     ].join(" ")}
                     onClick={() => {
                       setSelected(row);
+                      setContactCardOpen(false);
                       setMobileChat(true);
                       setItems((prev) =>
                         prev.map((item) =>
@@ -563,73 +553,24 @@ export default function AdminCrmWhatsAppInbox() {
                       );
                     }}
                   >
-                    <div className="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-[#dfe5e7] text-sm font-black text-[#54656f]">
+                    <div className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-[#dfe5e7] text-sm font-black text-[#54656f]">
                       {(identity.title || "?").slice(0, 1)}
                     </div>
                     <div className="min-w-0 flex-1">
                       <div className="flex items-baseline justify-between gap-2">
-                        <p className="truncate text-[16px] font-black text-[#111b21]">{identity.title || copy.phone}</p>
-                        <span className="shrink-0 text-[12px] text-[#667781]">
+                        <p className="truncate text-[15px] font-black text-[#111b21]">
+                          {identity.title || copy.phone}
+                        </p>
+                        <span className="shrink-0 text-[11px] text-[#667781]">
                           {listTimeLabel(row.lastMessageAt)}
                         </span>
                       </div>
-                      {identity.person ? (
-                        <p className="truncate text-[13px] font-bold text-[#111b21]">{identity.person}</p>
-                      ) : null}
-                      <div className="mt-0.5 flex flex-wrap items-center gap-1">
-                        {badge ? (
-                          <span
-                            className="inline-flex items-center gap-1 rounded-md bg-[#e9edef] px-1.5 py-0.5 text-[10px] font-black tracking-wide text-[#111b21]"
-                            dir="ltr"
-                            title={row.connectionLabel || badge}
-                          >
-                            {row.connectionFlag ? (
-                              <span aria-hidden>{row.connectionFlag}</span>
-                            ) : null}
-                            {badge}
-                          </span>
-                        ) : null}
-                        {row.businessDisplayPhone || row.connectionLabel ? (
-                          <span
-                            className="truncate text-[11px] font-bold text-[#667781]"
-                            dir="ltr"
-                          >
-                            {row.businessDisplayPhone || row.connectionLabel}
-                          </span>
-                        ) : null}
-                        {row.inboxStatus ? (
-                          <Badge
-                            tone={
-                              row.inboxStatus === "waiting_for_staff"
-                                ? "bg-amber-50 text-amber-800 border-amber-200"
-                                : "bg-emerald-50 text-emerald-700 border-emerald-200"
-                            }
-                          >
-                            {row.inboxStatusLabel ||
-                              WHATSAPP_INBOX_STATUS_LABELS[row.inboxStatus] ||
-                              row.inboxStatus}
-                          </Badge>
-                        ) : null}
-                        {row.waitingSince && row.inboxStatus === "waiting_for_staff" ? (
-                          <span className="text-[11px] font-bold text-amber-800">
-                            {waitingTimeLabel(row.waitingSince)}
-                          </span>
-                        ) : null}
-                      </div>
-                      <p className="mt-0.5 truncate text-[12px] font-bold text-slate-500" dir="ltr">
-                        {identity.phone || row.phone || "—"}
-                        {row.leadSource
-                          ? ` · ${SOURCE_LABELS[row.leadSource] || row.leadSource}`
-                          : ""}
-                        {row.assignedStaffName || row.assignedAdminName
-                          ? ` · ${row.assignedStaffName || row.assignedAdminName}`
-                          : ""}
-                      </p>
                       <div className="mt-0.5 flex items-center justify-between gap-2">
                         <p className="truncate text-[13px] text-[#667781]">
                           {row.hasConversation
-                            ? row.lastMessage || "הודעה ללא תוכן זמין"
-                            : "אין שיחה עדיין"}
+                            ? row.lastMessage || "…"
+                            : copy.noConversations}
+                          {failed ? ` · ${copy.failed}` : ""}
                         </p>
                         {row.unreadCount ? (
                           <span className="inline-flex min-h-5 min-w-5 items-center justify-center rounded-full bg-[#25d366] px-1.5 text-[11px] font-black text-white">
@@ -637,11 +578,6 @@ export default function AdminCrmWhatsAppInbox() {
                           </span>
                         ) : null}
                       </div>
-                      {row.handoffAckStatus === "failed" && row.handoffAckError ? (
-                        <p className="mt-0.5 truncate text-[11px] font-bold text-rose-700">
-                          אישור אוטומטי נכשל
-                        </p>
-                      ) : null}
                     </div>
                   </button>
                 );
@@ -696,6 +632,7 @@ export default function AdminCrmWhatsAppInbox() {
               canDemo={perms.demoSend !== false}
               onBanner={setBanner}
               onBack={() => setMobileChat(false)}
+              onOpenContact={() => setContactCardOpen(true)}
               onAddContact={() => {
                 setContactError("");
                 setContactOpen(true);
@@ -724,27 +661,40 @@ export default function AdminCrmWhatsAppInbox() {
           ) : (
             <div className="flex h-full min-h-0 w-full flex-1 flex-col items-center justify-center bg-[#f0f2f5] text-center">
               <div className="max-w-sm px-6">
-                <p className="text-2xl font-black text-[#41525d]">WhatsApp של Bizuply</p>
-                <p className="mt-3 text-sm font-bold leading-6 text-[#667781]">
-                  בחרו שיחה מהרשימה כדי לקרוא ולשלוח הודעות בזמן אמת, כמו ב-WhatsApp Web.
+                <p className="text-xl font-black text-[#41525d]">WhatsApp של Bizuply</p>
+                <p className="mt-2 text-sm font-bold leading-6 text-[#667781]">
+                  {copy.emptyChat}
+                </p>
+                <p className="mt-1 text-[12px] font-bold text-[#8696a0]" dir="ltr">
+                  {copy.usNumberOnly}
                 </p>
               </div>
             </div>
           )}
         </section>
-        {selected ? (
-          <WhatsAppContactPanel
-            row={selected}
-            copy={copy}
-            onAdd={() => {
-              setContactError("");
-              setContactOpen(true);
-            }}
-            onEdit={() => {
-              setContactError("");
-              setContactOpen(true);
-            }}
-          />
+        {selected && contactCardOpen ? (
+          <div className="absolute inset-y-0 end-0 z-30 w-full max-w-[320px] bg-white shadow-xl">
+            <WhatsAppContactPanel
+              row={selected}
+              copy={copy}
+              onAdd={() => {
+                setContactError("");
+                setContactOpen(true);
+              }}
+              onEdit={() => {
+                setContactError("");
+                setContactOpen(true);
+              }}
+            />
+            <button
+              type="button"
+              className="absolute top-3 end-3 min-h-9 min-w-9 rounded-full text-sm font-black text-[#54656f]"
+              onClick={() => setContactCardOpen(false)}
+              aria-label={copy.close}
+            >
+              ✕
+            </button>
+          </div>
         ) : null}
       </div>
 

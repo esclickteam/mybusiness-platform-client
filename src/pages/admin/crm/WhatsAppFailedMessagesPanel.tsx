@@ -6,6 +6,11 @@ import {
   normalizeManagedConnectionId,
   type WhatsAppInboxConnection,
 } from "./whatsappWeb/whatsAppWebMessages";
+import {
+  filterInternalInboxConnections,
+  INTERNAL_INBOX_CONNECTION_ID,
+  isInternalInboxConnection,
+} from "./whatsappWeb/internalManagedInbox";
 
 export type FailedWhatsAppRow = {
   id: string;
@@ -62,8 +67,8 @@ export default function WhatsAppFailedMessagesPanel({
         const { data } = await adminCrmApi.whatsappInboxConnections();
         if (cancelled) return;
         setPhoneOptions(
-          (data.connections || []).filter((c: WhatsAppInboxConnection) =>
-            Boolean(c.phoneNumberId)
+          filterInternalInboxConnections(data.connections || []).filter(
+            (c: WhatsAppInboxConnection) => Boolean(c.phoneNumberId)
           )
         );
       } catch {
@@ -79,15 +84,21 @@ export default function WhatsAppFailedMessagesPanel({
     setLoading(true);
     setError("");
     try {
-      const { data } = await adminCrmApi.whatsappFailedMessages({
-        managedConnectionId: managedConnectionId
-          ? normalizeManagedConnectionId(managedConnectionId)
-          : undefined,
+        const { data } = await adminCrmApi.whatsappFailedMessages({
+        managedConnectionId:
+          normalizeManagedConnectionId(managedConnectionId) ||
+          INTERNAL_INBOX_CONNECTION_ID,
         phoneNumberId: phoneNumberId || undefined,
         direction: direction || undefined,
         limit: 40,
       });
-      setItems(data.items || []);
+      setItems(
+        (data.items || []).filter(
+          (row: FailedWhatsAppRow) =>
+            !row.managedConnectionId ||
+            isInternalInboxConnection(row.managedConnectionId)
+        )
+      );
     } catch (err: any) {
       setError(err?.response?.data?.error || "טעינת הודעות שנכשלו נכשלה");
     } finally {

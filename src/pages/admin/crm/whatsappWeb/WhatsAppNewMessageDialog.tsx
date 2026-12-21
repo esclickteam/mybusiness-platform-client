@@ -7,6 +7,10 @@ import {
   normalizeManagedConnectionId,
   templatesForManagedConnection,
 } from "./whatsAppWebMessages";
+import {
+  filterInternalInboxConnections,
+  INTERNAL_INBOX_CONNECTION_ID,
+} from "./internalManagedInbox";
 import { WhatsAppContactDialog, type WhatsAppContactDraft } from "./WhatsAppContactDialog";
 
 type Contact = {
@@ -65,11 +69,7 @@ export function WhatsAppNewMessageDialog({
   const [sending, setSending] = useState(false);
 
   const readyConnections = useMemo(
-    () =>
-      connections.filter((row) => {
-        const id = normalizeManagedConnectionId(row.managedConnectionId);
-        return id === "IL_MANAGED" || id === "US_MANAGED" || Boolean(id);
-      }),
+    () => filterInternalInboxConnections(connections),
     [connections]
   );
 
@@ -84,7 +84,9 @@ export function WhatsAppNewMessageDialog({
     setPreview("");
     setError("");
     setContactError("");
-    const first = normalizeManagedConnectionId(readyConnections[0]?.managedConnectionId);
+    const first =
+      normalizeManagedConnectionId(readyConnections[0]?.managedConnectionId) ||
+      INTERNAL_INBOX_CONNECTION_ID;
     setConnectionId(first);
   }, [open, readyConnections]);
 

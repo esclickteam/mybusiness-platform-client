@@ -15,7 +15,7 @@ export function WhatsAppContactPanel({
 }) {
   const identity = conversationIdentity(row);
   return (
-    <aside className="hidden h-full min-h-0 w-[300px] shrink-0 flex-col overflow-y-auto border-s border-[#e9edef] bg-white p-4 xl:flex">
+    <aside className="flex h-full min-h-0 w-full flex-col overflow-y-auto bg-white p-4 pt-12">
       <p className="text-xs font-black uppercase tracking-wide text-[#2541F5]">{copy.contactDetails}</p>
       <h2 className="mt-2 text-lg font-black text-[#111b21]">{identity.title || copy.unsavedHint}</h2>
       {identity.person ? <p className="text-sm font-bold text-slate-600">{identity.person}</p> : null}
