@@ -92,6 +92,19 @@ export default function Plans() {
       params.set("ref", ref);
       localStorage.setItem("affiliate_referral", ref);
     }
+    let salesLead = "";
+    try {
+      salesLead =
+        sessionStorage.getItem("bizuply_sales_lead") ||
+        localStorage.getItem("bizuply_sales_lead") ||
+        "";
+    } catch {
+      salesLead = "";
+    }
+    if (salesLead) {
+      navigate(`/register/${planKey}/${encodeURIComponent(salesLead)}`);
+      return;
+    }
     navigate(`/register?${params.toString()}`);
   };
 
