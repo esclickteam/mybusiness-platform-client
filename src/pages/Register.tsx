@@ -120,6 +120,20 @@ export default function Register() {
   }, [referralCode]);
 
   useEffect(() => {
+    const salesLead = String(searchParams.get("salesLead") || "").trim();
+    if (!salesLead || !selectedPlan) return;
+    try {
+      sessionStorage.setItem("bizuply_sales_lead", salesLead);
+    } catch {
+      /* ignore */
+    }
+    void API.post("/public/bizuply-sales-register-open", {
+      salesLead,
+      plan: selectedPlan,
+    }).catch(() => undefined);
+  }, [searchParams, selectedPlan]);
+
+  useEffect(() => {
     if (otpCooldown <= 0) return;
     const id = window.setInterval(() => {
       setOtpCooldown((prev) => (prev > 0 ? prev - 1 : 0));

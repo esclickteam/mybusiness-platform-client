@@ -61,6 +61,7 @@ afterEach(() => {
   cleanup();
   vi.clearAllMocks();
   localStorage.clear();
+  sessionStorage.clear();
 });
 
 describe("Bizuply identity-first register", () => {
@@ -90,6 +91,24 @@ describe("Bizuply identity-first register", () => {
       "/privacy/consent",
       expect.objectContaining({ source: "register", termsAccepted: true, marketingOptIn: false })
     );
+  });
+
+  it("records a sales-lead registration open without treating it as a purchase", async () => {
+    render(
+      <MemoryRouter initialEntries={["/register?plan=crm_only&salesLead=6b28f3024a510f8aaef47b86"]}>
+        <Routes>
+          <Route path="/register" element={<Register />} />
+        </Routes>
+      </MemoryRouter>
+    );
+    await screen.findByText("register.identity.continueEmail");
+    await waitFor(() =>
+      expect(apiPost).toHaveBeenCalledWith("/public/bizuply-sales-register-open", {
+        salesLead: "6b28f3024a510f8aaef47b86",
+        plan: "crm_only",
+      })
+    );
+    expect(sessionStorage.getItem("bizuply_sales_lead")).toBe("6b28f3024a510f8aaef47b86");
   });
 
   it("starts email OTP without asking for password or business fields", async () => {
