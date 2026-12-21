@@ -1,10 +1,12 @@
-import { isGuidedDemoEntryPath } from "../lib/localePathCore.mjs";
+import { isGuidedDemoEntryPath, isRegisterPath } from "../lib/localePathCore.mjs";
+import { clearSessionHint } from "../utils/sessionHint";
 
 const PREV_TOKEN_KEY = "guidedDemo.prevToken";
 const PREV_USER_KEY = "guidedDemo.prevUser";
 const SESSION_KEY = "guidedDemo.session";
 const ACTIVE_KEY = "guidedDemo.active";
 const LOCALE_KEY = "guidedDemo.locale";
+export const DEMO_DROPPED_FOR_AUTH_KEY = "guidedDemo.droppedForPublicAuth";
 
 const DEMO_LOCALES = ["en", "he", "es", "pt-BR", "ar"] as const;
 export type DemoLocale = (typeof DEMO_LOCALES)[number];
@@ -22,11 +24,51 @@ export function isGuidedDemoActive() {
   if (typeof window === "undefined") return false;
   try {
     if (isGuidedDemoEntryPath(window.location.pathname)) return false;
+    if (isRegisterPath(window.location.pathname)) return false;
     if (sessionStorage.getItem(ACTIVE_KEY) === "1") return true;
     return isGuidedDemoToken(localStorage.getItem("token"));
   } catch {
     return false;
   }
+}
+
+/**
+ * Drop a leftover sandbox so /register never mounts GuidedDemoHost or
+ * restores a demo JWT. salesLead storage is left intact for checkout.
+ */
+export function discardGuidedDemoAuth() {
+  if (typeof window === "undefined") return { discarded: false, droppedToken: false };
+  let token = null;
+  try {
+    token = localStorage.getItem("token");
+  } catch {
+    token = null;
+  }
+  const droppedToken = isGuidedDemoToken(token);
+  let demoActive = false;
+  try {
+    demoActive =
+      sessionStorage.getItem(ACTIVE_KEY) === "1" || Boolean(readGuidedDemoSession());
+  } catch {
+    demoActive = false;
+  }
+  if (!droppedToken && !demoActive) return { discarded: false, droppedToken: false };
+  clearGuidedDemoLocal();
+  if (droppedToken) {
+    try {
+      localStorage.removeItem("token");
+      localStorage.removeItem("businessDetails");
+      sessionStorage.setItem(DEMO_DROPPED_FOR_AUTH_KEY, "1");
+    } catch {
+      /* ignore */
+    }
+    try {
+      clearSessionHint();
+    } catch {
+      /* ignore */
+    }
+  }
+  return { discarded: true, droppedToken };
 }
 
 /**

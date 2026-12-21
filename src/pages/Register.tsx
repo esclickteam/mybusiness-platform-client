@@ -22,6 +22,7 @@ import {
   startBizuplySocialAuth,
   type SocialProvider,
 } from "../components/auth/socialAuth";
+import { discardGuidedDemoAuth } from "../guidedDemo/sessionStore";
 
 declare global {
   interface Window {
@@ -47,6 +48,17 @@ function parsePlan(value: string | null | undefined): PricingPlan | null {
   return null;
 }
 
+function storedSalesLead(): string {
+  try {
+    return (
+      String(sessionStorage.getItem("bizuply_sales_lead") || "").trim() ||
+      String(localStorage.getItem("bizuply_sales_lead") || "").trim()
+    );
+  } catch {
+    return "";
+  }
+}
+
 function salesLeadFromLocation(searchParams: URLSearchParams, pathLead?: string): string {
   const fromQuery = String(searchParams.get("salesLead") || "").trim();
   if (fromQuery) return fromQuery;
@@ -56,7 +68,9 @@ function salesLeadFromLocation(searchParams: URLSearchParams, pathLead?: string)
     );
     if (fromHash) return String(fromHash).trim();
   }
-  return String(pathLead || "").trim();
+  const fromPath = String(pathLead || "").trim();
+  if (fromPath) return fromPath;
+  return storedSalesLead();
 }
 
 export default function Register() {
@@ -106,6 +120,10 @@ export default function Register() {
   );
 
   const salesLead = salesLeadFromLocation(searchParams, leadParam);
+
+  useEffect(() => {
+    discardGuidedDemoAuth();
+  }, []);
 
   useEffect(() => {
     if (selectedPlan || pendingPurchaseSignup || purchaseIntentValidationFailed || salesLead) return;

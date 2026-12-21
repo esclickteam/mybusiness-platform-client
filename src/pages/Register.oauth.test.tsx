@@ -113,6 +113,51 @@ describe("Bizuply identity-first register", () => {
     expect(sessionStorage.getItem("bizuply_sales_lead")).toBe("6b28f3024a510f8aaef47b86");
   });
 
+  it("keeps a stored sales lead when the URL only has a plan", async () => {
+    sessionStorage.setItem("bizuply_sales_lead", "6b28f3024a510f8aaef47b86");
+    render(
+      <MemoryRouter initialEntries={["/register/yearly"]}>
+        <Routes>
+          <Route path="/register/:plan/:salesLead" element={<Register />} />
+          <Route path="/register/:plan" element={<Register />} />
+          <Route path="/register" element={<Register />} />
+        </Routes>
+      </MemoryRouter>
+    );
+    await screen.findByText("register.identity.continueEmail");
+    await waitFor(() =>
+      expect(apiPost).toHaveBeenCalledWith("/public/bizuply-sales-register-open", {
+        salesLead: "6b28f3024a510f8aaef47b86",
+        plan: "yearly",
+      })
+    );
+  });
+
+  it("drops a leftover demo session instead of opening the demo window", async () => {
+    const payload = btoa(JSON.stringify({ isGuidedDemo: true, guidedDemoSessionId: "sess-1" }));
+    localStorage.setItem("token", `header.${payload}.sig`);
+    localStorage.setItem("businessDetails", JSON.stringify({ role: "business", isGuidedDemo: true }));
+    sessionStorage.setItem("guidedDemo.active", "1");
+    sessionStorage.setItem("guidedDemo.session", JSON.stringify({ currentStepId: "crm-intro" }));
+    sessionStorage.setItem("bizuply_sales_lead", "6b28f3024a510f8aaef47b86");
+    window.history.pushState({}, "", "/register/monthly/6b28f3024a510f8aaef47b86");
+    render(
+      <MemoryRouter initialEntries={["/register/monthly/6b28f3024a510f8aaef47b86"]}>
+        <Routes>
+          <Route path="/register/:plan/:salesLead" element={<Register />} />
+          <Route path="/register/:plan" element={<Register />} />
+          <Route path="/register" element={<Register />} />
+        </Routes>
+      </MemoryRouter>
+    );
+    await screen.findByText("register.identity.continueEmail");
+    expect(localStorage.getItem("token")).toBeNull();
+    expect(sessionStorage.getItem("guidedDemo.active")).toBeNull();
+    expect(sessionStorage.getItem("bizuply_sales_lead")).toBe("6b28f3024a510f8aaef47b86");
+    expect(screen.queryByText("demo")).not.toBeInTheDocument();
+    window.history.pushState({}, "", "/");
+  });
+
   it("opens register from a path URL without sending the lead to demo", async () => {
     render(
       <MemoryRouter initialEntries={["/register/yearly/6b28f3024a510f8aaef47b86"]}>

@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it } from "vitest";
-import { browserMarketingPath, isGuidedDemoEntryPath, splitMarketingLocale } from "./localePathCore.mjs";
+import { browserMarketingPath, isGuidedDemoEntryPath, isRegisterPath, splitMarketingLocale } from "./localePathCore.mjs";
 
 describe("browserMarketingPath", () => {
   afterEach(() => {
@@ -21,5 +21,14 @@ describe("browserMarketingPath", () => {
     expect(isGuidedDemoEntryPath("/he/demo/abc_123")).toBe(true);
     expect(isGuidedDemoEntryPath("/business/1/dashboard/dashboard")).toBe(false);
     expect(isGuidedDemoEntryPath("/demo")).toBe(false);
+  });
+
+  it("recognizes sales register URLs with or without a language prefix", () => {
+    expect(isRegisterPath("/register")).toBe(true);
+    expect(isRegisterPath("/register/monthly")).toBe(true);
+    expect(isRegisterPath("/register/choose/6b28f3024a510f8aaef47b86")).toBe(true);
+    expect(isRegisterPath("/he/register/yearly/6b28f3024a510f8aaef47b86")).toBe(true);
+    expect(isRegisterPath("/demo/abc")).toBe(false);
+    expect(isRegisterPath("/pricing")).toBe(false);
   });
 });
