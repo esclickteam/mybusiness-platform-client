@@ -13,6 +13,7 @@ import { rememberedContentPath, sendContentEvent } from "../lib/publicContentAna
 import { analyticsAllowed, marketingAllowed, NOTICE_VERSION } from "../lib/trackingConsent";
 import { getManualLanguageChoice } from "../i18n/localeUtils";
 import { loadPendingPurchaseIntent } from "../utils/pendingPurchaseIntent";
+import { visiblePricingPagePackages } from "../data/pricingPackagesData";
 import SocialAuthButtons from "../components/auth/SocialAuthButtons";
 import {
   DEFAULT_BIZUPLY_AUTH_PROVIDERS,
@@ -104,8 +105,10 @@ export default function Register() {
     t
   );
 
+  const salesLead = salesLeadFromLocation(searchParams, leadParam);
+
   useEffect(() => {
-    if (selectedPlan || pendingPurchaseSignup || purchaseIntentValidationFailed) return;
+    if (selectedPlan || pendingPurchaseSignup || purchaseIntentValidationFailed || salesLead) return;
     const params = new URLSearchParams();
     if (referralCode) params.set("ref", referralCode);
     const qs = params.toString();
@@ -115,6 +118,7 @@ export default function Register() {
     pendingPurchaseSignup,
     purchaseIntentValidationFailed,
     referralCode,
+    salesLead,
     selectedPlan,
   ]);
 
@@ -133,19 +137,19 @@ export default function Register() {
   }, [referralCode]);
 
   useEffect(() => {
-    const salesLead = salesLeadFromLocation(searchParams, leadParam);
-    if (!salesLead || !selectedPlan) return;
+    if (!salesLead) return;
     try {
       sessionStorage.setItem("bizuply_sales_lead", salesLead);
       localStorage.setItem("bizuply_sales_lead", salesLead);
     } catch {
       /* ignore */
     }
+    if (!selectedPlan) return;
     void API.post("/public/bizuply-sales-register-open", {
       salesLead,
       plan: selectedPlan,
     }).catch(() => undefined);
-  }, [leadParam, searchParams, selectedPlan]);
+  }, [salesLead, selectedPlan]);
 
   useEffect(() => {
     if (otpCooldown <= 0) return;
@@ -154,6 +158,37 @@ export default function Register() {
     }, 1000);
     return () => window.clearInterval(id);
   }, [otpCooldown]);
+
+  if (!selectedPlan && salesLead) {
+    const packages = visiblePricingPagePackages();
+    return (
+      <AuthShell cardMaxWidthClassName="max-w-[480px]">
+        <AuthCard title={t("register.identity.title")} subtitle={t("register.identity.subtitlePaid")}>
+          <div className="space-y-3">
+            <p className="text-sm font-semibold leading-6 text-slate-700">
+              בחרו חבילה לפני התשלום. ההמלצה מהשיחה אינה בחירה.
+            </p>
+            {packages.map((item) => {
+              const plan = item.checkoutPlan || item.type;
+              return (
+                <Link
+                  key={plan}
+                  to={`/register/${plan}/${encodeURIComponent(salesLead)}`}
+                  className="block rounded-2xl border border-slate-200 bg-white px-4 py-3 text-start no-underline"
+                >
+                  <p className="text-sm font-black text-slate-900">{item.nameHe}</p>
+                  <p className="mt-1 text-sm font-bold text-emerald-800">
+                    ${item.price} {item.pricePeriodHe}
+                  </p>
+                  <p className="mt-1 text-xs font-semibold leading-5 text-slate-600">{item.descriptionHe}</p>
+                </Link>
+              );
+            })}
+          </div>
+        </AuthCard>
+      </AuthShell>
+    );
+  }
 
   if (!selectedPlan && !pendingPurchaseSignup && !purchaseIntentValidationFailed) {
     return null;

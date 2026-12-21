@@ -133,6 +133,26 @@ describe("Bizuply identity-first register", () => {
     expect(screen.queryByText("demo")).not.toBeInTheDocument();
   });
 
+  it("lets a sales lead pick a package before checkout when no plan is selected", async () => {
+    render(
+      <MemoryRouter initialEntries={["/register/choose/6b28f3024a510f8aaef47b86"]}>
+        <Routes>
+          <Route path="/register/:plan/:salesLead" element={<Register />} />
+          <Route path="/register/:plan" element={<Register />} />
+          <Route path="/register" element={<Register />} />
+        </Routes>
+      </MemoryRouter>
+    );
+    expect(await screen.findByText("Bizuply Business חודשי")).toBeInTheDocument();
+    expect(screen.getByText("CRM בלבד")).toBeInTheDocument();
+    expect(screen.getByText("WhatsApp Business API")).toBeInTheDocument();
+    expect(apiPost).not.toHaveBeenCalledWith(
+      "/public/bizuply-sales-register-open",
+      expect.anything()
+    );
+    expect(sessionStorage.getItem("bizuply_sales_lead")).toBe("6b28f3024a510f8aaef47b86");
+  });
+
   it("starts email OTP without asking for password or business fields", async () => {
     render(
       <MemoryRouter initialEntries={["/register?plan=yearly"]}>
