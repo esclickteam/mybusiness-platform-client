@@ -25,7 +25,7 @@ function splitWhatsAppMarkup(text: string): ReactNode[] {
 export function WhatsAppFormattedBody({ text }: { text: string }) {
   if (!text) return null;
   return (
-    <p className="whitespace-pre-wrap break-words [overflow-wrap:break-word] leading-6">
+    <p className="whitespace-pre-wrap break-words text-[15px] leading-[21px] [overflow-wrap:break-word]">
       {splitWhatsAppMarkup(text)}
     </p>
   );

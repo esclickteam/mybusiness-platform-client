@@ -43,14 +43,14 @@ export default function AdminCrmLayout() {
 
   return (
     <div className={isWhatsApp ? "biz-admin-fill" : undefined}>
-      <div className={isWhatsApp ? "shrink-0 px-4 pt-3" : undefined}>
-        <div className={isWhatsApp ? "hidden lg:block" : undefined}>
+      <div className={isWhatsApp ? "shrink-0 px-2 pt-1 lg:px-3" : undefined}>
+        {isWhatsApp ? null : (
           <AdminPageHeader
             title="CRM"
             description="לידים ולקוחות של Bizuply, בנפרד מה-CRM של העסק."
           />
-        </div>
-        <nav className="mb-3 flex shrink-0 gap-1 overflow-x-auto border-b border-[#e6e8ee] pb-0">
+        )}
+        <nav className="mb-0 flex shrink-0 gap-1 overflow-x-auto border-b border-[#e6e8ee] pb-0">
           {TABS.map((tab) => (
             <NavLink
               key={tab.to}
@@ -58,7 +58,7 @@ export default function AdminCrmLayout() {
               end={tab.end}
               className={({ isActive }) =>
                 [
-                  "shrink-0 border-b-2 px-3 py-2 text-sm font-semibold transition",
+                  "shrink-0 border-b-2 px-2.5 py-1.5 text-[13px] font-semibold transition sm:px-3 sm:text-sm",
                   isActive
                     ? "border-[#2541F5] text-[#2541F5]"
                     : "border-transparent text-[#667085] hover:text-[#1c1f27]",
@@ -73,7 +73,7 @@ export default function AdminCrmLayout() {
       <main
         className={
           isWhatsApp
-            ? "mx-auto flex min-h-0 w-full flex-1 flex-col overflow-hidden px-4 pb-4"
+            ? "flex min-h-0 w-full flex-1 flex-col overflow-hidden"
             : "mx-auto max-w-[1480px]"
         }
       >

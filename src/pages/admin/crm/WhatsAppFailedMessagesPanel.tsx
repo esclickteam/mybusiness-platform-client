@@ -67,9 +67,9 @@ export default function WhatsAppFailedMessagesPanel({
         const { data } = await adminCrmApi.whatsappInboxConnections();
         if (cancelled) return;
         setPhoneOptions(
-          filterInternalInboxConnections(data.connections || []).filter(
-            (c: WhatsAppInboxConnection) => Boolean(c.phoneNumberId)
-          )
+          filterInternalInboxConnections(
+            (data.connections || []) as WhatsAppInboxConnection[]
+          ).filter((c) => Boolean(c.phoneNumberId))
         );
       } catch {
         if (!cancelled) setPhoneOptions([]);

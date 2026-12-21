@@ -52,7 +52,7 @@ export function WhatsAppComposerActions({
   return (
     <div
       ref={rootRef}
-      className="absolute bottom-12 start-0 z-20 min-w-[220px] rounded-xl border border-black/5 bg-white p-1 shadow-lg"
+      className="absolute bottom-12 end-0 z-20 min-w-[220px] rounded-xl border border-black/5 bg-white p-1 shadow-lg"
       role="menu"
       aria-label={copy.actions}
     >

@@ -113,6 +113,7 @@ export default function WhatsAppWebThread({
   canSend,
   canTemplates,
   canDemo = true,
+  inboxStatus = null,
   onBanner,
   initialIntent = "message",
   showConnectionCards = false,
@@ -136,6 +137,7 @@ export default function WhatsAppWebThread({
   canSend: boolean;
   canTemplates: boolean;
   canDemo?: boolean;
+  inboxStatus?: string | null;
   onBanner: (msg: string) => void;
   initialIntent?: "message" | "follow_up" | "demo" | "payment";
   showConnectionCards?: boolean;
@@ -219,6 +221,9 @@ export default function WhatsAppWebThread({
   );
 
   const sessionOpen = Boolean(data?.bizuplyManaged?.sessionWindowOpen);
+  const conversationStatus =
+    inboxStatus || data?.bizuplyManaged?.conversation?.status || "";
+  const isManualMode = conversationStatus === "waiting_for_staff";
   const sender = data?.bizuplyManaged?.sender || {};
   const senderConnectionId = normalizeManagedConnectionId(
     data?.bizuplyManaged?.managedConnectionId
@@ -834,7 +839,7 @@ export default function WhatsAppWebThread({
       style={CHAT_WALLPAPER_STYLE}
     >
       <div className={CHAT_COLUMN_CLASS}>
-      <header className="flex shrink-0 items-center gap-2 border-b border-black/5 bg-[#f0f2f5] px-2 py-1.5">
+      <header className="flex shrink-0 items-center gap-2 border-b border-black/5 bg-[#f0f2f5] px-3 py-2">
         {onBack ? (
           <button
             type="button"
@@ -847,27 +852,37 @@ export default function WhatsAppWebThread({
         ) : null}
         <button
           type="button"
-          className="flex min-w-0 flex-1 items-center gap-2 rounded-lg px-1 py-0.5 text-start hover:bg-black/5"
+          className="flex min-w-0 flex-1 items-center gap-3 rounded-lg px-1 py-0.5 text-start hover:bg-black/5"
           onClick={onOpenContact || onAddContact}
         >
-          <div className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-[#dfe5e7] text-sm font-black text-[#54656f]">
+          <div className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-[#dfe5e7] text-sm font-semibold text-[#54656f]">
             {(contactName || "WA").slice(0, 1)}
           </div>
           <div className="min-w-0 flex-1">
-            <p className="truncate text-[15px] font-black text-[#111b21]">
+            <p className="truncate text-[16px] font-semibold leading-5 text-[#111b21]">
               {identity.title || copy.conversations}
             </p>
-            <p className="truncate text-[11px] font-bold text-[#667781]" dir="ltr">
-              {identity.phone || matchPhone || ""}
-              {sessionOpen ? ` · ${copy.sessionOpen}` : ` · ${copy.templateRequired}`}
+            <p className="mt-0.5 truncate text-[12px] font-medium text-[#667781]">
+              <span dir="ltr">{identity.phone || matchPhone || ""}</span>
             </p>
           </div>
         </button>
-        {data?.bizuplyManaged?.conversation?.status === "waiting_for_staff" ? (
-          <span className="hidden rounded-full bg-amber-50 px-2 py-0.5 text-[10px] font-black text-amber-800 sm:inline">
-            {copy.filterManual}
+        <div className="flex shrink-0 flex-col items-end gap-1">
+          <span
+            className={[
+              "rounded-full px-2 py-0.5 text-[10px] font-black",
+              isManualMode
+                ? "bg-amber-50 text-amber-800 ring-1 ring-amber-200"
+                : "bg-emerald-50 text-emerald-800 ring-1 ring-emerald-200",
+            ].join(" ")}
+            data-testid="whatsapp-handling-mode"
+          >
+            {isManualMode ? copy.filterManual : copy.filterAutomation}
           </span>
-        ) : null}
+          <span className="hidden max-w-[11rem] truncate text-[10px] font-bold text-[#8696a0] sm:inline">
+            {sessionOpen ? copy.sessionOpen : copy.templateRequired}
+          </span>
+        </div>
         {linkedCustomerId ? (
           <Link
             className="hidden text-xs font-black text-[#2541F5] sm:inline"
@@ -881,9 +896,6 @@ export default function WhatsAppWebThread({
       {showConnectionCards ? (
         <div className="shrink-0 border-b border-black/5 bg-white px-3 py-2 text-[11px] font-bold text-slate-500">
           <span className="text-[#2541F5]">Bizuply WhatsApp</span>
-          {sender.displayPhoneMasked ? (
-            <span dir="ltr"> · {sender.displayPhoneMasked}</span>
-          ) : null}
           {" · "}
           {data?.customerConnection?.connected
             ? "יש חיבור עסקי (לא בשימוש לשליחת אדמין)"
@@ -893,7 +905,7 @@ export default function WhatsAppWebThread({
 
       <div
         ref={scrollerRef}
-        className="relative min-h-0 flex-1 overflow-x-hidden overflow-y-auto px-4 py-3 [overflow-anchor:none]"
+        className="relative min-h-0 flex-1 overflow-x-hidden overflow-y-auto px-3 py-3 sm:px-5 [overflow-anchor:none]"
         onScroll={(e) => {
           const el = e.currentTarget;
           lastScrollTopRef.current = el.scrollTop;
@@ -929,7 +941,7 @@ export default function WhatsAppWebThread({
               >
                 <div
                   className={[
-                    "relative max-w-[min(72%,34rem)] rounded-lg px-[9px] pb-[6px] pt-[6px] text-[14.2px] leading-[19px] shadow-[0_1px_0.5px_rgba(11,20,26,0.13)]",
+                    "relative max-w-[min(86%,46rem)] rounded-[7.5px] px-2.5 pb-1.5 pt-1.5 text-[15px] leading-[21px] text-[#111b21] shadow-[0_1px_0.5px_rgba(11,20,26,0.13)]",
                     outbound
                       ? "rounded-ee-none bg-[#d9fdd3] text-[#111b21]"
                       : "rounded-es-none bg-white text-[#111b21]",
@@ -1023,14 +1035,7 @@ export default function WhatsAppWebThread({
           </p>
         ) : null}
 
-        <div className="mb-1 flex items-center justify-between gap-2 px-1">
-          <span
-            className="truncate text-[11px] font-bold text-[#667781]"
-            dir="ltr"
-            data-testid="whatsapp-sending-from"
-          >
-            {copy.usNumberOnly}
-          </span>
+        <div className="mb-1 flex items-center justify-end gap-2 px-1">
           <div className="relative">
             <button
               type="button"
@@ -1043,7 +1048,7 @@ export default function WhatsAppWebThread({
               <WhatsAppComposerActions
                 copy={copy}
                 canDemo={canDemo}
-                canResume={Boolean(activeCustomerId && canSend)}
+                canResume={Boolean(activeCustomerId && canSend && isManualMode)}
                 resuming={resumingAutomation}
                 onSelect={setIntent}
                 onDemo={() => {

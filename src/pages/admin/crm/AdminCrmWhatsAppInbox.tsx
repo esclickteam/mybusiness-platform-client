@@ -399,7 +399,7 @@ export default function AdminCrmWhatsAppInbox() {
 
   return (
     <div
-      className="flex h-full min-h-0 flex-col overflow-hidden rounded-2xl border border-[#d1d7db] bg-white"
+      className="flex h-full min-h-0 flex-col overflow-hidden bg-white"
       dir={dir}
     >
       {banner ? (
@@ -410,7 +410,7 @@ export default function AdminCrmWhatsAppInbox() {
       <div className="relative flex min-h-0 min-w-0 flex-1">
         <aside
           className={[
-            "flex w-full shrink-0 flex-col border-[#e9edef] bg-white lg:w-[340px] lg:border-e",
+            "flex w-full shrink-0 flex-col border-[#e9edef] bg-white lg:w-[300px] xl:w-[320px] lg:border-e",
             mobileChat ? "hidden lg:flex" : "flex",
           ].join(" ")}
         >
@@ -418,7 +418,11 @@ export default function AdminCrmWhatsAppInbox() {
             <div className="mb-2 flex items-center justify-between gap-2">
               <div className="min-w-0">
                 <h2 className="truncate text-sm font-black text-[#111b21]">{copy.conversations}</h2>
-                <p className="truncate text-[11px] font-bold text-[#667781]" dir="ltr">
+                <p
+                  className="truncate text-[11px] font-bold text-[#667781]"
+                  dir="ltr"
+                  data-testid="whatsapp-sending-from"
+                >
                   {copy.usNumberOnly}
                 </p>
               </div>
@@ -537,7 +541,7 @@ export default function AdminCrmWhatsAppInbox() {
                     key={rowKey || row.id}
                     type="button"
                     className={[
-                      "flex w-full items-center gap-3 border-b border-[#e9edef] px-3 py-2 text-start",
+                      "flex w-full items-center gap-2.5 border-b border-[#e9edef] px-3 py-1.5 text-start",
                       active ? "bg-[#f0f2f5]" : "bg-white hover:bg-[#f5f6f6]",
                     ].join(" ")}
                     onClick={() => {
@@ -553,12 +557,12 @@ export default function AdminCrmWhatsAppInbox() {
                       );
                     }}
                   >
-                    <div className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-[#dfe5e7] text-sm font-black text-[#54656f]">
+                    <div className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-[#dfe5e7] text-[13px] font-black text-[#54656f]">
                       {(identity.title || "?").slice(0, 1)}
                     </div>
                     <div className="min-w-0 flex-1">
                       <div className="flex items-baseline justify-between gap-2">
-                        <p className="truncate text-[15px] font-black text-[#111b21]">
+                        <p className="truncate text-[14.5px] font-semibold text-[#111b21]">
                           {identity.title || copy.phone}
                         </p>
                         <span className="shrink-0 text-[11px] text-[#667781]">
@@ -566,17 +570,34 @@ export default function AdminCrmWhatsAppInbox() {
                         </span>
                       </div>
                       <div className="mt-0.5 flex items-center justify-between gap-2">
-                        <p className="truncate text-[13px] text-[#667781]">
+                        <p
+                          className="truncate text-[13px] leading-4 text-[#667781]"
+                          dir="auto"
+                        >
                           {row.hasConversation
                             ? row.lastMessage || "…"
                             : copy.noConversations}
                           {failed ? ` · ${copy.failed}` : ""}
                         </p>
-                        {row.unreadCount ? (
-                          <span className="inline-flex min-h-5 min-w-5 items-center justify-center rounded-full bg-[#25d366] px-1.5 text-[11px] font-black text-white">
-                            {row.unreadCount}
+                        <span className="flex shrink-0 items-center gap-1">
+                          <span
+                            className={[
+                              "rounded-full px-1.5 py-0.5 text-[9px] font-black",
+                              row.inboxStatus === "waiting_for_staff"
+                                ? "bg-amber-50 text-amber-800"
+                                : "bg-emerald-50 text-emerald-800",
+                            ].join(" ")}
+                          >
+                            {row.inboxStatus === "waiting_for_staff"
+                              ? copy.filterManual
+                              : copy.filterAutomation}
                           </span>
-                        ) : null}
+                          {row.unreadCount ? (
+                            <span className="inline-flex min-h-5 min-w-5 items-center justify-center rounded-full bg-[#25d366] px-1.5 text-[11px] font-black text-white">
+                              {row.unreadCount}
+                            </span>
+                          ) : null}
+                        </span>
                       </div>
                     </div>
                   </button>
@@ -630,6 +651,7 @@ export default function AdminCrmWhatsAppInbox() {
               canSend={Boolean(perms.whatsappSend || perms.conversationsReply)}
               canTemplates={Boolean(perms.whatsappTemplates)}
               canDemo={perms.demoSend !== false}
+              inboxStatus={selected.inboxStatus || null}
               onBanner={setBanner}
               onBack={() => setMobileChat(false)}
               onOpenContact={() => setContactCardOpen(true)}
