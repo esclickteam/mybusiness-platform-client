@@ -18,14 +18,14 @@ function splitWhatsAppMarkup(text: string): ReactNode[] {
         </strong>
       );
     }
-    return part;
+    return part.replace(/\*/g, "");
   });
 }
 
 export function WhatsAppFormattedBody({ text }: { text: string }) {
   if (!text) return null;
   return (
-    <p className="whitespace-pre-wrap break-words [overflow-wrap:anywhere] leading-6">
+    <p className="whitespace-pre-wrap break-words [overflow-wrap:break-word] leading-6">
       {splitWhatsAppMarkup(text)}
     </p>
   );

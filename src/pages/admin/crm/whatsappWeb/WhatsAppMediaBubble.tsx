@@ -389,7 +389,7 @@ export function WhatsAppMessageBody({
         }
       />
       {!text && !isMedia ? (
-        <p className="whitespace-pre-wrap break-words [overflow-wrap:anywhere]">
+        <p className="whitespace-pre-wrap break-words [overflow-wrap:break-word]">
           {fallbackWhatsAppBody(type)}
         </p>
       ) : null}
