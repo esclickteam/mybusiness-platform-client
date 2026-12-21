@@ -11,6 +11,7 @@ import {
   conversationSessionOpen,
   conversationUnreadCount,
   filterInboxConversations,
+  inboxSalesActions,
   type InboxListFilter,
 } from "./whatsappInboxView";
 import {
@@ -27,7 +28,7 @@ import {
   type WhatsAppQuickReply,
 } from "../../../../api/whatsappApi";
 import { fetchAgents } from "../crmpages/workspace/crmWorkspaceApi";
-import { resumeSalesAutomation } from "../../../../api/automationWorkflowApi";
+import { pauseSalesAutomation, resumeSalesAutomation } from "../../../../api/automationWorkflowApi";
 import { btnSecondary, cardBase } from "../../../../styles/bizuplyUi";
 import { WhatsAppActionButtons, WhatsAppFormattedBody } from "../../../../utils/whatsappMessageFormat";
 import GuidedDemoSandboxButton from "../../../../guidedDemo/GuidedDemoSandboxButton";
@@ -59,6 +60,7 @@ export default function WhatsAppInboxTab() {
   const [reply, setReply] = useState("");
   const [sending, setSending] = useState(false);
   const [resuming, setResuming] = useState(false);
+  const [pausing, setPausing] = useState(false);
   const [clearing, setClearing] = useState(false);
   const [query, setQuery] = useState("");
   const [listFilter, setListFilter] = useState<InboxListFilter>("all");
@@ -522,7 +524,7 @@ export default function WhatsAppInboxTab() {
               "Send a demo message — it is not sent to a real customer"
             )}
           </GuidedDemoSandboxButton>
-          {selected?.leadId && businessId ? (
+          {selected?.leadId && businessId && inboxSalesActions(selected).showResume ? (
             <button
               type="button"
               className="mb-2 text-xs font-bold text-[#075E54]"
@@ -532,6 +534,21 @@ export default function WhatsAppInboxTab() {
                 void resumeSalesAutomation(businessId, selected.leadId || "")
                   .then(() => {
                     toast.success(t("whatsapp.inbox.automationResumed", "השיחה חזרה לטיפול האוטומציה"));
+                    setConversations((rows) =>
+                      rows.map((row) =>
+                        row.phone === selected.phone
+                          ? {
+                              ...row,
+                              salesAutomation: {
+                                state: "waiting",
+                                paused: false,
+                                active: true,
+                                executionId: row.salesAutomation?.executionId || "",
+                              },
+                            }
+                          : row
+                      )
+                    );
                   })
                   .catch(() => {
                     toast.error(t("whatsapp.inbox.automationResumeFailed", "אין אוטומציה מושהית בשיחה הזו"));
@@ -541,6 +558,46 @@ export default function WhatsAppInboxTab() {
             >
               {t("whatsapp.inbox.resumeAutomation", "החזרה לאוטומציה")}
             </button>
+          ) : null}
+          {selected?.leadId && businessId && inboxSalesActions(selected).showActive ? (
+            <div className="mb-2 flex flex-wrap items-center gap-2">
+              <span className="text-xs font-black text-emerald-700">
+                {t("whatsapp.inbox.automationActive", "אוטומציה פעילה")}
+              </span>
+              <button
+                type="button"
+                className="text-xs font-bold text-[#075E54] underline"
+                disabled={pausing}
+                onClick={() => {
+                  setPausing(true);
+                  void pauseSalesAutomation(businessId, selected.leadId || "")
+                    .then(() => {
+                      toast.success(t("whatsapp.inbox.automationPaused", "השיחה הועברה לטיפול ידני"));
+                      setConversations((rows) =>
+                        rows.map((row) =>
+                          row.phone === selected.phone
+                            ? {
+                                ...row,
+                                salesAutomation: {
+                                  state: "paused",
+                                  paused: true,
+                                  active: false,
+                                  executionId: row.salesAutomation?.executionId || "",
+                                },
+                              }
+                            : row
+                        )
+                      );
+                    })
+                    .catch(() => {
+                      toast.error(t("whatsapp.inbox.automationPauseFailed", "אין אוטומציה פעילה להשהיה בשיחה הזו"));
+                    })
+                    .finally(() => setPausing(false));
+                }}
+              >
+                {t("whatsapp.inbox.pauseAutomation", "העברה לטיפול ידני")}
+              </button>
+            </div>
           ) : null}
           <p className={`wa-inbox__window ${sessionOpen ? "is-open" : "is-closed"}`}>
             {sessionOpen

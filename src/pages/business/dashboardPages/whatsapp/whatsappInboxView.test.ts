@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { conversationInitials, conversationSessionOpen, filterInboxConversations } from "./whatsappInboxView";
+import { conversationInitials, conversationSessionOpen, filterInboxConversations, inboxSalesActions } from "./whatsappInboxView";
 import type { WhatsAppConversation } from "../../../../api/whatsappApi";
 
 const rows: WhatsAppConversation[] = [
@@ -38,5 +38,23 @@ describe("whatsapp inbox view", () => {
       lastInboundAt: "2026-12-16T10:00:00.000Z",
     }, now)).toBe(false);
     expect(conversationSessionOpen({}, now)).toBe(false);
+  });
+
+  it("shows return-to-automation only when the lead is paused, and pause when it is live", () => {
+    expect(inboxSalesActions({ salesAutomation: { paused: true, active: false } })).toEqual({
+      showResume: true,
+      showActive: false,
+      showPause: false,
+    });
+    expect(inboxSalesActions({ salesAutomation: { paused: false, active: true, state: "waiting" } })).toEqual({
+      showResume: false,
+      showActive: true,
+      showPause: true,
+    });
+    expect(inboxSalesActions({ leadId: "l1" } as WhatsAppConversation)).toEqual({
+      showResume: false,
+      showActive: false,
+      showPause: false,
+    });
   });
 });

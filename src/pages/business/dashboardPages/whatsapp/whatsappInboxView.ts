@@ -1,4 +1,4 @@
-import type { WhatsAppConversation } from "../../../../api/whatsappApi";
+import type { InboxSalesAutomation, WhatsAppConversation } from "../../../../api/whatsappApi";
 
 export type InboxListFilter = "all" | "unread" | "leads" | "customers";
 
@@ -29,6 +29,13 @@ export function conversationSessionOpen(
   const at = new Date(conversation.lastInboundAt).getTime();
   if (!Number.isFinite(at)) return false;
   return now - at < 24 * 60 * 60 * 1000;
+}
+
+export function inboxSalesActions(conversation?: Pick<WhatsAppConversation, "salesAutomation"> | null) {
+  const sales: InboxSalesAutomation = conversation?.salesAutomation || {};
+  const paused = sales.paused === true;
+  const active = sales.active === true && !paused;
+  return { showResume: paused, showActive: active, showPause: active };
 }
 
 export function filterInboxConversations(
