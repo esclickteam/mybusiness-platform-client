@@ -2,7 +2,7 @@ import React, { useCallback, useEffect, useMemo, useRef, useState } from "react"
 import { Link } from "react-router-dom";
 import adminCrmApi from "../../../../api/adminCrmApi";
 import { getAdminManagedWhatsAppStatus } from "../../../../api/adminManagedWhatsAppApi";
-import { Badge, WHATSAPP_INBOX_STATUS_LABELS } from "../adminCrmLabels";
+import { Badge } from "../adminCrmLabels";
 import { SecondaryButton } from "../AdminCrmUi";
 import { WhatsAppMessageBody } from "./WhatsAppMediaBubble";
 import { WhatsAppMessageComposer } from "./WhatsAppMessageComposer";
@@ -12,23 +12,27 @@ import { useAdminCrmWhatsAppRealtime } from "./useAdminCrmWhatsAppRealtime";
 import {
   applyStatusPatch,
   buildMessageFeed,
-  connectionBadgeLabel,
   crmConnectionNeedsPin,
-  conversationViaDetailLabel,
   managedSenderCanSend,
   formatClock,
   inboundEventMatches,
   mergeMessages,
   normalizeManagedConnectionId,
   templatesForManagedConnection,
-  outboundSentViaLabel,
-  sendFromPhoneLabel,
-  tickKind,
   type PublicWhatsAppMessage,
   type PublicWhatsAppThread,
 } from "./whatsAppWebMessages";
+import { WhatsAppMessageInfoMenu } from "./WhatsAppMessageInfoMenu";
+import { WhatsAppComposerActions } from "./WhatsAppComposerActions";
+import {
+  INTERNAL_INBOX_CONNECTION_ID,
+  INTERNAL_INBOX_DISPLAY_PHONE,
+} from "./internalManagedInbox";
 import {
   isNearBottom,
+  isNearTop,
+  preserveScrollerOnResize,
+  restoreScrollerAfterPrepend,
   scrollScrollerToBottom,
 } from "./whatsAppWebScroll";
 import { conversationIdentity } from "./conversationIdentity";
@@ -71,21 +75,12 @@ type ThreadConnectionMeta = Pick<
 >;
 
 const CHAT_COLUMN_CLASS =
-  "mx-auto flex h-full min-h-0 w-full min-w-0 max-w-[920px] flex-col";
+  "mx-auto flex h-full min-h-0 w-full min-w-0 flex-col";
+const MESSAGE_PAGE_SIZE = 80;
 
 const SEND_FROM_OPTIONS = [
-  { id: "IL_MANAGED", flag: "🇮🇱", label: "Israel" },
-  { id: "US_MANAGED", flag: "🇺🇸", label: "USA" },
+  { id: INTERNAL_INBOX_CONNECTION_ID, flag: "🇺🇸", label: "USA" },
 ] as const;
-
-function inboundReceivedOnLabel(message: PublicWhatsAppMessage) {
-  if (message.receivedOnLabel) return message.receivedOnLabel;
-  const id = normalizeManagedConnectionId(message.managedConnectionId);
-  const preset = SEND_FROM_OPTIONS.find((row) => row.id === id);
-  if (preset) return `${preset.flag} ${preset.label}`;
-  if (message.sendFromLabel) return message.sendFromLabel;
-  return "";
-}
 
 function resolveThreadConnectionId(
   threadConnection?: ThreadConnectionMeta | null,
@@ -122,13 +117,16 @@ export default function WhatsAppWebThread({
   canSend,
   canTemplates,
   canDemo = true,
+  inboxStatus = null,
   onBanner,
   initialIntent = "message",
   showConnectionCards = false,
   onBack,
   onOpenSendDemo,
   onAddContact,
+  onOpenContact,
   onCustomerLinked,
+  onHandlingModeChange,
 }: {
   customerId?: string | null;
   threadId?: string | null;
@@ -144,12 +142,15 @@ export default function WhatsAppWebThread({
   canSend: boolean;
   canTemplates: boolean;
   canDemo?: boolean;
+  inboxStatus?: string | null;
   onBanner: (msg: string) => void;
   initialIntent?: "message" | "follow_up" | "demo" | "payment";
   showConnectionCards?: boolean;
   onBack?: () => void;
   onAddContact?: () => void;
+  onOpenContact?: () => void;
   onCustomerLinked?: (customerId: string) => void;
+  onHandlingModeChange?: (status: string) => void;
   onOpenSendDemo?: (prefill?: {
     managedConnectionId?: string | null;
     phone?: string | null;
@@ -175,9 +176,14 @@ export default function WhatsAppWebThread({
   const [resumingAutomation, setResumingAutomation] = useState(false);
   const [stagedFile, setStagedFile] = useState<StagedWhatsAppFile | null>(null);
   const [unseen, setUnseen] = useState(0);
-  const [sendFromConnectionId, setSendFromConnectionId] = useState(() =>
-    resolveThreadConnectionId(threadConnection, initialManagedConnectionId)
+  const [sendFromConnectionId, setSendFromConnectionId] = useState(
+    INTERNAL_INBOX_CONNECTION_ID
   );
+  const [infoMessageId, setInfoMessageId] = useState<string | null>(null);
+  const [actionsOpen, setActionsOpen] = useState(false);
+  const [retryableIds, setRetryableIds] = useState<Set<string>>(() => new Set());
+  const [hasOlder, setHasOlder] = useState(true);
+  const loadingOlderRef = useRef(false);
   const [managedConnections, setManagedConnections] = useState<
     Array<{
       connectionId: string;
@@ -190,8 +196,14 @@ export default function WhatsAppWebThread({
       flag?: string;
     }>
   >([
-    { connectionId: "IL_MANAGED", ready: true, sendReady: null, flag: "🇮🇱", label: "Israel" },
-    { connectionId: "US_MANAGED", ready: true, sendReady: null, flag: "🇺🇸", label: "USA" },
+    {
+      connectionId: INTERNAL_INBOX_CONNECTION_ID,
+      ready: true,
+      sendReady: null,
+      flag: "🇺🇸",
+      label: "USA",
+      displayPhone: INTERNAL_INBOX_DISPLAY_PHONE,
+    },
   ]);
   const stickRef = useRef(true);
   const scrollerRef = useRef<HTMLDivElement | null>(null);
@@ -218,6 +230,9 @@ export default function WhatsAppWebThread({
   );
 
   const sessionOpen = Boolean(data?.bizuplyManaged?.sessionWindowOpen);
+  const conversationStatus =
+    data?.bizuplyManaged?.conversation?.status || inboxStatus || "";
+  const isManualMode = conversationStatus === "waiting_for_staff";
   const sender = data?.bizuplyManaged?.sender || {};
   const senderConnectionId = normalizeManagedConnectionId(
     data?.bizuplyManaged?.managedConnectionId
@@ -227,8 +242,7 @@ export default function WhatsAppWebThread({
     initialManagedConnectionId,
     data
   );
-  const effectiveSendFromId =
-    normalizeManagedConnectionId(sendFromConnectionId) || threadConnectionId;
+  const effectiveSendFromId = INTERNAL_INBOX_CONNECTION_ID;
   const templates: Template[] = templatesForManagedConnection(
     effectiveSendFromId,
     data?.bizuplyManaged?.templates || []
@@ -260,12 +274,6 @@ export default function WhatsAppWebThread({
   });
   const composerSendReady =
     !needsRegistration && (sendFromRegistered || sendFromReady);
-  const replyLocked = Boolean(threadConnectionId);
-  const sendFromMismatch = Boolean(
-    threadConnectionId &&
-      effectiveSendFromId &&
-      threadConnectionId !== effectiveSendFromId
-  );
   const linkedCustomerId =
     activeCustomerId ||
     data?.bizuplyManaged?.thread?.adminCustomerId ||
@@ -294,70 +302,23 @@ export default function WhatsAppWebThread({
     (data?.bizuplyManaged?.thread as ThreadConnectionMeta | undefined) ||
     (data?.thread as ThreadConnectionMeta | undefined) ||
     null;
-  const conversationViaLabel =
-    conversationViaDetailLabel(headerConnection) ||
-    headerConnection?.connectionLabel ||
-    headerConnection?.sendFromLabel ||
-    connectionBadgeLabel(headerConnection) ||
-    "";
-  const sendFromMeta = useMemo(() => {
-    const row = managedConnections.find(
-      (conn) => conn.connectionId === effectiveSendFromId
-    );
-    const preset = SEND_FROM_OPTIONS.find((opt) => opt.id === effectiveSendFromId);
-    const isThreadConn =
-      threadConnectionId && threadConnectionId === effectiveSendFromId
-        ? headerConnection
-        : null;
-    return {
-      managedConnectionId: effectiveSendFromId,
-      connectionFlag:
-        row?.flag ||
-        isThreadConn?.connectionFlag ||
-        preset?.flag ||
-        "",
-      connectionLabel:
-        row?.label ||
-        isThreadConn?.connectionLabel ||
-        preset?.label ||
-        "",
-      businessDisplayPhone:
-        row?.displayPhone ||
-        isThreadConn?.businessDisplayPhone ||
-        (effectiveSendFromId === threadConnectionId
-          ? headerConnection?.businessDisplayPhone
-          : "") ||
-        sender.displayPhoneMasked ||
-        "",
-      sendFromLabel: isThreadConn?.sendFromLabel || "",
-    };
-  }, [
-    managedConnections,
-    effectiveSendFromId,
-    threadConnectionId,
-    headerConnection,
-    sender.displayPhoneMasked,
-  ]);
-  const sendFromLine = sendFromPhoneLabel(sendFromMeta);
-
   const scrollToBottom = useCallback((smooth = false) => {
     scrollScrollerToBottom(scrollerRef.current, smooth);
   }, []);
 
   const loadMessages = useCallback(
-    async (since?: string) => {
+    async (opts?: { since?: string; before?: string }) => {
+      const params = {
+        since: opts?.since,
+        before: opts?.before,
+        limit: MESSAGE_PAGE_SIZE,
+      };
       if (activeCustomerId) {
-        const { data: hist } = await adminCrmApi.whatsappMessages(activeCustomerId, {
-          since,
-          limit: since ? 500 : 500,
-        });
+        const { data: hist } = await adminCrmApi.whatsappMessages(activeCustomerId, params);
         return (hist.messages || []) as PublicWhatsAppMessage[];
       }
       if (threadId) {
-        const { data: hist } = await adminCrmApi.whatsappThreadMessages(threadId, {
-          since,
-          limit: since ? 500 : 500,
-        });
+        const { data: hist } = await adminCrmApi.whatsappThreadMessages(threadId, params);
         const linkedId = hist.thread?.adminCustomerId
           ? String(hist.thread.adminCustomerId)
           : "";
@@ -397,6 +358,7 @@ export default function WhatsAppWebThread({
       const nextMessages = await loadMessages();
       if (generation !== loadGenRef.current) return;
       setMessages(nextMessages);
+      setHasOlder(nextMessages.length >= MESSAGE_PAGE_SIZE);
       if (activeCustomerId) {
         const connectionId = threadConnectionId || undefined;
         const { data: wa } = await adminCrmApi.whatsapp(activeCustomerId, {
@@ -503,12 +465,9 @@ export default function WhatsAppWebThread({
       threadConnection,
       initialManagedConnectionId
     );
-    if (fromThread) {
-      sendFromLockedRef.current = true;
-      setSendFromConnectionId(fromThread);
-      return;
-    }
-    sendFromLockedRef.current = false;
+    sendFromLockedRef.current = true;
+    setSendFromConnectionId(INTERNAL_INBOX_CONNECTION_ID);
+    if (!fromThread) sendFromLockedRef.current = true;
   }, [
     threadId,
     customerId,
@@ -522,7 +481,7 @@ export default function WhatsAppWebThread({
         const rows = (st.connections || [])
           .filter((conn) => {
             const id = normalizeManagedConnectionId(conn.connectionId);
-            return id === "IL_MANAGED" || id === "US_MANAGED";
+            return id === INTERNAL_INBOX_CONNECTION_ID;
           })
           .map((conn) => {
             const id = normalizeManagedConnectionId(conn.connectionId);
@@ -554,34 +513,10 @@ export default function WhatsAppWebThread({
             };
           });
         if (rows.length) setManagedConnections(rows);
-        // Never silently force IL when the open thread already pinned a connection.
-        if (sendFromLockedRef.current) return;
-        const defaultId = normalizeManagedConnectionId(
-          st.defaultManagedConnectionId
-        );
-        if (defaultId === "IL_MANAGED" || defaultId === "US_MANAGED") {
-          setSendFromConnectionId((prev) => prev || defaultId);
-        }
+        setSendFromConnectionId(INTERNAL_INBOX_CONNECTION_ID);
       })
       .catch(() => null);
   }, []);
-
-  const sendFromOptions = useMemo(() => {
-    return SEND_FROM_OPTIONS.map((opt) => {
-      const row = managedConnections.find((conn) => conn.connectionId === opt.id);
-      const phone =
-        row?.displayPhone ||
-        (threadConnectionId === opt.id
-          ? headerConnection?.businessDisplayPhone || ""
-          : "");
-      return {
-        id: opt.id,
-        flag: row?.flag || opt.flag,
-        label: row?.label || opt.label,
-        phone,
-      };
-    });
-  }, [managedConnections, threadConnectionId, headerConnection?.businessDisplayPhone]);
 
   useEffect(() => {
     openedScrollKeyRef.current = "";
@@ -592,6 +527,8 @@ export default function WhatsAppWebThread({
     setVars({});
     setPreview("");
     setStagedFile(null);
+    setHasOlder(true);
+    setRetryableIds(new Set());
     failedPayloadsRef.current.clear();
   }, [customerId, threadId]);
 
@@ -642,6 +579,22 @@ export default function WhatsAppWebThread({
       if (!inboundEventMatches(payload, matchCtx)) return;
       setMessages((prev) => applyStatusPatch(prev, payload));
     },
+    onThread: (payload) => {
+      if (!inboundEventMatches(payload, matchCtx)) return;
+      const status = String(payload.thread?.inboxStatus || "").trim();
+      if (!status) return;
+      setData((prev: any) => ({
+        ...(prev || {}),
+        bizuplyManaged: {
+          ...(prev?.bizuplyManaged || {}),
+          conversation: {
+            ...(prev?.bizuplyManaged?.conversation || {}),
+            status,
+            statusLabel: payload.thread?.inboxStatusLabel || "",
+          },
+        },
+      }));
+    },
     onReconnect: () => {
       const since =
         lastStamp instanceof Date
@@ -649,7 +602,7 @@ export default function WhatsAppWebThread({
           : lastStamp
             ? String(lastStamp)
             : undefined;
-      loadMessages(since)
+      loadMessages({ since })
         .then((rows) => {
           if (!rows.length) return;
           setMessages((prev) => {
@@ -665,6 +618,55 @@ export default function WhatsAppWebThread({
     },
   });
 
+  const loadOlder = useCallback(async () => {
+    if (loadingOlderRef.current || !hasOlder) return;
+    const oldest = messages[0];
+    const before =
+      oldest?.timestamp instanceof Date
+        ? oldest.timestamp.toISOString()
+        : oldest?.timestamp
+          ? String(oldest.timestamp)
+          : "";
+    if (!before) return;
+    loadingOlderRef.current = true;
+    const el = scrollerRef.current;
+    const previousScrollHeight = el?.scrollHeight || 0;
+    const previousScrollTop = el?.scrollTop || 0;
+    try {
+      const rows = await loadMessages({ before });
+      if (!rows.length) {
+        setHasOlder(false);
+        return;
+      }
+      if (rows.length < MESSAGE_PAGE_SIZE) setHasOlder(false);
+      setMessages((prev) => mergeMessages(prev, rows));
+      requestAnimationFrame(() => {
+        restoreScrollerAfterPrepend(el, previousScrollHeight, previousScrollTop);
+      });
+    } catch {
+      /* keep current window */
+    } finally {
+      loadingOlderRef.current = false;
+    }
+  }, [hasOlder, loadMessages, messages]);
+
+  useEffect(() => {
+    const onResize = () => {
+      const el = scrollerRef.current;
+      if (!el) return;
+      preserveScrollerOnResize(el, {
+        wasNearBottom: stickRef.current,
+        previousScrollTop: lastScrollTopRef.current,
+      });
+    };
+    window.addEventListener("resize", onResize);
+    window.visualViewport?.addEventListener("resize", onResize);
+    return () => {
+      window.removeEventListener("resize", onResize);
+      window.visualViewport?.removeEventListener("resize", onResize);
+    };
+  }, []);
+
   async function buildPreview() {
     if (!activeCustomerId || !templateId) {
       setPreview(body);
@@ -675,9 +677,7 @@ export default function WhatsAppWebThread({
         templateId,
         vars: mappedVars,
         intent,
-        managedConnectionId: replyLocked
-          ? threadConnectionId
-          : effectiveSendFromId || threadConnectionId || undefined,
+        managedConnectionId: INTERNAL_INBOX_CONNECTION_ID,
       });
       setPreview(res.preview?.preview || "");
       if (res.preview?.mapped) setVars(res.preview.mapped);
@@ -706,9 +706,7 @@ export default function WhatsAppWebThread({
 
     sendingRef.current = true;
     setSending(true);
-    const sendConnectionId = replyLocked
-      ? threadConnectionId
-      : effectiveSendFromId || threadConnectionId || undefined;
+    const sendConnectionId = INTERNAL_INBOX_CONNECTION_ID;
     let sendVars = mappedVars;
     let confirmedPreview = preview;
     if (!stagedFile && templateId && !confirmedPreview) {
@@ -767,6 +765,7 @@ export default function WhatsAppWebThread({
       stagedFile,
     };
     failedPayloadsRef.current.set(optimistic.id, retryPayload);
+    setRetryableIds((prev) => new Set(prev).add(optimistic.id));
     setMessages((prev) => mergeMessages(prev, optimistic));
     requestAnimationFrame(() => scrollToBottom(true));
     try {
@@ -814,6 +813,11 @@ export default function WhatsAppWebThread({
       const { data: res } = await adminCrmApi.whatsappSend(activeCustomerId, payload);
       if (res.message) {
         failedPayloadsRef.current.delete(optimistic.id);
+        setRetryableIds((prev) => {
+          const next = new Set(prev);
+          next.delete(optimistic.id);
+          return next;
+        });
         setMessages((prev) => {
           const withoutTmp = prev.filter((m) => m.id !== optimistic.id);
           return mergeMessages(withoutTmp, {
@@ -870,6 +874,11 @@ export default function WhatsAppWebThread({
         clientRequestId,
       });
       failedPayloadsRef.current.delete(messageId);
+      setRetryableIds((prev) => {
+        const next = new Set(prev);
+        next.delete(messageId);
+        return next;
+      });
       setMessages((prev) => {
         const without = prev.filter((row) => row.id !== messageId);
         return res.message ? mergeMessages(without, res.message) : without;
@@ -917,67 +926,56 @@ export default function WhatsAppWebThread({
       style={CHAT_WALLPAPER_STYLE}
     >
       <div className={CHAT_COLUMN_CLASS}>
-      <header className="flex shrink-0 items-center gap-3 border-b border-black/5 bg-[#f0f2f5] px-3 py-2">
+      <header className="flex shrink-0 items-center gap-2 border-b border-black/5 bg-[#f0f2f5] px-3 py-2">
         {onBack ? (
           <button
             type="button"
-            className="min-h-11 min-w-11 rounded-full text-lg font-black text-slate-600 lg:hidden"
+            className="min-h-10 min-w-10 rounded-full text-lg font-black text-slate-600 lg:hidden"
             onClick={onBack}
             aria-label={copy.back}
           >
             →
           </button>
         ) : null}
-        <div className="grid h-10 w-10 place-items-center rounded-full bg-[#dfe5e7] text-sm font-black text-[#54656f]">
-          {(contactName || "WA").slice(0, 1)}
-        </div>
-        <div className="min-w-0 flex-1">
-          <p className="truncate text-[15px] font-black text-[#111b21]">
-            {identity.title || copy.conversations}
-          </p>
-          {identity.person ? (
-            <p className="truncate text-[13px] font-bold text-[#111b21]">{identity.person}</p>
-          ) : null}
-          <p className="truncate text-[12px] font-bold text-[#667781]" dir="ltr">
-            {identity.phone || matchPhone || ""}
-            {sessionOpen ? ` · ${copy.sessionOpen}` : ` · ${copy.templateRequired}`}
-          </p>
-          {!contactSaved ? (
-            <button
-              type="button"
-              className="mt-1 text-[12px] font-black text-[#2541F5]"
-              onClick={onAddContact}
-            >
-              {copy.addContact}
-            </button>
-          ) : null}
-          {conversationViaLabel ? (
-            <p
-              className="mt-0.5 truncate text-[11px] font-bold text-[#54656f]"
-              dir="ltr"
-              data-testid="whatsapp-conversation-via"
-            >
-              Conversation via: {conversationViaLabel}
+        <button
+          type="button"
+          className="flex min-w-0 flex-1 items-center gap-3 rounded-lg px-1 py-0.5 text-start hover:bg-black/5"
+          onClick={onOpenContact || onAddContact}
+        >
+          <div className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-[#dfe5e7] text-sm font-semibold text-[#54656f]">
+            {(contactName || "WA").slice(0, 1)}
+          </div>
+          <div className="min-w-0 flex-1">
+            <p className="truncate text-[16px] font-semibold leading-5 text-[#111b21]">
+              {identity.title || copy.conversations}
             </p>
-          ) : null}
-          {data?.bizuplyManaged?.conversation?.active ? (
-            <div className="mt-1 flex flex-wrap items-center gap-1">
-              <Badge tone="bg-emerald-50 text-emerald-700 border-emerald-200">שיחת WhatsApp פעילה</Badge>
-              {data.bizuplyManaged.conversation.status === "waiting_for_staff" ? (
-                <Badge tone="bg-amber-50 text-amber-800 border-amber-200">
-                  {data.bizuplyManaged.conversation.statusLabel ||
-                    WHATSAPP_INBOX_STATUS_LABELS.waiting_for_staff}
-                </Badge>
-              ) : null}
-            </div>
-          ) : null}
+            <p className="mt-0.5 truncate text-[12px] font-medium text-[#667781]">
+              <span dir="ltr">{identity.phone || matchPhone || ""}</span>
+            </p>
+          </div>
+        </button>
+        <div className="flex shrink-0 flex-col items-end gap-1">
+          <span
+            className={[
+              "rounded-full px-2 py-0.5 text-[10px] font-black",
+              isManualMode
+                ? "bg-amber-50 text-amber-800 ring-1 ring-amber-200"
+                : "bg-emerald-50 text-emerald-800 ring-1 ring-emerald-200",
+            ].join(" ")}
+            data-testid="whatsapp-handling-mode"
+          >
+            {isManualMode ? copy.filterManual : copy.filterAutomation}
+          </span>
+          <span className="hidden max-w-[11rem] truncate text-[10px] font-bold text-[#8696a0] sm:inline">
+            {sessionOpen ? copy.sessionOpen : copy.templateRequired}
+          </span>
         </div>
         {linkedCustomerId ? (
           <Link
             className="hidden text-xs font-black text-[#2541F5] sm:inline"
             to={`/admin/crm/customers/${linkedCustomerId}`}
           >
-            כרטיס לקוח
+            {copy.customerCard}
           </Link>
         ) : null}
       </header>
@@ -985,9 +983,6 @@ export default function WhatsAppWebThread({
       {showConnectionCards ? (
         <div className="shrink-0 border-b border-black/5 bg-white px-3 py-2 text-[11px] font-bold text-slate-500">
           <span className="text-[#2541F5]">Bizuply WhatsApp</span>
-          {sender.displayPhoneMasked ? (
-            <span dir="ltr"> · {sender.displayPhoneMasked}</span>
-          ) : null}
           {" · "}
           {data?.customerConnection?.connected
             ? "יש חיבור עסקי (לא בשימוש לשליחת אדמין)"
@@ -997,12 +992,13 @@ export default function WhatsAppWebThread({
 
       <div
         ref={scrollerRef}
-        className="relative min-h-0 flex-1 overflow-x-hidden overflow-y-auto px-4 py-3 [overflow-anchor:none]"
+        className="relative min-h-0 flex-1 overflow-x-hidden overflow-y-auto px-3 py-3 sm:px-5 [overflow-anchor:none]"
         onScroll={(e) => {
           const el = e.currentTarget;
           lastScrollTopRef.current = el.scrollTop;
           stickRef.current = isNearBottom(el);
           if (stickRef.current) setUnseen(0);
+          if (isNearTop(el)) void loadOlder();
         }}
       >
         <div className="flex w-full min-w-0 flex-col">
@@ -1022,10 +1018,6 @@ export default function WhatsAppWebThread({
               );
             }
             const outbound = item.message.direction !== "inbound";
-            const receivedOn = !outbound ? inboundReceivedOnLabel(item.message) : "";
-            const sentVia = outbound
-              ? outboundSentViaLabel(item.message, headerConnection)
-              : "";
             return (
               <div
                 key={item.key}
@@ -1037,7 +1029,7 @@ export default function WhatsAppWebThread({
               >
                 <div
                   className={[
-                    "relative max-w-[65%] rounded-lg px-[9px] pb-[6px] pt-[6px] text-[14.2px] leading-[19px] shadow-[0_1px_0.5px_rgba(11,20,26,0.13)]",
+                    "relative max-w-[min(86%,46rem)] rounded-[7.5px] px-2.5 pb-1.5 pt-1.5 text-[15px] leading-[21px] text-[#111b21] shadow-[0_1px_0.5px_rgba(11,20,26,0.13)]",
                     outbound
                       ? "rounded-ee-none bg-[#d9fdd3] text-[#111b21]"
                       : "rounded-es-none bg-white text-[#111b21]",
@@ -1048,29 +1040,8 @@ export default function WhatsAppWebThread({
                     customerId={activeCustomerId}
                     threadId={threadId}
                   />
-                  {receivedOn ? (
-                    <p className="mt-1 text-[11px] font-bold text-[#667781]">
-                      Received on: {receivedOn}
-                    </p>
-                  ) : null}
-                  {sentVia ? (
-                    <p
-                      className="mt-1 text-[10px] font-bold text-[#667781]"
-                      dir="ltr"
-                      data-testid="whatsapp-sent-via"
-                    >
-                      {sentVia}
-                    </p>
-                  ) : null}
-                  {item.message.templateName ? (
-                    <p className="mt-1 text-[11px] text-[#667781]">{item.message.templateName}</p>
-                  ) : null}
-                  {item.message.error ? (
-                    <p className="mt-1 text-[11px] font-bold text-rose-700">
-                      {copy.sendFailed}: {item.message.error}
-                    </p>
-                  ) : null}
-                  {item.message.status === "failed" ? (
+                  {item.message.status === "failed" &&
+                  retryableIds.has(item.message.id) ? (
                     <button
                       type="button"
                       className="mt-1 text-[11px] font-black text-[#2541F5]"
@@ -1079,23 +1050,32 @@ export default function WhatsAppWebThread({
                       {copy.retry}
                     </button>
                   ) : null}
-                  <span className="mt-1 flex items-center justify-end gap-1 text-[11px] text-[#667781]">
-                    <span>{formatClock(item.message.timestamp)}</span>
-                    {outbound ? (
-                      <>
-                        <span>
-                          {tickKind(item.message.status) === "failed"
-                            ? copy.failed
-                            : tickKind(item.message.status) === "read"
-                              ? copy.read
-                              : tickKind(item.message.status) === "delivered"
-                                ? copy.delivered
-                                : tickKind(item.message.status) === "sent"
-                                  ? copy.sent
-                                  : copy.queued}
-                        </span>
-                        <WhatsAppWebTicks status={item.message.status} />
-                      </>
+                  <span className="relative mt-1 flex items-center justify-end gap-1 text-[11px] text-[#667781]">
+                    <button
+                      type="button"
+                      className="rounded px-0.5 hover:bg-black/5"
+                      aria-label={copy.messageInfo}
+                      onClick={() =>
+                        setInfoMessageId((id) =>
+                          id === item.message.id ? null : item.message.id
+                        )
+                      }
+                    >
+                      {formatClock(item.message.timestamp)}
+                    </button>
+                    {outbound ? <WhatsAppWebTicks status={item.message.status} /> : null}
+                    {infoMessageId === item.message.id ? (
+                      <WhatsAppMessageInfoMenu
+                        message={item.message}
+                        copy={copy}
+                        onClose={() => setInfoMessageId(null)}
+                        onRetry={
+                          item.message.status === "failed" &&
+                          retryableIds.has(item.message.id)
+                            ? () => void retryMessage(item.message.id)
+                            : undefined
+                        }
+                      />
                     ) : null}
                   </span>
                 </div>
@@ -1135,124 +1115,83 @@ export default function WhatsAppWebThread({
                 <Link className="underline" to="/admin/managed-whatsapp">
                   WhatsApp Managed
                 </Link>
-                {effectiveSendFromId === "US_MANAGED" ? " (USA)" : " (Israel)"}
+                {" (USA)"}
               </>
             ) : !sendFromReady ? (
-              "חיבור USA אינו מחובר — בחר Israel או חבר USA ב-WhatsApp Managed."
+              "חיבור USA אינו מחובר — חברו את המספר האמריקאי ב-WhatsApp Managed."
             ) : (
               "ערוץ WhatsApp של Bizuply אינו זמין."
             )}
           </p>
         ) : null}
 
-        {activeCustomerId && canSend ? (
-          <div className="mb-2 px-1">
+        <div className="mb-1 flex items-center justify-end gap-2 px-1">
+          <div className="relative">
             <button
               type="button"
-              className="rounded-full bg-white px-3 py-1 text-xs font-black text-[#075E54]"
-              disabled={resumingAutomation}
-              onClick={() => {
-                setResumingAutomation(true);
-                setError("");
-                void adminCrmApi
-                  .resumeSalesAutomation(activeCustomerId)
-                  .then(() => {
-                    onBanner("האוטומציה ממשיכה מהנקודה האחרונה");
-                  })
-                  .catch((err: any) => {
-                    onBanner(
-                      err?.response?.data?.error || "אין אוטומציה מושהית ללקוח הזה"
-                    );
-                  })
-                  .finally(() => setResumingAutomation(false));
-              }}
+              className="min-h-8 rounded-full bg-white px-3 text-[11px] font-black text-[#2541F5]"
+              onClick={() => setActionsOpen((v) => !v)}
             >
-              החזרה לאוטומציה
+              {copy.actions}
             </button>
+            {actionsOpen ? (
+              <WhatsAppComposerActions
+                copy={copy}
+                canDemo={canDemo}
+                canResume={Boolean(activeCustomerId && canSend && isManualMode)}
+                resuming={resumingAutomation}
+                onSelect={setIntent}
+                onDemo={() => {
+                  if (onOpenSendDemo) {
+                    onOpenSendDemo({
+                      managedConnectionId: INTERNAL_INBOX_CONNECTION_ID,
+                      phone: matchPhone,
+                      contactName,
+                      connectionCountry:
+                        headerConnection?.connectionCountry ||
+                        threadConnection?.connectionCountry ||
+                        null,
+                    });
+                    return;
+                  }
+                  setIntent("demo");
+                }}
+                onResume={() => {
+                  if (!activeCustomerId) return;
+                  setResumingAutomation(true);
+                  void adminCrmApi
+                    .resumeSalesAutomation(activeCustomerId)
+                    .then(() => {
+                      onBanner("האוטומציה ממשיכה מהנקודה האחרונה");
+                      onHandlingModeChange?.("active");
+                      setData((prev: any) => ({
+                        ...(prev || {}),
+                        bizuplyManaged: {
+                          ...(prev?.bizuplyManaged || {}),
+                          conversation: {
+                            ...(prev?.bizuplyManaged?.conversation || {}),
+                            status: "active",
+                          },
+                        },
+                      }));
+                    })
+                    .catch((err: any) =>
+                      onBanner(
+                        err?.response?.data?.error || "אין אוטומציה מושהית ללקוח הזה"
+                      )
+                    )
+                    .finally(() => setResumingAutomation(false));
+                }}
+                onClose={() => setActionsOpen(false)}
+              />
+            ) : null}
           </div>
-        ) : null}
-
-        <div className="mb-2 flex flex-wrap items-center gap-2 px-1">
-          <span className="text-xs font-bold text-[#667781]">
-            {replyLocked ? copy.replyFrom : copy.sendingFrom}:
-          </span>
-          <span
-            className="text-xs font-black text-[#111b21]"
-            dir="ltr"
-            data-testid="whatsapp-sending-from"
-          >
-            {sendFromLine || effectiveSendFromId || "—"}
-          </span>
-          {activeCustomerId && canSend && !replyLocked ? (
-            <select
-              className="min-h-9 rounded-full border-none bg-white px-3 text-sm font-bold"
-              value={effectiveSendFromId || ""}
-              onChange={(e) => {
-                sendFromLockedRef.current = true;
-                setSendFromConnectionId(e.target.value);
-              }}
-              dir="ltr"
-            >
-              {sendFromOptions.map((opt) => (
-                <option key={opt.id} value={opt.id}>
-                  {opt.flag} {opt.label}
-                  {opt.phone ? ` · ${opt.phone}` : ""}
-                </option>
-              ))}
-            </select>
-          ) : null}
         </div>
-        {sendFromMismatch ? (
-          <p className="mb-2 px-2 text-xs font-bold text-amber-800">
-            Send-from differs from this conversation&apos;s connection (
-            {conversationViaLabel || threadConnectionId}
-            ). Messages will leave from the selected number.
-            {!sessionOpen && !templateId
-              ? " Session window is closed on the selected connection — approved template required."
-              : ""}
+        {!sessionOpen && !templateId && activeCustomerId && canSend ? (
+          <p className="mb-2 px-2 text-[11px] font-bold text-amber-800">
+            {copy.outsideWindow}
           </p>
         ) : null}
-        {!sendFromMismatch && !sessionOpen && !templateId && activeCustomerId && canSend ? (
-          <p className="mb-2 px-2 text-xs font-bold text-amber-800">
-            Session window closed on this connection — approved template required.
-          </p>
-        ) : null}
-
-        <div className="mb-2 flex flex-wrap gap-1 px-1">
-          <SecondaryButton type="button" className="!min-h-9 !rounded-full !px-3 !text-xs" onClick={() => setIntent("message")}>
-            שליחת הודעה
-          </SecondaryButton>
-          <SecondaryButton type="button" className="!min-h-9 !rounded-full !px-3 !text-xs" onClick={() => setIntent("follow_up")}>
-            שליחת מעקב
-          </SecondaryButton>
-          {canDemo ? (
-            <SecondaryButton
-              type="button"
-              className="!min-h-9 !rounded-full !px-3 !text-xs"
-              onClick={() => {
-                if (onOpenSendDemo) {
-                  onOpenSendDemo({
-                    managedConnectionId:
-                      threadConnectionId || effectiveSendFromId || null,
-                    phone: matchPhone,
-                    contactName,
-                    connectionCountry:
-                      headerConnection?.connectionCountry ||
-                      threadConnection?.connectionCountry ||
-                      null,
-                  });
-                  return;
-                }
-                setIntent("demo");
-              }}
-            >
-              שליחת דמו
-            </SecondaryButton>
-          ) : null}
-          <SecondaryButton type="button" className="!min-h-9 !rounded-full !px-3 !text-xs" onClick={() => setIntent("payment")}>
-            קישור תשלום / שדרוג
-          </SecondaryButton>
-        </div>
 
         {intent === "demo" && !onOpenSendDemo ? (
           <div className="mb-2 flex flex-wrap gap-2 px-1">

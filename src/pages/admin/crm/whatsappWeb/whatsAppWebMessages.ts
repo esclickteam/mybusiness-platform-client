@@ -109,23 +109,15 @@ export type WhatsAppInboxConnection = {
   isDefault?: boolean;
 };
 
-/** Fallback chips when GET /inbox/connections is empty. */
+/** Fallback chips when GET /inbox/connections is empty. Internal inbox is US only. */
 export const FALLBACK_INBOX_CONNECTIONS: WhatsAppInboxConnection[] = [
-  {
-    managedConnectionId: "IL_MANAGED",
-    connectionBadge: "IL",
-    connectionFlag: "🇮🇱",
-    connectionLabel: "Israel",
-    connectionCountry: "IL",
-    businessDisplayPhone: "",
-  },
   {
     managedConnectionId: "US_MANAGED",
     connectionBadge: "US",
     connectionFlag: "🇺🇸",
     connectionLabel: "USA",
     connectionCountry: "US",
-    businessDisplayPhone: "+1 210 944 4809",
+    businessDisplayPhone: "+1 210-944-4809",
   },
 ];
 
