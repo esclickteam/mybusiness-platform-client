@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { render } from "@testing-library/react";
+import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
 import WhatsAppWebThread from "./WhatsAppWebThread";
 
@@ -42,5 +42,29 @@ describe("WhatsAppWebThread initialization order", () => {
         </MemoryRouter>
       )
     ).not.toThrow();
+  });
+
+  it("opens contact details from the conversation title and avatar", async () => {
+    const onOpenContact = vi.fn();
+    render(
+      <MemoryRouter>
+        <WhatsAppWebThread
+          customerId="cust-1"
+          contactName="Dana"
+          contactPersonName="Dana"
+          canSend
+          canTemplates
+          onBanner={() => undefined}
+          onOpenContact={onOpenContact}
+        />
+      </MemoryRouter>
+    );
+
+    await waitFor(() => {
+      expect(screen.getByTestId("whatsapp-thread-identity")).toBeTruthy();
+    });
+    fireEvent.click(screen.getByTestId("whatsapp-thread-title"));
+    fireEvent.click(screen.getByTestId("whatsapp-thread-avatar"));
+    expect(onOpenContact).toHaveBeenCalledTimes(2);
   });
 });

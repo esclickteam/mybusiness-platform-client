@@ -74,8 +74,7 @@ type ThreadConnectionMeta = Pick<
   | "receivedOnLabel"
 >;
 
-const CHAT_COLUMN_CLASS =
-  "mx-auto flex h-full min-h-0 w-full min-w-0 flex-col";
+const CHAT_COLUMN_CLASS = "flex h-full min-h-0 w-full min-w-0 flex-col";
 const MESSAGE_PAGE_SIZE = 80;
 
 const SEND_FROM_OPTIONS = [
@@ -937,23 +936,55 @@ export default function WhatsAppWebThread({
             →
           </button>
         ) : null}
-        <button
-          type="button"
-          className="flex min-w-0 flex-1 items-center gap-3 rounded-lg px-1 py-0.5 text-start hover:bg-black/5"
-          onClick={onOpenContact || onAddContact}
-        >
-          <div className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-[#dfe5e7] text-sm font-semibold text-[#54656f]">
-            {(contactName || "WA").slice(0, 1)}
-          </div>
-          <div className="min-w-0 flex-1">
-            <p className="truncate text-[16px] font-semibold leading-5 text-[#111b21]">
-              {identity.title || copy.conversations}
-            </p>
-            <p className="mt-0.5 truncate text-[12px] font-medium text-[#667781]">
-              <span dir="ltr">{identity.phone || matchPhone || ""}</span>
-            </p>
-          </div>
-        </button>
+        {onOpenContact ? (
+          <button
+            type="button"
+            className="flex min-w-0 flex-1 items-center gap-3 rounded-lg px-1 py-0.5 text-start hover:bg-black/5"
+            data-testid="whatsapp-thread-identity"
+            onClick={onOpenContact}
+          >
+            <div
+              className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-[#dfe5e7] text-sm font-semibold text-[#54656f]"
+              data-testid="whatsapp-thread-avatar"
+            >
+              {(contactName || "WA").slice(0, 1)}
+            </div>
+            <div className="min-w-0 flex-1">
+              <p
+                className="truncate text-[16px] font-semibold leading-5 text-[#111b21]"
+                data-testid="whatsapp-thread-title"
+              >
+                {identity.title || copy.conversations}
+              </p>
+              <p className="mt-0.5 truncate text-[12px] font-medium text-[#667781]">
+                <span dir="ltr">{identity.phone || matchPhone || ""}</span>
+              </p>
+            </div>
+          </button>
+        ) : (
+          <>
+            <div className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-[#dfe5e7] text-sm font-semibold text-[#54656f]">
+              {(contactName || "WA").slice(0, 1)}
+            </div>
+            <div className="min-w-0 flex-1">
+              <p className="truncate text-[16px] font-semibold leading-5 text-[#111b21]">
+                {identity.title || copy.conversations}
+              </p>
+              <p className="mt-0.5 truncate text-[12px] font-medium text-[#667781]">
+                <span dir="ltr">{identity.phone || matchPhone || ""}</span>
+              </p>
+            </div>
+          </>
+        )}
+        {!contactSaved && onAddContact ? (
+          <button
+            type="button"
+            className="shrink-0 text-[12px] font-black text-[#2541F5]"
+            onClick={onAddContact}
+          >
+            {copy.addContact}
+          </button>
+        ) : null}
         <div className="flex shrink-0 flex-col items-end gap-1">
           <span
             className={[
@@ -992,7 +1023,7 @@ export default function WhatsAppWebThread({
 
       <div
         ref={scrollerRef}
-        className="relative min-h-0 flex-1 overflow-x-hidden overflow-y-auto px-3 py-3 sm:px-5 [overflow-anchor:none]"
+        className="relative min-h-0 flex-1 overflow-x-hidden overflow-y-auto px-3 py-3 [overflow-anchor:none]"
         onScroll={(e) => {
           const el = e.currentTarget;
           lastScrollTopRef.current = el.scrollTop;
