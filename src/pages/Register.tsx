@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from "react";
-import { Link, useNavigate, useSearchParams } from "react-router-dom";
+import { Link, useNavigate, useParams, useSearchParams } from "react-router-dom";
 import { Mail } from "lucide-react";
 
 import API from "../api";
@@ -39,20 +39,33 @@ const PLAN_LABEL_KEYS: Record<PricingPlan, string> = {
   whatsapp_api: "register.planWhatsapp",
 };
 
-function parsePlan(value: string | null): PricingPlan | null {
+function parsePlan(value: string | null | undefined): PricingPlan | null {
   if (value === "monthly" || value === "yearly" || value === "crm_only" || value === "whatsapp_api") {
     return value;
   }
   return null;
 }
 
+function salesLeadFromLocation(searchParams: URLSearchParams, pathLead?: string): string {
+  const fromQuery = String(searchParams.get("salesLead") || "").trim();
+  if (fromQuery) return fromQuery;
+  if (typeof window !== "undefined") {
+    const fromHash = new URLSearchParams(String(window.location.hash || "").replace(/^#/, "")).get(
+      "salesLead"
+    );
+    if (fromHash) return String(fromHash).trim();
+  }
+  return String(pathLead || "").trim();
+}
+
 export default function Register() {
   const { t, i18n } = useTranslation();
   const billingMarket = useBillingMarket();
   const navigate = useNavigate();
+  const { plan: planParam, salesLead: leadParam } = useParams();
   const [searchParams] = useSearchParams();
 
-  const selectedPlan = parsePlan(searchParams.get("plan"));
+  const selectedPlan = parsePlan(searchParams.get("plan") || planParam);
   useEffect(() => {
     if (searchParams.get("plan") === "website") {
       navigate("/pricing", { replace: true });
@@ -120,10 +133,11 @@ export default function Register() {
   }, [referralCode]);
 
   useEffect(() => {
-    const salesLead = String(searchParams.get("salesLead") || "").trim();
+    const salesLead = salesLeadFromLocation(searchParams, leadParam);
     if (!salesLead || !selectedPlan) return;
     try {
       sessionStorage.setItem("bizuply_sales_lead", salesLead);
+      localStorage.setItem("bizuply_sales_lead", salesLead);
     } catch {
       /* ignore */
     }
@@ -131,7 +145,7 @@ export default function Register() {
       salesLead,
       plan: selectedPlan,
     }).catch(() => undefined);
-  }, [searchParams, selectedPlan]);
+  }, [leadParam, searchParams, selectedPlan]);
 
   useEffect(() => {
     if (otpCooldown <= 0) return;

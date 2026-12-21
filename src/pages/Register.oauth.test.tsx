@@ -97,6 +97,8 @@ describe("Bizuply identity-first register", () => {
     render(
       <MemoryRouter initialEntries={["/register?plan=crm_only&salesLead=6b28f3024a510f8aaef47b86"]}>
         <Routes>
+          <Route path="/register/:plan/:salesLead" element={<Register />} />
+          <Route path="/register/:plan" element={<Register />} />
           <Route path="/register" element={<Register />} />
         </Routes>
       </MemoryRouter>
@@ -109,6 +111,26 @@ describe("Bizuply identity-first register", () => {
       })
     );
     expect(sessionStorage.getItem("bizuply_sales_lead")).toBe("6b28f3024a510f8aaef47b86");
+  });
+
+  it("opens register from a path URL without sending the lead to demo", async () => {
+    render(
+      <MemoryRouter initialEntries={["/register/yearly/6b28f3024a510f8aaef47b86"]}>
+        <Routes>
+          <Route path="/register/:plan/:salesLead" element={<Register />} />
+          <Route path="/register/:plan" element={<Register />} />
+          <Route path="/register" element={<Register />} />
+        </Routes>
+      </MemoryRouter>
+    );
+    await screen.findByText("register.identity.continueEmail");
+    await waitFor(() =>
+      expect(apiPost).toHaveBeenCalledWith("/public/bizuply-sales-register-open", {
+        salesLead: "6b28f3024a510f8aaef47b86",
+        plan: "yearly",
+      })
+    );
+    expect(screen.queryByText("demo")).not.toBeInTheDocument();
   });
 
   it("starts email OTP without asking for password or business fields", async () => {
