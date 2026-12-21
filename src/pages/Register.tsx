@@ -137,6 +137,7 @@ export default function Register() {
     if (!salesLead || !selectedPlan) return;
     try {
       sessionStorage.setItem("bizuply_sales_lead", salesLead);
+      localStorage.setItem("bizuply_sales_lead", salesLead);
     } catch {
       /* ignore */
     }
