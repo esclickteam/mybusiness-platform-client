@@ -432,6 +432,12 @@ export async function resumeSalesAutomation(businessId: string, leadId: string) 
   return data as { success: boolean; executionId?: string };
 }
 
+export async function pauseSalesAutomation(businessId: string, leadId: string) {
+  assertAutomationWritesAllowed();
+  const { data } = await API.post(`/automations/sales/pause`, { businessId, leadId });
+  return data as { success: boolean; executionId?: string };
+}
+
 export async function cancelAutomationExecution(
   businessId: string,
   executionId: string

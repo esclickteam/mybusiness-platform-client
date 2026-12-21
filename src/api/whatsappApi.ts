@@ -619,6 +619,13 @@ export type WhatsAppMessageLog = {
   createdAt?: string;
 };
 
+export type InboxSalesAutomation = {
+  state?: string;
+  paused?: boolean;
+  active?: boolean;
+  executionId?: string;
+};
+
 export type WhatsAppConversation = {
   phone: string;
   recipientName?: string;
@@ -636,6 +643,7 @@ export type WhatsAppConversation = {
   assignedToName?: string;
   tags?: string[];
   note?: string;
+  salesAutomation?: InboxSalesAutomation;
 };
 
 export type WhatsAppQuickReply = {

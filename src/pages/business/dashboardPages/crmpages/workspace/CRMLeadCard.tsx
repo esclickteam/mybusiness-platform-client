@@ -34,7 +34,7 @@ import {
 } from "./crmWorkspaceApi";
 import { leadSourceLabel } from "./leadSourceLabel";
 import { automationRunLabel } from "./automationRunLabel";
-import { resumeSalesAutomation } from "../../../../../api/automationWorkflowApi";
+import { pauseSalesAutomation, resumeSalesAutomation } from "../../../../../api/automationWorkflowApi";
 
 type TabKey =
   | "overview"
@@ -137,6 +137,7 @@ export default function CRMLeadCard({
   const [company, setCompany] = useState("");
   const [reloadToken, setReloadToken] = useState(0);
   const [resumingAutomation, setResumingAutomation] = useState(false);
+  const [pausingAutomation, setPausingAutomation] = useState(false);
   const seenLeadId = useRef("");
   const recordReady = Boolean(lead && String(lead._id) === String(leadId));
 
@@ -440,6 +441,32 @@ export default function CRMLeadCard({
                 }}
               >
                 {t("crm.leads.resumeAutomation", "החזרה לאוטומציה")}
+              </button>
+            ) : null}
+            {businessId && ["active", "waiting"].includes(automationRunLabel(lead.automationRun, t).state) ? (
+              <button
+                type="button"
+                className="quick-btn"
+                disabled={pausingAutomation}
+                onClick={() => {
+                  setPausingAutomation(true);
+                  setError("");
+                  void pauseSalesAutomation(businessId, String(lead._id))
+                    .then(() => {
+                      setNotice(t("crm.leads.pauseAutomationDone", "השיחה הועברה לטיפול ידני"));
+                      setReloadToken((n) => n + 1);
+                      onChanged();
+                    })
+                    .catch((err) => {
+                      setError(
+                        getApiErrorMessage(err) ||
+                          t("crm.leads.pauseAutomationFailed", "אין אוטומציה פעילה להשהיה לליד הזה")
+                      );
+                    })
+                    .finally(() => setPausingAutomation(false));
+                }}
+              >
+                {t("crm.leads.pauseAutomation", "העברה לטיפול ידני")}
               </button>
             ) : null}
             <button type="button" className="quick-btn" onClick={() => setTab("tasks")}>
