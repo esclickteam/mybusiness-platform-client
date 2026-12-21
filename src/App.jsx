@@ -1619,6 +1619,22 @@ export default function App() {
                           element={<BookRouteDispatch />}
                         />
                         <Route
+                          path="/register/:plan/:salesLead"
+                          element={
+                            <RedirectIfPartnerHost>
+                              <Register />
+                            </RedirectIfPartnerHost>
+                          }
+                        />
+                        <Route
+                          path="/register/:plan"
+                          element={
+                            <RedirectIfPartnerHost>
+                              <Register />
+                            </RedirectIfPartnerHost>
+                          }
+                        />
+                        <Route
                           path="/register"
                           element={
                             <RedirectIfPartnerHost>
