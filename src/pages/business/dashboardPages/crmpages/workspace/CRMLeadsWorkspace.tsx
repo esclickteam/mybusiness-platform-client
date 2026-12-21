@@ -966,6 +966,7 @@ export default function CRMLeadsWorkspace({
         <CRMLeadCard
           key={openLeadId}
           leadId={openLeadId}
+          businessId={businessId}
           agents={agents}
           onClose={closeLead}
           onChanged={() => void load(true)}

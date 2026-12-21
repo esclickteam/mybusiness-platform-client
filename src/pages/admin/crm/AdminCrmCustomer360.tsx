@@ -140,6 +140,7 @@ export default function AdminCrmCustomer360() {
   const [proposalOpen, setProposalOpen] = useState(false);
   const [calendarServices, setCalendarServices] = useState<any[]>([]);
   const [activitySummaryView, setActivitySummaryView] = useState<any>(null);
+  const [resumingAutomation, setResumingAutomation] = useState(false);
   const formDetails = metaLeadFormDetails(customer?.metaLead);
 
   async function load() {
@@ -380,6 +381,27 @@ export default function AdminCrmCustomer360() {
             )}
           </div>
           <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
+            <button
+              type="button"
+              className="relative min-h-11 rounded-2xl bg-emerald-50 px-3 py-2 text-sm font-black text-emerald-700"
+              disabled={resumingAutomation}
+              onClick={() => {
+                if (!id) return;
+                setResumingAutomation(true);
+                setBanner("");
+                void adminCrmApi
+                  .resumeSalesAutomation(id)
+                  .then(() => {
+                    setBanner("האוטומציה ממשיכה מהנקודה האחרונה");
+                  })
+                  .catch((err: any) => {
+                    setBanner(err?.response?.data?.error || "אין אוטומציה מושהית ללקוח הזה");
+                  })
+                  .finally(() => setResumingAutomation(false));
+              }}
+            >
+              החזרה לאוטומציה
+            </button>
             <button
               type="button"
               className="relative min-h-11 rounded-2xl bg-emerald-50 px-3 py-2 text-sm font-black text-emerald-700"

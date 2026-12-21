@@ -85,6 +85,8 @@ export const adminCrmApi = {
     API.post(`/admin/crm/customers/${id}/whatsapp/preview`, body),
   whatsappSend: (id: string, body: Record<string, unknown>) =>
     API.post(`/admin/crm/customers/${id}/whatsapp/send`, body),
+  resumeSalesAutomation: (id: string) =>
+    API.post(`/admin/crm/customers/${id}/sales/resume`),
   whatsappUploadMedia: (id: string, file: File) => {
     const form = new FormData();
     form.append("file", file);
