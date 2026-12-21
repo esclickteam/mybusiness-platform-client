@@ -20,6 +20,13 @@ export type PublicWhatsAppMessage = {
   clientRequestId?: string;
   messageType?: string;
   interactiveOptions?: string[];
+  interactiveButtons?: Array<{
+    type?: string;
+    text?: string;
+    url?: string;
+    phoneNumber?: string;
+    id?: string;
+  }>;
   mimeType?: string;
   filename?: string;
   caption?: string;

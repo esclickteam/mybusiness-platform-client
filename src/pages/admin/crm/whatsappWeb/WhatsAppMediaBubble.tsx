@@ -2,6 +2,7 @@ import React, { useEffect, useState } from "react";
 import API from "../../../../api";
 import type { PublicWhatsAppMessage } from "./whatsAppWebMessages";
 import { formatFileSize, isPdfDocument } from "./whatsappMedia";
+import { WhatsAppActionButtons, WhatsAppFormattedBody } from "../../../../utils/whatsappMessageFormat";
 
 function fallbackWhatsAppBody(type: string) {
   if (type === "image") return "📷 תמונה";
@@ -379,21 +380,14 @@ export function WhatsAppMessageBody({
       {isMedia ? (
         <WhatsAppMediaBubble message={message} customerId={customerId} threadId={threadId} />
       ) : null}
-      {text ? (
-        <p className="whitespace-pre-wrap break-words [overflow-wrap:anywhere]">{text}</p>
-      ) : null}
-      {Array.isArray(message.interactiveOptions) && message.interactiveOptions.length ? (
-        <div className="flex flex-wrap gap-1 pt-1">
-          {message.interactiveOptions.map((label) => (
-            <span
-              key={label}
-              className="rounded-full border border-[#128C7E]/30 bg-white px-2.5 py-1 text-xs font-semibold text-[#075E54]"
-            >
-              {label}
-            </span>
-          ))}
-        </div>
-      ) : null}
+      {text ? <WhatsAppFormattedBody text={text} /> : null}
+      <WhatsAppActionButtons
+        buttons={
+          message.interactiveButtons?.length
+            ? message.interactiveButtons
+            : message.interactiveOptions
+        }
+      />
       {!text && !isMedia ? (
         <p className="whitespace-pre-wrap break-words [overflow-wrap:anywhere]">
           {fallbackWhatsAppBody(type)}

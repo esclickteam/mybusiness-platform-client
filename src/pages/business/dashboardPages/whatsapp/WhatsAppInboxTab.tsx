@@ -29,6 +29,7 @@ import {
 import { fetchAgents } from "../crmpages/workspace/crmWorkspaceApi";
 import { resumeSalesAutomation } from "../../../../api/automationWorkflowApi";
 import { btnSecondary, cardBase } from "../../../../styles/bizuplyUi";
+import { WhatsAppActionButtons, WhatsAppFormattedBody } from "../../../../utils/whatsappMessageFormat";
 import GuidedDemoSandboxButton from "../../../../guidedDemo/GuidedDemoSandboxButton";
 import { isGuidedDemoActive } from "../../../../guidedDemo/sessionStore";
 
@@ -467,23 +468,24 @@ export default function WhatsAppInboxTab() {
                       {msg.filename || "document"}
                     </p>
                   ) : null}
-                  <p className="whitespace-pre-wrap font-semibold text-[#111932]">
-                    {msg.body || (msg.messageType === "interactive" ? "" : msg.caption) || (mediaUrl ? "" : "הודעה ללא תוכן זמין")}
-                  </p>
-                  {msg.messageType === "interactive" && msg.caption ? (
-                    <div className="mt-2 flex flex-wrap gap-1">
-                      {String(msg.caption)
-                        .split("|")
-                        .filter(Boolean)
-                        .map((label) => (
-                          <span
-                            key={label}
-                            className="rounded-full border border-[#128C7E]/30 bg-white px-2.5 py-1 text-xs font-black text-[#075E54]"
-                          >
-                            {label}
-                          </span>
-                        ))}
-                    </div>
+                  <WhatsAppFormattedBody
+                    text={
+                      msg.body ||
+                      (msg.messageType === "interactive" ? "" : msg.caption) ||
+                      (mediaUrl ? "" : "הודעה ללא תוכן זמין")
+                    }
+                  />
+                  <WhatsAppActionButtons
+                    buttons={
+                      msg.interactiveButtons?.length
+                        ? msg.interactiveButtons
+                        : msg.messageType === "interactive" && msg.caption
+                          ? String(msg.caption).split("|").filter(Boolean)
+                          : []
+                    }
+                  />
+                  {msg.templateName ? (
+                    <p className="mt-1 text-[11px] font-bold text-slate-500">{msg.templateName}</p>
                   ) : null}
                   <div className="wa-inbox__meta">
                     <span>

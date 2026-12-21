@@ -1283,6 +1283,19 @@ function CommunicationPanel({
                   <span>{formatDate(at, locale, emDash)}</span>
                 </div>
                 <p className="whitespace-pre-wrap leading-6">{text || emDash}</p>
+                {Array.isArray(item.interactiveButtons) && item.interactiveButtons.length ? (
+                  <div className="mt-2 space-y-1">
+                    {item.interactiveButtons.map((button: { text?: string; url?: string }, idx: number) => (
+                      <p key={`${button.text || "btn"}-${idx}`} className="text-xs font-bold text-sky-800">
+                        {button.text}
+                        {button.url ? ` · ${button.url}` : ""}
+                      </p>
+                    ))}
+                  </div>
+                ) : null}
+                {item.templateName ? (
+                  <p className="mt-1 text-[11px] font-black text-slate-400">{String(item.templateName)}</p>
+                ) : null}
               </div>
             );
           })}
