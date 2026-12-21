@@ -592,6 +592,13 @@ export type WhatsAppMessageLog = {
   mediaUrl?: string;
   templateName?: string;
   templateLanguage?: string;
+  interactiveButtons?: Array<{
+    type?: string;
+    text?: string;
+    url?: string;
+    phoneNumber?: string;
+    id?: string;
+  }>;
   direction?: "outbound" | "inbound";
   status: string;
   source?: string;

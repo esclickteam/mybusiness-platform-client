@@ -33,6 +33,35 @@ describe("WhatsAppMessageBody", () => {
     expect(screen.getByText("כן, מעוניין")).toBeTruthy();
   });
 
+  it("renders template URL buttons with their addresses", () => {
+    render(
+      <WhatsAppMessageBody
+        message={{
+          id: "4",
+          direction: "outbound",
+          status: "delivered",
+          messageType: "text",
+          bodyPreview: "היי דנה,\n*Bizuply Business*\n*$59 לחודש*",
+          templateName: "bizuply_path_ready_v2_he",
+          interactiveButtons: [
+            {
+              type: "url",
+              text: "להצטרפות למערכת",
+              url: "https://bizuply.com/register?plan=monthly",
+            },
+            { type: "quick_reply", text: "חבילות נוספות" },
+            { type: "quick_reply", text: "שיחה עם נציג" },
+          ],
+        }}
+      />
+    );
+    expect(screen.getByText("Bizuply Business")).toBeTruthy();
+    expect(screen.getByText("להצטרפות למערכת")).toBeTruthy();
+    expect(screen.getByText("https://bizuply.com/register?plan=monthly")).toBeTruthy();
+    expect(screen.getByText("חבילות נוספות")).toBeTruthy();
+    expect(screen.getByText("שיחה עם נציג")).toBeTruthy();
+  });
+
   it("does not render a bare dash when content is missing", () => {
     render(
       <WhatsAppMessageBody
