@@ -62,6 +62,24 @@ describe("WhatsAppMessageBody", () => {
     expect(screen.getByText("שיחה עם נציג")).toBeTruthy();
   });
 
+  it("renders bold phrases without leftover asterisks", () => {
+    render(
+      <WhatsAppMessageBody
+        message={{
+          id: "5",
+          direction: "outbound",
+          status: "delivered",
+          messageType: "text",
+          bodyPreview: "החבילה: *CRM בלבד*\nהמחיר: *$39 לחודש*\n*שורה פתוחה",
+        }}
+      />
+    );
+    expect(screen.getByText("CRM בלבד")).toBeTruthy();
+    expect(screen.getByText("$39 לחודש")).toBeTruthy();
+    expect(screen.queryByText("*")).toBeNull();
+    expect(screen.getByText(/שורה פתוחה/)).toBeTruthy();
+  });
+
   it("does not render a bare dash when content is missing", () => {
     render(
       <WhatsAppMessageBody
