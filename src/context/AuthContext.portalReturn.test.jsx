@@ -84,4 +84,30 @@ describe("AuthContext bootstrap with a leftover post-login redirect", () => {
 
     await waitFor(() => expect(getByTestId("url").textContent).toBe("/business/biz-1/dashboard/crm"));
   });
+
+  it("does not reopen a leftover demo session on a sales register URL", async () => {
+    const payload = btoa(JSON.stringify({ isGuidedDemo: true, guidedDemoSessionId: "sess-1" }));
+    localStorage.setItem("token", `header.${payload}.sig`);
+    localStorage.setItem(
+      "businessDetails",
+      JSON.stringify({
+        role: "business",
+        businessId: "demo-biz",
+        isGuidedDemo: true,
+        hasAccess: true,
+      })
+    );
+    sessionStorage.setItem("guidedDemo.active", "1");
+    sessionStorage.setItem("postLoginRedirect", "/business/demo-biz/dashboard/dashboard");
+    sessionStorage.setItem("bizuply_sales_lead", "6b28f3024a510f8aaef47b86");
+    window.history.pushState({}, "", "/register/monthly");
+    const { getByTestId } = renderAt("/register/monthly");
+
+    await waitFor(() => expect(getByTestId("url").textContent).toBe("/register/monthly"));
+    expect(localStorage.getItem("token")).toBeNull();
+    expect(localStorage.getItem("businessDetails")).toBeNull();
+    expect(sessionStorage.getItem("bizuply_sales_lead")).toBe("6b28f3024a510f8aaef47b86");
+    expect(apiGet).not.toHaveBeenCalled();
+    window.history.pushState({}, "", "/");
+  });
 });

@@ -9,6 +9,7 @@ import {
   isHomePaintPath,
 } from "./lib/clearHomeDocumentPaint";
 import { showPlatformAccessibilityWidget } from "./lib/platformAccessibility";
+import { isRegisterPath } from "./lib/localePathCore.mjs";
 
 import AdminPushPermissionBanner from "./components/AdminPushPermissionBanner";
 const PreLoginBot = lazy(() => import("./components/PreLoginBot"));
@@ -1046,7 +1047,9 @@ export default function App() {
   const isWhatsAppApiLogin = location.pathname === WHATSAPP_API_LOGIN_PATH;
   // AuthShell pages own their chrome (incl. language switcher) — hide public Header/Footer.
   const isAuthShellRoute =
-    location.pathname === "/login" || location.pathname === "/register";
+    location.pathname === "/login" ||
+    location.pathname.startsWith("/login/") ||
+    isRegisterPath(location.pathname);
   const isLoginSketch = /(?:^|\/)login-sketches(?:\/|$)/.test(location.pathname);
   const isMobileDemoSketch = /(?:^|\/)(?:mobile-demo-sketch|demo-sketches|demo-ux-sketches|demo-site-sketches)(?:\/|$)/.test(location.pathname);
   const isPublicProposalRoute = location.pathname.startsWith("/proposal/");

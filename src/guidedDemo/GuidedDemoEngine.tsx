@@ -6,6 +6,7 @@ import { getTextDirection } from "../i18n/localeUtils";
 import { resolveGuidedDemoModuleTitle, resolveGuidedDemoStepText } from "./resolveGuidedDemoText";
 import { demoProgress, runDemoSpecialAction, startDemoProgressBridge, stopDemoProgressBridge } from "./demoProgress";
 import { isGuidedDemoActive, readGuidedDemoSession, readGuidedDemoLocaleLock, restorePreviousAuth, clearGuidedDemoLocal } from "./sessionStore";
+import { isRegisterPath } from "../lib/localePathCore.mjs";
 import { demoStepSuggestion, guardDemoText } from "./demoLocale";
 import { exitGuidedDemoSession, fetchGuidedDemoSession, submitGuidedDemoWebsiteLead } from "../api/guidedDemoApi";
 import { useAuth } from "../context/AuthContext";
@@ -281,6 +282,12 @@ export default function GuidedDemoEngine() {
 
   const goToStepRoute = useCallback(
     (nextStep: any) => {
+      if (
+        isRegisterPath(location.pathname) ||
+        (typeof window !== "undefined" && isRegisterPath(window.location.pathname))
+      ) {
+        return;
+      }
       if (!nextStep?.route || !businessId) return;
       if (isWebsiteEditorStayStep(nextStep)) return;
       const dest = `/business/${businessId}${nextStep.route}`.split("?")[0];

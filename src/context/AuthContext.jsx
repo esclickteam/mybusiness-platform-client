@@ -18,7 +18,7 @@ import {
   markRefreshDead,
   abortAuthRefreshPipeline,
 } from "../utils/tokenRefresh";
-import { writeSessionHint } from "../utils/sessionHint";
+import { writeSessionHint, clearSessionHint } from "../utils/sessionHint";
 import { getApiErrorMessage } from "../utils/apiErrorMessage";
 import { messageForLoginFailure } from "../utils/loginFailureMessage";
 import {
@@ -35,7 +35,12 @@ import {
 } from "../utils/sessionGate";
 import { clearAdminActiveBusinessId } from "../utils/adminTenant";
 import { applyBizuplyWorkspaceOverlay } from "../utils/bizuplyWorkspace";
-import { isGuidedDemoEntryPath } from "../lib/localePathCore.mjs";
+import { isGuidedDemoEntryPath, isRegisterPath } from "../lib/localePathCore.mjs";
+import {
+  DEMO_DROPPED_FOR_AUTH_KEY,
+  discardGuidedDemoAuth,
+  isGuidedDemoToken,
+} from "../guidedDemo/sessionStore";
 import {
   applyManagedSessionToUser,
   clearManagedBusinessContext,
@@ -287,10 +292,18 @@ export function AuthProvider({ children }) {
   const queryClient = useQueryClient();
 
   const [socket, setSocket] = useState(null);
-  const [token, setToken] = useState(() => localStorage.getItem("token"));
+  const [token, setToken] = useState(() => {
+    if (typeof window !== "undefined" && isRegisterPath(window.location.pathname)) {
+      discardGuidedDemoAuth();
+    }
+    return localStorage.getItem("token");
+  });
 
   const [user, setUser] = useState(() => {
     try {
+      if (typeof window !== "undefined" && isRegisterPath(window.location.pathname)) {
+        discardGuidedDemoAuth();
+      }
       const saved = localStorage.getItem("businessDetails");
       return saved ? normalizeUser(JSON.parse(saved)) : null;
     } catch {
@@ -835,6 +848,41 @@ export function AuthProvider({ children }) {
       setInitialized(true);
     };
 
+    const dropDemoOnRegister = () => {
+      const onRegister =
+        isRegisterPath(location.pathname) ||
+        (typeof window !== "undefined" && isRegisterPath(window.location.pathname));
+      let droppedFlag = false;
+      try {
+        droppedFlag = sessionStorage.getItem(DEMO_DROPPED_FOR_AUTH_KEY) === "1";
+      } catch {
+        droppedFlag = false;
+      }
+      if (!onRegister && !droppedFlag) return false;
+      const { discarded, droppedToken } = discardGuidedDemoAuth();
+      try {
+        droppedFlag = sessionStorage.getItem(DEMO_DROPPED_FOR_AUTH_KEY) === "1";
+      } catch {
+        /* keep previous */
+      }
+      if (!discarded && !droppedFlag) return false;
+      if (!droppedToken && !droppedFlag) return false;
+      try {
+        sessionStorage.removeItem(DEMO_DROPPED_FOR_AUTH_KEY);
+      } catch {
+        /* ignore */
+      }
+      clearSessionHint();
+      markRefreshDead();
+      clearPostLoginRedirect();
+      clearLastDashboardRoute();
+      setToken(null);
+      setUser(null);
+      setAuthToken(null);
+      void API.post("/auth/logout", {}, { withCredentials: true }).catch(() => undefined);
+      return true;
+    };
+
     // Published customer sites (custom domains / sites.*) never need auth.
     // Skip token refresh + /auth/me so the site can paint without Bizuply boot.
     // travel.bizuply.com and whatsapp.bizuply.com are public marketing pages.
@@ -851,6 +899,11 @@ export function AuthProvider({ children }) {
 
     (async () => {
       setLoading(true);
+
+      if (dropDemoOnRegister()) {
+        finishLoggedOut();
+        return;
+      }
 
       let activeToken = token;
 
@@ -961,6 +1014,23 @@ export function AuthProvider({ children }) {
             setLoading(false);
             setInitialized(true);
           }
+          return;
+        }
+
+        if (
+          isRegisterPath(location.pathname) &&
+          (isGuidedDemoToken(activeToken) || freshUser?.isGuidedDemo)
+        ) {
+          dropDemoOnRegister();
+          try {
+            localStorage.removeItem("token");
+            localStorage.removeItem("businessDetails");
+          } catch {
+            /* ignore */
+          }
+          setToken(null);
+          setAuthToken(null);
+          finishLoggedOut();
           return;
         }
 
@@ -1085,7 +1155,10 @@ export function AuthProvider({ children }) {
         }
 
         if (pendingDeepLink) {
-          if (!isCompatibleRedirect(freshUser.role, pendingDeepLink)) {
+          if (isCheckoutContinuationPath(location.pathname) || isRegisterPath(location.pathname)) {
+            // Stay on register / pricing / checkout. A leftover demo dashboard
+            // deep-link must not reopen the sandbox over a sales join URL.
+          } else if (!isCompatibleRedirect(freshUser.role, pendingDeepLink)) {
             clearPostLoginRedirect();
           } else {
             const savedRedirect = consumePostLoginRedirect() || pendingDeepLink;
@@ -1110,11 +1183,13 @@ export function AuthProvider({ children }) {
           }
         }
 
-        const pendingNotificationUrl = consumePendingNotificationUrl();
+        if (!isCheckoutContinuationPath(location.pathname) && !isRegisterPath(location.pathname)) {
+          const pendingNotificationUrl = consumePendingNotificationUrl();
 
-        if (pendingNotificationUrl) {
-          navigate(pendingNotificationUrl, { replace: true });
-          return;
+          if (pendingNotificationUrl) {
+            navigate(pendingNotificationUrl, { replace: true });
+            return;
+          }
         }
 
         const isMetaCallbackRoute = location.pathname.startsWith(

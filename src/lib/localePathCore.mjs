@@ -49,6 +49,12 @@ export function isGuidedDemoEntryPath(pathname) {
   return /^\/demo\/[^/]+\/?$/.test(path);
 }
 
+/** Sales and self-serve signup. Must never reopen a leftover guided-demo session. */
+export function isRegisterPath(pathname) {
+  const { path } = splitMarketingLocale(pathname);
+  return path === "/register" || path.startsWith("/register/");
+}
+
 export function isAppRoutePath(pathname) {
   const { path } = splitMarketingLocale(pathname);
   const first = String(path || "/").split("/")[1] || "";
