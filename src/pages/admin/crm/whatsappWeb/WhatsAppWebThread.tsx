@@ -30,6 +30,9 @@ import {
 } from "./internalManagedInbox";
 import {
   isNearBottom,
+  isNearTop,
+  preserveScrollerOnResize,
+  restoreScrollerAfterPrepend,
   scrollScrollerToBottom,
 } from "./whatsAppWebScroll";
 import { conversationIdentity } from "./conversationIdentity";
@@ -73,6 +76,7 @@ type ThreadConnectionMeta = Pick<
 
 const CHAT_COLUMN_CLASS =
   "mx-auto flex h-full min-h-0 w-full min-w-0 flex-col";
+const MESSAGE_PAGE_SIZE = 80;
 
 const SEND_FROM_OPTIONS = [
   { id: INTERNAL_INBOX_CONNECTION_ID, flag: "🇺🇸", label: "USA" },
@@ -122,6 +126,7 @@ export default function WhatsAppWebThread({
   onAddContact,
   onOpenContact,
   onCustomerLinked,
+  onHandlingModeChange,
 }: {
   customerId?: string | null;
   threadId?: string | null;
@@ -145,6 +150,7 @@ export default function WhatsAppWebThread({
   onAddContact?: () => void;
   onOpenContact?: () => void;
   onCustomerLinked?: (customerId: string) => void;
+  onHandlingModeChange?: (status: string) => void;
   onOpenSendDemo?: (prefill?: {
     managedConnectionId?: string | null;
     phone?: string | null;
@@ -175,6 +181,9 @@ export default function WhatsAppWebThread({
   );
   const [infoMessageId, setInfoMessageId] = useState<string | null>(null);
   const [actionsOpen, setActionsOpen] = useState(false);
+  const [retryableIds, setRetryableIds] = useState<Set<string>>(() => new Set());
+  const [hasOlder, setHasOlder] = useState(true);
+  const loadingOlderRef = useRef(false);
   const [managedConnections, setManagedConnections] = useState<
     Array<{
       connectionId: string;
@@ -222,7 +231,7 @@ export default function WhatsAppWebThread({
 
   const sessionOpen = Boolean(data?.bizuplyManaged?.sessionWindowOpen);
   const conversationStatus =
-    inboxStatus || data?.bizuplyManaged?.conversation?.status || "";
+    data?.bizuplyManaged?.conversation?.status || inboxStatus || "";
   const isManualMode = conversationStatus === "waiting_for_staff";
   const sender = data?.bizuplyManaged?.sender || {};
   const senderConnectionId = normalizeManagedConnectionId(
@@ -298,19 +307,18 @@ export default function WhatsAppWebThread({
   }, []);
 
   const loadMessages = useCallback(
-    async (since?: string) => {
+    async (opts?: { since?: string; before?: string }) => {
+      const params = {
+        since: opts?.since,
+        before: opts?.before,
+        limit: MESSAGE_PAGE_SIZE,
+      };
       if (activeCustomerId) {
-        const { data: hist } = await adminCrmApi.whatsappMessages(activeCustomerId, {
-          since,
-          limit: since ? 500 : 500,
-        });
+        const { data: hist } = await adminCrmApi.whatsappMessages(activeCustomerId, params);
         return (hist.messages || []) as PublicWhatsAppMessage[];
       }
       if (threadId) {
-        const { data: hist } = await adminCrmApi.whatsappThreadMessages(threadId, {
-          since,
-          limit: since ? 500 : 500,
-        });
+        const { data: hist } = await adminCrmApi.whatsappThreadMessages(threadId, params);
         const linkedId = hist.thread?.adminCustomerId
           ? String(hist.thread.adminCustomerId)
           : "";
@@ -350,6 +358,7 @@ export default function WhatsAppWebThread({
       const nextMessages = await loadMessages();
       if (generation !== loadGenRef.current) return;
       setMessages(nextMessages);
+      setHasOlder(nextMessages.length >= MESSAGE_PAGE_SIZE);
       if (activeCustomerId) {
         const connectionId = threadConnectionId || undefined;
         const { data: wa } = await adminCrmApi.whatsapp(activeCustomerId, {
@@ -518,6 +527,8 @@ export default function WhatsAppWebThread({
     setVars({});
     setPreview("");
     setStagedFile(null);
+    setHasOlder(true);
+    setRetryableIds(new Set());
     failedPayloadsRef.current.clear();
   }, [customerId, threadId]);
 
@@ -568,6 +579,22 @@ export default function WhatsAppWebThread({
       if (!inboundEventMatches(payload, matchCtx)) return;
       setMessages((prev) => applyStatusPatch(prev, payload));
     },
+    onThread: (payload) => {
+      if (!inboundEventMatches(payload, matchCtx)) return;
+      const status = String(payload.thread?.inboxStatus || "").trim();
+      if (!status) return;
+      setData((prev: any) => ({
+        ...(prev || {}),
+        bizuplyManaged: {
+          ...(prev?.bizuplyManaged || {}),
+          conversation: {
+            ...(prev?.bizuplyManaged?.conversation || {}),
+            status,
+            statusLabel: payload.thread?.inboxStatusLabel || "",
+          },
+        },
+      }));
+    },
     onReconnect: () => {
       const since =
         lastStamp instanceof Date
@@ -575,7 +602,7 @@ export default function WhatsAppWebThread({
           : lastStamp
             ? String(lastStamp)
             : undefined;
-      loadMessages(since)
+      loadMessages({ since })
         .then((rows) => {
           if (!rows.length) return;
           setMessages((prev) => {
@@ -590,6 +617,55 @@ export default function WhatsAppWebThread({
         .catch(() => null);
     },
   });
+
+  const loadOlder = useCallback(async () => {
+    if (loadingOlderRef.current || !hasOlder) return;
+    const oldest = messages[0];
+    const before =
+      oldest?.timestamp instanceof Date
+        ? oldest.timestamp.toISOString()
+        : oldest?.timestamp
+          ? String(oldest.timestamp)
+          : "";
+    if (!before) return;
+    loadingOlderRef.current = true;
+    const el = scrollerRef.current;
+    const previousScrollHeight = el?.scrollHeight || 0;
+    const previousScrollTop = el?.scrollTop || 0;
+    try {
+      const rows = await loadMessages({ before });
+      if (!rows.length) {
+        setHasOlder(false);
+        return;
+      }
+      if (rows.length < MESSAGE_PAGE_SIZE) setHasOlder(false);
+      setMessages((prev) => mergeMessages(prev, rows));
+      requestAnimationFrame(() => {
+        restoreScrollerAfterPrepend(el, previousScrollHeight, previousScrollTop);
+      });
+    } catch {
+      /* keep current window */
+    } finally {
+      loadingOlderRef.current = false;
+    }
+  }, [hasOlder, loadMessages, messages]);
+
+  useEffect(() => {
+    const onResize = () => {
+      const el = scrollerRef.current;
+      if (!el) return;
+      preserveScrollerOnResize(el, {
+        wasNearBottom: stickRef.current,
+        previousScrollTop: lastScrollTopRef.current,
+      });
+    };
+    window.addEventListener("resize", onResize);
+    window.visualViewport?.addEventListener("resize", onResize);
+    return () => {
+      window.removeEventListener("resize", onResize);
+      window.visualViewport?.removeEventListener("resize", onResize);
+    };
+  }, []);
 
   async function buildPreview() {
     if (!activeCustomerId || !templateId) {
@@ -689,6 +765,7 @@ export default function WhatsAppWebThread({
       stagedFile,
     };
     failedPayloadsRef.current.set(optimistic.id, retryPayload);
+    setRetryableIds((prev) => new Set(prev).add(optimistic.id));
     setMessages((prev) => mergeMessages(prev, optimistic));
     requestAnimationFrame(() => scrollToBottom(true));
     try {
@@ -736,6 +813,11 @@ export default function WhatsAppWebThread({
       const { data: res } = await adminCrmApi.whatsappSend(activeCustomerId, payload);
       if (res.message) {
         failedPayloadsRef.current.delete(optimistic.id);
+        setRetryableIds((prev) => {
+          const next = new Set(prev);
+          next.delete(optimistic.id);
+          return next;
+        });
         setMessages((prev) => {
           const withoutTmp = prev.filter((m) => m.id !== optimistic.id);
           return mergeMessages(withoutTmp, {
@@ -792,6 +874,11 @@ export default function WhatsAppWebThread({
         clientRequestId,
       });
       failedPayloadsRef.current.delete(messageId);
+      setRetryableIds((prev) => {
+        const next = new Set(prev);
+        next.delete(messageId);
+        return next;
+      });
       setMessages((prev) => {
         const without = prev.filter((row) => row.id !== messageId);
         return res.message ? mergeMessages(without, res.message) : without;
@@ -911,6 +998,7 @@ export default function WhatsAppWebThread({
           lastScrollTopRef.current = el.scrollTop;
           stickRef.current = isNearBottom(el);
           if (stickRef.current) setUnseen(0);
+          if (isNearTop(el)) void loadOlder();
         }}
       >
         <div className="flex w-full min-w-0 flex-col">
@@ -952,7 +1040,8 @@ export default function WhatsAppWebThread({
                     customerId={activeCustomerId}
                     threadId={threadId}
                   />
-                  {item.message.status === "failed" ? (
+                  {item.message.status === "failed" &&
+                  retryableIds.has(item.message.id) ? (
                     <button
                       type="button"
                       className="mt-1 text-[11px] font-black text-[#2541F5]"
@@ -981,7 +1070,8 @@ export default function WhatsAppWebThread({
                         copy={copy}
                         onClose={() => setInfoMessageId(null)}
                         onRetry={
-                          item.message.status === "failed"
+                          item.message.status === "failed" &&
+                          retryableIds.has(item.message.id)
                             ? () => void retryMessage(item.message.id)
                             : undefined
                         }
@@ -1071,7 +1161,20 @@ export default function WhatsAppWebThread({
                   setResumingAutomation(true);
                   void adminCrmApi
                     .resumeSalesAutomation(activeCustomerId)
-                    .then(() => onBanner("האוטומציה ממשיכה מהנקודה האחרונה"))
+                    .then(() => {
+                      onBanner("האוטומציה ממשיכה מהנקודה האחרונה");
+                      onHandlingModeChange?.("active");
+                      setData((prev: any) => ({
+                        ...(prev || {}),
+                        bizuplyManaged: {
+                          ...(prev?.bizuplyManaged || {}),
+                          conversation: {
+                            ...(prev?.bizuplyManaged?.conversation || {}),
+                            status: "active",
+                          },
+                        },
+                      }));
+                    })
                     .catch((err: any) =>
                       onBanner(
                         err?.response?.data?.error || "אין אוטומציה מושהית ללקוח הזה"

@@ -1,7 +1,9 @@
 import { describe, expect, it } from "vitest";
 import {
   isNearBottom,
+  isNearTop,
   preserveScrollerOnResize,
+  restoreScrollerAfterPrepend,
   scrollScrollerToBottom,
 } from "./whatsAppWebScroll";
 
@@ -49,6 +51,21 @@ describe("whatsAppWebScroll", () => {
       previousScrollTop: 340,
     });
     expect(el.scrollTop).toBe(340);
+  });
+
+  it("detects the top of the thread for older-history loads", () => {
+    expect(isNearTop({ scrollTop: 8 })).toBe(true);
+    expect(isNearTop({ scrollTop: 200 })).toBe(false);
+  });
+
+  it("keeps the same messages in view after older rows are prepended", () => {
+    const el = fakeScroller({
+      scrollHeight: 1400,
+      scrollTop: 40,
+      clientHeight: 200,
+    });
+    restoreScrollerAfterPrepend(el, 800, 40);
+    expect(el.scrollTop).toBe(640);
   });
 
   it("does not jump to the bottom when the viewport resizes", () => {

@@ -1,4 +1,22 @@
 const NEAR_BOTTOM_PX = 72;
+const NEAR_TOP_PX = 72;
+
+export function isNearTop(
+  el: Pick<HTMLElement, "scrollTop"> | null,
+  thresholdPx = NEAR_TOP_PX
+) {
+  if (!el) return false;
+  return el.scrollTop <= thresholdPx;
+}
+
+export function restoreScrollerAfterPrepend(
+  el: HTMLElement | null,
+  previousScrollHeight: number,
+  previousScrollTop: number
+) {
+  if (!el) return;
+  el.scrollTop = el.scrollHeight - previousScrollHeight + previousScrollTop;
+}
 
 export function isNearBottom(
   el: Pick<HTMLElement, "scrollHeight" | "scrollTop" | "clientHeight"> | null,

@@ -187,6 +187,15 @@ export default function AdminCrmWhatsAppInbox() {
       ) {
         return;
       }
+      setSelected((prev) =>
+        prev && threadRowKey(prev) === threadRowKey(payload.thread!)
+          ? {
+              ...prev,
+              ...payload.thread,
+              inboxStatus: payload.thread.inboxStatus || prev.inboxStatus,
+            }
+          : prev
+      );
       setItems((prev) => {
         const existing = prev.find(
           (row) => threadRowKey(row) === threadRowKey(payload.thread!)
@@ -248,6 +257,15 @@ export default function AdminCrmWhatsAppInbox() {
       ) {
         return;
       }
+      setSelected((prev) =>
+        prev && threadRowKey(prev) === threadRowKey(payload.thread!)
+          ? {
+              ...prev,
+              ...payload.thread,
+              inboxStatus: payload.thread.inboxStatus || prev.inboxStatus,
+            }
+          : prev
+      );
       setItems((prev) => {
         const existing = prev.find(
           (row) => threadRowKey(row) === threadRowKey(payload.thread!)
@@ -653,6 +671,18 @@ export default function AdminCrmWhatsAppInbox() {
               canDemo={perms.demoSend !== false}
               inboxStatus={selected.inboxStatus || null}
               onBanner={setBanner}
+              onHandlingModeChange={(status) => {
+                setSelected((prev) =>
+                  prev ? { ...prev, inboxStatus: status } : prev
+                );
+                setItems((prev) =>
+                  prev.map((row) =>
+                    selected && threadRowKey(row) === threadRowKey(selected)
+                      ? { ...row, inboxStatus: status }
+                      : row
+                  )
+                );
+              }}
               onBack={() => setMobileChat(false)}
               onOpenContact={() => setContactCardOpen(true)}
               onAddContact={() => {
