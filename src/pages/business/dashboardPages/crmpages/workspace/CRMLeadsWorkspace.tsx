@@ -1,5 +1,6 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { useSearchParams } from "react-router-dom";
+import { Link, useSearchParams } from "react-router-dom";
+import { crmWhatsAppPath, externalWhatsAppHref } from "../crmWhatsApp";
 import {
   Archive,
   Columns3,
@@ -838,6 +839,26 @@ export default function CRMLeadsWorkspace({
                       <p className={`crm-automation is-${automationRunLabel(lead.automationRun, t).state}`}>
                         {automationRunLabel(lead.automationRun, t).text}
                       </p>
+                      {lead.phone && businessId ? (
+                        <p className="mt-1 flex gap-2">
+                          <Link
+                            to={crmWhatsAppPath(businessId, { phone: lead.phone, leadId: lead._id })}
+                            className="text-[10px] font-black text-[#2541F5]"
+                            onClick={(event) => event.stopPropagation()}
+                          >
+                            {t("crm.common.whatsapp")}
+                          </Link>
+                          <a
+                            href={externalWhatsAppHref(lead.phone)}
+                            target="_blank"
+                            rel="noreferrer"
+                            className="text-[10px] font-semibold text-slate-400"
+                            onClick={(event) => event.stopPropagation()}
+                          >
+                            {t("crm.whatsapp.openExternal")}
+                          </a>
+                        </p>
+                      ) : null}
                     </article>
                   ))}
               </div>
@@ -922,16 +943,14 @@ export default function CRMLeadsWorkspace({
                             <Phone className="h-3.5 w-3.5" />
                           </a>
                         ) : null}
-                        {lead.phone ? (
-                          <a
-                            href={`https://wa.me/${String(lead.phone).replace(/\D/g, "")}`}
-                            target="_blank"
-                            rel="noreferrer"
+                        {lead.phone && businessId ? (
+                          <Link
+                            to={crmWhatsAppPath(businessId, { phone: lead.phone, leadId: lead._id })}
                             aria-label={t("crm.common.whatsapp")}
                             onClick={(event) => event.stopPropagation()}
                           >
                             <MessageCircle className="h-3.5 w-3.5" />
-                          </a>
+                          </Link>
                         ) : null}
                       </div>
                     </td>

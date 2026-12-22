@@ -92,6 +92,9 @@ const CRMLeadsTab = lazy(() =>
 const CRMReportsPage = lazy(() =>
   import("./dashboardPages/crmpages/workspace/CRMReportsPage")
 );
+const CRMWhatsAppTab = lazy(() =>
+  import("./dashboardPages/crmpages/CRMWhatsAppTab")
+);
 
 /* Mini SaaS / Client Portal */
 const MiniSaaSManager = lazy(() =>
@@ -715,6 +718,11 @@ const BusinessDashboardRoutes = () => {
             <Route
               path="clients"
               element={<CRMClientsTab businessId={businessId} />}
+            />
+
+            <Route
+              path="whatsapp"
+              element={<CRMWhatsAppTab businessId={businessId} />}
             />
 
             <Route

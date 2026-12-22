@@ -3795,7 +3795,16 @@
       "reportsDesc": "Métricas del CRM en vivo",
       "settings": "Ajustes",
       "settingsDesc": "Preferencias CRM",
-      "newBadge": "Nuevo"
+      "newBadge": "Nuevo",
+      "whatsapp": "WhatsApp",
+      "whatsappDesc": "Bandeja dentro del CRM"
+    },
+    "whatsapp": {
+      "disconnectedTitle": "WhatsApp no está conectado",
+      "disconnectedBody": "Conecta un número de WhatsApp Business para enviar y recibir mensajes en el CRM. Las automatizaciones no cambian.",
+      "connect": "Conectar WhatsApp",
+      "openExternal": "Abrir en WhatsApp",
+      "unread": "{{count}} sin leer"
     },
     "common": {
       "cancel": "Cancelar",
@@ -9620,6 +9629,11 @@
       "openCrm": "Abrir en CRM",
       "contact": "Contacto",
       "openLead": "Abrir el lead",
+      "openClient": "Abrir cliente",
+      "senderNumber": "Número de envío",
+      "templatesForNumber": "Plantillas de este número",
+      "agentUnread": "{{count}} no leídas por el agente",
+      "metaStatus": "Meta",
       "search": "Buscar conversaciones",
       "call": "Llamar",
       "unreadCount": "{{count}} no leídas",
@@ -9627,7 +9641,8 @@
         "all": "Todas",
         "unread": "No leídas",
         "leads": "Leads",
-        "customers": "Clientes"
+        "customers": "Clientes",
+        "assigned": "Asignadas a mí"
       },
       "demoReplySent": "El mensaje de demostración se guardó. No se envió a un cliente real."
     },

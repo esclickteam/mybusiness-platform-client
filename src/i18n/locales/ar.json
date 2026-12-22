@@ -3795,7 +3795,16 @@
       "reportsDesc": "مؤشرات CRM المباشرة",
       "settings": "الإعدادات",
       "settingsDesc": "تفضيلات CRM",
-      "newBadge": "جديد"
+      "newBadge": "جديد",
+      "whatsapp": "واتساب",
+      "whatsappDesc": "صندوق الوارد داخل CRM"
+    },
+    "whatsapp": {
+      "disconnectedTitle": "لا يوجد رقم واتساب متصل",
+      "disconnectedBody": "اربط رقم WhatsApp Business لإرسال واستقبال الرسائل من CRM. الأتمتة الحالية لا تتغير.",
+      "connect": "ربط واتساب",
+      "openExternal": "فتح في واتساب",
+      "unread": "{{count}} غير مقروءة"
     },
     "common": {
       "cancel": "إلغاء",
@@ -9620,6 +9629,11 @@
       "openCrm": "فتح في CRM",
       "contact": "جهة الاتصال",
       "openLead": "فتح العميل المحتمل",
+      "openClient": "فتح العميل",
+      "senderNumber": "رقم الإرسال",
+      "templatesForNumber": "قوالب هذا الرقم",
+      "agentUnread": "{{count}} غير مقروءة لدى الممثل",
+      "metaStatus": "Meta",
       "search": "البحث في المحادثات",
       "call": "اتصال",
       "unreadCount": "{{count}} غير مقروءة",
@@ -9627,7 +9641,8 @@
         "all": "الكل",
         "unread": "غير مقروءة",
         "leads": "العملاء المحتملون",
-        "customers": "العملاء"
+        "customers": "العملاء",
+        "assigned": "مخصصة لي"
       },
       "demoReplySent": "تم حفظ الرسالة التجريبية. لم تُرسل إلى عميل حقيقي."
     },

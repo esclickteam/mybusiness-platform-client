@@ -636,6 +636,9 @@ export type WhatsAppConversation = {
   leadId?: string | null;
   crmClientId?: string | null;
   unreadCount?: number;
+  metaUnreadCount?: number;
+  agentUnreadCount?: number;
+  agentReadAt?: string | null;
   lastInboundAt?: string | null;
   sessionOpen?: boolean;
   sessionClosesAt?: string | null;
@@ -1946,6 +1949,24 @@ export async function listWhatsAppConversations(businessId: string) {
     params: { businessId },
   });
   return (data?.conversations || []) as WhatsAppConversation[];
+}
+
+export async function getWhatsAppAgentUnreadCount(businessId: string) {
+  const { data } = await API.get("/whatsapp/conversations/unread-count", {
+    params: { businessId },
+  });
+  return Number(data?.agentUnread || 0);
+}
+
+export async function markWhatsAppConversationRead(
+  businessId: string,
+  phone: string
+) {
+  const { data } = await API.post(
+    `/whatsapp/conversations/${encodeURIComponent(phone)}/read`,
+    { businessId }
+  );
+  return data?.desk as Pick<WhatsAppConversation, "phone" | "agentReadAt" | "agentUnreadCount">;
 }
 
 export async function listWhatsAppConversationMessages(

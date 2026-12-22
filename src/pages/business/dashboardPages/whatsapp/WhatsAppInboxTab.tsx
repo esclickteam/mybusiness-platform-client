@@ -1,10 +1,19 @@
-import React, { useEffect, useRef, useState } from "react";
+import React, { useCallback, useEffect, useRef, useState } from "react";
 import { Link, useOutletContext, useSearchParams } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { getIntlLocale, getTextDirection } from "../../../../i18n/localeUtils";
 import { toast } from "react-toastify";
 import { demoToastSuccess } from "../../../../guidedDemo/demoToast";
 import { Loader2, Phone, Search, Send, Trash2 } from "lucide-react";
+import { useAuth } from "../../../../context/AuthContext";
+import { getWhatsAppStatus } from "../../../../api/whatsappApi";
+import { getWhatsAppNumberSummary } from "../../../../api/whatsappApiPortal";
+import { useWhatsAppInboxLive } from "../crmpages/useWhatsAppInboxLive";
+import {
+  matchInboxConversation,
+  whatsappHubComposePath,
+  whatsappHubTemplatesPath,
+} from "../crmpages/crmWhatsApp";
 import "./whatsappInbox.css";
 import {
   conversationInitials,
@@ -34,7 +43,9 @@ import { WhatsAppActionButtons, WhatsAppFormattedBody } from "../../../../utils/
 import GuidedDemoSandboxButton from "../../../../guidedDemo/GuidedDemoSandboxButton";
 import { isGuidedDemoActive } from "../../../../guidedDemo/sessionStore";
 
-type OutletCtx = { businessId: string | null };
+type OutletCtx = { businessId?: string | null };
+
+type SenderNumber = { phoneNumberId: string; displayPhoneNumber: string };
 
 function statusClass(status: string) {
   if (status === "sent" || status === "delivered" || status === "read" || status === "received") {
@@ -45,9 +56,17 @@ function statusClass(status: string) {
   return "bg-slate-100 text-slate-600";
 }
 
-export default function WhatsAppInboxTab() {
+export default function WhatsAppInboxTab({
+  businessId: businessIdProp,
+  embed = "hub",
+}: {
+  businessId?: string | null;
+  embed?: "hub" | "crm";
+} = {}) {
   const { t, i18n } = useTranslation();
-  const { businessId } = useOutletContext<OutletCtx>();
+  const { user } = useAuth();
+  const outlet = useOutletContext<OutletCtx | undefined>();
+  const businessId = businessIdProp || outlet?.businessId || null;
   const [searchParams] = useSearchParams();
   const [loading, setLoading] = useState(true);
   const [conversations, setConversations] = useState<WhatsAppConversation[]>(
@@ -70,7 +89,11 @@ export default function WhatsAppInboxTab() {
   const [tagDraft, setTagDraft] = useState("");
   const [noteDraft, setNoteDraft] = useState("");
   const [savingDesk, setSavingDesk] = useState(false);
+  const [senderNumbers, setSenderNumbers] = useState<SenderNumber[]>([]);
+  const [senderPhoneNumberId, setSenderPhoneNumberId] = useState("");
   const notePhone = useRef("");
+  const selectedPhoneRef = useRef("");
+  const currentUserId = String((user as { _id?: string; id?: string } | null)?._id || (user as { id?: string } | null)?.id || "");
 
   const applyDesk = (
     phone: string,
@@ -97,13 +120,19 @@ export default function WhatsAppInboxTab() {
     }
   };
 
-  const loadConversations = async () => {
+  const loadConversations = useCallback(async (silent = false) => {
     if (!businessId) return;
-    setLoading(true);
+    if (!silent) setLoading(true);
     try {
       const rows = await listWhatsAppConversations(businessId);
       setConversations(rows);
       setSelectedPhone((current) => {
+        const matched = matchInboxConversation(rows, {
+          phone: searchParams.get("phone") || "",
+          leadId: searchParams.get("leadId") || "",
+          clientId: searchParams.get("clientId") || "",
+        });
+        if (matched?.phone) return matched.phone;
         if (current) return current;
         const sarah = rows.find((row) => String(row.phone || "").replace(/\D/g, "").endsWith("525550199"));
         return (isGuidedDemoActive() && sarah?.phone) || rows[0]?.phone || "";
@@ -116,14 +145,32 @@ export default function WhatsAppInboxTab() {
           : t("whatsapp.errors.loadInbox")
       );
     } finally {
-      setLoading(false);
+      if (!silent) setLoading(false);
     }
-  };
+  }, [businessId, searchParams, t]);
 
   useEffect(() => {
-    const phone = searchParams.get("phone");
-    if (phone) setSelectedPhone(phone);
-  }, [searchParams]);
+    selectedPhoneRef.current = selectedPhone;
+  }, [selectedPhone]);
+
+  const onInboxLive = useCallback(() => {
+    void loadConversations(true);
+    const phone = selectedPhoneRef.current;
+    if (phone && businessId) {
+      void listWhatsAppConversationMessages(businessId, phone).then(setMessages);
+    }
+  }, [businessId, loadConversations]);
+
+  useWhatsAppInboxLive(businessId, onInboxLive);
+
+  useEffect(() => {
+    const matched = matchInboxConversation(conversations, {
+      phone: searchParams.get("phone") || "",
+      leadId: searchParams.get("leadId") || "",
+      clientId: searchParams.get("clientId") || "",
+    });
+    if (matched?.phone) setSelectedPhone(matched.phone);
+  }, [searchParams, conversations]);
 
   useEffect(() => {
     loadConversations();
@@ -135,14 +182,35 @@ export default function WhatsAppInboxTab() {
     let cancelled = false;
     (async () => {
       try {
-        const [agentRows, replies] = await Promise.all([
+        const [agentRows, replies, status, numbers] = await Promise.all([
           fetchAgents().catch(() => []),
           listWhatsAppQuickReplies(businessId).catch(() => []),
+          getWhatsAppStatus(businessId, { cached: true }).catch(() => null),
+          getWhatsAppNumberSummary(businessId).catch(() => null),
         ]);
-        if (!cancelled) {
-          setAgents(agentRows);
-          setQuickReplies(replies);
-        }
+        if (cancelled) return;
+        setAgents(agentRows);
+        setQuickReplies(replies);
+        const extras = (numbers?.numbers || []).map((row) => ({
+          phoneNumberId: row.phoneNumberId,
+          displayPhoneNumber: row.displayPhoneNumber || row.phoneNumberId,
+        }));
+        const primary =
+          status?.phoneNumberId
+            ? [
+                {
+                  phoneNumberId: status.phoneNumberId,
+                  displayPhoneNumber:
+                    status.displayPhoneNumber || status.phoneNumberId,
+                },
+              ]
+            : [];
+        const merged = [...primary, ...extras].filter(
+          (row, index, list) =>
+            list.findIndex((item) => item.phoneNumberId === row.phoneNumberId) === index
+        );
+        setSenderNumbers(merged);
+        setSenderPhoneNumberId((current) => current || merged[0]?.phoneNumberId || "");
       } catch {
         if (!cancelled) {
           setAgents([]);
@@ -172,6 +240,14 @@ export default function WhatsAppInboxTab() {
         if (!cancelled) {
           setMessages(rows);
           setMessagesReadyFor(selectedPhone);
+          setConversations((current) =>
+            current.map((row) =>
+              row.phone === selectedPhone
+                ? { ...row, agentUnreadCount: 0, unreadCount: row.metaUnreadCount }
+                : row
+            )
+          );
+          window.dispatchEvent(new CustomEvent("biz:whatsapp-agent-unread-refresh"));
         }
       } catch (error: any) {
         if (!cancelled) {
@@ -306,8 +382,19 @@ export default function WhatsAppInboxTab() {
     businessId && selected?.leadId
       ? `/business/${businessId}/dashboard/crm/leads?leadId=${encodeURIComponent(selected.leadId)}`
       : "";
-  const visibleConversations = filterInboxConversations(conversations, listFilter, query);
-  const filters: InboxListFilter[] = ["all", "unread", "leads", "customers"];
+  const clientHref =
+    businessId && selected?.crmClientId
+      ? `/business/${businessId}/dashboard/crm/clients?clientId=${encodeURIComponent(selected.crmClientId)}`
+      : "";
+  const templatesHref = businessId ? whatsappHubTemplatesPath(businessId) : "../templates";
+  const composeHref = businessId ? whatsappHubComposePath(businessId) : "../messages/compose";
+  const visibleConversations = filterInboxConversations(
+    conversations,
+    listFilter,
+    query,
+    currentUserId
+  );
+  const filters: InboxListFilter[] = ["all", "unread", "leads", "customers", "assigned"];
   const sessionOpen = selected ? conversationSessionOpen(selected) : false;
   const locale = getIntlLocale(i18n.language);
   const sessionClosesLabel = selected?.sessionClosesAt
@@ -325,6 +412,7 @@ export default function WhatsAppInboxTab() {
       dir={getTextDirection(i18n.language)}
       data-demo-target="whatsapp-inbox"
       data-testid="whatsapp-module-inbox"
+      data-embed={embed}
     >
       <section className="wa-inbox__list">
         <label className="wa-inbox__search">
@@ -409,6 +497,11 @@ export default function WhatsAppInboxTab() {
                 className="wa-inbox__link"
               >
                 {t("whatsapp.inbox.openLead")}
+              </Link>
+            ) : null}
+            {clientHref ? (
+              <Link to={clientHref} className="wa-inbox__link">
+                {t("whatsapp.inbox.openClient", "Open client")}
               </Link>
             ) : null}
           </div>
@@ -604,8 +697,26 @@ export default function WhatsAppInboxTab() {
               ? t("whatsapp.inbox.windowOpen", { time: sessionClosesLabel })
               : t("whatsapp.inbox.windowClosed")}
           </p>
+          {senderNumbers.length ? (
+            <label className="wa-inbox__field mb-2 block">
+              <span>{t("whatsapp.inbox.senderNumber", "Sending number")}</span>
+              <select
+                value={senderPhoneNumberId}
+                onChange={(event) => setSenderPhoneNumberId(event.target.value)}
+              >
+                {senderNumbers.map((number) => (
+                  <option key={number.phoneNumberId} value={number.phoneNumberId}>
+                    {number.displayPhoneNumber}
+                  </option>
+                ))}
+              </select>
+              <Link to={templatesHref} className="wa-inbox__link mt-1 inline-block">
+                {t("whatsapp.inbox.templatesForNumber", "Templates for this number")}
+              </Link>
+            </label>
+          ) : null}
           {!sessionOpen && selected ? (
-            <Link to="../templates" className="wa-inbox__window-link">
+            <Link to={composeHref} className="wa-inbox__window-link">
               {t("whatsapp.inbox.windowClosedAction")}
             </Link>
           ) : null}
@@ -715,11 +826,15 @@ export default function WhatsAppInboxTab() {
               </span>
               {conversationUnreadCount(selected) ? (
                 <span className="wa-inbox__chip is-unread">
-                  {t("whatsapp.inbox.unreadCount", { count: conversationUnreadCount(selected) })}
+                  {t("whatsapp.inbox.agentUnread", {
+                    count: conversationUnreadCount(selected),
+                    defaultValue: "{{count}} unread by agent",
+                  })}
                 </span>
               ) : null}
               {selected.lastStatus ? (
                 <span className="wa-inbox__chip">
+                  {t("whatsapp.inbox.metaStatus", "Meta")}:{" "}
                   {t(`whatsapp.history.status.${selected.lastStatus}`, { defaultValue: selected.lastStatus })}
                 </span>
               ) : null}
@@ -732,6 +847,11 @@ export default function WhatsAppInboxTab() {
               {leadHref ? (
                 <Link to={leadHref} className="wa-inbox__action">
                   {t("whatsapp.inbox.openLead")}
+                </Link>
+              ) : null}
+              {clientHref ? (
+                <Link to={clientHref} className="wa-inbox__action">
+                  {t("whatsapp.inbox.openClient", "Open client")}
                 </Link>
               ) : null}
             </div>
