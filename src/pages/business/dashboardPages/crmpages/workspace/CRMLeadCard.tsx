@@ -10,7 +10,9 @@ import {
   Plus,
   X,
 } from "lucide-react";
+import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
+import { crmWhatsAppPath, externalWhatsAppHref } from "../crmWhatsApp";
 import { getTextDirection } from "../../../../../i18n/localeUtils";
 import API from "@api";
 import { getApiErrorMessage } from "../../../../../utils/apiErrorMessage";
@@ -60,11 +62,6 @@ const TABS: TabKey[] = [
   "deals",
   "payments",
 ];
-
-function whatsappHref(phone?: string) {
-  const digits = String(phone || "").replace(/\D/g, "");
-  return digits ? `https://wa.me/${digits}` : "";
-}
 
 function isFacebookLeadInquiry(lead: WorkspaceLead | null) {
   const inquiry = new Set(["meta_lead_ads", "facebook_lead_ads", "facebook"]);
@@ -402,11 +399,24 @@ export default function CRMLeadCard({
                 <Phone className="h-3.5 w-3.5" /> {t("crm.common.call")}
               </a>
             )}
-            {whatsappHref(lead.phone) && (
-              <a className="quick-btn" href={whatsappHref(lead.phone)} target="_blank" rel="noreferrer">
+            {lead.phone && businessId ? (
+              <Link
+                className="quick-btn"
+                to={crmWhatsAppPath(businessId, { phone: lead.phone, leadId: lead._id })}
+              >
                 <MessageCircle className="h-3.5 w-3.5" /> {t("crm.common.whatsapp")}
+              </Link>
+            ) : null}
+            {externalWhatsAppHref(lead.phone) ? (
+              <a
+                className="quick-btn"
+                href={externalWhatsAppHref(lead.phone)}
+                target="_blank"
+                rel="noreferrer"
+              >
+                <ExternalLink className="h-3.5 w-3.5" /> {t("crm.whatsapp.openExternal")}
               </a>
-            )}
+            ) : null}
             {smsAvailable && lead.phone ? (
               <button type="button" className="quick-btn" onClick={() => setSmsOpen(true)}>
                 <MessageSquare className="h-3.5 w-3.5" /> {t("crm.workspace.smsButton")}

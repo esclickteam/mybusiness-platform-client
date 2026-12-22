@@ -1,0 +1,36 @@
+import { describe, expect, it } from "vitest";
+import {
+  crmWhatsAppPath,
+  externalWhatsAppHref,
+  matchInboxConversation,
+  whatsappHubConnectionPath,
+} from "./crmWhatsApp";
+
+describe("crm WhatsApp helpers", () => {
+  it("builds an in-app CRM inbox path from a lead phone", () => {
+    expect(
+      crmWhatsAppPath("biz1", { phone: "+972501234567", leadId: "lead9" })
+    ).toBe(
+      "/business/biz1/dashboard/crm/whatsapp?phone=%2B972501234567&leadId=lead9"
+    );
+  });
+
+  it("keeps wa.me as a secondary external action", () => {
+    expect(externalWhatsAppHref("050-123-4567")).toBe("https://wa.me/0501234567");
+  });
+
+  it("matches a thread by lead when the phone is missing from the query", () => {
+    const rows = [
+      { phone: "+1555", leadId: "a" },
+      { phone: "+97250111", leadId: "lead9", crmClientId: "c1" },
+    ];
+    expect(matchInboxConversation(rows, { leadId: "lead9" })?.phone).toBe("+97250111");
+    expect(matchInboxConversation(rows, { clientId: "c1" })?.phone).toBe("+97250111");
+  });
+
+  it("points disconnected businesses at the existing WhatsApp hub", () => {
+    expect(whatsappHubConnectionPath("biz1")).toBe(
+      "/business/biz1/dashboard/whatsapp/connection"
+    );
+  });
+});

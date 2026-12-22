@@ -3789,7 +3789,16 @@
       "miniSaasDesc": "Client portals",
       "settings": "Settings",
       "settingsDesc": "CRM preferences",
-      "newBadge": "New"
+      "newBadge": "New",
+      "whatsapp": "WhatsApp",
+      "whatsappDesc": "Inbox inside CRM"
+    },
+    "whatsapp": {
+      "disconnectedTitle": "WhatsApp is not connected",
+      "disconnectedBody": "Connect a WhatsApp Business number to send and receive messages in CRM. Existing automations stay unchanged.",
+      "connect": "Connect WhatsApp",
+      "openExternal": "Open in WhatsApp",
+      "unread": "{{count}} unread"
     },
     "common": {
       "cancel": "Cancel",
@@ -9787,6 +9796,11 @@
       "openCrm": "Open in CRM",
       "contact": "Contact",
       "openLead": "Open the lead",
+      "openClient": "Open client",
+      "senderNumber": "Sending number",
+      "templatesForNumber": "Templates for this number",
+      "agentUnread": "{{count}} unread by agent",
+      "metaStatus": "Meta",
       "search": "Search conversations",
       "call": "Call",
       "unreadCount": "{{count}} unread",
@@ -9794,7 +9808,8 @@
         "all": "All",
         "unread": "Unread",
         "leads": "Leads",
-        "customers": "Customers"
+        "customers": "Customers",
+        "assigned": "Assigned to me"
       },
       "demoReplySent": "Demo message saved. It was not sent to a real customer."
     },

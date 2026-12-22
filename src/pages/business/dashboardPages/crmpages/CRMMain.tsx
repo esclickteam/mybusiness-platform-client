@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo } from "react";
+import React, { useCallback, useEffect, useMemo, useState } from "react";
 import { NavLink, Outlet, useLocation, useNavigate } from "react-router-dom";
 import { useQueryClient } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
@@ -7,6 +7,7 @@ import {
   CreditCard,
   Flame,
   History,
+  MessageCircle,
   Settings,
   Sparkles,
   UsersRound,
@@ -23,6 +24,8 @@ import {
   SHOW_BUSINESS_MINI_SAAS,
   SHOW_CRM_PAYMENTS,
 } from "./crmFeatureFlags";
+import { getWhatsAppAgentUnreadCount } from "../../../../api/whatsappApi";
+import { useWhatsAppInboxLive } from "./useWhatsAppInboxLive";
 import "./crmUi.css";
 import "./crmDesign.css";
 
@@ -64,6 +67,12 @@ const crmTabs: CrmTab[] = [
     labelKey: "crm.nav.clients",
     descriptionKey: "crm.nav.clientsDesc",
     icon: UsersRound,
+  },
+  {
+    path: "whatsapp",
+    labelKey: "crm.nav.whatsapp",
+    descriptionKey: "crm.nav.whatsappDesc",
+    icon: MessageCircle,
   },
   {
     path: "appointments",
@@ -120,6 +129,23 @@ export default function CRMMain() {
   const businessId = useDashboardBusinessId() || user?.businessId || null;
   const entitlements = user?.entitlements ?? null;
   const canAppointments = isFeatureAccessible(entitlements, "appointments");
+  const [whatsappUnread, setWhatsappUnread] = useState(0);
+
+  const refreshWhatsAppUnread = useCallback(() => {
+    if (!businessId) return;
+    void getWhatsAppAgentUnreadCount(businessId)
+      .then(setWhatsappUnread)
+      .catch(() => setWhatsappUnread(0));
+  }, [businessId]);
+
+  useWhatsAppInboxLive(businessId, refreshWhatsAppUnread);
+
+  useEffect(() => {
+    refreshWhatsAppUnread();
+    const onRefresh = () => refreshWhatsAppUnread();
+    window.addEventListener("biz:whatsapp-agent-unread-refresh", onRefresh);
+    return () => window.removeEventListener("biz:whatsapp-agent-unread-refresh", onRefresh);
+  }, [refreshWhatsAppUnread]);
 
   const visibleTabs = useMemo(
     () =>
@@ -246,6 +272,11 @@ export default function CRMMain() {
                   >
                     <Icon />
                     <span className="whitespace-nowrap">{t(tab.labelKey)}</span>
+                    {tab.path === "whatsapp" && whatsappUnread > 0 ? (
+                      <span className="crm-tab-count" aria-label={t("crm.whatsapp.unread", { count: whatsappUnread })}>
+                        {whatsappUnread > 99 ? "99+" : whatsappUnread}
+                      </span>
+                    ) : null}
                     {tab.badgeKey && (
                       <span className="crm-tab-badge">{t(tab.badgeKey)}</span>
                     )}

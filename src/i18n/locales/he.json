@@ -3789,7 +3789,16 @@
       "miniSaasDesc": "פורטלים ללקוחות",
       "settings": "הגדרות",
       "settingsDesc": "העדפות CRM",
-      "newBadge": "חדש"
+      "newBadge": "חדש",
+      "whatsapp": "וואטסאפ",
+      "whatsappDesc": "תיבת שיחות בתוך ה-CRM"
+    },
+    "whatsapp": {
+      "disconnectedTitle": "אין מספר וואטסאפ מחובר",
+      "disconnectedBody": "חברו מספר WhatsApp Business כדי לשלוח ולקבל הודעות מתוך ה-CRM. האוטומציות הקיימות לא משתנות.",
+      "connect": "חיבור וואטסאפ",
+      "openExternal": "פתיחה בוואטסאפ",
+      "unread": "{{count}} לא נקראו"
     },
     "common": {
       "cancel": "ביטול",
@@ -9776,6 +9785,11 @@
       "openCrm": "פתיחה ב-CRM",
       "contact": "איש קשר",
       "openLead": "פתיחת הליד",
+      "openClient": "פתיחת כרטיס לקוח",
+      "senderNumber": "מספר שולח",
+      "templatesForNumber": "תבניות למספר זה",
+      "agentUnread": "{{count}} לא נקראו אצל הנציג",
+      "metaStatus": "Meta",
       "search": "חיפוש שיחות",
       "call": "שיחה",
       "unreadCount": "{{count}} לא נקראו",
@@ -9783,7 +9797,8 @@
         "all": "הכל",
         "unread": "לא נקראו",
         "leads": "לידים",
-        "customers": "לקוחות"
+        "customers": "לקוחות",
+        "assigned": "משויך אליי"
       },
       "demoReplySent": "הודעת הדמו נשמרה. היא לא נשלחה ללקוח אמיתי."
     },

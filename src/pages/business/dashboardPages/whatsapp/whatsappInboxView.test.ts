@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { conversationInitials, conversationSessionOpen, filterInboxConversations, inboxSalesActions } from "./whatsappInboxView";
+import { conversationInitials, conversationSessionOpen, conversationUnreadCount, filterInboxConversations, inboxSalesActions } from "./whatsappInboxView";
 import type { WhatsAppConversation } from "../../../../api/whatsappApi";
 
 const rows: WhatsAppConversation[] = [
@@ -14,6 +14,11 @@ describe("whatsapp inbox view", () => {
     expect(conversationInitials(rows[2])).toBe("03");
   });
 
+  it("prefers agent unread over Meta receipt unread", () => {
+    expect(conversationUnreadCount({ unreadCount: 4, agentUnreadCount: 1 })).toBe(1);
+    expect(conversationUnreadCount({ unreadCount: 4 })).toBe(4);
+  });
+
   it("counts an unanswered inbound message as unread when the server omits a count", () => {
     expect(filterInboxConversations(
       [{ phone: "+1", lastDirection: "inbound" }, { phone: "+2", lastDirection: "outbound", unreadCount: 0 }],
@@ -26,6 +31,14 @@ describe("whatsapp inbox view", () => {
     expect(filterInboxConversations(rows, "leads", "").map((row) => row.phone)).toEqual(["+155501"]);
     expect(filterInboxConversations(rows, "customers", "").map((row) => row.phone)).toEqual(["+155502"]);
     expect(filterInboxConversations(rows, "all", "order").map((row) => row.phone)).toEqual(["+155502"]);
+    expect(
+      filterInboxConversations(
+        [...rows, { phone: "+9", assignedToUserId: "u1" }],
+        "assigned",
+        "",
+        "u1"
+      ).map((row) => row.phone)
+    ).toEqual(["+9"]);
   });
 
   it("keeps a free-form reply available only inside 24 hours of the last inbound message", () => {

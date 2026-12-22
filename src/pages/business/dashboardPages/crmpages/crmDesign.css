@@ -144,6 +144,21 @@
   text-transform: uppercase;
 }
 
+.crm-tab-count {
+  min-width: 18px;
+  padding: 1px 6px;
+  background: #2541f5;
+  color: #fff;
+  font-size: 10px;
+  font-weight: 800;
+  line-height: 16px;
+  text-align: center;
+}
+
+.crm-whatsapp-embed .wa-inbox {
+  min-height: min(72vh, 820px);
+}
+
 .crm-leads {
   display: flex;
   flex-direction: column;

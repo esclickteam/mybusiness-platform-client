@@ -20,7 +20,9 @@ import {
   UserRound,
   Wallet,
 } from "lucide-react";
+import { Link } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
+import { crmWhatsAppPath, externalWhatsAppHref } from "./crmWhatsApp";
 import { useTranslation } from "react-i18next";
 import { isGuidedDemoActive } from "@/guidedDemo/sessionStore";
 import type { TFunction } from "i18next";
@@ -354,15 +356,27 @@ export default function CRMClientDossier({
               {statusLabel}
             </span>
 
-            {whatsappPhone && (
-              <a
-                href={`https://wa.me/${whatsappPhone}`}
-                target="_blank"
-                rel="noreferrer"
+            {whatsappPhone && businessId && (
+              <Link
+                to={crmWhatsAppPath(businessId, {
+                  phone: client.phone,
+                  clientId: client._id,
+                  leadId: client.leadId,
+                })}
                 className="inline-flex h-10 items-center gap-2 rounded-xl bg-sky-50 px-3 text-sm font-black text-sky-700 ring-1 ring-sky-100 transition hover:bg-sky-100"
               >
                 <MessageCircle className="h-4 w-4" />
                 <span className="hidden sm:inline">{t("crm.common.whatsapp")}</span>
+              </Link>
+            )}
+            {whatsappPhone && (
+              <a
+                href={externalWhatsAppHref(whatsappPhone)}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex h-10 items-center gap-2 rounded-xl bg-white px-3 text-sm font-black text-slate-500 ring-1 ring-slate-200 transition hover:bg-slate-50"
+              >
+                <span className="hidden sm:inline">{t("crm.whatsapp.openExternal")}</span>
               </a>
             )}
 
@@ -585,6 +599,9 @@ export default function CRMClientDossier({
                 emDash={emDash}
                 whatsappPhone={whatsappPhone}
                 phone={client.phone}
+                businessId={businessId}
+                clientId={client._id}
+                leadId={client.leadId}
               />
             )}
 
@@ -1193,6 +1210,9 @@ function CommunicationPanel({
   emDash,
   whatsappPhone,
   phone,
+  businessId,
+  clientId,
+  leadId,
 }: {
   messages: unknown[];
   loading: boolean;
@@ -1200,6 +1220,9 @@ function CommunicationPanel({
   emDash: string;
   whatsappPhone: string;
   phone?: string;
+  businessId?: string;
+  clientId?: string;
+  leadId?: string;
 }) {
   const { t } = useTranslation();
 
@@ -1215,15 +1238,27 @@ function CommunicationPanel({
           </p>
         </div>
         <div className="flex gap-2">
-          {whatsappPhone && (
-            <a
-              href={`https://wa.me/${whatsappPhone}`}
-              target="_blank"
-              rel="noreferrer"
+          {whatsappPhone && businessId && (
+            <Link
+              to={crmWhatsAppPath(businessId, {
+                phone,
+                clientId,
+                leadId,
+              })}
               className="inline-flex h-10 items-center gap-2 rounded-xl bg-sky-50 px-3 text-sm font-black text-sky-700 ring-1 ring-sky-100"
             >
               <MessageCircle className="h-4 w-4" />
               {t("crm.common.whatsapp")}
+            </Link>
+          )}
+          {whatsappPhone && (
+            <a
+              href={externalWhatsAppHref(whatsappPhone)}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex h-10 items-center gap-2 rounded-xl bg-white px-3 text-sm font-black text-slate-500 ring-1 ring-slate-200"
+            >
+              {t("crm.whatsapp.openExternal")}
             </a>
           )}
           {phone && (

@@ -1,10 +1,16 @@
 import type { InboxSalesAutomation, WhatsAppConversation } from "../../../../api/whatsappApi";
 
-export type InboxListFilter = "all" | "unread" | "leads" | "customers";
+export type InboxListFilter = "all" | "unread" | "leads" | "customers" | "assigned";
 
 export function conversationUnreadCount(
-  conversation: Pick<WhatsAppConversation, "unreadCount" | "lastDirection">
+  conversation: Pick<
+    WhatsAppConversation,
+    "agentUnreadCount" | "unreadCount" | "lastDirection"
+  >
 ) {
+  if (typeof conversation.agentUnreadCount === "number") {
+    return conversation.agentUnreadCount;
+  }
   if (typeof conversation.unreadCount === "number") return conversation.unreadCount;
   return conversation.lastDirection === "inbound" ? 1 : 0;
 }
@@ -41,13 +47,19 @@ export function inboxSalesActions(conversation?: Pick<WhatsAppConversation, "sal
 export function filterInboxConversations(
   conversations: WhatsAppConversation[],
   filter: InboxListFilter,
-  query: string
+  query: string,
+  currentUserId?: string
 ) {
   const needle = query.trim().toLowerCase();
   return conversations.filter((conversation) => {
     if (filter === "unread" && conversationUnreadCount(conversation) < 1) return false;
     if (filter === "leads" && !conversation.leadId) return false;
     if (filter === "customers" && !conversation.crmClientId) return false;
+    if (filter === "assigned") {
+      if (!currentUserId || String(conversation.assignedToUserId || "") !== String(currentUserId)) {
+        return false;
+      }
+    }
     if (!needle) return true;
     const haystack = `${conversation.recipientName || ""} ${conversation.phone || ""} ${conversation.lastBody || ""}`.toLowerCase();
     return haystack.includes(needle);
