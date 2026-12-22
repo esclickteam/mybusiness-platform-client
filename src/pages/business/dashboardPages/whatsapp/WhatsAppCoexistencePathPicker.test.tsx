@@ -13,9 +13,23 @@ const copy = {
 };
 
 describe("WhatsAppCoexistencePathPicker", () => {
-  it("lets the user pick Coexistence and shows the limits", () => {
+  it("lists Coexistence first and lets the user pick Cloud API", () => {
     const onChange = vi.fn();
     const { rerender } = render(
+      <WhatsAppCoexistencePathPicker
+        path="coexistence"
+        onChange={onChange}
+        copy={copy}
+      />
+    );
+    const cards = screen.getAllByRole("button");
+    expect(cards[0].textContent).toMatch(/Number already on WhatsApp Business/i);
+    fireEvent.click(
+      screen.getByRole("button", { name: /New or Cloud API number/i })
+    );
+    expect(onChange).toHaveBeenCalledWith("cloud_api");
+    expect(screen.getByText(copy.limitsTitle)).toBeTruthy();
+    rerender(
       <WhatsAppCoexistencePathPicker
         path="cloud_api"
         onChange={onChange}
@@ -23,18 +37,5 @@ describe("WhatsAppCoexistencePathPicker", () => {
       />
     );
     expect(screen.queryByText(copy.limitsTitle)).toBeNull();
-    fireEvent.click(
-      screen.getByRole("button", { name: /Number already on WhatsApp Business/i })
-    );
-    expect(onChange).toHaveBeenCalledWith("coexistence");
-    rerender(
-      <WhatsAppCoexistencePathPicker
-        path="coexistence"
-        onChange={onChange}
-        copy={copy}
-      />
-    );
-    expect(screen.getByText(copy.limitsTitle)).toBeTruthy();
-    expect(screen.getByText(copy.limits[0])).toBeTruthy();
   });
 });

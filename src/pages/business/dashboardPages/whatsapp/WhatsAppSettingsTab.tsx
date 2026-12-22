@@ -15,6 +15,7 @@ import {
 import {
   activateWhatsAppStaging,
   completeWhatsAppEmbeddedSignup,
+  requestWhatsAppCoexistenceImport,
   consumeWhatsAppVoiceOtp,
   discardWhatsAppStaging,
   getWhatsAppVoiceVerificationStatus,
@@ -66,6 +67,7 @@ import {
 } from "./embeddedSignupCoexistence";
 import { resolveEmbeddedSignupMetaApp } from "./embeddedSignupMetaApp";
 import WhatsAppCoexistencePathPicker from "./WhatsAppCoexistencePathPicker";
+import WhatsAppCoexistenceImportCard from "./WhatsAppCoexistenceImportCard";
 import {
   btnPrimary,
   btnSecondary,
@@ -195,7 +197,7 @@ export default function WhatsAppSettingsTab() {
   );
   const [testPhone, setTestPhone] = useState("");
   const [connectionPath, setConnectionPath] =
-    useState<WhatsAppConnectionPath>("cloud_api");
+    useState<WhatsAppConnectionPath>("coexistence");
   const [enteredSignupPhone, setEnteredSignupPhone] = useState("");
   const enteredSignupPhoneRef = useRef("");
   enteredSignupPhoneRef.current = enteredSignupPhone;
@@ -261,6 +263,12 @@ export default function WhatsAppSettingsTab() {
       setLoading(false);
     }
   };
+
+  useEffect(() => {
+    if (connection?.embeddedSignup?.coexistenceEnabled) {
+      setConnectionPath("coexistence");
+    }
+  }, [connection?.embeddedSignup?.coexistenceEnabled]);
 
   useEffect(() => {
     if (visualQa?.connection) {
@@ -1370,20 +1378,46 @@ export default function WhatsAppSettingsTab() {
               </dl>
             </div>
             {coexistenceActive ? (
-              <div className="rounded-xl border border-sky-200 bg-sky-50 px-4 py-3 text-sm text-sky-950">
-                <p className="font-black">
-                  {t("whatsapp.settings.coexistence.connectedTitle")}
-                </p>
-                <p className="mt-1 text-xs font-medium">
-                  {t("whatsapp.settings.coexistence.connectedBody")}
-                </p>
-                <p className="mt-2 text-xs font-semibold" dir="ltr">
-                  {t("whatsapp.settings.coexistence.syncContacts")}:{" "}
-                  {connection?.coexistence?.contactsSyncStatus || "—"}
-                  {" · "}
-                  {t("whatsapp.settings.coexistence.syncHistory")}:{" "}
-                  {connection?.coexistence?.historySyncStatus || "—"}
-                </p>
+              <div className="space-y-3">
+                <div className="rounded-xl border border-sky-200 bg-sky-50 px-4 py-3 text-sm text-sky-950">
+                  <p className="font-black">
+                    {t("whatsapp.settings.coexistence.connectedTitle")}
+                  </p>
+                  <p className="mt-1 text-xs font-medium">
+                    {t("whatsapp.settings.coexistence.connectedBody")}
+                  </p>
+                  <p className="mt-2 text-xs font-semibold" dir="ltr">
+                    {t("whatsapp.settings.coexistence.syncContacts")}:{" "}
+                    {connection?.coexistence?.contactsSyncStatus || "—"}
+                    {" · "}
+                    {t("whatsapp.settings.coexistence.syncHistory")}:{" "}
+                    {connection?.coexistence?.historySyncStatus || "—"}
+                  </p>
+                </div>
+                {connection?.coexistence?.importAvailable ? (
+                  <WhatsAppCoexistenceImportCard
+                    contactsStatus={connection.coexistence.contactsSyncStatus}
+                    historyStatus={connection.coexistence.historySyncStatus}
+                    copy={{
+                      title: t("whatsapp.settings.coexistence.importTitle"),
+                      body: t("whatsapp.settings.coexistence.importBody"),
+                      contacts: t("whatsapp.settings.coexistence.importContacts"),
+                      history: t("whatsapp.settings.coexistence.importHistory"),
+                      approve: t("whatsapp.settings.coexistence.importApprove"),
+                      decline: t("whatsapp.settings.coexistence.importDecline"),
+                      note: t("whatsapp.settings.coexistence.importNote"),
+                      busy: t("whatsapp.settings.coexistence.importBusy"),
+                    }}
+                    onSubmit={async (choice) => {
+                      if (!businessId) return;
+                      const status = await requestWhatsAppCoexistenceImport(
+                        businessId,
+                        choice
+                      );
+                      setConnection(status);
+                    }}
+                  />
+                ) : null}
               </div>
             ) : null}
 
