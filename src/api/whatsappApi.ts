@@ -130,6 +130,7 @@ export type WhatsAppConnection = {
     historyShareErrorCode?: string;
     syncDeadlineAt?: string | null;
     partnerRemovedAt?: string | null;
+    importAvailable?: boolean;
   };
   embeddedSignup?: WhatsAppEmbeddedSignupConfig;
   wabaBillingHealth?: WhatsAppWabaBillingHealth | null;
@@ -926,6 +927,18 @@ export async function completeWhatsAppEmbeddedSignup(
     pending?: WhatsAppPendingConnection | null;
     message?: string;
   } & WhatsAppConnection;
+}
+
+export async function requestWhatsAppCoexistenceImport(
+  businessId: string,
+  payload: { contacts: boolean; history: boolean }
+) {
+  const { data } = await API.post("/whatsapp/coexistence/import", {
+    businessId,
+    contacts: payload.contacts,
+    history: payload.history,
+  });
+  return data as { success: boolean } & WhatsAppConnection;
 }
 
 export type WhatsAppPendingChecklist = {

@@ -27,18 +27,18 @@ export default function WhatsAppCoexistencePathPicker({
     <div className="space-y-3">
       <div className="grid gap-3 sm:grid-cols-2">
         <PathCard
-          selected={path === "cloud_api"}
-          disabled={disabled}
-          title={copy.cloudTitle}
-          body={copy.cloudBody}
-          onSelect={() => onChange("cloud_api")}
-        />
-        <PathCard
           selected={path === "coexistence"}
           disabled={disabled}
           title={copy.appTitle}
           body={copy.appBody}
           onSelect={() => onChange("coexistence")}
+        />
+        <PathCard
+          selected={path === "cloud_api"}
+          disabled={disabled}
+          title={copy.cloudTitle}
+          body={copy.cloudBody}
+          onSelect={() => onChange("cloud_api")}
         />
       </div>
       {path === "coexistence" ? (
