@@ -43,18 +43,21 @@ describe("pricing package locales", () => {
     expect(en.pricing.packages.yearly.note).toContain("{{savings}}");
   });
 
-  it("names Stripe on new checkout notices", () => {
+  it("names Paddle on new Bizuply platform checkout notices", () => {
     for (const locale of Object.keys(catalogs) as Array<keyof typeof catalogs>) {
       const catalog = catalogs[locale] as {
         billingNotice: { subscription: string };
         register: { identity: { checkoutNote: string }; stripeCheckoutNote?: string };
       };
-      expect(catalog.billingNotice.subscription).toContain("Stripe");
+      expect(catalog.billingNotice.subscription).toContain("Paddle");
+      expect(catalog.billingNotice.subscription).not.toContain("Stripe");
       expect(catalog.billingNotice.subscription).not.toContain("Lemon");
-      expect(catalog.register.identity.checkoutNote).toContain("Stripe");
+      expect(catalog.register.identity.checkoutNote).toContain("Paddle");
+      expect(catalog.register.identity.checkoutNote).not.toContain("Stripe");
       expect(catalog.register.identity.checkoutNote).not.toContain("Lemon");
       if (catalog.register.stripeCheckoutNote) {
-        expect(catalog.register.stripeCheckoutNote).toContain("Stripe");
+        expect(catalog.register.stripeCheckoutNote).toContain("Paddle");
+        expect(catalog.register.stripeCheckoutNote).not.toContain("Stripe");
         expect(catalog.register.stripeCheckoutNote).not.toContain("Lemon");
       }
       const publicCheckout = JSON.stringify({

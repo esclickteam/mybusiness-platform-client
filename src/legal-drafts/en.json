@@ -128,7 +128,7 @@
     "s7": {
       "h": "7. Payments, Pricing & Refund Policy",
       "notice": "<strong>⚖️ Legal notice:</strong> This section must be read together with Section 13 “Waiver of Claims, Refunds, and Limitation of Actions,” which further clarifies the User's waiver of any right to claim, dispute, or request refunds for any reason.",
-      "p1": "7.1. Access to a paid Bizuply plan requires an active subscription. Platform subscriptions are paid through Stripe. Stripe is used for some merchant-store payments, and PayPal is used for some store-order confirmations. A payment is subject to the terms of the processor that handles it.",
+      "p1": "7.1. Access to a paid Bizuply plan requires an active subscription. Platform subscriptions are paid through Paddle. Stripe is used for some merchant-store payments, and PayPal is used for some store-order confirmations. A payment is subject to the terms of the processor that handles it.",
       "p2": "7.2. Unless otherwise stated, <strong>all payments are final and non-refundable</strong>. This includes early cancellations, unused service periods, account deactivation, or dissatisfaction with the service. Once a subscription is purchased, it will remain active for the entire purchased period and <strong>cannot be shortened, paused, or refunded</strong>, even if the User decides to stop using the platform or terminates their account.",
       "p3": "7.3. The User acknowledges and agrees that any refund, credit, or adjustment shall be determined solely at the <strong>Company's sole discretion</strong>. Bizuply has no legal or financial obligation to issue refunds under any circumstances. The User expressly waives any right to request chargebacks, open refund claims through payment providers, or demand restitution by any means.",
       "p4": "7.4. In cases of account suspension, restriction, or removal due to a violation of these terms, improper use, abusive conduct, or unlawful activity, the Company reserves the right to <strong>terminate the User's subscription immediately</strong> without prior notice. In such cases, <strong>no refund, credit, or compensation</strong> will be provided for the remainder of the subscription period.",
@@ -328,7 +328,7 @@
       "p2": "We may share data with carefully selected third-party service providers who assist us with:",
       "list": [
         "Application hosting on Railway, the public site on Vercel, the application database on MongoDB, and Redis for cache and queues. The storage region is not recorded in the product repository.",
-        "Platform subscription checkout through Stripe. Stripe is used for some merchant-store payments. PayPal is used for some store-order confirmations.",
+        "Platform subscription checkout through Paddle. Stripe is used for some merchant-store payments. PayPal is used for some store-order confirmations.",
         "Email through Resend. Phone through Twilio when that service is enabled.",
         "Cloudflare Turnstile loads only on a screen that has a site key. This entry does not claim a separate analytics product.",
         "AI features through OpenAI when a key is configured. This entry does not state whether that provider trains on the content."
