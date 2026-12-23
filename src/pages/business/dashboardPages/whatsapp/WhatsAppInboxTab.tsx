@@ -6,7 +6,6 @@ import { toast } from "react-toastify";
 import { demoToastSuccess } from "../../../../guidedDemo/demoToast";
 import { Loader2, Phone, Search, Send, Trash2 } from "lucide-react";
 import { useAuth } from "../../../../context/AuthContext";
-import { getWhatsAppStatus } from "../../../../api/whatsappApi";
 import { getWhatsAppNumberSummary } from "../../../../api/whatsappApiPortal";
 import { useWhatsAppInboxLive } from "../crmpages/useWhatsAppInboxLive";
 import {
@@ -27,11 +26,13 @@ import {
   clearWhatsAppConversation,
   createWhatsAppQuickReply,
   deleteWhatsAppQuickReply,
+  getWhatsAppStatus,
   listWhatsAppConversationMessages,
   listWhatsAppConversations,
   listWhatsAppQuickReplies,
   replyWhatsAppConversation,
   saveWhatsAppConversationDesk,
+  type WhatsAppConnection,
   type WhatsAppConversation,
   type WhatsAppMessageLog,
   type WhatsAppQuickReply,
@@ -41,6 +42,7 @@ import { pauseSalesAutomation, resumeSalesAutomation } from "../../../../api/aut
 import { btnSecondary, cardBase } from "../../../../styles/bizuplyUi";
 import { WhatsAppActionButtons, WhatsAppFormattedBody } from "../../../../utils/whatsappMessageFormat";
 import GuidedDemoSandboxButton from "../../../../guidedDemo/GuidedDemoSandboxButton";
+import WhatsAppCoexistenceStatusCard from "./WhatsAppCoexistenceStatusCard";
 import { isGuidedDemoActive } from "../../../../guidedDemo/sessionStore";
 
 type OutletCtx = { businessId?: string | null };
@@ -91,6 +93,7 @@ export default function WhatsAppInboxTab({
   const [savingDesk, setSavingDesk] = useState(false);
   const [senderNumbers, setSenderNumbers] = useState<SenderNumber[]>([]);
   const [senderPhoneNumberId, setSenderPhoneNumberId] = useState("");
+  const [connection, setConnection] = useState<WhatsAppConnection | null>(null);
   const notePhone = useRef("");
   const selectedPhoneRef = useRef("");
   const currentUserId = String((user as { _id?: string; id?: string } | null)?._id || (user as { id?: string } | null)?.id || "");
@@ -191,6 +194,7 @@ export default function WhatsAppInboxTab({
         if (cancelled) return;
         setAgents(agentRows);
         setQuickReplies(replies);
+        if (status) setConnection(status);
         const extras = (numbers?.numbers || []).map((row) => ({
           phoneNumberId: row.phoneNumberId,
           displayPhoneNumber: row.displayPhoneNumber || row.phoneNumberId,
@@ -415,6 +419,24 @@ export default function WhatsAppInboxTab({
       data-embed={embed}
     >
       <section className="wa-inbox__list">
+        <div className="px-3 pt-3">
+          <WhatsAppCoexistenceStatusCard
+            status={connection?.coexistence}
+            copy={{
+              title: t("whatsapp.settings.coexistence.connectedTitle"),
+              body: t("whatsapp.settings.coexistence.connectedBody"),
+              syncContacts: t("whatsapp.settings.coexistence.syncContacts"),
+              syncHistory: t("whatsapp.settings.coexistence.syncHistory"),
+              conversations: t("whatsapp.settings.coexistence.importedConversations"),
+              contacts: t("whatsapp.settings.coexistence.importedContacts"),
+              messages: t("whatsapp.settings.coexistence.importedMessages"),
+              echoes: t("whatsapp.settings.coexistence.echoMessages"),
+              unmatched: t("whatsapp.settings.coexistence.unmatchedNote"),
+              webhook: t("whatsapp.settings.coexistence.lastWebhook"),
+              permissionHint: t("whatsapp.settings.coexistence.permissionHint"),
+            }}
+          />
+        </div>
         <label className="wa-inbox__search">
           <Search size={15} />
           <input

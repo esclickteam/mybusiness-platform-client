@@ -127,9 +127,17 @@ export type WhatsAppConnection = {
     finishEvent?: string;
     contactsSyncStatus?: string;
     historySyncStatus?: string;
+    contactsSyncError?: string;
+    historySyncError?: string;
     historyShareErrorCode?: string;
     syncDeadlineAt?: string | null;
     partnerRemovedAt?: string | null;
+    lastWebhookAt?: string | null;
+    lastWebhookEventType?: string;
+    importedMessages?: number;
+    importedConversations?: number;
+    importedContacts?: number;
+    echoMessages?: number;
     importAvailable?: boolean;
   };
   embeddedSignup?: WhatsAppEmbeddedSignupConfig;
