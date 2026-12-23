@@ -68,6 +68,7 @@ import {
 import { resolveEmbeddedSignupMetaApp } from "./embeddedSignupMetaApp";
 import WhatsAppCoexistencePathPicker from "./WhatsAppCoexistencePathPicker";
 import WhatsAppCoexistenceImportCard from "./WhatsAppCoexistenceImportCard";
+import WhatsAppCoexistenceStatusCard from "./WhatsAppCoexistenceStatusCard";
 import {
   btnPrimary,
   btnSecondary,
@@ -1377,23 +1378,24 @@ export default function WhatsAppSettingsTab() {
                 </div>
               </dl>
             </div>
-            {coexistenceActive ? (
+            {coexistenceActive || connection?.coexistence?.contactsSyncStatus || connection?.coexistence?.historySyncStatus ? (
               <div className="space-y-3">
-                <div className="rounded-xl border border-sky-200 bg-sky-50 px-4 py-3 text-sm text-sky-950">
-                  <p className="font-black">
-                    {t("whatsapp.settings.coexistence.connectedTitle")}
-                  </p>
-                  <p className="mt-1 text-xs font-medium">
-                    {t("whatsapp.settings.coexistence.connectedBody")}
-                  </p>
-                  <p className="mt-2 text-xs font-semibold" dir="ltr">
-                    {t("whatsapp.settings.coexistence.syncContacts")}:{" "}
-                    {connection?.coexistence?.contactsSyncStatus || "—"}
-                    {" · "}
-                    {t("whatsapp.settings.coexistence.syncHistory")}:{" "}
-                    {connection?.coexistence?.historySyncStatus || "—"}
-                  </p>
-                </div>
+                <WhatsAppCoexistenceStatusCard
+                  status={connection?.coexistence}
+                  copy={{
+                    title: t("whatsapp.settings.coexistence.connectedTitle"),
+                    body: t("whatsapp.settings.coexistence.connectedBody"),
+                    syncContacts: t("whatsapp.settings.coexistence.syncContacts"),
+                    syncHistory: t("whatsapp.settings.coexistence.syncHistory"),
+                    conversations: t("whatsapp.settings.coexistence.importedConversations"),
+                    contacts: t("whatsapp.settings.coexistence.importedContacts"),
+                    messages: t("whatsapp.settings.coexistence.importedMessages"),
+                    echoes: t("whatsapp.settings.coexistence.echoMessages"),
+                    unmatched: t("whatsapp.settings.coexistence.unmatchedNote"),
+                    webhook: t("whatsapp.settings.coexistence.lastWebhook"),
+                    permissionHint: t("whatsapp.settings.coexistence.permissionHint"),
+                  }}
+                />
                 {connection?.coexistence?.importAvailable ? (
                   <WhatsAppCoexistenceImportCard
                     contactsStatus={connection.coexistence.contactsSyncStatus}
