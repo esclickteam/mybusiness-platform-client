@@ -72,6 +72,7 @@ const ERROR_KEYS: Record<string, string> = {
   cancelled: "login.oauth.errors.cancelled",
   provider_unavailable: "login.oauth.errors.provider_unavailable",
   provider_error: "login.oauth.errors.provider_error",
+  checkout_failed: "login.oauth.errors.checkout_failed",
   account_disabled: "login.oauth.errors.account_disabled",
   rate_limited: "login.oauth.errors.rate_limited",
   signup_closed: "login.oauth.errors.signup_closed",
