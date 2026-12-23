@@ -152,6 +152,8 @@ describe("marketing crawl files", () => {
     expect(isUnknownMarketingPath("/this-page-does-not-exist-xyz")).toBe(true);
     expect(isUnknownMarketingPath("/crm")).toBe(false);
     expect(isUnknownMarketingPath("/login")).toBe(false);
+    expect(isUnknownMarketingPath("/pay")).toBe(false);
+    expect(isMarketingNoindexPath("/pay")).toBe(true);
     expect(isUnknownMarketingPath("/book/abc")).toBe(false);
     expect(isUnknownMarketingPath("/compliance")).toBe(false);
     expect(isUnknownMarketingPath("/compliance/report/1")).toBe(false);
