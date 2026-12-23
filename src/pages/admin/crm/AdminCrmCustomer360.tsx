@@ -961,6 +961,12 @@ export default function AdminCrmCustomer360() {
             <p>{tabData?.overview?.primaryPlan?.name || "אין חבילה"}</p>
             <p>סטטוס: {tabData?.overview?.summary?.primaryPlanStatus || "—"}</p>
             <p>חיוב הבא: {formatIsraelDate(tabData?.overview?.summary?.nextChargeDate)} · {tabData?.overview?.summary?.nextChargeAmount ?? "—"}</p>
+            {tabData?.overview?.primaryPlan?.billingProvider ? (
+              <p>ספק: {tabData.overview.primaryPlan.billingProvider}</p>
+            ) : null}
+            {tabData?.overview?.primaryPlan?.paddleSubscriptionIdMasked ? (
+              <p>Paddle: {tabData.overview.primaryPlan.paddleSubscriptionIdMasked}</p>
+            ) : null}
           </CrmCard>
           {(tabData?.overview?.addOns || []).length ? (
             <CrmCard>
