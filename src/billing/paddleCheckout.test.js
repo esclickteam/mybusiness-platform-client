@@ -1,32 +1,63 @@
-import test from "node:test";
-import assert from "node:assert/strict";
+import { expect, test } from "vitest";
 import {
+  capturePaddleWaitFromHash,
+  closePaddleOverlay,
+  fetchPaddleSignupStatus,
   initializeSandboxPaddle,
+  rememberPaddleSignupWait,
   languageFromSearch,
   openPaddleCheckoutFromQuery,
   paddleCheckoutCompletedDoesNotGrantAccess,
   paddleOverlayLocale,
   pollPaddleSignupStatus,
   transactionIdFromSearch,
+  waitForPaddleSignupReady,
 } from "./paddleCheckout.js";
 
+test("ready without accessToken is not a login grant", async () => {
+  const granted = await pollPaddleSignupStatus("txn_01abc", {
+    fetchStatus: async () => ({
+      ready: true,
+      session: false,
+      reason: "wait_secret_required",
+    }),
+    maxAttempts: 2,
+    delayMs: 1,
+    sleep: async () => {},
+  });
+  expect(granted.ready).toBe(false);
+  expect(granted.grantedByWebhook).toBe(false);
+});
+
+test("stores wait secret from hash and sends it as a query, never treating txn as a session", async () => {
+  rememberPaddleSignupWait("");
+  capturePaddleWaitFromHash("#pw=wait_secret_1");
+  let called = "";
+  await fetchPaddleSignupStatus("txn_01abc", async (url) => {
+    called = url;
+    return { ready: true, session: false, reason: "wait_secret_required" };
+  });
+  expect(called).toContain("txn=txn_01abc");
+  expect(called).toContain("wait=wait_secret_1");
+});
+
 test("reads _ptxn transaction ids", () => {
-  assert.equal(transactionIdFromSearch("?_ptxn=txn_01abc"), "txn_01abc");
-  assert.equal(transactionIdFromSearch("?foo=1"), "");
-  assert.equal(transactionIdFromSearch("?_ptxn=live_secret"), "");
+  expect(transactionIdFromSearch("?_ptxn=txn_01abc")).toBe("txn_01abc");
+  expect(transactionIdFromSearch("?foo=1")).toBe("");
+  expect(transactionIdFromSearch("?_ptxn=live_secret")).toBe("");
 });
 
 test("reads site language from lng without treating overlay as grant", () => {
-  assert.equal(languageFromSearch("?_ptxn=txn_01abc&lng=he"), "he");
-  assert.equal(paddleOverlayLocale("he"), "en");
-  assert.equal(paddleOverlayLocale("es"), "es");
-  assert.equal(paddleOverlayLocale("ar"), "ar");
-  assert.equal(paddleOverlayLocale("pt-BR"), "pt-BR");
-  assert.equal(paddleCheckoutCompletedDoesNotGrantAccess(), true);
+  expect(languageFromSearch("?_ptxn=txn_01abc&lng=he")).toBe("he");
+  expect(paddleOverlayLocale("he")).toBe("en");
+  expect(paddleOverlayLocale("es")).toBe("es");
+  expect(paddleOverlayLocale("ar")).toBe("ar");
+  expect(paddleOverlayLocale("pt-BR")).toBe("pt-BR");
+  expect(paddleCheckoutCompletedDoesNotGrantAccess()).toBe(true);
 });
 
 test("never treats overlay success as entitlement grant", () => {
-  assert.equal(paddleCheckoutCompletedDoesNotGrantAccess(), true);
+  expect(paddleCheckoutCompletedDoesNotGrantAccess()).toBe(true);
 });
 
 test("refuses live client tokens", async () => {
@@ -39,7 +70,7 @@ test("refuses live client tokens", async () => {
     { enabled: true, environment: "sandbox", clientToken: "live_nope" },
     paddle
   );
-  assert.equal(result, null);
+  expect(result).toBe(null);
 });
 
 test("initializes sandbox and opens checkout from _ptxn without granting", async () => {
@@ -47,7 +78,10 @@ test("initializes sandbox and opens checkout from _ptxn without granting", async
   const paddle = {
     Environment: { set(v) { calls.push(["env", v]); } },
     Initialize(cfg) { calls.push(["init", cfg.token, cfg.checkout.settings.locale]); },
-    Checkout: { open(cfg) { calls.push(["open", cfg.transactionId, cfg.settings.locale]); } },
+    Checkout: {
+      open(cfg) { calls.push(["open", cfg.transactionId, cfg.settings.locale]); },
+      close() { calls.push(["close"]); },
+    },
   };
   const result = await openPaddleCheckoutFromQuery("?_ptxn=txn_01pay&lng=he", {
     fetchConfig: async () => ({
@@ -57,23 +91,29 @@ test("initializes sandbox and opens checkout from _ptxn without granting", async
     }),
     paddleImpl: paddle,
   });
-  assert.deepEqual(calls, [
+  expect(calls).toEqual([
     ["env", "sandbox"],
     ["init", "test_staging", "en"],
     ["open", "txn_01pay", "en"],
   ]);
-  assert.equal(result.granted, false);
-  assert.equal(result.opened, true);
+  expect(result.granted).toBe(false);
+  expect(result.opened).toBe(true);
 });
 
 test("overlay completed callback does not grant and poll waits for webhook token", async () => {
   let overlay = null;
+  let closed = 0;
   const paddle = {
     Environment: { set() {} },
     Initialize(cfg) {
       overlay = cfg.eventCallback;
     },
-    Checkout: { open() {} },
+    Checkout: {
+      open() {},
+      close() {
+        closed += 1;
+      },
+    },
   };
   const opened = await openPaddleCheckoutFromQuery("?_ptxn=txn_01pay", {
     fetchConfig: async () => ({
@@ -83,19 +123,21 @@ test("overlay completed callback does not grant and poll waits for webhook token
     }),
     paddleImpl: paddle,
     onOverlayCompleted: (payload) => {
-      assert.equal(payload.granted, false);
+      expect(payload.granted).toBe(false);
     },
   });
-  assert.equal(opened.granted, false);
+  expect(opened.granted).toBe(false);
   overlay({ name: "checkout.completed" });
+  expect(closed).toBe(1);
+  expect(closePaddleOverlay(paddle)).toBe(true);
   const pending = await pollPaddleSignupStatus("txn_01pay", {
     fetchStatus: async () => ({ ready: false, awaitingWebhook: true }),
     maxAttempts: 2,
     delayMs: 1,
     sleep: async () => {},
   });
-  assert.equal(pending.ready, false);
-  assert.equal(pending.grantedByWebhook, false);
+  expect(pending.ready).toBe(false);
+  expect(pending.grantedByWebhook).toBe(false);
   const paid = await pollPaddleSignupStatus("txn_01pay", {
     fetchStatus: async () => ({
       ready: true,
@@ -107,6 +149,20 @@ test("overlay completed callback does not grant and poll waits for webhook token
     delayMs: 1,
     sleep: async () => {},
   });
-  assert.equal(paid.grantedByWebhook, true);
-  assert.equal(paid.ready, true);
+  expect(paid.grantedByWebhook).toBe(true);
+  expect(paid.ready).toBe(true);
+  const recovered = await waitForPaddleSignupReady("txn_01pay", {
+    fetchStatus: async () => ({
+      ready: true,
+      accessToken: "tok",
+      user: { _id: "u1", hasAccess: true, billingProvider: "paddle" },
+      next: "/business/b1/dashboard",
+    }),
+    firstDelayMs: 1,
+    laterDelayMs: 1,
+    maxMs: 50,
+    sleep: async () => {},
+  });
+  expect(recovered.ready).toBe(true);
+  expect(recovered.grantedByWebhook).toBe(true);
 });

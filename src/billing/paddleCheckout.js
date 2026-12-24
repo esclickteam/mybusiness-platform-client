@@ -13,6 +13,35 @@ export function languageFromSearch(search) {
   return String(params.get("lng") || "").trim();
 }
 
+const PADDLE_WAIT_STORAGE = "bizuply_paddle_signup_wait";
+
+export function rememberPaddleSignupWait(token) {
+  const value = String(token || "").trim();
+  if (!value || typeof sessionStorage === "undefined") return;
+  try {
+    sessionStorage.setItem(PADDLE_WAIT_STORAGE, value);
+  } catch {
+    /* private mode */
+  }
+}
+
+export function readPaddleSignupWait() {
+  try {
+    return String(sessionStorage.getItem(PADDLE_WAIT_STORAGE) || "").trim();
+  } catch {
+    return "";
+  }
+}
+
+export function capturePaddleWaitFromHash(hash) {
+  const raw = String(hash || "").replace(/^#/, "");
+  if (!raw) return "";
+  const params = new URLSearchParams(raw);
+  const token = String(params.get("pw") || "").trim();
+  if (token) rememberPaddleSignupWait(token);
+  return token;
+}
+
 /** Paddle overlay locales. Hebrew is not in Paddle.js; keep the Bizuply page in he. */
 export function paddleOverlayLocale(language) {
   const lang = String(language || "").trim();
@@ -81,19 +110,37 @@ export async function fetchPaddleJsConfig(fetcher) {
 export async function fetchPaddleSignupStatus(txn, fetcher) {
   const id = String(txn || "").trim();
   if (!id.startsWith("txn_")) return { ready: false, reason: "bad_txn" };
+  const wait = readPaddleSignupWait();
+  const qs = new URLSearchParams({ txn: id });
+  if (wait) qs.set("wait", wait);
+  const init = { credentials: "include" };
   const fn =
     fetcher ||
-    ((url) =>
-      fetch(url, { credentials: "include" }).then((res) => {
+    ((url, opts) =>
+      fetch(url, opts).then((res) => {
         if (!res.ok) throw new Error("paddle_status_failed");
         return res.json();
       }));
-  return fn(paddleApiUrl(`/paddle/signup-status?txn=${encodeURIComponent(id)}`));
+  return fn(paddleApiUrl(`/paddle/signup-status?${qs.toString()}`), init);
+}
+
+export function closePaddleOverlay(paddleImpl) {
+  try {
+    const Paddle =
+      paddleImpl || (typeof window !== "undefined" ? window.Paddle : null);
+    if (Paddle && Paddle.Checkout && typeof Paddle.Checkout.close === "function") {
+      Paddle.Checkout.close();
+      return true;
+    }
+  } catch {
+    /* overlay close is best-effort */
+  }
+  return false;
 }
 
 export async function pollPaddleSignupStatus(
   txn,
-  { fetchStatus, maxAttempts = 40, delayMs = 1500, sleep = (ms) => new Promise((r) => setTimeout(r, ms)) } = {}
+  { fetchStatus, maxAttempts = 45, delayMs = 1500, sleep = (ms) => new Promise((r) => setTimeout(r, ms)) } = {}
 ) {
   for (let i = 0; i < maxAttempts; i++) {
     const data = await fetchPaddleSignupStatus(txn, fetchStatus);
@@ -103,6 +150,40 @@ export async function pollPaddleSignupStatus(
     if (i < maxAttempts - 1) await sleep(delayMs);
   }
   return { ready: false, grantedByWebhook: false };
+}
+
+export async function waitForPaddleSignupReady(
+  txn,
+  {
+    fetchStatus = undefined,
+    sleep = (ms) => new Promise((r) => setTimeout(r, ms)),
+    signal = null,
+    firstWave = 45,
+    firstDelayMs = 1500,
+    laterDelayMs = 3000,
+    maxMs = 8 * 60 * 1000,
+    onTick = undefined,
+  } = {}
+) {
+  const started = Date.now();
+  let i = 0;
+  while (Date.now() - started < maxMs) {
+    if (signal && signal.aborted) return { ready: false, aborted: true, grantedByWebhook: false };
+    let data;
+    try {
+      data = await fetchPaddleSignupStatus(txn, fetchStatus);
+    } catch {
+      data = { ready: false, reason: "status_failed" };
+    }
+    if (typeof onTick === "function") onTick({ attempt: i, delayed: i >= firstWave, data });
+    if (data && data.ready === true && data.accessToken) {
+      return { ...data, grantedByWebhook: true };
+    }
+    i += 1;
+    const delay = i < firstWave ? firstDelayMs : laterDelayMs;
+    await sleep(delay);
+  }
+  return { ready: false, grantedByWebhook: false, timedOut: true };
 }
 
 export async function initializeSandboxPaddle(config, paddleImpl, { language, onOverlayCompleted } = {}) {
@@ -120,6 +201,7 @@ export async function initializeSandboxPaddle(config, paddleImpl, { language, on
     eventCallback(event) {
       const name = String((event && (event.name || event.event || event.type)) || "");
       if (name === "checkout.completed" || name === "checkout.payment.completed") {
+        closePaddleOverlay(Paddle);
         if (typeof onOverlayCompleted === "function") {
           onOverlayCompleted({ granted: false, event: name });
         }
