@@ -3,13 +3,17 @@ import { useNavigate, useSearchParams } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { useLocaleDir } from "../hooks/useLocaleDir";
 import { useAuth } from "../context/AuthContext";
+import BizuplyLoader from "../components/ui/BizuplyLoader";
 import {
+  closePaddleOverlay,
   languageFromSearch,
   openPaddleCheckoutFromQuery,
   paddleCheckoutCompletedDoesNotGrantAccess,
-  pollPaddleSignupStatus,
   transactionIdFromSearch,
+  waitForPaddleSignupReady,
 } from "../billing/paddleCheckout";
+
+type PayStatus = "loading" | "open" | "confirming" | "delayed" | "error";
 
 export default function PaddlePayPage() {
   const { t, i18n } = useTranslation();
@@ -23,13 +27,17 @@ export default function PaddlePayPage() {
       opts?: { skipRedirect?: boolean }
     ) => void;
   };
-  const [status, setStatus] = useState<"loading" | "open" | "confirming" | "error">("loading");
-  const polling = useRef(false);
+  const [status, setStatus] = useState<PayStatus>("loading");
   const loginRef = useRef(loginWithToken);
-  loginRef.current = loginWithToken;
+  const paddleRef = useRef<unknown>(null);
   const successHint = params.get("paddle") === "success";
   const txn = transactionIdFromSearch(params.toString());
   const lng = languageFromSearch(params.toString());
+  const waiting = status === "confirming" || status === "delayed" || successHint;
+
+  useEffect(() => {
+    loginRef.current = loginWithToken;
+  }, [loginWithToken]);
 
   useEffect(() => {
     if (lng && lng !== i18n.language) {
@@ -39,16 +47,21 @@ export default function PaddlePayPage() {
 
   useEffect(() => {
     let cancelled = false;
+    const signal = { aborted: false };
 
-    const finishFromWebhook = async () => {
-      if (!txn || polling.current) return;
-      polling.current = true;
-      setStatus("confirming");
-      const result = await pollPaddleSignupStatus(txn);
+    const finishFromServer = async () => {
+      if (!txn) return;
+      const result = await waitForPaddleSignupReady(txn, {
+        signal,
+        onTick: ({ delayed }) => {
+          if (cancelled) return;
+          setStatus(delayed ? "delayed" : "confirming");
+        },
+      });
       if (cancelled) return;
+      closePaddleOverlay(paddleRef.current);
       if (!result.ready || !result.accessToken || !result.user) {
-        polling.current = false;
-        setStatus("confirming");
+        setStatus("delayed");
         return;
       }
       if (!paddleCheckoutCompletedDoesNotGrantAccess()) return;
@@ -62,51 +75,90 @@ export default function PaddlePayPage() {
       try {
         const result = await openPaddleCheckoutFromQuery(window.location.search, {
           onOverlayCompleted: () => {
-            void finishFromWebhook();
+            closePaddleOverlay(paddleRef.current);
+            if (!cancelled) setStatus("confirming");
           },
         });
+        paddleRef.current =
+          typeof window !== "undefined"
+            ? (window as Window & { Paddle?: unknown }).Paddle
+            : result;
         if (cancelled) return;
-        if (successHint) {
-          setStatus("confirming");
-          void finishFromWebhook();
+        if (!txn) {
+          setStatus(result.opened ? "open" : "open");
           return;
         }
-        setStatus(result.opened ? "open" : "open");
+        setStatus(successHint ? "confirming" : "open");
+        void finishFromServer();
       } catch {
         if (!cancelled) setStatus("error");
       }
     })();
     return () => {
       cancelled = true;
+      signal.aborted = true;
     };
   }, [successHint, txn, navigate]);
 
-  const confirming = status === "confirming" || successHint;
+  const titleKey = status === "delayed" ? "billing.paddle.delayedTitle" : waiting
+    ? "billing.paddle.confirmingTitle"
+    : "billing.paddle.checkoutTitle";
+  const bodyKey = status === "delayed" ? "billing.paddle.delayedBody" : waiting
+    ? "billing.paddle.confirmingBody"
+    : "billing.paddle.checkoutBody";
+  const step = status === "delayed" ? 2 : waiting ? 1 : 0;
 
   return (
-    <main dir={dir} className="mx-auto min-h-[70vh] max-w-xl px-6 py-16 text-center">
-      <h1 className="text-2xl font-black text-slate-800">
-        {confirming
-          ? t("billing.paddle.confirmingTitle", "Confirming your payment")
-          : t("billing.paddle.checkoutTitle", "Complete your Bizuply payment")}
-      </h1>
-      <p className="mt-3 text-sm leading-6 text-slate-500">
-        {confirming
-          ? t(
-              "billing.paddle.confirmingBody",
-              "We open access only after Paddle confirms the payment on the server. This page does not unlock the account by itself."
-            )
-          : t(
-              "billing.paddle.checkoutBody",
-              "The secure Paddle checkout opens on this page. Access is granted after the payment is verified — not when this URL loads."
-            )}
-      </p>
-      {status === "error" ? (
-        <p className="mt-6 text-sm font-bold text-rose-600">
-          {t("billing.paddle.unavailable", "Checkout is not available right now.")}
+    <main
+      dir={dir}
+      className="relative mx-auto flex min-h-[80vh] max-w-lg flex-col items-center justify-center px-6 py-16 text-center"
+    >
+      <div className="w-full rounded-[28px] border border-white/70 bg-white p-8 shadow-[0_30px_80px_rgba(15,23,42,0.16)]">
+        <p className="text-[11px] font-black uppercase tracking-[0.18em] text-violet-600">
+          {t("billing.paddle.badge", "Bizuply")}
         </p>
-      ) : null}
-      {txn ? <p className="mt-6 break-all text-xs text-slate-400">{txn}</p> : null}
+        <div className="mt-6 flex justify-center">
+          <BizuplyLoader size="lg" compact label="" />
+        </div>
+        <h1 className="mt-6 text-2xl font-black tracking-tight text-slate-900">
+          {t(titleKey)}
+        </h1>
+        <p className="mt-3 text-sm font-semibold leading-6 text-slate-600">
+          {t(bodyKey)}
+        </p>
+        <ol className="mt-8 space-y-3 text-start text-sm font-semibold text-slate-600">
+          {[
+            t("billing.paddle.stepPaid"),
+            t("billing.paddle.stepVerify"),
+            t("billing.paddle.stepAccount"),
+            t("billing.paddle.stepRedirect"),
+          ].map((label, index) => (
+            <li key={label} className="flex items-center gap-3">
+              <span
+                className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-[11px] font-black ${
+                  index <= step
+                    ? "bg-violet-600 text-white"
+                    : "bg-slate-100 text-slate-400"
+                }`}
+              >
+                {index + 1}
+              </span>
+              <span className={index <= step ? "text-slate-800" : ""}>{label}</span>
+            </li>
+          ))}
+        </ol>
+        <div className="mt-8 h-1.5 overflow-hidden rounded-full bg-slate-100">
+          <div
+            className="h-full rounded-full bg-violet-600 transition-all duration-500"
+            style={{ width: `${Math.min(92, 18 + step * 22)}%` }}
+          />
+        </div>
+        {status === "error" ? (
+          <p className="mt-6 text-sm font-bold text-rose-600">
+            {t("billing.paddle.unavailable")}
+          </p>
+        ) : null}
+      </div>
     </main>
   );
 }

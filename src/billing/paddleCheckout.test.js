@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {
+  closePaddleOverlay,
   initializeSandboxPaddle,
   languageFromSearch,
   openPaddleCheckoutFromQuery,
@@ -8,6 +9,7 @@ import {
   paddleOverlayLocale,
   pollPaddleSignupStatus,
   transactionIdFromSearch,
+  waitForPaddleSignupReady,
 } from "./paddleCheckout.js";
 
 test("reads _ptxn transaction ids", () => {
@@ -47,7 +49,10 @@ test("initializes sandbox and opens checkout from _ptxn without granting", async
   const paddle = {
     Environment: { set(v) { calls.push(["env", v]); } },
     Initialize(cfg) { calls.push(["init", cfg.token, cfg.checkout.settings.locale]); },
-    Checkout: { open(cfg) { calls.push(["open", cfg.transactionId, cfg.settings.locale]); } },
+    Checkout: {
+      open(cfg) { calls.push(["open", cfg.transactionId, cfg.settings.locale]); },
+      close() { calls.push(["close"]); },
+    },
   };
   const result = await openPaddleCheckoutFromQuery("?_ptxn=txn_01pay&lng=he", {
     fetchConfig: async () => ({
@@ -68,12 +73,18 @@ test("initializes sandbox and opens checkout from _ptxn without granting", async
 
 test("overlay completed callback does not grant and poll waits for webhook token", async () => {
   let overlay = null;
+  let closed = 0;
   const paddle = {
     Environment: { set() {} },
     Initialize(cfg) {
       overlay = cfg.eventCallback;
     },
-    Checkout: { open() {} },
+    Checkout: {
+      open() {},
+      close() {
+        closed += 1;
+      },
+    },
   };
   const opened = await openPaddleCheckoutFromQuery("?_ptxn=txn_01pay", {
     fetchConfig: async () => ({
@@ -88,6 +99,8 @@ test("overlay completed callback does not grant and poll waits for webhook token
   });
   assert.equal(opened.granted, false);
   overlay({ name: "checkout.completed" });
+  assert.equal(closed, 1);
+  assert.equal(closePaddleOverlay(paddle), true);
   const pending = await pollPaddleSignupStatus("txn_01pay", {
     fetchStatus: async () => ({ ready: false, awaitingWebhook: true }),
     maxAttempts: 2,
@@ -109,4 +122,18 @@ test("overlay completed callback does not grant and poll waits for webhook token
   });
   assert.equal(paid.grantedByWebhook, true);
   assert.equal(paid.ready, true);
+  const recovered = await waitForPaddleSignupReady("txn_01pay", {
+    fetchStatus: async () => ({
+      ready: true,
+      accessToken: "tok",
+      user: { _id: "u1", hasAccess: true, billingProvider: "paddle" },
+      next: "/business/b1/dashboard",
+    }),
+    firstDelayMs: 1,
+    laterDelayMs: 1,
+    maxMs: 50,
+    sleep: async () => {},
+  });
+  assert.equal(recovered.ready, true);
+  assert.equal(recovered.grantedByWebhook, true);
 });
