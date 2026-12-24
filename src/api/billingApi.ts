@@ -28,6 +28,7 @@ export type BillingOverview = {
     nextBillingDate: string | null;
     cancelAtPeriodEnd: boolean;
     cancelScheduledAt: string | null;
+    billingProvider?: string | null;
     stripeSubscriptionIdMasked: string | null;
     actions: {
       canCancelRenewal: boolean;

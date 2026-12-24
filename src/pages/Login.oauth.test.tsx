@@ -174,6 +174,39 @@ describe("Bizuply social login", () => {
     expect(apiGet).toHaveBeenCalledWith("/auth/me", expect.any(Object));
   });
 
+  it("does not send a paid Paddle subscriber to /he/pricing after Google login", async () => {
+    refreshAccessTokenOnce.mockResolvedValue("access-1");
+    apiGet.mockImplementation(async (url: string) => {
+      if (url === "/auth/oauth/providers") return { data: { providers: ["google", "microsoft"] } };
+      if (url === "/auth/me") {
+        return {
+          data: {
+            role: "business",
+            businessId: "b1",
+            hasPaid: true,
+            paymentStatus: "none",
+            billingProvider: "paddle",
+            subscriptionPlan: "monthly",
+            subscriptionStatus: "active",
+          },
+        };
+      }
+      throw new Error(`unexpected GET ${url}`);
+    });
+    render(
+      <MemoryRouter initialEntries={["/login?oauth=success&redirect=/he/pricing"]}>
+        <Routes>
+          <Route path="/login" element={<Login />} />
+          <Route path="/business/:id/dashboard" element={<div data-testid="dash" />} />
+          <Route path="/he/pricing" element={<div data-testid="pricing" />} />
+          <Route path="/pricing" element={<div data-testid="pricing" />} />
+        </Routes>
+      </MemoryRouter>
+    );
+    expect(await screen.findByTestId("dash")).toBeInTheDocument();
+    expect(screen.queryByTestId("pricing")).not.toBeInTheDocument();
+  });
+
   it("asks for password or email code before linking an existing account", async () => {
     apiPost.mockResolvedValue({ data: { success: true, oauth: "success", cooldownSeconds: 60 } });
     refreshAccessTokenOnce.mockResolvedValue("access-1");

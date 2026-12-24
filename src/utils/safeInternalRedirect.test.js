@@ -336,4 +336,24 @@ describe("postLoginRedirect session helpers", () => {
       ).toBe(expected);
     }
   });
+
+  it("does not send a paid Paddle subscriber back to /pricing after Google login", () => {
+    expect(
+      resolvePostLoginDestination({
+        role: "business",
+        businessId: BIZ,
+        hasAccess: true,
+        subscriptionPlan: "monthly",
+        queryRedirect: "/pricing",
+      })
+    ).toBe(`/business/${BIZ}/dashboard`);
+    expect(
+      resolvePostLoginDestination({
+        role: "business",
+        businessId: BIZ,
+        hasAccess: true,
+        storedRedirect: "/he/pricing",
+      })
+    ).toBe(`/business/${BIZ}/dashboard`);
+  });
 });

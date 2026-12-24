@@ -64,6 +64,10 @@ import {
 } from "../utils/safeInternalRedirect";
 import { isAllowedPluginBillingReturn } from "../utils/pluginBillingReturn";
 import {
+  computeSubscriptionAccess,
+  isPurchaseMarketingPath,
+} from "../utils/subscriptionAccess";
+import {
   businessNoAccessPath,
   isWhatsAppApiPortalDashboardPath,
   isWhatsAppApiPortalUser,
@@ -146,8 +150,8 @@ function normalizeUser(user) {
       user?.earlyBirdUsed !== true
   );
 
-  const hasPaid =
-    user?.paymentStatus === "paid" || user?.paymentStatus === "active";
+  const access = computeSubscriptionAccess(user);
+  const hasPaid = access.hasPaid;
 
   return applyBizuplyWorkspaceOverlay({
     ...user,
@@ -155,7 +159,6 @@ function normalizeUser(user) {
     trialEndsAt,
     trialDaysLeft,
     isTrialEndingToday,
-    paymentStatus: user.paymentStatus,
     isTrialActive,
     isEarlyBirdActive,
 
@@ -167,6 +170,7 @@ function normalizeUser(user) {
       : 0,
 
     hasPaid,
+    paymentStatus: access.paymentStatus || user.paymentStatus,
     subscriptionCancelled: Boolean(user?.subscriptionCancelled),
 
     isSubscriptionValid:
@@ -177,7 +181,7 @@ function normalizeUser(user) {
     subscriptionStatus:
       user.subscriptionStatus || user.status || user.subscriptionPlan || "free",
 
-    hasAccess: isTrialActive || hasPaid || isPendingActivation,
+    hasAccess: access.hasAccess || isTrialActive || hasPaid || isPendingActivation,
   });
 }
 
@@ -234,12 +238,10 @@ function shouldSendToLogin(pathname) {
 function isCheckoutContinuationPath(pathname) {
   const path = String(pathname || "");
   return (
-    path === "/pricing" ||
-    path.startsWith("/pricing/") ||
-    path === "/checkout" ||
-    path.startsWith("/checkout/") ||
+    isPurchaseMarketingPath(path) ||
     path === "/register" ||
-    path.startsWith("/register/")
+    path.startsWith("/register/") ||
+    /^\/(he|es|ar|pt-br)\/register(?:\/|$)/i.test(path)
   );
 }
 
@@ -1114,11 +1116,15 @@ export function AuthProvider({ children }) {
             pendingDeepLink === "/checkout" ||
             isCheckoutContinuationPath(location.pathname)
           ) {
-            const dest = consumePostLoginRedirect() || pendingDeepLink;
-            if (dest) {
-              navigate(dest, { replace: true });
+            if (freshUser.hasAccess) {
+              consumePostLoginRedirect();
+            } else {
+              const dest = consumePostLoginRedirect() || pendingDeepLink;
+              if (dest) {
+                navigate(dest, { replace: true });
+              }
+              return;
             }
-            return;
           }
 
           if (
@@ -1155,14 +1161,18 @@ export function AuthProvider({ children }) {
         }
 
         if (pendingDeepLink) {
-          if (isCheckoutContinuationPath(location.pathname) || isRegisterPath(location.pathname)) {
+          const unpaidCheckoutStay =
+            !freshUser.hasAccess &&
+            (isCheckoutContinuationPath(location.pathname) ||
+              isRegisterPath(location.pathname));
+          if (unpaidCheckoutStay) {
             // Stay on register / pricing / checkout. A leftover demo dashboard
             // deep-link must not reopen the sandbox over a sales join URL.
           } else if (!isCompatibleRedirect(freshUser.role, pendingDeepLink)) {
             clearPostLoginRedirect();
           } else {
             const savedRedirect = consumePostLoginRedirect() || pendingDeepLink;
-            const isPricing = savedRedirect === "/pricing";
+            const isPricing = isPurchaseMarketingPath(savedRedirect);
             // A portal page reopened with its own query (e.g. the Lemon checkout
             // return) must keep that query instead of replaying the bare link.
             const alreadyOnPortalPage =
@@ -1177,9 +1187,10 @@ export function AuthProvider({ children }) {
                   savedRedirect,
                 { replace: true }
               );
+              return;
             }
-
-            return;
+            if (alreadyOnPortalPage) return;
+            // Paid users with a leftover /pricing deep-link continue to dashboard.
           }
         }
 
