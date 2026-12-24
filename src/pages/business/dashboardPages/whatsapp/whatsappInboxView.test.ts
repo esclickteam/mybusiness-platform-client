@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { conversationInitials, conversationSessionOpen, conversationUnreadCount, filterInboxConversations, inboxSalesActions } from "./whatsappInboxView";
+import { conversationInitials, conversationSessionOpen, conversationUnreadCount, filterInboxConversations, inboxReplyErrorMessage, inboxSalesActions } from "./whatsappInboxView";
 import type { WhatsAppConversation } from "../../../../api/whatsappApi";
 
 const rows: WhatsAppConversation[] = [
@@ -39,6 +39,29 @@ describe("whatsapp inbox view", () => {
         "u1"
       ).map((row) => row.phone)
     ).toEqual(["+9"]);
+  });
+
+  it("shows the Meta Graph send error instead of a generic inbox failure", () => {
+    expect(
+      inboxReplyErrorMessage(
+        {
+          response: {
+            data: {
+              code: "META_ACCESS_DENIED",
+              error:
+                "Meta denied Cloud API send: access token or WhatsApp permissions (code 131005). fbtrace ABC",
+            },
+          },
+        },
+        "Failed to send reply"
+      )
+    ).toMatch(/131005/);
+    expect(
+      inboxReplyErrorMessage(
+        { response: { data: { code: "SESSION_CLOSED", error: "window" } } },
+        "Failed to send reply"
+      )
+    ).toBe("Failed to send reply");
   });
 
   it("keeps a free-form reply available only inside 24 hours of the last inbound message", () => {
