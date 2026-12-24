@@ -5,6 +5,7 @@ import { useLocaleDir } from "../hooks/useLocaleDir";
 import { useAuth } from "../context/AuthContext";
 import BizuplyLoader from "../components/ui/BizuplyLoader";
 import {
+  capturePaddleWaitFromHash,
   closePaddleOverlay,
   languageFromSearch,
   openPaddleCheckoutFromQuery,
@@ -38,6 +39,12 @@ export default function PaddlePayPage() {
   useEffect(() => {
     loginRef.current = loginWithToken;
   }, [loginWithToken]);
+
+  useEffect(() => {
+    if (typeof window !== "undefined") {
+      capturePaddleWaitFromHash(window.location.hash);
+    }
+  }, []);
 
   useEffect(() => {
     if (lng && lng !== i18n.language) {

@@ -1,7 +1,10 @@
 import { expect, test } from "vitest";
 import {
+  capturePaddleWaitFromHash,
   closePaddleOverlay,
+  fetchPaddleSignupStatus,
   initializeSandboxPaddle,
+  rememberPaddleSignupWait,
   languageFromSearch,
   openPaddleCheckoutFromQuery,
   paddleCheckoutCompletedDoesNotGrantAccess,
@@ -10,6 +13,32 @@ import {
   transactionIdFromSearch,
   waitForPaddleSignupReady,
 } from "./paddleCheckout.js";
+
+test("ready without accessToken is not a login grant", async () => {
+  const granted = await pollPaddleSignupStatus("txn_01abc", {
+    fetchStatus: async () => ({
+      ready: true,
+      session: false,
+      reason: "wait_secret_required",
+    }),
+    maxAttempts: 2,
+    delayMs: 1,
+    sleep: async () => {},
+  });
+  expect(granted.ready).toBe(false);
+  expect(granted.grantedByWebhook).toBe(false);
+});
+
+test("stores wait secret from hash and sends it as a header, never treating txn as a session", async () => {
+  rememberPaddleSignupWait("");
+  capturePaddleWaitFromHash("#pw=wait_secret_1");
+  let header = "";
+  await fetchPaddleSignupStatus("txn_01abc", async (url, init) => {
+    header = init && init.headers && init.headers["x-paddle-signup-wait"];
+    return { ready: true, session: false, reason: "wait_secret_required" };
+  });
+  expect(header).toBe("wait_secret_1");
+});
 
 test("reads _ptxn transaction ids", () => {
   expect(transactionIdFromSearch("?_ptxn=txn_01abc")).toBe("txn_01abc");

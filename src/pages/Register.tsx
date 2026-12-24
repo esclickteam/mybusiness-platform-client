@@ -345,11 +345,16 @@ export default function Register() {
     setLoading(true);
     setSocialBusy("otp");
     try {
-      const { data } = await API.post<{ url?: string }>("/auth/signup/email/verify", { code });
+      const { data } = await API.post<{ url?: string; waitToken?: string }>(
+        "/auth/signup/email/verify",
+        { code }
+      );
       if (!data?.url) {
         setError(t("register.checkoutFailed"));
         return;
       }
+      const { rememberPaddleSignupWait } = await import("../billing/paddleCheckout");
+      rememberPaddleSignupWait(data.waitToken);
       if (marketingAllowed() && window.fbq) window.fbq("track", "InitiateCheckout");
       const contentPath = rememberedContentPath();
       if (analyticsAllowed() && contentPath) {

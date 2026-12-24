@@ -156,6 +156,10 @@ export default function Plans() {
         setLoadingPlan(null);
         return;
       }
+      if (data.waitToken) {
+        const { rememberPaddleSignupWait } = await import("../../billing/paddleCheckout");
+        rememberPaddleSignupWait(data.waitToken);
+      }
 
       window.location.href = data.url;
     } catch (err) {
