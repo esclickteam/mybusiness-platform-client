@@ -26,6 +26,20 @@ export function conversationInitials(conversation: Pick<WhatsAppConversation, "r
   return digits.slice(-2) || "?";
 }
 
+export function inboxReplyErrorMessage(
+  error: {
+    response?: { data?: { error?: unknown; code?: string } };
+    message?: string;
+  } | null,
+  fallback: string
+) {
+  const data = error?.response?.data;
+  if (data?.code === "SESSION_CLOSED") return fallback;
+  const fromApi = typeof data?.error === "string" ? data.error.trim() : "";
+  if (fromApi) return fromApi;
+  return fallback;
+}
+
 export function conversationSessionOpen(
   conversation: Pick<WhatsAppConversation, "sessionOpen" | "lastInboundAt">,
   now = Date.now()
