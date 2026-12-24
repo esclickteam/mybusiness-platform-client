@@ -15,6 +15,7 @@ import {
   resolvePostLoginDestination,
   sanitizeInternalRedirect,
 } from "../utils/safeInternalRedirect";
+import { computeSubscriptionAccess } from "../utils/subscriptionAccess";
 import { useTranslation } from "react-i18next";
 import {
   applyLanguageFromUrl,
@@ -203,7 +204,7 @@ function BusinessLogin() {
     const finalRedirect = resolvePostLoginDestination({
       role: loggedInUser?.role,
       businessId: loggedInUser?.businessId,
-      hasAccess: loggedInUser?.hasAccess !== false,
+      hasAccess: computeSubscriptionAccess(loggedInUser).hasAccess,
       accountKind: loggedInUser?.accountKind ?? null,
       enabledModules: loggedInUser?.enabledModules ?? null,
       subscriptionPlan: loggedInUser?.subscriptionPlan ?? null,
@@ -317,7 +318,7 @@ function BusinessLogin() {
     const finalRedirect = resolvePostLoginDestination({
       role: loggedInUser?.role,
       businessId: loggedInUser?.businessId,
-      hasAccess: loggedInUser?.hasAccess !== false,
+      hasAccess: computeSubscriptionAccess(loggedInUser).hasAccess,
       accountKind: loggedInUser?.accountKind ?? null,
       enabledModules: loggedInUser?.enabledModules ?? null,
       subscriptionPlan: loggedInUser?.subscriptionPlan ?? null,

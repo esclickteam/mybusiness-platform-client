@@ -11,6 +11,7 @@ import {
   whatsappApiPortalBillingPath,
   whatsappApiPortalHome,
 } from "./whatsappApiPortal.js";
+import { isPurchaseMarketingPath } from "./subscriptionAccess.js";
 
 export const POST_LOGIN_REDIRECT_KEY = "postLoginRedirect";
 
@@ -219,7 +220,9 @@ export function resolvePostLoginDestination({
 
   if (preferred && isCompatibleRedirect(role, preferred)) {
     const aligned = alignRedirectBusinessId(preferred, businessId) || preferred;
-    if (accountKind === "saas_only") {
+    if (hasAccess && isPurchaseMarketingPath(aligned)) {
+      // Paid platform subscribers must not be sent back to buy another plan.
+    } else if (accountKind === "saas_only") {
       const pathname = String(aligned).split(/[?#]/)[0];
       if (pathname.includes("/dashboard/saas")) return aligned;
     } else {
