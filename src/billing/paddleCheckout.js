@@ -111,10 +111,9 @@ export async function fetchPaddleSignupStatus(txn, fetcher) {
   const id = String(txn || "").trim();
   if (!id.startsWith("txn_")) return { ready: false, reason: "bad_txn" };
   const wait = readPaddleSignupWait();
-  const init = {
-    credentials: "include",
-    headers: wait ? { "x-paddle-signup-wait": wait } : undefined,
-  };
+  const qs = new URLSearchParams({ txn: id });
+  if (wait) qs.set("wait", wait);
+  const init = { credentials: "include" };
   const fn =
     fetcher ||
     ((url, opts) =>
@@ -122,7 +121,7 @@ export async function fetchPaddleSignupStatus(txn, fetcher) {
         if (!res.ok) throw new Error("paddle_status_failed");
         return res.json();
       }));
-  return fn(paddleApiUrl(`/paddle/signup-status?txn=${encodeURIComponent(id)}`), init);
+  return fn(paddleApiUrl(`/paddle/signup-status?${qs.toString()}`), init);
 }
 
 export function closePaddleOverlay(paddleImpl) {
@@ -170,7 +169,12 @@ export async function waitForPaddleSignupReady(
   let i = 0;
   while (Date.now() - started < maxMs) {
     if (signal && signal.aborted) return { ready: false, aborted: true, grantedByWebhook: false };
-    const data = await fetchPaddleSignupStatus(txn, fetchStatus);
+    let data;
+    try {
+      data = await fetchPaddleSignupStatus(txn, fetchStatus);
+    } catch {
+      data = { ready: false, reason: "status_failed" };
+    }
     if (typeof onTick === "function") onTick({ attempt: i, delayed: i >= firstWave, data });
     if (data && data.ready === true && data.accessToken) {
       return { ...data, grantedByWebhook: true };

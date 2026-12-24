@@ -29,15 +29,16 @@ test("ready without accessToken is not a login grant", async () => {
   expect(granted.grantedByWebhook).toBe(false);
 });
 
-test("stores wait secret from hash and sends it as a header, never treating txn as a session", async () => {
+test("stores wait secret from hash and sends it as a query, never treating txn as a session", async () => {
   rememberPaddleSignupWait("");
   capturePaddleWaitFromHash("#pw=wait_secret_1");
-  let header = "";
-  await fetchPaddleSignupStatus("txn_01abc", async (url, init) => {
-    header = init && init.headers && init.headers["x-paddle-signup-wait"];
+  let called = "";
+  await fetchPaddleSignupStatus("txn_01abc", async (url) => {
+    called = url;
     return { ready: true, session: false, reason: "wait_secret_required" };
   });
-  expect(header).toBe("wait_secret_1");
+  expect(called).toContain("txn=txn_01abc");
+  expect(called).toContain("wait=wait_secret_1");
 });
 
 test("reads _ptxn transaction ids", () => {
