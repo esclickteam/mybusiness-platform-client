@@ -614,7 +614,13 @@ export default function BillingPage() {
                   </Field>
                 ) : null}
                 {primaryPlan.stripeSubscriptionIdMasked ? (
-                  <Field label={t("billing.stripeRef")}>
+                  <Field
+                    label={
+                      primaryPlan.billingProvider === "paddle"
+                        ? t("billing.paddleRef", "Paddle")
+                        : t("billing.stripeRef")
+                    }
+                  >
                     {primaryPlan.stripeSubscriptionIdMasked}
                   </Field>
                 ) : null}

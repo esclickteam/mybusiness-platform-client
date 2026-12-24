@@ -1,3 +1,5 @@
+import { browserHostname, resolveApiBaseUrl } from "../apiBaseUrl.js";
+
 const PADDLE_JS_SRC = "https://cdn.paddle.com/paddle/v2/paddle.js";
 
 export function transactionIdFromSearch(search) {
@@ -6,8 +8,41 @@ export function transactionIdFromSearch(search) {
   return raw.startsWith("txn_") ? raw : "";
 }
 
+export function languageFromSearch(search) {
+  const params = new URLSearchParams(String(search || "").replace(/^\?/, ""));
+  return String(params.get("lng") || "").trim();
+}
+
+/** Paddle overlay locales. Hebrew is not in Paddle.js; keep the Bizuply page in he. */
+export function paddleOverlayLocale(language) {
+  const lang = String(language || "").trim();
+  if (lang === "es") return "es";
+  if (lang === "ar") return "ar";
+  if (lang === "pt-BR" || lang === "pt-br") return "pt-BR";
+  if (lang === "en") return "en";
+  return "en";
+}
+
 export function paddleCheckoutCompletedDoesNotGrantAccess() {
   return true;
+}
+
+function viteEnv(key) {
+  try {
+    return (import.meta.env && import.meta.env[key]) || "";
+  } catch {
+    return "";
+  }
+}
+
+export function paddleApiUrl(path) {
+  const base = resolveApiBaseUrl({
+    envApiUrl: viteEnv("VITE_API_URL"),
+    mode: viteEnv("MODE"),
+    hostname: typeof window !== "undefined" ? browserHostname() : "",
+  }).replace(/\/+$/, "");
+  const suffix = path.startsWith("/") ? path : `/${path}`;
+  return `${base}${suffix}`;
 }
 
 function loadPaddleScript() {
@@ -40,10 +75,37 @@ export async function fetchPaddleJsConfig(fetcher) {
         if (!res.ok) throw new Error("paddle_config_failed");
         return res.json();
       }));
-  return fn("/api/paddle/js-config");
+  return fn(paddleApiUrl("/paddle/js-config"));
 }
 
-export async function initializeSandboxPaddle(config, paddleImpl) {
+export async function fetchPaddleSignupStatus(txn, fetcher) {
+  const id = String(txn || "").trim();
+  if (!id.startsWith("txn_")) return { ready: false, reason: "bad_txn" };
+  const fn =
+    fetcher ||
+    ((url) =>
+      fetch(url, { credentials: "include" }).then((res) => {
+        if (!res.ok) throw new Error("paddle_status_failed");
+        return res.json();
+      }));
+  return fn(paddleApiUrl(`/paddle/signup-status?txn=${encodeURIComponent(id)}`));
+}
+
+export async function pollPaddleSignupStatus(
+  txn,
+  { fetchStatus, maxAttempts = 40, delayMs = 1500, sleep = (ms) => new Promise((r) => setTimeout(r, ms)) } = {}
+) {
+  for (let i = 0; i < maxAttempts; i++) {
+    const data = await fetchPaddleSignupStatus(txn, fetchStatus);
+    if (data && data.ready === true && data.accessToken) {
+      return { ...data, grantedByWebhook: true };
+    }
+    if (i < maxAttempts - 1) await sleep(delayMs);
+  }
+  return { ready: false, grantedByWebhook: false };
+}
+
+export async function initializeSandboxPaddle(config, paddleImpl, { language, onOverlayCompleted } = {}) {
   if (!config || !config.enabled) return null;
   if (config.environment !== "sandbox") return null;
   const token = String(config.clientToken || "");
@@ -55,28 +117,49 @@ export async function initializeSandboxPaddle(config, paddleImpl) {
   }
   Paddle.Initialize({
     token,
+    eventCallback(event) {
+      const name = String((event && (event.name || event.event || event.type)) || "");
+      if (name === "checkout.completed" || name === "checkout.payment.completed") {
+        if (typeof onOverlayCompleted === "function") {
+          onOverlayCompleted({ granted: false, event: name });
+        }
+      }
+    },
     checkout: {
       settings: {
         displayMode: "overlay",
         theme: "light",
+        locale: paddleOverlayLocale(language),
+        allowLogout: false,
       },
     },
   });
   return Paddle;
 }
 
-export async function openPaddleCheckoutFromQuery(search, { fetchConfig, paddleImpl } = {}) {
+export async function openPaddleCheckoutFromQuery(search, { fetchConfig, paddleImpl, onOverlayCompleted } = {}) {
   const transactionId = transactionIdFromSearch(search);
+  const language = languageFromSearch(search);
   const config = await fetchPaddleJsConfig(fetchConfig);
-  const Paddle = await initializeSandboxPaddle(config, paddleImpl);
+  const Paddle = await initializeSandboxPaddle(config, paddleImpl, {
+    language,
+    onOverlayCompleted,
+  });
   if (!Paddle) return { opened: false, granted: false, reason: "paddle_unavailable" };
   if (transactionId && typeof Paddle.Checkout?.open === "function") {
-    Paddle.Checkout.open({ transactionId });
+    Paddle.Checkout.open({
+      transactionId,
+      settings: {
+        locale: paddleOverlayLocale(language),
+      },
+    });
   }
   return {
     opened: Boolean(transactionId),
     granted: false,
     transactionId,
+    language,
+    overlayLocale: paddleOverlayLocale(language),
     environment: "sandbox",
   };
 }
