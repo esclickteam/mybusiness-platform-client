@@ -128,6 +128,14 @@ export type WhatsAppConnection = {
     contactsSyncStatus?: string;
     historySyncStatus?: string;
     historyShareErrorCode?: string;
+    contactsSyncError?: string;
+    historySyncError?: string;
+    contactsRequestId?: string;
+    historyRequestId?: string;
+    historyProgress?: number;
+    historyPhase?: number | null;
+    contactsImportedCount?: number;
+    historyImportedCount?: number;
     syncDeadlineAt?: string | null;
     partnerRemovedAt?: string | null;
     importAvailable?: boolean;

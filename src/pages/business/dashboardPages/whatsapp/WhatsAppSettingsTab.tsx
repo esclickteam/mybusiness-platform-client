@@ -1392,7 +1392,17 @@ export default function WhatsAppSettingsTab() {
                     {" · "}
                     {t("whatsapp.settings.coexistence.syncHistory")}:{" "}
                     {connection?.coexistence?.historySyncStatus || "—"}
+                    {typeof connection?.coexistence?.historyProgress === "number"
+                      ? ` · ${connection.coexistence.historyProgress}%`
+                      : ""}
                   </p>
+                  {connection?.coexistence?.contactsSyncError ||
+                  connection?.coexistence?.historySyncError ? (
+                    <p className="mt-2 text-xs font-semibold text-rose-700">
+                      {connection.coexistence.contactsSyncError ||
+                        connection.coexistence.historySyncError}
+                    </p>
+                  ) : null}
                 </div>
                 {connection?.coexistence?.importAvailable ? (
                   <WhatsAppCoexistenceImportCard
