@@ -627,7 +627,7 @@ export default function AdminCrmWhatsAppInbox() {
 
         <section
           className={[
-            "min-h-0 min-w-0 w-full flex-1 flex-col bg-[#efeae2]",
+            "relative min-h-0 min-w-0 w-full flex-1 flex-col bg-[#efeae2]",
             mobileChat ? "flex" : "hidden lg:flex",
             mobileChat && narrow ? "fixed z-40" : "",
           ].join(" ")}
@@ -723,12 +723,12 @@ export default function AdminCrmWhatsAppInbox() {
               </div>
             </div>
           )}
-        </section>
-        {selected && contactCardOpen ? (
-          <div className="absolute inset-y-0 end-0 z-30 w-full max-w-[320px] bg-white shadow-xl">
+          {selected ? (
             <WhatsAppContactPanel
               row={selected}
               copy={copy}
+              open={contactCardOpen}
+              onClose={() => setContactCardOpen(false)}
               onAdd={() => {
                 setContactError("");
                 setContactOpen(true);
@@ -738,16 +738,8 @@ export default function AdminCrmWhatsAppInbox() {
                 setContactOpen(true);
               }}
             />
-            <button
-              type="button"
-              className="absolute top-3 end-3 min-h-9 min-w-9 rounded-full text-sm font-black text-[#54656f]"
-              onClick={() => setContactCardOpen(false)}
-              aria-label={copy.close}
-            >
-              ✕
-            </button>
-          </div>
-        ) : null}
+          ) : null}
+        </section>
       </div>
 
       <AdminSendGuidedDemoModal
