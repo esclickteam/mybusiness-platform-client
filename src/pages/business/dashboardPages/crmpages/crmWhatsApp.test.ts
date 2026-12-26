@@ -15,8 +15,19 @@ describe("crm WhatsApp helpers", () => {
     );
   });
 
-  it("keeps wa.me as a secondary external action", () => {
-    expect(externalWhatsAppHref("050-123-4567")).toBe("https://wa.me/0501234567");
+  it("keeps wa.me as a secondary external action with a country code", () => {
+    expect(externalWhatsAppHref("050-123-4567")).toBe("https://wa.me/972501234567");
+    expect(externalWhatsAppHref("+97252-444-1122")).toBe("https://wa.me/972524441122");
+  });
+
+  it("matches a thread by national Israeli phone even when the query uses a leading 0", () => {
+    const rows = [
+      { phone: "972582005661", leadId: "other" },
+      { phone: "972524441122", leadId: "lead-yael", crmClientId: "c1" },
+    ];
+    expect(
+      matchInboxConversation(rows, { phone: "052-444-1122", leadId: "missing-on-desk" })?.phone
+    ).toBe("972524441122");
   });
 
   it("matches a thread by lead when the phone is missing from the query", () => {
