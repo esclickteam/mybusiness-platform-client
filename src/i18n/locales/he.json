@@ -4462,7 +4462,6 @@
           "webhook": "Webhook",
           "webhookOn": "רשום לאירועי leadgen",
           "webhookOff": "לא רשום לאירועי leadgen",
-          "webhookPending": "יירשם אוטומטית לאחר בחירת טופס לידים",
           "webhookUnknown": "עדיין לא נבדק",
           "lastLead": "קליטת ליד אחרונה",
           "never": "עדיין אין",

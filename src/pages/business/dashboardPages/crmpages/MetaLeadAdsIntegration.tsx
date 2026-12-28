@@ -808,9 +808,7 @@ export default function MetaLeadAdsIntegration({
                           {intake.webhook?.status === "subscribed"
                             ? t(`${T}.panel.webhookOn`)
                             : intake.webhook?.status === "not_subscribed"
-                              ? hasForm
-                                ? t(`${T}.panel.webhookOff`)
-                                : t(`${T}.panel.webhookPending`)
+                              ? t(`${T}.panel.webhookOff`)
                               : t(`${T}.panel.webhookUnknown`)}
                         </p>
                       </div>
@@ -836,7 +834,7 @@ export default function MetaLeadAdsIntegration({
                         </p>
                         <p className="mt-1 text-sm font-black text-slate-900">
                           {intake.lastError
-                            ? intake.lastError
+                            ? <bdi dir="ltr">{intake.lastError}</bdi>
                             : Number(intake.failedCount || 0) > 0
                               ? t(`${T}.panel.failedCount`, {
                                   count: intake.failedCount,
@@ -1033,7 +1031,8 @@ export default function MetaLeadAdsIntegration({
                             data-testid="meta-lead-pages-error"
                             className="mt-4 rounded-xl border border-rose-200 bg-rose-50 p-3 text-xs font-bold leading-5 text-rose-700"
                           >
-                            {t(`${T}.wizard.pagesError`, { error: pagesError })}
+                            {t(`${T}.wizard.pagesError`, { error: "" })}
+                            <bdi dir="ltr">{pagesError}</bdi>
                           </p>
                         ) : !pages.length ? (
                           <p

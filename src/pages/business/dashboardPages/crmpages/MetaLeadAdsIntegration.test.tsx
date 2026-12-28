@@ -84,9 +84,7 @@ describe("MetaLeadAdsIntegration", () => {
 
     renderWizard();
     expect(await screen.findByText("Account connected · choose a Page")).toBeTruthy();
-    expect(
-      screen.getByText("Will be registered automatically after you choose a lead form")
-    ).toBeTruthy();
+    expect(screen.getByText("Not subscribed to leadgen events")).toBeTruthy();
     expect((screen.getByRole("combobox") as HTMLSelectElement).value).toBe("111");
 
     fireEvent.click(screen.getByRole("button", { name: "Connect Page" }));

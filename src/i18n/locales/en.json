@@ -4462,7 +4462,6 @@
           "webhook": "Webhook",
           "webhookOn": "Subscribed to leadgen events",
           "webhookOff": "Not subscribed to leadgen events",
-          "webhookPending": "Will be registered automatically after you choose a lead form",
           "webhookUnknown": "Not checked yet",
           "lastLead": "Last lead received",
           "never": "None yet",

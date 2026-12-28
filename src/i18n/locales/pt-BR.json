@@ -4472,7 +4472,6 @@
           "webhook": "Webhook",
           "webhookOn": "Inscrito em eventos leadgen",
           "webhookOff": "Não inscrito em eventos leadgen",
-          "webhookPending": "Será registrado automaticamente após escolher um formulário de leads",
           "webhookUnknown": "Ainda não verificado",
           "lastLead": "Último lead recebido",
           "never": "Ainda nenhum",

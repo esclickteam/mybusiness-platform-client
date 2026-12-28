@@ -4472,7 +4472,6 @@
           "webhook": "Webhook",
           "webhookOn": "مشترك في أحداث leadgen",
           "webhookOff": "غير مشترك في أحداث leadgen",
-          "webhookPending": "سيتم التسجيل تلقائيًا بعد اختيار نموذج العملاء المحتملين",
           "webhookUnknown": "لم يتم الفحص بعد",
           "lastLead": "آخر عميل محتمل تم استلامه",
           "never": "لا يوجد بعد",
