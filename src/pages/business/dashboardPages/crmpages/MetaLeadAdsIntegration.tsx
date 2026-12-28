@@ -98,6 +98,7 @@ type StatusPayload = {
   success: boolean;
   connectedPage: ConnectedPage | null;
   pages?: MetaPage[];
+  pagesError?: string;
   forms?: MetaLeadForm[];
   selectedForm?: SelectedForm | null;
   selectedForms?: SelectedForm[];
@@ -146,6 +147,7 @@ export default function MetaLeadAdsIntegration({
 
   const [connectedPage, setConnectedPage] = useState<ConnectedPage | null>(null);
   const [pages, setPages] = useState<MetaPage[]>([]);
+  const [pagesError, setPagesError] = useState("");
   const [forms, setForms] = useState<MetaLeadForm[]>([]);
   const [selectedForm, setSelectedForm] = useState<SelectedForm | null>(null);
   const [selectedForms, setSelectedForms] = useState<SelectedForm[]>([]);
@@ -228,11 +230,15 @@ export default function MetaLeadAdsIntegration({
       : [];
 
     setConnectedPage(nextConnectedPage);
-    setPages(data.pages || []);
+    const nextPages = data.pages || [];
+    setPages(nextPages);
+    setPagesError(data.pagesError || "");
     setForms(nextForms);
     setSelectedForm(nextSelectedForm);
     setSelectedForms(nextSelectedForms);
-    setSelectedPageId(nextConnectedPage?.pageId || "");
+    setSelectedPageId(
+      nextConnectedPage?.pageId || (nextPages.length === 1 ? nextPages[0].id : "")
+    );
     setIntake(data.intake || null);
     setStatusSnapshot({
       metaAccountConnected:
@@ -775,7 +781,9 @@ export default function MetaLeadAdsIntegration({
                         </p>
                         <p className="mt-1 text-sm font-black text-slate-900">
                           {intake.metaConnected
-                            ? t(`${T}.panel.connected`)
+                            ? intake.leadAdsConnected === false
+                              ? t(`${T}.panel.accountConnectedPending`)
+                              : t(`${T}.panel.connected`)
                             : t(`${T}.panel.notConnected`)}
                           {intake.pageName ? ` · ${intake.pageName}` : ""}
                         </p>
@@ -826,7 +834,7 @@ export default function MetaLeadAdsIntegration({
                         </p>
                         <p className="mt-1 text-sm font-black text-slate-900">
                           {intake.lastError
-                            ? intake.lastError
+                            ? <bdi dir="ltr">{intake.lastError}</bdi>
                             : Number(intake.failedCount || 0) > 0
                               ? t(`${T}.panel.failedCount`, {
                                   count: intake.failedCount,
@@ -1017,6 +1025,23 @@ export default function MetaLeadAdsIntegration({
                         <p className="mt-1 text-xs font-bold text-slate-500">
                           {t(`${T}.step2Desc`)}
                         </p>
+
+                        {pagesError ? (
+                          <p
+                            data-testid="meta-lead-pages-error"
+                            className="mt-4 rounded-xl border border-rose-200 bg-rose-50 p-3 text-xs font-bold leading-5 text-rose-700"
+                          >
+                            {t(`${T}.wizard.pagesError`, { error: "" })}
+                            <bdi dir="ltr">{pagesError}</bdi>
+                          </p>
+                        ) : !pages.length ? (
+                          <p
+                            data-testid="meta-lead-no-pages"
+                            className="mt-4 rounded-xl border border-amber-200 bg-amber-50 p-3 text-xs font-bold leading-5 text-amber-800"
+                          >
+                            {t(`${T}.wizard.noPages`)}
+                          </p>
+                        ) : null}
 
                         <div className="mt-4 grid gap-3">
                           <select
