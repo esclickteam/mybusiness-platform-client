@@ -9683,7 +9683,8 @@
         "importApprove": "Importar lo seleccionado",
         "importDecline": "Omitir importación",
         "importNote": "Los registros CRM existentes se emparejan por teléfono y no se sobrescriben. Solo se crea un lead de WhatsApp si no existe lead ni cliente.",
-        "importBusy": "Importando…"
+        "importBusy": "Importando…",
+        "syncRefused": "Meta rechazó esta sincronización de contactos o historial para la conexión actual. El número sigue conectado. Una nueva ventana de importación requiere desconectar el número en la app WhatsApp Business y completar Embedded Signup otra vez."
       },
       "connectCta": "Conectar WhatsApp Business",
       "connecting": "Conectando con Meta...",

@@ -9850,7 +9850,8 @@
         "importApprove": "Import selected",
         "importDecline": "Skip import",
         "importNote": "Existing CRM records are matched by phone and are not overwritten. A WhatsApp lead is created only when no lead or client exists.",
-        "importBusy": "Importing…"
+        "importBusy": "Importing…",
+        "syncRefused": "Meta refused this contacts or history sync for the current connection. The number stays connected. A new import window requires disconnecting the number in the WhatsApp Business app and completing Embedded Signup again."
       },
       "connectCta": "Connect WhatsApp Business",
       "connecting": "Connecting with Meta…",
