@@ -1398,10 +1398,31 @@ export default function WhatsAppSettingsTab() {
                   </p>
                   {connection?.coexistence?.contactsSyncError ||
                   connection?.coexistence?.historySyncError ? (
-                    <p className="mt-2 text-xs font-semibold text-rose-700">
-                      {connection.coexistence.contactsSyncError ||
-                        connection.coexistence.historySyncError}
-                    </p>
+                    <div className="mt-2 space-y-1 text-xs font-semibold text-rose-700">
+                      {connection.coexistence.contactsSyncError ? (
+                        <p>
+                          {t("whatsapp.settings.coexistence.syncContacts")}:{" "}
+                          {connection.coexistence.contactsSyncError}
+                        </p>
+                      ) : null}
+                      {connection.coexistence.historySyncError ? (
+                        <p>
+                          {t("whatsapp.settings.coexistence.syncHistory")}:{" "}
+                          {connection.coexistence.historySyncError}
+                        </p>
+                      ) : null}
+                      {Number(connection.coexistence.contactsGraphCode) === 135000 ||
+                      Number(connection.coexistence.historyGraphCode) === 135000 ||
+                      /\b135000\b/.test(
+                        `${connection.coexistence.contactsSyncError || ""} ${
+                          connection.coexistence.historySyncError || ""
+                        }`
+                      ) ? (
+                        <p className="font-medium">
+                          {t("whatsapp.settings.coexistence.syncRefused")}
+                        </p>
+                      ) : null}
+                    </div>
                   ) : null}
                 </div>
                 {connection?.coexistence?.importAvailable ? (

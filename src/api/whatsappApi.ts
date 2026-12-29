@@ -130,6 +130,12 @@ export type WhatsAppConnection = {
     historyShareErrorCode?: string;
     contactsSyncError?: string;
     historySyncError?: string;
+    contactsGraphCode?: string | number;
+    historyGraphCode?: string | number;
+    contactsFbtraceId?: string;
+    historyFbtraceId?: string;
+    contactsErrorDetails?: string;
+    historyErrorDetails?: string;
     contactsRequestId?: string;
     historyRequestId?: string;
     historyProgress?: number;
