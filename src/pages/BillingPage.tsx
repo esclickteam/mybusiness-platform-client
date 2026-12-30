@@ -21,6 +21,7 @@ import {
   statusBadgeClass,
 } from "../components/billing/billingFormat";
 import { localizeBillingLabel } from "../components/billing/billingCopy";
+import { openPaddleCheckoutFromQuery, transactionIdFromSearch } from "../billing/paddleCheckout";
 import {
   createDomainRenewalCheckout,
   retryDomainRenewal,
@@ -175,6 +176,11 @@ export default function BillingPage() {
   useEffect(() => {
     void load();
   }, [load]);
+
+  useEffect(() => {
+    if (!transactionIdFromSearch(window.location.search)) return;
+    void openPaddleCheckoutFromQuery(window.location.search);
+  }, []);
 
   const statusLabel = useCallback(
     (status?: string | null) => {
