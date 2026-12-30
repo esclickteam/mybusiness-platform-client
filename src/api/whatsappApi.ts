@@ -61,6 +61,73 @@ export type WhatsAppWabaBillingHealth = {
   actionUrl?: string;
 };
 
+export type WhatsAppCoexistenceStatus = {
+  enabled?: boolean;
+  isOnBizApp?: boolean;
+  finishEvent?: string;
+  contactsSyncStatus?: string;
+  historySyncStatus?: string;
+  historyShareErrorCode?: string;
+  contactsSyncError?: string;
+  historySyncError?: string;
+  contactsGraphCode?: string | number;
+  historyGraphCode?: string | number;
+  contactsFbtraceId?: string;
+  historyFbtraceId?: string;
+  contactsErrorDetails?: string;
+  historyErrorDetails?: string;
+  contactsRequestId?: string;
+  historyRequestId?: string;
+  historyProgress?: number;
+  historyPhase?: number | null;
+  contactsImportedCount?: number;
+  historyImportedCount?: number;
+  syncDeadlineAt?: string | null;
+  partnerRemovedAt?: string | null;
+  importAvailable?: boolean;
+  onboardingId?: string;
+  confirmation?: "" | "awaiting" | "confirmed" | "stopped";
+  confirmationAt?: string | null;
+  syncStartedAt?: string | null;
+};
+
+export type WhatsAppCoexistenceAccountEvents = {
+  disconnectedAt?: string | null;
+  disconnectEvent?: string;
+  disconnectReason?: string;
+  disconnectInitiatedBy?: string;
+  partnerAddedAt?: string | null;
+};
+
+export type WhatsAppCoexistenceApiLog = {
+  id: string;
+  operation: string;
+  method?: string;
+  path?: string;
+  syncType?: string;
+  requestedAt: string;
+  respondedAt?: string | null;
+  outcome: "in_flight" | "success" | "error" | "timeout";
+  httpStatus?: number | null;
+  requestId?: string;
+  fbtraceId?: string;
+  errorCode?: string;
+  errorSubcode?: string;
+  errorMessage?: string;
+  errorDetails?: string;
+};
+
+export type WhatsAppCoexistenceProgress = {
+  connected: boolean;
+  coexistence: WhatsAppCoexistenceStatus;
+  coexistenceAccountEvents: WhatsAppCoexistenceAccountEvents | null;
+  apiLogs: WhatsAppCoexistenceApiLog[];
+};
+
+export type WhatsAppCoexistenceDecision =
+  | { onboardingId: string; phoneApprovalSeen: true; shareChatsSelected: true }
+  | { onboardingId: string; stop: true };
+
 export type WhatsAppConnection = {
   connected: boolean;
   tokenSendable?: boolean;
@@ -121,31 +188,8 @@ export type WhatsAppConnection = {
   lastError: string;
   connectedAt: string | null;
   signupReady?: boolean;
-  coexistence?: {
-    enabled?: boolean;
-    isOnBizApp?: boolean;
-    finishEvent?: string;
-    contactsSyncStatus?: string;
-    historySyncStatus?: string;
-    historyShareErrorCode?: string;
-    contactsSyncError?: string;
-    historySyncError?: string;
-    contactsGraphCode?: string | number;
-    historyGraphCode?: string | number;
-    contactsFbtraceId?: string;
-    historyFbtraceId?: string;
-    contactsErrorDetails?: string;
-    historyErrorDetails?: string;
-    contactsRequestId?: string;
-    historyRequestId?: string;
-    historyProgress?: number;
-    historyPhase?: number | null;
-    contactsImportedCount?: number;
-    historyImportedCount?: number;
-    syncDeadlineAt?: string | null;
-    partnerRemovedAt?: string | null;
-    importAvailable?: boolean;
-  };
+  coexistence?: WhatsAppCoexistenceStatus;
+  coexistenceAccountEvents?: WhatsAppCoexistenceAccountEvents | null;
   embeddedSignup?: WhatsAppEmbeddedSignupConfig;
   wabaBillingHealth?: WhatsAppWabaBillingHealth | null;
   whatsappManagerUrl?: string;
@@ -300,6 +344,7 @@ export type WhatsAppEmbeddedSignupConfig = {
     configId?: string;
     approvedAppId?: string;
     approvedConfigId?: string;
+    expectedAssets?: { metaBusinessId: string; wabaId: string } | null;
   };
   genericConnectBlocked?: boolean;
   extras?: Record<string, unknown>;
@@ -929,10 +974,11 @@ export async function completeWhatsAppEmbeddedSignup(
     embeddedSignupConfigId?: string;
   }
 ) {
-  const { data } = await API.post("/whatsapp/embedded-signup/complete", {
-    businessId,
-    ...payload,
-  });
+  const { data } = await API.post(
+    "/whatsapp/embedded-signup/complete",
+    { businessId, ...payload },
+    payload.connectionPath === "coexistence" ? { timeout: 90000 } : undefined
+  );
   return data as {
     success: boolean;
     staged?: boolean;
@@ -945,14 +991,23 @@ export async function completeWhatsAppEmbeddedSignup(
 
 export async function requestWhatsAppCoexistenceImport(
   businessId: string,
-  payload: { contacts: boolean; history: boolean }
+  decision: WhatsAppCoexistenceDecision
 ) {
-  const { data } = await API.post("/whatsapp/coexistence/import", {
-    businessId,
-    contacts: payload.contacts,
-    history: payload.history,
-  });
+  // Two sequential Meta calls of up to 30 seconds each.
+  const { data } = await API.post(
+    "/whatsapp/coexistence/import",
+    { businessId, ...decision },
+    { timeout: 90000 }
+  );
   return data as { success: boolean } & WhatsAppConnection;
+}
+
+export async function getWhatsAppCoexistenceProgress(businessId: string) {
+  const { data } = await API.get(
+    "/whatsapp/coexistence/progress",
+    withBusiness(businessId)
+  );
+  return data as { success: boolean } & WhatsAppCoexistenceProgress;
 }
 
 export type WhatsAppPendingChecklist = {

@@ -16,6 +16,10 @@ import {
   activateWhatsAppStaging,
   completeWhatsAppEmbeddedSignup,
   requestWhatsAppCoexistenceImport,
+  getWhatsAppCoexistenceProgress,
+  type WhatsAppCoexistenceApiLog,
+  type WhatsAppCoexistenceDecision,
+  type WhatsAppCoexistenceProgress,
   consumeWhatsAppVoiceOtp,
   discardWhatsAppStaging,
   getWhatsAppVoiceVerificationStatus,
@@ -67,7 +71,11 @@ import {
 } from "./embeddedSignupCoexistence";
 import { resolveEmbeddedSignupMetaApp } from "./embeddedSignupMetaApp";
 import WhatsAppCoexistencePathPicker from "./WhatsAppCoexistencePathPicker";
-import WhatsAppCoexistenceImportCard from "./WhatsAppCoexistenceImportCard";
+import WhatsAppCoexistenceSyncPanel, {
+  CoexistenceAccountEventsNotice,
+  coexistenceSyncRunning,
+  useCoexistenceProgress,
+} from "./WhatsAppCoexistenceSyncPanel";
 import {
   btnPrimary,
   btnSecondary,
@@ -280,6 +288,60 @@ export default function WhatsAppSettingsTab() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [businessId, visualQa]);
 
+  const [coexistenceLogs, setCoexistenceLogs] = useState<WhatsAppCoexistenceApiLog[]>([]);
+  const coexistenceDecisionSeq = useRef(0);
+  const coexistenceWatch =
+    Boolean(businessId) &&
+    !visualQa?.connection &&
+    !connecting &&
+    Boolean(connection?.embeddedSignup?.coexistenceEnabled) &&
+    Boolean(connection?.coexistence?.enabled || !connection?.connected);
+  const applyCoexistenceProgress = (progress: WhatsAppCoexistenceProgress) => {
+    setCoexistenceLogs(progress.apiLogs || []);
+    if (Boolean(connection?.coexistence?.enabled) && !progress.connected) {
+      void load();
+      return;
+    }
+    setConnection((prev) =>
+      prev
+        ? {
+            ...prev,
+            coexistenceAccountEvents: progress.coexistenceAccountEvents,
+            ...(progress.connected && prev.coexistence?.enabled ? { coexistence: progress.coexistence } : {}),
+          }
+        : prev
+    );
+  };
+  useCoexistenceProgress({
+    enabled: coexistenceWatch,
+    intervalMs: coexistenceSyncRunning(connection?.coexistence) ? 4000 : 15000,
+    refreshKey: `${businessId}:${connection?.coexistence?.onboardingId || ""}:${connection?.coexistence?.confirmation || ""}`,
+    load: async () => {
+      const seq = coexistenceDecisionSeq.current;
+      const progress = await getWhatsAppCoexistenceProgress(businessId as string);
+      if (seq !== coexistenceDecisionSeq.current) throw new Error("stale");
+      return progress;
+    },
+    onUpdate: applyCoexistenceProgress,
+  });
+  const decideCoexistenceSync = async (decision: WhatsAppCoexistenceDecision) => {
+    if (!businessId) return;
+    coexistenceDecisionSeq.current += 1;
+    try {
+      const status = await requestWhatsAppCoexistenceImport(businessId, decision);
+      coexistenceDecisionSeq.current += 1;
+      setConnection((prev) => (prev ? { ...prev, coexistence: status.coexistence } : status));
+    } catch (error) {
+      coexistenceDecisionSeq.current += 1;
+      try {
+        applyCoexistenceProgress(await getWhatsAppCoexistenceProgress(businessId));
+      } catch {
+        /* the server still refuses a second request */
+      }
+      throw error;
+    }
+  };
+
   useEffect(() => {
     if (!businessId || visualQa?.connection) return;
     let cancelled = false;
@@ -354,7 +416,7 @@ export default function WhatsAppSettingsTab() {
           typeof event.data === "string" ? JSON.parse(event.data) : event.data;
         if (data?.type !== "WA_EMBEDDED_SIGNUP") return;
 
-        const assets = extractEmbeddedSignupSessionAssets(data);
+        const assets = extractEmbeddedSignupSessionAssets(data, { allowCoexistenceWithoutPhone: true });
         console.info(
           "[whatsapp] Embedded Signup session event",
           embeddedSignupAssetsLogFields(
@@ -362,7 +424,12 @@ export default function WhatsAppSettingsTab() {
             typeof data?.event === "string" ? data.event : undefined
           )
         );
-        if (assets?.phoneNumberId && assets?.wabaId) {
+        if (
+          assets?.wabaId &&
+          (assets.phoneNumberId ||
+            assets.event === "FINISH_WHATSAPP_BUSINESS_APP_ONBOARDING" ||
+            (assets.event === "FINISH" && assets.isOnBizApp))
+        ) {
           sessionRef.current = {
             phoneNumberId: assets.phoneNumberId,
             wabaId: assets.wabaId,
@@ -555,11 +622,13 @@ export default function WhatsAppSettingsTab() {
                   setActionInfo(t("whatsapp.settings.completingConnection"));
                   const started = Date.now();
                   while (Date.now() - started < 8000) {
-                    if (sessionRef.current?.phoneNumberId && sessionRef.current?.wabaId) break;
+                    if (sessionRef.current?.wabaId) break;
                     await new Promise((r) => setTimeout(r, 200));
                   }
                   const assets = sessionRef.current;
-                  const target = resolveSignupTarget({
+                  const target = assets?.wabaId && !assets.phoneNumberId
+                    ? { phoneNumberId: "", wabaId: assets.wabaId, usedExisting: false }
+                    : resolveSignupTarget({
                     sessionPhoneNumberId: assets?.phoneNumberId,
                     sessionWabaId: assets?.wabaId,
                     existingPhoneNumberId: connection?.phoneNumberId,
@@ -1159,6 +1228,13 @@ export default function WhatsAppSettingsTab() {
           </div>
         ) : null}
 
+        <CoexistenceAccountEventsNotice
+          events={connection?.coexistenceAccountEvents}
+          connected={linked}
+          expected={connection?.embeddedSignup?.coexistence?.expectedAssets}
+          language={i18n.language}
+        />
+
         {!linked ? (
           <div className="mt-6 space-y-4">
             {usingManagedWithoutPrivate ? (
@@ -1377,79 +1453,19 @@ export default function WhatsAppSettingsTab() {
                 </div>
               </dl>
             </div>
-            {coexistenceActive ? (
-              <div className="space-y-3">
-                <div className="rounded-xl border border-sky-200 bg-sky-50 px-4 py-3 text-sm text-sky-950">
-                  <p className="font-black">
-                    {t("whatsapp.settings.coexistence.connectedTitle")}
-                  </p>
-                  <p className="mt-1 text-xs font-medium">
-                    {t("whatsapp.settings.coexistence.connectedBody")}
-                  </p>
-                  <p className="mt-2 text-xs font-semibold" dir="ltr">
-                    {t("whatsapp.settings.coexistence.syncContacts")}:{" "}
-                    {connection?.coexistence?.contactsSyncStatus || "—"}
-                    {" · "}
-                    {t("whatsapp.settings.coexistence.syncHistory")}:{" "}
-                    {connection?.coexistence?.historySyncStatus || "—"}
-                    {typeof connection?.coexistence?.historyProgress === "number"
-                      ? ` · ${connection.coexistence.historyProgress}%`
-                      : ""}
-                  </p>
-                  {connection?.coexistence?.contactsSyncError ||
-                  connection?.coexistence?.historySyncError ? (
-                    <div className="mt-2 space-y-1 text-xs font-semibold text-rose-700">
-                      {connection.coexistence.contactsSyncError ? (
-                        <p>
-                          {t("whatsapp.settings.coexistence.syncContacts")}:{" "}
-                          {connection.coexistence.contactsSyncError}
-                        </p>
-                      ) : null}
-                      {connection.coexistence.historySyncError ? (
-                        <p>
-                          {t("whatsapp.settings.coexistence.syncHistory")}:{" "}
-                          {connection.coexistence.historySyncError}
-                        </p>
-                      ) : null}
-                      {Number(connection.coexistence.contactsGraphCode) === 135000 ||
-                      Number(connection.coexistence.historyGraphCode) === 135000 ||
-                      /\b135000\b/.test(
-                        `${connection.coexistence.contactsSyncError || ""} ${
-                          connection.coexistence.historySyncError || ""
-                        }`
-                      ) ? (
-                        <p className="font-medium">
-                          {t("whatsapp.settings.coexistence.syncRefused")}
-                        </p>
-                      ) : null}
-                    </div>
-                  ) : null}
-                </div>
-                {connection?.coexistence?.importAvailable ? (
-                  <WhatsAppCoexistenceImportCard
-                    contactsStatus={connection.coexistence.contactsSyncStatus}
-                    historyStatus={connection.coexistence.historySyncStatus}
-                    copy={{
-                      title: t("whatsapp.settings.coexistence.importTitle"),
-                      body: t("whatsapp.settings.coexistence.importBody"),
-                      contacts: t("whatsapp.settings.coexistence.importContacts"),
-                      history: t("whatsapp.settings.coexistence.importHistory"),
-                      approve: t("whatsapp.settings.coexistence.importApprove"),
-                      decline: t("whatsapp.settings.coexistence.importDecline"),
-                      note: t("whatsapp.settings.coexistence.importNote"),
-                      busy: t("whatsapp.settings.coexistence.importBusy"),
-                    }}
-                    onSubmit={async (choice) => {
-                      if (!businessId) return;
-                      const status = await requestWhatsAppCoexistenceImport(
-                        businessId,
-                        choice
-                      );
-                      setConnection(status);
-                    }}
-                  />
-                ) : null}
-              </div>
+            {coexistenceActive && connection?.coexistence ? (
+              <WhatsAppCoexistenceSyncPanel
+                status={connection.coexistence}
+                apiLogs={coexistenceLogs}
+                language={i18n.language}
+                labels={{
+                  title: t("whatsapp.settings.coexistence.connectedTitle"),
+                  body: t("whatsapp.settings.coexistence.connectedBody"),
+                  contacts: t("whatsapp.settings.coexistence.syncContacts"),
+                  history: t("whatsapp.settings.coexistence.syncHistory"),
+                }}
+                onDecide={decideCoexistenceSync}
+              />
             ) : null}
 
             {needsRegistration ? (
