@@ -133,7 +133,7 @@ export default function MetaLeadAdsIntegration({
   onLeadsSynced,
   previewStatus = null,
 }: MetaLeadAdsIntegrationProps) {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const dir = useLocaleDir();
   const [searchParams, setSearchParams] = useSearchParams();
 
@@ -880,6 +880,7 @@ export default function MetaLeadAdsIntegration({
                 {reconnectRequired ? (
                   <div
                     data-testid="meta-lead-reconnect-banner"
+                    dir={i18n.dir()}
                     className="mb-4 rounded-2xl border border-amber-200 bg-amber-50 p-4"
                   >
                     <p className="text-sm font-black text-amber-800">
@@ -888,13 +889,19 @@ export default function MetaLeadAdsIntegration({
                     <p className="mt-1 text-xs font-bold leading-5 text-amber-700">
                       {t(`${T}.reconnectRequiredDesc`)}
                     </p>
-                    {Number(intake?.failedCount || 0) > 0 ? (
+                    {Number(intake?.failedCount || statusSnapshot.recoveryPendingCount || 0) > 0 ? (
                       <p className="mt-1 text-xs font-bold leading-5 text-amber-800">
                         {t(`${T}.reconnectWaiting`, {
-                          count: Number(intake?.failedCount || 0),
+                          count: Number(
+                            intake?.failedCount || statusSnapshot.recoveryPendingCount || 0
+                          ),
                         })}
                       </p>
-                    ) : null}
+                    ) : (
+                      <p className="mt-1 text-xs font-bold leading-5 text-amber-800">
+                        {t(`${T}.reconnectNoWaiting`)}
+                      </p>
+                    )}
                     <button
                       type="button"
                       onClick={connectFacebook}
@@ -1224,7 +1231,7 @@ export default function MetaLeadAdsIntegration({
                             </p>
                           </>
                         ) : (
-                          <div data-testid="meta-lead-recovery-pending">
+                          <div data-testid="meta-lead-recovery-pending" dir={i18n.dir()}>
                             <div className="mb-2 inline-flex items-center gap-2 rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1 text-xs font-black text-emerald-700">
                               <CheckCircle2 className="h-3.5 w-3.5" />
                               {t(`${T}.connectionHealthy`)}
