@@ -4488,6 +4488,7 @@
         "reconnectRequired": "Meta-reconexión requerida",
         "reconnectRequiredDesc": "La página sigue guardada, pero el token o los permisos ya no son válidos. Los leads nuevos no entran al CRM hasta que vuelvas a conectar Meta.",
         "reconnectWaiting": "{{count}} leads esperan en la cola de recuperación y entrarán tras una reconexión correcta, sin duplicados.",
+        "reconnectNoWaiting": "Ahora mismo no hay leads esperando en la cola.",
         "connectionHealthy": "La conexión con Meta está bien",
         "recoveryPendingTitle": "La recuperación no ha terminado",
         "recoveryPendingDesc": "{{count}} leads siguen en la cola, incluidos fallos temporales. La conexión está bien y entrarán cuando la recuperación tenga éxito, sin duplicados.",
