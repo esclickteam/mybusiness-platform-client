@@ -73,7 +73,8 @@ export function isEmbeddedSignupSuccessEvent(
  * Returns null when the event is not a recognized success completion or IDs are missing.
  */
 export function extractEmbeddedSignupSessionAssets(
-  payload: unknown
+  payload: unknown,
+  options: { allowCoexistenceWithoutPhone?: boolean } = {}
 ): EmbeddedSignupSessionAssets | null {
   const root = asRecord(payload);
   if (root.type != null && root.type !== "WA_EMBEDDED_SIGNUP") {
@@ -123,7 +124,13 @@ export function extractEmbeddedSignupSessionAssets(
     };
   }
 
-  // FINISH, Coexistence, and FINISH_OBO_MIGRATION require both phone and WABA.
+  // Meta may omit the phone on Coexistence; the server resolves it from the WABA.
+  const coexistence = event === "FINISH_WHATSAPP_BUSINESS_APP_ONBOARDING" || (event === "FINISH" && isOnBizApp);
+  if (options.allowCoexistenceWithoutPhone && coexistence && wabaId && !phoneNumberId) {
+    return { phoneNumberId: "", wabaId, metaBusinessId, event, isOnBizApp, messagingAccountIds, primaryWaacIds };
+  }
+
+  // FINISH and FINISH_OBO_MIGRATION require both phone and WABA.
   if (!phoneNumberId || !wabaId) {
     return null;
   }
