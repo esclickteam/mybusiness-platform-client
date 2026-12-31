@@ -20,6 +20,7 @@ import {
   conversationSessionOpen,
   conversationUnreadCount,
   filterInboxConversations,
+  inboxReplyErrorMessage,
   inboxSalesActions,
   type InboxListFilter,
 } from "./whatsappInboxView";
@@ -276,7 +277,12 @@ export default function WhatsAppInboxTab({
         { body: reply.trim() }
       );
       if (!result?.providerMessageId && !result?.demoSafe) {
-        toast.error(t("whatsapp.errors.replyFailed"));
+        toast.error(
+          inboxReplyErrorMessage(
+            { response: { data: result as { error?: unknown; code?: string } } },
+            t("whatsapp.errors.replyFailed")
+          )
+        );
         return;
       }
       setReply("");
@@ -328,7 +334,7 @@ export default function WhatsAppInboxTab({
           ? t("whatsapp.inbox.windowClosed")
           : error?.response?.data?.code === "DEMO_SIDE_EFFECT_BLOCKED"
           ? t("leftover.guided.actionBlocked", "This action is not available in the demo.")
-          : t("whatsapp.errors.replyFailed")
+          : inboxReplyErrorMessage(error, t("whatsapp.errors.replyFailed"))
       );
     } finally {
       setSending(false);
