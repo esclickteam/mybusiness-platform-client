@@ -22,7 +22,7 @@ vi.mock("../api", () => ({
     defaults: { baseURL: "https://api.test/api" },
   },
 }));
-vi.mock("../context/AuthContext", () => ({ useAuth: () => ({ loginWithToken: vi.fn() }) }));
+vi.mock("../context/AuthContext", () => ({ useAuth: () => ({ loginWithToken: vi.fn(), login: vi.fn() }) }));
 vi.mock("../hooks/usePartnerHostBranding", () => ({
   usePartnerHostBranding: () => ({ branding: null, whiteLabelEnabled: false }),
 }));
@@ -74,11 +74,11 @@ describe("Bizuply identity-first register", () => {
       </MemoryRouter>
     );
     const google = await screen.findByRole("button", { name: "login.continueGoogle" });
-    expect(screen.queryByText("login.or")).not.toBeInTheDocument();
+    expect(screen.getByText("login.or")).toBeInTheDocument();
     expect(screen.queryByLabelText("register.name")).not.toBeInTheDocument();
-    expect(screen.queryByLabelText("register.password")).not.toBeInTheDocument();
-    expect(screen.queryByText("register.identity.continueEmail")).not.toBeInTheDocument();
+    expect(screen.getByLabelText("register.password")).toBeInTheDocument();
     expect(screen.queryByRole("button", { name: "register.identity.sendCode" })).not.toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "register.loginCta" })).toHaveAttribute("href", "/login?plan=monthly");
     expect(screen.getByRole("button", { name: "login.continueMicrosoft" })).toBeInTheDocument();
     fireEvent.click(screen.getByRole("checkbox", { name: "register.termsConsent" }));
     fireEvent.click(google);
@@ -200,7 +200,7 @@ describe("Bizuply identity-first register", () => {
     expect(sessionStorage.getItem("bizuply_sales_lead")).toBe("6b28f3024a510f8aaef47b86");
   });
 
-  it("offers only Google and Microsoft, with no email code", async () => {
+  it("offers Google, Microsoft, and email with password, with no email code", async () => {
     render(
       <MemoryRouter initialEntries={["/register?plan=yearly"]}>
         <Routes>
@@ -210,10 +210,71 @@ describe("Bizuply identity-first register", () => {
     );
     expect(await screen.findByRole("button", { name: "login.continueGoogle" })).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "login.continueMicrosoft" })).toBeInTheDocument();
-    expect(screen.queryByPlaceholderText("name@company.com")).not.toBeInTheDocument();
+    expect(screen.getByPlaceholderText("name@company.com")).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "register.continueToPayment" })).toBeInTheDocument();
     expect(screen.queryByRole("button", { name: "register.identity.sendCode" })).not.toBeInTheDocument();
     expect(screen.queryByText(/register.identity.otpHint/)).not.toBeInTheDocument();
     expect(apiPost).not.toHaveBeenCalledWith("/auth/signup/email/start", expect.anything());
+  });
+
+  it("keeps general signup on the register form and sends a new password account to pricing", async () => {
+    apiPost.mockImplementation((url: string) => {
+      if (url === "/privacy/consent") {
+        return Promise.resolve({ data: { success: true, stored: true, id: "consent-1" } });
+      }
+      if (url === "/auth/signup/email/password") {
+        return Promise.resolve({ data: { success: true, created: true } });
+      }
+      return Promise.resolve({ data: { success: true } });
+    });
+    render(
+      <MemoryRouter initialEntries={["/register"]}>
+        <Routes>
+          <Route path="/register" element={<Register />} />
+          <Route path="/pricing" element={<div>pricing-page</div>} />
+        </Routes>
+      </MemoryRouter>
+    );
+    expect(await screen.findByRole("button", { name: "login.continueGoogle" })).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("checkbox", { name: "register.termsConsent" }));
+    fireEvent.change(screen.getByPlaceholderText("name@company.com"), { target: { value: "new@bizuply.test" } });
+    fireEvent.change(screen.getByLabelText("register.password"), { target: { value: "secret1" } });
+    fireEvent.click(screen.getByRole("button", { name: "register.submit" }));
+    expect(await screen.findByText("pricing-page")).toBeInTheDocument();
+    expect(apiPost).toHaveBeenCalledWith(
+      "/auth/signup/email/password",
+      expect.objectContaining({ email: "new@bizuply.test", password: "secret1" })
+    );
+  });
+
+  it("starts password checkout for the plan chosen on pricing", async () => {
+    apiPost.mockImplementation((url: string) => {
+      if (url === "/privacy/consent") {
+        return Promise.resolve({ data: { success: true, stored: true, id: "consent-1" } });
+      }
+      if (url === "/auth/signup/email/password") {
+        return Promise.resolve({ data: { success: true, url: "https://test.checkout.dodopayments.com/session" } });
+      }
+      return Promise.resolve({ data: { success: true } });
+    });
+    render(
+      <MemoryRouter initialEntries={["/register?plan=crm_only"]}>
+        <Routes>
+          <Route path="/register" element={<Register />} />
+        </Routes>
+      </MemoryRouter>
+    );
+    expect(await screen.findByRole("button", { name: "register.continueToPayment" })).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("checkbox", { name: "register.termsConsent" }));
+    fireEvent.change(screen.getByPlaceholderText("name@company.com"), { target: { value: "buyer@bizuply.test" } });
+    fireEvent.change(screen.getByLabelText("register.password"), { target: { value: "secret1" } });
+    fireEvent.click(screen.getByRole("button", { name: "register.continueToPayment" }));
+    await waitFor(() =>
+      expect(apiPost).toHaveBeenCalledWith(
+        "/auth/signup/email/password",
+        expect.objectContaining({ email: "buyer@bizuply.test", plan: "crm_only" })
+      )
+    );
   });
 
   it("does not start signup when the consent record is not stored", async () => {
