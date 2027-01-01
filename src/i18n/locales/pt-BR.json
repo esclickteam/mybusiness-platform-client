@@ -15507,9 +15507,9 @@
     "genericError": "Algo deu errado. Tente novamente mais tarde.",
     "identity": {
       "title": "Continuar para o pagamento",
-      "subtitlePaid": "Continue com Google ou Microsoft — depois pague. Os dados do negócio são preenchidos após o pagamento.",
+      "subtitlePaid": "Continue com Google, Microsoft ou e-mail e senha — depois pague. Os dados do negócio são preenchidos após o pagamento.",
       "subtitleFree": "Crie sua conta Bizuply",
-      "checkoutNote": "Pagamento seguro com Dodo Payments. Sem senha antes do pagamento.",
+      "checkoutNote": "Pagamento seguro com Dodo Payments.",
       "continueEmail": "Continuar com e-mail",
       "sendCode": "Enviar código de verificação",
       "sendingCode": "Enviando código…",
@@ -15517,6 +15517,7 @@
       "verifyAndPay": "Verificar e continuar para o pagamento",
       "changeEmail": "Usar outro e-mail",
       "emailInvalid": "Digite um endereço de e-mail válido.",
+      "passwordTooShort": "A senha deve ter pelo menos 6 caracteres.",
       "sendFailed": "Não foi possível enviar o código. Tente novamente.",
       "useSocialForIntent": "Continue com Google ou Microsoft para este cadastro."
     },

@@ -33,6 +33,11 @@ import {
   type SocialProvider,
 } from "../components/auth/socialAuth";
 import { isGeoIntelHost } from "../lib/geoHost.mjs";
+import {
+  clearSelectedPlan,
+  readSelectedPlan,
+  userAlreadyHasPlan,
+} from "../utils/selectedPlan";
 
 const DashboardPage = lazyWithPreload(() =>
   import("./business/dashboardPages/DashboardPage")
@@ -53,6 +58,7 @@ type LoginUser = {
   mustChangePassword?: boolean;
   isTempPassword?: boolean;
   subscriptionPlan?: string | null;
+  hasPaid?: boolean;
   accountKind?: string | null;
 };
 
@@ -148,6 +154,7 @@ function BusinessLogin() {
   const linkRequired = searchParams.get("oauth") === "link_required";
   const oauthProvider = searchParams.get("provider");
   const checkoutEmail = searchParams.get("email") || "";
+  const selectedPlan = searchParams.get("plan") ? readSelectedPlan(searchParams.get("plan")) : null;
   const stateFrom = useMemo(() => {
     const fromState = (location.state as { from?: string } | null)?.from;
     return sanitizeInternalRedirect(fromState);
@@ -200,6 +207,7 @@ function BusinessLogin() {
       navigate("/change-password", { replace: true });
       return;
     }
+    if (await continueToSelectedPlanCheckout(loggedInUser)) return;
     const finalRedirect = resolvePostLoginDestination({
       role: loggedInUser?.role,
       businessId: loggedInUser?.businessId,
@@ -314,6 +322,8 @@ function BusinessLogin() {
       return;
     }
 
+    if (await continueToSelectedPlanCheckout(loggedInUser)) return;
+
     const finalRedirect = resolvePostLoginDestination({
       role: loggedInUser?.role,
       businessId: loggedInUser?.businessId,
@@ -398,12 +408,37 @@ function BusinessLogin() {
     }
   };
 
+  const continueToSelectedPlanCheckout = async (user: LoginUser | null | undefined) => {
+    if (!selectedPlan) return false;
+    if (userAlreadyHasPlan(user, selectedPlan)) {
+      clearSelectedPlan();
+      return false;
+    }
+    try {
+      const { data } = await API.post("/stripe/create-checkout-session", {
+        plan: selectedPlan,
+        includeWebsiteAddon: false,
+        language: normalizeLanguage(i18n.language) || "en",
+      });
+      if (!data?.url) {
+        setLoginError(t("register.checkoutFailed"));
+        return true;
+      }
+      window.location.href = data.url;
+      return true;
+    } catch {
+      setLoginError(t("register.checkoutFailed"));
+      return true;
+    }
+  };
+
   const handleSocialStart = (provider: SocialProvider) => {
     setLoginError("");
     setSocialBusy(provider);
     startBizuplySocialAuth(provider, {
-      intent: "login",
+      intent: selectedPlan ? "signup" : "login",
       language: normalizeLanguage(i18n.language) || "en",
+      plan: selectedPlan,
       redirect: queryRedirect,
     });
   };
@@ -769,7 +804,7 @@ function BusinessLogin() {
           ) : geoHost ? null : (
             <p className="auth-login__foot">
               {t("login.accountPrompt")}{" "}
-              <Link to={whiteLabelEnabled ? "/plans" : "/pricing"}>
+              <Link to={selectedPlan ? `/register?plan=${encodeURIComponent(selectedPlan)}` : whiteLabelEnabled ? "/plans" : "/register"}>
                 {t("login.registerShort")}
               </Link>
             </p>
