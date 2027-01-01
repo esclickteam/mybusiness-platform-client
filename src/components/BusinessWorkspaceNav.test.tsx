@@ -178,8 +178,8 @@ describe("BusinessWorkspaceNav restricted nav allowlist", () => {
     expect(navLink(OTHER_BUSINESS_ID, "automations")).not.toBeNull();
     expect(navLink(OTHER_BUSINESS_ID, "automations")?.getAttribute("aria-current")).toBeNull();
     expect(navLink(OTHER_BUSINESS_ID, "billing")).not.toBeNull();
-    expect(navLink(OTHER_BUSINESS_ID, "website")).not.toBeNull();
-    expect(screen.getAllByRole("link").length).toBeGreaterThan(5);
+    expect(navLink(OTHER_BUSINESS_ID, "website")).toBeNull();
+    expect(screen.getAllByRole("link").length).toBeGreaterThan(4);
   });
 
   it("keeps the automations menu on the list while an editor is open", async () => {
@@ -499,7 +499,7 @@ describe("BusinessWorkspaceNav WhatsApp API portal", () => {
 });
 
 describe("BusinessWorkspaceNav retired modules", () => {
-  it("hides collaborations, the business page editor, and the public profile", async () => {
+  it("hides collaborations, the business page editor, the public profile, and website building", async () => {
     await renderNav({
       user: {
         businessId: OTHER_BUSINESS_ID,
@@ -515,11 +515,23 @@ describe("BusinessWorkspaceNav retired modules", () => {
     expect(
       document.querySelector(`a[href="/business/${OTHER_BUSINESS_ID}"]`)
     ).toBeNull();
-    expect(navLink(OTHER_BUSINESS_ID, "website")).not.toBeNull();
+    expect(navLink(OTHER_BUSINESS_ID, "website")).toBeNull();
     expect(navLink(OTHER_BUSINESS_ID, "crm")).not.toBeNull();
     expect(screen.queryByText("businessNav.collaborations")).toBeNull();
     expect(screen.queryByText("businessNav.editBusinessPage")).toBeNull();
     expect(screen.queryByText("businessNav.viewPublicProfile")).toBeNull();
+    expect(screen.queryByText("businessNav.buildWebsite")).toBeNull();
+  });
+
+  it("hides website building for a newly opened business", async () => {
+    await renderNav({
+      user: { businessId: FUTURE_BUSINESS_ID, role: "business" },
+      urlBusinessId: FUTURE_BUSINESS_ID,
+    });
+
+    expect(navLink(FUTURE_BUSINESS_ID, "website")).toBeNull();
+    expect(screen.queryByText("businessNav.buildWebsite")).toBeNull();
+    expect(navLink(FUTURE_BUSINESS_ID, "crm")).not.toBeNull();
   });
 
   it("hides a category title that only repeats a single screen", async () => {
