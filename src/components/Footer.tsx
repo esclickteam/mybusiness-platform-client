@@ -28,7 +28,6 @@ export default function Footer() {
         { label: t("footer.whatsapp"), to: "/whatsapp-api" },
         { label: t("footer.meta"), to: "/meta-campaigns" },
         { label: t("footer.automations"), to: "/automations" },
-        { label: t("footer.website"), to: "/website-builder" },
         { label: t("footer.agents"), to: "/agents" },
       ],
     },
