@@ -351,7 +351,7 @@ export default function PublicSalesProposalPage() {
                   {busy
                     ? t("public.proposal.redirectingPay", "מעביר לתשלום...")
                     : proposal.signedAt
-                      ? t("public.proposal.continueStripe", "המשך לתשלום ב-Stripe")
+                      ? t("public.proposal.continueStripe", "המשך לתשלום ב-Dodo Payments")
                       : t("public.proposal.approveSignPay", "אישור, חתימה ומעבר לתשלום")}
                 </button>
                 <button

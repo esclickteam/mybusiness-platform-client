@@ -7163,7 +7163,7 @@
       "standaloneSummary": "Compra independiente",
       "includesWebsiteAddon": "Incluye el extra de sitio {{amount}}/año",
       "nextRenewal": "Próxima renovación: {{date}}",
-      "sequentialCheckout": "Importante: el plan mensual y el servicio mensual son dos suscripciones distintas. Completarás dos pagos seguros de Stripe, uno detrás del otro.",
+      "sequentialCheckout": "Importante: el plan mensual y el servicio mensual son dos suscripciones distintas. Completarás dos pagos seguros de Dodo Payments, uno detrás del otro.",
       "waitingPlan": "Esperando la confirmación del plan activo. El siguiente pago se abrirá solo.",
       "checkoutError": "No pudimos abrir el pago seguro. Inténtalo de nuevo.",
       "quotePrefill": "Me gustaría una propuesta para {{service}}",
@@ -14704,7 +14704,7 @@
     "p2": "Podemos compartir datos con proveedores de servicios externos cuidadosamente seleccionados que nos ayudan con:",
     "list": [
       "Alojamiento de la aplicación en Railway, el sitio público en Vercel, la base de datos de la aplicación en MongoDB y Redis para caché y colas. La región de almacenamiento no está registrada en el repositorio del producto.",
-      "El pago de las suscripciones de la plataforma se hace por Stripe. Stripe se usa para algunos pagos de tienda del comerciante. PayPal se usa para algunas confirmaciones de pedidos de tienda.",
+      "El pago de las suscripciones nuevas de la plataforma se hace por Dodo Payments. Las suscripciones existentes de Stripe y Lemon Squeezy siguen en esos procesadores. Stripe se usa para algunos pagos de tienda del comerciante. PayPal se usa para algunas confirmaciones de pedidos de tienda.",
       "Correo a través de Resend. Teléfono a través de Twilio cuando ese servicio está activado.",
       "Cloudflare Turnstile se carga solo en una pantalla que tiene una clave de sitio. Esta entrada no afirma un producto de analítica separado.",
       "Funciones de IA a través de OpenAI cuando hay una clave configurada. Esta entrada no dice si ese proveedor entrena con el contenido."
@@ -14946,7 +14946,7 @@
   "s7": {
     "h": "7. Pagos, precios y política de reembolso",
     "notice": "<strong>Aviso legal:</strong> Esta sección debe leerse junto con la Sección 13 “Renuncia a Reclamaciones, Reembolsos y Limitación de Acciones”, que aclara aún más la renuncia del Usuario a cualquier derecho a reclamar, disputar o solicitar reembolsos por cualquier motivo.",
-    "p1": "7.1. El acceso a un plan de pago de Bizuply requiere una suscripción activa. Las suscripciones de la plataforma se pagan por Stripe. Stripe se usa para algunos pagos de tienda del comerciante, y PayPal se usa para algunas confirmaciones de pedidos de tienda. Un pago está sujeto a las condiciones del procesador que lo gestiona.",
+    "p1": "7.1. El acceso a un plan de pago de Bizuply requiere una suscripción activa. Las suscripciones nuevas de la plataforma y los pagos nuevos de la plataforma se pagan por Dodo Payments. Las suscripciones existentes de Stripe y Lemon Squeezy siguen en esos procesadores hasta que terminen. Stripe se usa para algunos pagos de tienda del comerciante, y PayPal se usa para algunas confirmaciones de pedidos de tienda. Un pago está sujeto a las condiciones del procesador que lo gestiona.",
     "p2": "7.2. A menos que se indique lo contrario, <strong>Todos los pagos son finales y no reembolsables</strong>. Esto incluye cancelaciones anticipadas, períodos de servicio no utilizados, desactivación de la cuenta o insatisfacción con el servicio. Una vez que se compra una suscripción, permanecerá activa durante todo el período comprado y <strong>no se puede acortar, pausar o reembolsar</strong>, incluso si el Usuario decide dejar de usar la plataforma o cancela su cuenta.",
     "p3": "7.3. El Usuario reconoce y acepta que cualquier reembolso, crédito o ajuste se determinará únicamente en el momento de la <strong>La única discreción de la empresa</strong>. Bizuply no tiene obligación legal o financiera de emitir reembolsos bajo ninguna circunstancia. El Usuario renuncia expresamente a cualquier derecho a solicitar devoluciones de cargo, abrir reclamaciones de reembolso a través de proveedores de pagos o exigir la restitución por cualquier medio.",
     "p4": "7.4. En casos de suspensión, restricción o eliminación de la cuenta debido a una violación de estos términos, uso indebido, conducta abusiva o actividad ilegal, la Compañía se reserva el derecho de: <strong>cancelar la suscripción del Usuario inmediatamente</strong> sin previo aviso. En tales casos, <strong>sin reembolso, crédito o compensación</strong> Se proporcionará por el resto del período de suscripción.",
@@ -15486,7 +15486,7 @@
     "accountTypeHint": "Se configura automáticamente: no hace falta elegir. Clientes, CRM, citas, sitio web y herramientas de negocio",
     "selectedPlan": "Plan seleccionado: {{plan}}",
     "websiteAddonNote": "Incluye el complemento anual de sitio web",
-    "stripeCheckoutNote": "Después de enviar, continuará al pago seguro de Stripe",
+    "stripeCheckoutNote": "Después de enviar, continuará al pago seguro de Dodo Payments",
     "checkoutCancelled": "El pago se canceló. Puede actualizar sus datos y volver a continuar al pago.",
     "namePlaceholder": "Su nombre completo",
     "businessNamePlaceholder": "Nombre del negocio",
@@ -15509,7 +15509,7 @@
       "title": "Continuar al pago",
       "subtitlePaid": "Verifica con Google, Microsoft o correo — luego paga. Los datos del negocio se completan después del pago.",
       "subtitleFree": "Crea tu cuenta de Bizuply",
-      "checkoutNote": "Pago seguro con Stripe. Sin contraseña antes del pago.",
+      "checkoutNote": "Pago seguro con Dodo Payments. Sin contraseña antes del pago.",
       "continueEmail": "Continuar con correo",
       "sendCode": "Enviar código de verificación",
       "sendingCode": "Enviando código…",
@@ -22032,7 +22032,7 @@
       "sortNameAsc": "Nombre (A–Z)",
       "sortNameDesc": "Nombre (Z–A)",
       "sortPriceAsc": "Precio (menor a mayor)",
-      "billingNote": "Los plugins de pago se abren en Stripe. Sin suscripción verás precio y Comprar. El área personal cuesta $29 / mes.",
+      "billingNote": "Los plugins de pago se abren en Dodo Payments. Sin suscripción verás precio y Comprar. El área personal cuesta $29 / mes.",
       "empty": "No se encontraron plugins",
       "emptyHint": "Prueba otro buscador o filtro",
       "clearFilter": "Limpiar filtro",
@@ -22203,7 +22203,7 @@
       "signature": "Firma",
       "clear": "Borrar",
       "redirectingPay": "Redirigiendo al pago...",
-      "continueStripe": "Continuar al pago de Stripe",
+      "continueStripe": "Continuar al pago de Dodo Payments",
       "approveSignPay": "Aprobar, firmar y pasar al pago",
       "askWhat": "¿Qué quieres preguntar?",
       "sendQuestion": "Enviar pregunta",
@@ -23001,7 +23001,7 @@
       "billingHint": "Se renueva cada mes.",
       "wait": "Un momento…",
       "cta": "Empezar con CRM",
-      "secure": "Pago seguro con Stripe · Cancela cuando quieras."
+      "secure": "Pago seguro con Dodo Payments · Cancela cuando quieras."
     },
     "guided": {
       "resume": "Continuar la demo",
@@ -25674,7 +25674,7 @@
   "billingNotice": {
     "month": "cada mes",
     "year": "cada año",
-    "subscription": "{{price}} {{interval}}, en dólares estadounidenses, a través de Stripe. La suscripción se renueva automáticamente hasta que se cancele en facturación. La cancelación detiene el siguiente cargo, y el acceso continúa hasta el final del período pagado. Los reembolsos siguen las condiciones de uso publicadas."
+    "subscription": "{{price}} {{interval}}, en dólares estadounidenses, a través de Dodo Payments. La suscripción se renueva automáticamente hasta que se cancele en facturación. La cancelación detiene el siguiente cargo, y el acceso continúa hasta el final del período pagado. Los reembolsos siguen las condiciones de uso publicadas."
   }
 ,
     "aiStudio": {
