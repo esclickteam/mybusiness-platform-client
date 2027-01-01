@@ -147,7 +147,7 @@ const EN: GetStartedCopy = {
       const list = names.length > 1 ? `${names.slice(0, -1).join(", ")} or ${names[names.length - 1]}` : names[0];
       return `Sign up on the main Bizuply site with ${list}, or with an email code.`;
     },
-    pay: "Pay securely with Stripe, the same checkout as the other Bizuply plans. Meta messaging charges are not included.",
+    pay: "Pay securely with Dodo Payments, the same checkout as the other Bizuply plans. Meta messaging charges are not included.",
     details: "Add your business details and connect your number inside the portal.",
     requestTitle: "Request onboarding.",
     requestLead: `$${PRICE}/month per WhatsApp number. Meta messaging charges are additional. Send us your details and we'll reply by email with access and the next steps.`,
@@ -157,7 +157,7 @@ const EN: GetStartedCopy = {
     sub: `$${PRICE}/month per WhatsApp number. Cancel anytime.`,
     continue: "Continue",
     openingCheckout: "Opening checkout…",
-    note: `Next: secure $${PRICE}/month checkout with Stripe.`,
+    note: `Next: secure $${PRICE}/month checkout with Dodo Payments.`,
     haveAccount: "Already have an account?",
     login: "Log in",
     emailRequired: "Enter your email address.",
@@ -274,7 +274,7 @@ const HE: GetStartedCopy = {
       const list = names.length > 1 ? `${names.slice(0, -1).join(", ")} או ${names[names.length - 1]}` : names[0];
       return `ההרשמה היא באתר הראשי של Bizuply, עם ${list} או עם קוד באימייל.`;
     },
-    pay: "התשלום מאובטח דרך Stripe, באותו תהליך של שאר החבילות. חיובי ההודעות של Meta אינם כלולים.",
+    pay: "התשלום מאובטח דרך Dodo Payments, באותו תהליך של שאר החבילות. חיובי ההודעות של Meta אינם כלולים.",
     details: "הוסיפו את פרטי העסק וחברו את המספר מתוך הפורטל.",
     requestTitle: "בקשת הצטרפות.",
     requestLead: `${P} לחודש לכל מספר WhatsApp. עלויות ההודעות של Meta בנוסף. שלחו לנו את הפרטים ונחזור אליכם במייל עם גישה והשלבים הבאים.`,
@@ -284,7 +284,7 @@ const HE: GetStartedCopy = {
     sub: `${P} לחודש לכל מספר WhatsApp. אפשר לבטל בכל עת.`,
     continue: "המשך",
     openingCheckout: "פותחים את התשלום…",
-    note: `השלב הבא: תשלום מאובטח של ${P} לחודש דרך Stripe.`,
+    note: `השלב הבא: תשלום מאובטח של ${P} לחודש דרך Dodo Payments.`,
     haveAccount: "כבר יש לכם חשבון?",
     login: "התחברות",
     emailRequired: "הזינו כתובת אימייל.",

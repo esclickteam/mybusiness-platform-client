@@ -187,7 +187,7 @@ export default function CrmOfferPage() {
         </button>
 
         <p className="mt-4 text-center text-xs font-medium text-slate-400">
-          {t("leftover.offerCrm.secure", "Secure payment with Stripe · Cancel anytime.")}
+          {t("leftover.offerCrm.secure", "Secure payment with Dodo Payments · Cancel anytime.")}
         </p>
       </div>
     </div>

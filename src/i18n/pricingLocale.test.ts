@@ -43,27 +43,26 @@ describe("pricing package locales", () => {
     expect(en.pricing.packages.yearly.note).toContain("{{savings}}");
   });
 
-  it("names Stripe on new checkout notices", () => {
+  it("names Dodo Payments on new checkout notices", () => {
     for (const locale of Object.keys(catalogs) as Array<keyof typeof catalogs>) {
       const catalog = catalogs[locale] as {
         billingNotice: { subscription: string };
         register: { identity: { checkoutNote: string }; stripeCheckoutNote?: string };
       };
-      expect(catalog.billingNotice.subscription).toContain("Stripe");
+      expect(catalog.billingNotice.subscription).toContain("Dodo Payments");
       expect(catalog.billingNotice.subscription).not.toContain("Lemon");
-      expect(catalog.register.identity.checkoutNote).toContain("Stripe");
+      expect(catalog.register.identity.checkoutNote).toContain("Dodo Payments");
       expect(catalog.register.identity.checkoutNote).not.toContain("Lemon");
       if (catalog.register.stripeCheckoutNote) {
-        expect(catalog.register.stripeCheckoutNote).toContain("Stripe");
+        expect(catalog.register.stripeCheckoutNote).toContain("Dodo Payments");
         expect(catalog.register.stripeCheckoutNote).not.toContain("Lemon");
       }
       const publicCheckout = JSON.stringify({
         terms: (catalog as { termsPage?: { s7?: { p1?: string } } }).termsPage?.s7?.p1,
         privacy: (catalog as { privacyPage?: { s6?: { list?: string[] } } }).privacyPage?.s6?.list?.[1],
-        wallet: (catalog as { whatsapp?: { funds?: { autoRechargeDesc?: string; minTopupHint?: string } } }).whatsapp?.funds,
       });
-      expect(publicCheckout).toContain("Stripe");
-      expect(publicCheckout).not.toContain("Lemon");
+      expect(publicCheckout).toContain("Dodo Payments");
+      expect(catalog.billingNotice.subscription).not.toContain("Stripe");
     }
   });
 });

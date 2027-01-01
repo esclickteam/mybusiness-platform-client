@@ -7149,7 +7149,7 @@
       "standaloneSummary": "Standalone purchase",
       "includesWebsiteAddon": "Includes website add-on {{amount}}/year",
       "nextRenewal": "Next renewal: {{date}}",
-      "sequentialCheckout": "Important: the monthly plan and monthly service are two separate subscriptions. You will complete two secure Stripe Checkouts, one after the other.",
+      "sequentialCheckout": "Important: the monthly plan and monthly service are two separate subscriptions. You will complete two secure Dodo Payments checkouts, one after the other.",
       "waitingPlan": "Waiting for your active plan to be confirmed. The next checkout will open automatically.",
       "checkoutError": "We couldn't open secure checkout. Please try again.",
       "quotePrefill": "I'd like a quote for {{service}}",
@@ -14667,7 +14667,7 @@
     "p2": "We may share data with carefully selected third-party service providers who assist us with:",
     "list": [
       "Application hosting on Railway, the public site on Vercel, the application database on MongoDB, and Redis for cache and queues. The storage region is not recorded in the product repository.",
-      "Platform subscription checkout through Stripe. Stripe is used for some merchant-store payments. PayPal is used for some store-order confirmations.",
+      "New platform subscription checkout through Dodo Payments. Existing Stripe and Lemon Squeezy subscriptions stay on those processors. Stripe is used for some merchant-store payments. PayPal is used for some store-order confirmations.",
       "Email through Resend. Phone through Twilio when that service is enabled.",
       "Cloudflare Turnstile loads only on a screen that has a site key. This entry does not claim a separate analytics product.",
       "AI features through OpenAI when a key is configured. This entry does not state whether that provider trains on the content."
@@ -14909,7 +14909,7 @@
   "s7": {
     "h": "7. Payments, Pricing & Refund Policy",
     "notice": "<strong>⚖️ Legal notice:</strong> This section must be read together with Section 13 “Waiver of Claims, Refunds, and Limitation of Actions,” which further clarifies the User's waiver of any right to claim, dispute, or request refunds for any reason.",
-    "p1": "7.1. Access to a paid Bizuply plan requires an active subscription. Platform subscriptions are paid through Stripe. Stripe is used for some merchant-store payments, and PayPal is used for some store-order confirmations. A payment is subject to the terms of the processor that handles it.",
+    "p1": "7.1. Access to a paid Bizuply plan requires an active subscription. New platform subscriptions and new platform payments are paid through Dodo Payments. Existing Stripe and Lemon Squeezy subscriptions stay on those processors until they end. Stripe is used for some merchant-store payments, and PayPal is used for some store-order confirmations. A payment is subject to the terms of the processor that handles it.",
     "p2": "7.2. Unless otherwise stated, <strong>all payments are final and non-refundable</strong>. This includes early cancellations, unused service periods, account deactivation, or dissatisfaction with the service. Once a subscription is purchased, it will remain active for the entire purchased period and <strong>cannot be shortened, paused, or refunded</strong>, even if the User decides to stop using the platform or terminates their account.",
     "p3": "7.3. The User acknowledges and agrees that any refund, credit, or adjustment shall be determined solely at the <strong>Company's sole discretion</strong>. Bizuply has no legal or financial obligation to issue refunds under any circumstances. The User expressly waives any right to request chargebacks, open refund claims through payment providers, or demand restitution by any means.",
     "p4": "7.4. In cases of account suspension, restriction, or removal due to a violation of these terms, improper use, abusive conduct, or unlawful activity, the Company reserves the right to <strong>terminate the User's subscription immediately</strong> without prior notice. In such cases, <strong>no refund, credit, or compensation</strong> will be provided for the remainder of the subscription period.",
@@ -15449,7 +15449,7 @@
     "accountTypeHint": "Set automatically — no need to choose. Clients, CRM, appointments, website, and business tools",
     "selectedPlan": "Selected plan: {{plan}}",
     "websiteAddonNote": "Includes the yearly website add-on",
-    "stripeCheckoutNote": "After you verify, you will continue to secure Stripe checkout",
+    "stripeCheckoutNote": "After you verify, you will continue to secure Dodo Payments checkout",
     "checkoutCancelled": "Payment was cancelled. Verify again and continue to checkout.",
     "namePlaceholder": "Your full name",
     "businessNamePlaceholder": "Business name",
@@ -15472,7 +15472,7 @@
       "title": "Continue to checkout",
       "subtitlePaid": "Verify with Google, Microsoft, or email — then pay. Business details come after payment.",
       "subtitleFree": "Create your Bizuply account",
-      "checkoutNote": "Secure Stripe checkout. No password before payment.",
+      "checkoutNote": "Secure Dodo Payments checkout. No password before payment.",
       "continueEmail": "Continue with email",
       "sendCode": "Send verification code",
       "sendingCode": "Sending code…",
@@ -21993,7 +21993,7 @@
       "sortNameAsc": "Name (A–Z)",
       "sortNameDesc": "Name (Z–A)",
       "sortPriceAsc": "Price (low to high)",
-      "billingNote": "Paid plugins open in Stripe. Without a subscription you will see a price and a Purchase button. Personal area is a $29 / month subscription.",
+      "billingNote": "Paid plugins open in Dodo Payments. Without a subscription you will see a price and a Purchase button. Personal area is a $29 / month subscription.",
       "empty": "No plugins found",
       "emptyHint": "Try changing the search or filter",
       "clearFilter": "Clear filter",
@@ -22164,7 +22164,7 @@
       "signature": "Signature",
       "clear": "Clear",
       "redirectingPay": "Redirecting to payment...",
-      "continueStripe": "Continue to Stripe payment",
+      "continueStripe": "Continue to Dodo Payments",
       "approveSignPay": "Approve, sign, and continue to payment",
       "askWhat": "What would you like to ask?",
       "sendQuestion": "Send question",
@@ -22962,7 +22962,7 @@
       "billingHint": "Renews monthly.",
       "wait": "One moment…",
       "cta": "Start with CRM",
-      "secure": "Secure payment with Stripe · Cancel anytime."
+      "secure": "Secure payment with Dodo Payments · Cancel anytime."
     },
     "guided": {
       "resume": "Continue the demo",
@@ -25630,7 +25630,7 @@
   "billingNotice": {
     "month": "each month",
     "year": "each year",
-    "subscription": "{{price}} {{interval}}, in US dollars, through Stripe. The subscription renews automatically until it is cancelled in billing. Cancellation stops the next charge, and access remains until the end of the paid period. Refunds follow the published terms of use."
+    "subscription": "{{price}} {{interval}}, in US dollars, through Dodo Payments. The subscription renews automatically until it is cancelled in billing. Cancellation stops the next charge, and access remains until the end of the paid period. Refunds follow the published terms of use."
   }
 ,
     "aiStudio": {
