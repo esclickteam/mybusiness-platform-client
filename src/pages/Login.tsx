@@ -253,9 +253,7 @@ function BusinessLogin() {
         setLinkProvider(String(data?.provider || oauthProvider || ""));
         const hasPassword = data?.hasPassword !== false;
         setLinkHasPassword(hasPassword);
-        const methods = Array.isArray(data?.methods) ? data.methods : [];
-        const preferOtp = methods.includes("otp") || !hasPassword;
-        setLinkMethod(preferOtp ? "otp" : "password");
+        setLinkMethod(hasPassword ? "password" : "otp");
         setOtpCooldown(Number(data?.otpCooldownSeconds || 0) || 0);
       } catch {
         if (!alive) return;
@@ -526,46 +524,6 @@ function BusinessLogin() {
               >
                 {t("login.oauth.linkFound", { provider: providerLabel })}
               </p>
-              {linkHasPassword ? (
-                <div
-                  className="grid grid-cols-2 gap-2 rounded-2xl bg-slate-100 p-1"
-                  role="tablist"
-                  aria-label={t("login.oauth.verifyMethods")}
-                >
-                  <button
-                    type="button"
-                    role="tab"
-                    aria-selected={linkMethod === "otp"}
-                    onClick={() => {
-                      setLinkMethod("otp");
-                      setLoginError("");
-                    }}
-                    className={`h-10 rounded-xl text-sm font-bold transition ${
-                      linkMethod === "otp"
-                        ? "bg-white text-slate-900 shadow-sm"
-                        : "text-slate-500 hover:text-slate-800"
-                    }`}
-                  >
-                    {t("login.oauth.methodOtp")}
-                  </button>
-                  <button
-                    type="button"
-                    role="tab"
-                    aria-selected={linkMethod === "password"}
-                    onClick={() => {
-                      setLinkMethod("password");
-                      setLoginError("");
-                    }}
-                    className={`h-10 rounded-xl text-sm font-bold transition ${
-                      linkMethod === "password"
-                        ? "bg-white text-slate-900 shadow-sm"
-                        : "text-slate-500 hover:text-slate-800"
-                    }`}
-                  >
-                    {t("login.oauth.methodPassword")}
-                  </button>
-                </div>
-              ) : null}
 
               {linkMethod === "otp" ? (
                 <div className="space-y-3 text-start">
