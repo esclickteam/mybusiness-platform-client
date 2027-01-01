@@ -15507,7 +15507,7 @@
     "genericError": "Algo salió mal. Inténtelo más tarde.",
     "identity": {
       "title": "Continuar al pago",
-      "subtitlePaid": "Verifica con Google, Microsoft o correo — luego paga. Los datos del negocio se completan después del pago.",
+      "subtitlePaid": "Continúa con Google o Microsoft — luego paga. Los datos del negocio se completan después del pago.",
       "subtitleFree": "Crea tu cuenta de Bizuply",
       "checkoutNote": "Pago seguro con Dodo Payments. Sin contraseña antes del pago.",
       "continueEmail": "Continuar con correo",

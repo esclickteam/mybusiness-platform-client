@@ -1,16 +1,12 @@
 import React, { useEffect, useRef, useState } from "react";
 import { Link, useNavigate, useParams, useSearchParams } from "react-router-dom";
-import { Mail } from "lucide-react";
 
 import API from "../api";
 import { useTranslation } from "react-i18next";
 import AuthShell, { AuthCard } from "../components/auth/AuthShell";
-import { persistBillingCountry } from "../billing/billingMarkets";
 import { useBillingMarket } from "../billing/useBillingMarket";
 import SubscriptionTermsNotice from "../components/billing/SubscriptionTermsNotice";
 import { createConsentKey, storePrivacyConsent } from "../lib/privacyConsentClient";
-import { rememberedContentPath, sendContentEvent } from "../lib/publicContentAnalytics.mjs";
-import { analyticsAllowed, marketingAllowed, NOTICE_VERSION } from "../lib/trackingConsent";
 import { getManualLanguageChoice } from "../i18n/localeUtils";
 import { loadPendingPurchaseIntent } from "../utils/pendingPurchaseIntent";
 import { visiblePricingPagePackages } from "../data/pricingPackagesData";
@@ -31,7 +27,6 @@ declare global {
 }
 
 type PricingPlan = "monthly" | "yearly" | "website" | "crm_only" | "whatsapp_api";
-type Step = "identity" | "otp";
 
 const PLAN_LABEL_KEYS: Record<PricingPlan, string> = {
   monthly: "register.planMonthly",
@@ -99,16 +94,10 @@ export default function Register() {
 
   const [error, setError] = useState("");
   const [purchaseIntentValidationFailed, setPurchaseIntentValidationFailed] = useState(false);
-  const [loading, setLoading] = useState(false);
   const [socialProviders, setSocialProviders] = useState<SocialProvider[]>(
     DEFAULT_BIZUPLY_AUTH_PROVIDERS
   );
-  const [socialBusy, setSocialBusy] = useState<SocialProvider | "otp" | "email" | null>(null);
-  const [step, setStep] = useState<Step>("identity");
-  const [email, setEmail] = useState("");
-  const [emailMasked, setEmailMasked] = useState("");
-  const [otp, setOtp] = useState("");
-  const [otpCooldown, setOtpCooldown] = useState(0);
+  const [socialBusy, setSocialBusy] = useState<SocialProvider | null>(null);
   const [termsAccepted, setTermsAccepted] = useState(false);
   const [marketingOptIn, setMarketingOptIn] = useState(false);
   const consentKeyRef = useRef(createConsentKey());
@@ -169,14 +158,6 @@ export default function Register() {
     }).catch(() => undefined);
   }, [salesLead, selectedPlan]);
 
-  useEffect(() => {
-    if (otpCooldown <= 0) return;
-    const id = window.setInterval(() => {
-      setOtpCooldown((prev) => (prev > 0 ? prev - 1 : 0));
-    }, 1000);
-    return () => window.clearInterval(id);
-  }, [otpCooldown]);
-
   if (!selectedPlan && salesLead) {
     const packages = visiblePricingPagePackages();
     return (
@@ -214,15 +195,6 @@ export default function Register() {
 
   const language = getManualLanguageChoice() || i18n.language;
 
-  const consentPayload = {
-    consentKey: consentKeyRef.current,
-    termsAccepted,
-    marketingOptIn,
-    noticeVersion: NOTICE_VERSION,
-    locale: language,
-    plan: selectedPlan,
-  };
-
   const requireTerms = () => {
     if (termsAccepted) return true;
     setError(t("register.termsRequired"));
@@ -246,7 +218,7 @@ export default function Register() {
     setSocialBusy(provider);
     let saved: Awaited<ReturnType<typeof saveRegisterConsent>>;
     try {
-      saved = await saveRegisterConsent(email.trim().toLowerCase());
+      saved = await saveRegisterConsent("");
     } catch {
       setError(t("register.consentSaveFailed"));
       setSocialBusy(null);
@@ -261,117 +233,6 @@ export default function Register() {
       purchaseIntent: pendingPurchaseSignup,
       consentKey: saved.status === "stored" ? consentKeyRef.current : undefined,
     });
-  };
-
-  const startEmailOtp = async (e: React.FormEvent) => {
-    e.preventDefault();
-    setError("");
-    const clean = email.trim().toLowerCase();
-    if (!clean || !clean.includes("@")) {
-      setError(t("register.identity.emailInvalid"));
-      return;
-    }
-    if (!selectedPlan) {
-      setError(t("register.genericError"));
-      return;
-    }
-    if (!requireTerms()) return;
-    setSocialBusy("email");
-    setLoading(true);
-    try {
-      let saved: Awaited<ReturnType<typeof saveRegisterConsent>>;
-      try {
-        saved = await saveRegisterConsent(clean);
-      } catch {
-        setError(t("register.consentSaveFailed"));
-        return;
-      }
-      const { data } = await API.post("/auth/signup/email/start", {
-        email: clean,
-        plan: selectedPlan,
-        includeWebsiteAddon,
-        websiteAddon: includeWebsiteAddon,
-        referralCode: referralCode || undefined,
-        language,
-        billingCountry: persistBillingCountry(billingMarket.billingCountry),
-        clientOrigin: typeof window !== "undefined" ? window.location.origin : undefined,
-        ...(saved.status === "stored" ? consentPayload : {}),
-      });
-      setEmailMasked(String(data?.emailMasked || clean));
-      setOtpCooldown(Number(data?.cooldownSeconds || 60) || 60);
-      setStep("otp");
-    } catch (err) {
-      const apiErr = err as { response?: { data?: { code?: string } } };
-      const code = apiErr.response?.data?.code;
-      if (code === "consent_required") setError(t("register.consentSaveFailed"));
-      else if (code === "email_registered") setError(t("register.emailExists"));
-      else if (code === "whatsapp_account") setError(t("login.oauth.errors.whatsapp_account"));
-      else if (code === "otp_cooldown") setError(t("login.oauth.errors.otp_cooldown"));
-      else setError(t("register.identity.sendFailed"));
-    } finally {
-      setLoading(false);
-      setSocialBusy(null);
-    }
-  };
-
-  const resendOtp = async () => {
-    if (otpCooldown > 0) return;
-    setError("");
-    setSocialBusy("otp");
-    try {
-      const { data } = await API.post("/auth/signup/email/send", {});
-      setOtpCooldown(Number(data?.cooldownSeconds || 60) || 60);
-      if (data?.emailMasked) setEmailMasked(String(data.emailMasked));
-    } catch (err) {
-      const apiErr = err as { response?: { data?: { code?: string; cooldownSeconds?: number } } };
-      const code = apiErr.response?.data?.code;
-      if (code === "otp_cooldown") {
-        setOtpCooldown(Number(apiErr.response?.data?.cooldownSeconds || 60) || 60);
-      }
-      setError(t("register.identity.sendFailed"));
-    } finally {
-      setSocialBusy(null);
-    }
-  };
-
-  const verifyOtpAndPay = async (e: React.FormEvent) => {
-    e.preventDefault();
-    setError("");
-    const code = otp.replace(/\D/g, "");
-    if (code.length !== 6) {
-      setError(t("login.oauth.errors.otp_invalid"));
-      return;
-    }
-    setLoading(true);
-    setSocialBusy("otp");
-    try {
-      const { data } = await API.post<{ url?: string }>("/auth/signup/email/verify", { code });
-      if (!data?.url) {
-        setError(t("register.checkoutFailed"));
-        return;
-      }
-      if (marketingAllowed() && window.fbq) window.fbq("track", "InitiateCheckout");
-      const contentPath = rememberedContentPath();
-      if (analyticsAllowed() && contentPath) {
-        sendContentEvent({ event: "content_signup", path: contentPath });
-      }
-      window.location.href = data.url;
-    } catch (err) {
-      const apiErr = err as { response?: { data?: { code?: string } } };
-      const code = apiErr.response?.data?.code || "otp_invalid";
-      setError(
-        t(`login.oauth.errors.${code}`, { defaultValue: t("login.oauth.errors.otp_invalid") })
-      );
-    } finally {
-      setLoading(false);
-      setSocialBusy(null);
-    }
-  };
-
-  /** Staged unpaid exception: still uses /auth/register without a plan. */
-  const handlePurchaseIntentEmail = async (e: React.FormEvent) => {
-    e.preventDefault();
-    setError(t("register.identity.useSocialForIntent"));
   };
 
   return (
@@ -432,131 +293,27 @@ export default function Register() {
             </label>
           </div>
 
-          {step === "identity" ? (
-            <>
-              <SocialAuthButtons
-                providers={socialProviders}
-                labels={{
-                  google: t("login.continueGoogle"),
-                  microsoft: t("login.continueMicrosoft"),
-                }}
-                orLabel={t("login.or")}
-                redirectingLabel={t("login.redirecting")}
-                busy={socialBusy}
-                onStart={handleSocialStart}
-              />
+          <SocialAuthButtons
+            providers={socialProviders}
+            labels={{
+              google: t("login.continueGoogle"),
+              microsoft: t("login.continueMicrosoft"),
+            }}
+            orLabel={t("login.or")}
+            redirectingLabel={t("login.redirecting")}
+            busy={socialBusy}
+            onStart={handleSocialStart}
+            divider="none"
+          />
 
-              <form
-                onSubmit={selectedPlan ? startEmailOtp : handlePurchaseIntentEmail}
-                className="space-y-3"
-              >
-                <div className="text-start">
-                  <label htmlFor="register-email" className="mb-2 block text-sm font-bold text-slate-700">
-                    {t("register.identity.continueEmail")}
-                  </label>
-                  <div className="relative">
-                    <Mail className="pointer-events-none absolute end-4 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
-                    <input
-                      id="register-email"
-                      type="email"
-                      name="email"
-                      autoComplete="email"
-                      placeholder="name@company.com"
-                      value={email}
-                      onChange={(ev) => setEmail(ev.target.value)}
-                      required
-                      dir="ltr"
-                      className="h-12 w-full rounded-2xl border border-slate-200 bg-white pe-11 ps-4 text-start text-sm font-semibold text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-sky-300 focus:ring-4 focus:ring-sky-100"
-                    />
-                  </div>
-                </div>
-
-                {error || oauthQueryError ? (
-                  <p
-                    className="rounded-2xl border border-rose-100 bg-rose-50 px-4 py-3 text-sm font-bold leading-6 text-rose-600"
-                    role="alert"
-                  >
-                    {error || oauthQueryError}
-                  </p>
-                ) : null}
-
-                <button
-                  type="submit"
-                  disabled={loading || socialBusy !== null}
-                  className="inline-flex h-12 w-full items-center justify-center gap-2 rounded-2xl bg-[#2541F5] text-base font-black text-white shadow-[0_14px_30px_rgba(37,65,245,0.28)] transition hover:-translate-y-0.5 disabled:cursor-not-allowed disabled:opacity-70"
-                >
-                  {loading
-                    ? t("register.identity.sendingCode")
-                    : selectedPlan
-                      ? t("register.identity.sendCode")
-                      : t("register.submit")}
-                </button>
-              </form>
-            </>
-          ) : (
-            <form onSubmit={verifyOtpAndPay} className="space-y-3">
-              <p className="text-sm font-semibold leading-6 text-slate-600">
-                {t("register.identity.otpHint", { email: emailMasked || email })}
-              </p>
-              <div className="text-start">
-                <label htmlFor="register-otp" className="mb-2 block text-sm font-bold text-slate-700">
-                  {t("login.oauth.otpLabel")}
-                </label>
-                <input
-                  id="register-otp"
-                  type="text"
-                  inputMode="numeric"
-                  autoComplete="one-time-code"
-                  name="otp"
-                  value={otp}
-                  onChange={(ev) => setOtp(ev.target.value.replace(/\D/g, "").slice(0, 6))}
-                  maxLength={6}
-                  dir="ltr"
-                  className="h-12 w-full rounded-2xl border border-slate-200 bg-white px-4 text-center text-lg font-black tracking-[0.35em] text-slate-900 outline-none transition focus:border-sky-300 focus:ring-4 focus:ring-sky-100"
-                />
-              </div>
-              <button
-                type="button"
-                disabled={otpCooldown > 0 || socialBusy !== null}
-                onClick={() => void resendOtp()}
-                className="text-sm font-bold text-violet-700 disabled:text-slate-400"
-              >
-                {otpCooldown > 0
-                  ? t("login.oauth.otpResendIn", { seconds: otpCooldown })
-                  : t("login.oauth.otpResend")}
-              </button>
-
-              {error ? (
-                <p
-                  className="rounded-2xl border border-rose-100 bg-rose-50 px-4 py-3 text-sm font-bold leading-6 text-rose-600"
-                  role="alert"
-                >
-                  {error}
-                </p>
-              ) : null}
-
-              <button
-                type="submit"
-                disabled={loading || socialBusy !== null}
-                className="inline-flex h-12 w-full items-center justify-center gap-2 rounded-2xl bg-[#2541F5] text-base font-black text-white shadow-[0_14px_30px_rgba(37,65,245,0.28)] transition hover:-translate-y-0.5 disabled:cursor-not-allowed disabled:opacity-70"
-              >
-                {loading
-                  ? t("register.redirectingToPayment")
-                  : t("register.identity.verifyAndPay")}
-              </button>
-              <button
-                type="button"
-                className="w-full text-sm font-bold text-slate-500"
-                onClick={() => {
-                  setStep("identity");
-                  setOtp("");
-                  setError("");
-                }}
-              >
-                {t("register.identity.changeEmail")}
-              </button>
-            </form>
-          )}
+          {error || oauthQueryError ? (
+            <p
+              className="rounded-2xl border border-rose-100 bg-rose-50 px-4 py-3 text-sm font-bold leading-6 text-rose-600"
+              role="alert"
+            >
+              {error || oauthQueryError}
+            </p>
+          ) : null}
 
           <p className="pt-1 text-center text-sm font-semibold text-slate-600">
             {t("register.haveAccount")}{" "}
