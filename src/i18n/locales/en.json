@@ -3065,7 +3065,7 @@
   },
   "pricing": {
     "seoTitle": "Plans and prices for the business | Bizuply",
-    "seoDescription": "Bizuply plans: dashboard and analytics, CRM, automations and bots, WhatsApp, inbox, Meta campaigns, website building, and the help center.",
+    "seoDescription": "Bizuply plans: dashboard and analytics, CRM, automations and bots, WhatsApp, inbox, Meta campaigns, and the help center.",
     "badge": "Service packages",
     "heroTitleTop": "Services that move",
     "heroTitleHighlight": "your business forward.",
@@ -3111,7 +3111,7 @@
     "modalExamples": "Examples",
     "platformBadge": "System packages",
     "platformTitle": "System packages",
-    "platformSubtitle": "Dashboard, CRM, automations, WhatsApp, Meta campaigns, website building, and the help center.",
+    "platformSubtitle": "Dashboard, CRM, automations, WhatsApp, Meta campaigns, and the help center.",
     "choosePurchase": "Choose purchase",
     "categories": {
       "all": "All",
@@ -3148,7 +3148,7 @@
       "monthly": {
         "name": "Bizuply Business monthly",
         "badge": "Flexible",
-        "description": "The Bizuply business system: dashboard, CRM, automations, website building, and a WhatsApp connection included in the price. The standalone WhatsApp Business API plan is for API modules only.",
+        "description": "The Bizuply business system: dashboard, CRM, automations, and a WhatsApp connection included in the price. The standalone WhatsApp Business API plan is for API modules only.",
         "note": "Renewing monthly billing",
         "button": "Start monthly",
         "pricePeriod": "/month",
@@ -3159,8 +3159,7 @@
           "3": "Automations and bots",
           "4": "Meta campaign management",
           "5": "WhatsApp connection and inbox are included, with no extra Bizuply fee. This is not the standalone WhatsApp Business API plan. Meta message charges are not included",
-          "6": "Website building",
-          "7": "Help center"
+          "6": "Help center"
         }
       },
       "yearly": {
@@ -3177,14 +3176,13 @@
           "3": "Automations and bots",
           "4": "Meta campaign management",
           "5": "WhatsApp connection and inbox are included, with no extra Bizuply fee. This is not the standalone WhatsApp Business API plan. Meta message charges are not included",
-          "6": "Website building",
-          "7": "Help center"
+          "6": "Help center"
         }
       },
       "crm_only": {
         "name": "CRM only",
         "badge": "Leads and clients",
-        "description": "Lead and client management. Automations, WhatsApp, campaigns, and website building are not included.",
+        "description": "Lead and client management. Automations, WhatsApp, and campaigns are not included.",
         "note": "Renewing monthly billing",
         "button": "Choose CRM",
         "pricePeriod": "/month",
@@ -3193,13 +3191,13 @@
           "1": "Customer profiles, notes, and activity history",
           "2": "Follow-up tasks with a date and time",
           "3": "Custom fields on the customer record",
-          "4": "Automations, WhatsApp, campaigns, and website building are not included"
+          "4": "Automations, WhatsApp, and campaigns are not included"
         }
       },
       "whatsapp_api": {
         "name": "WhatsApp Business API",
         "badge": "Per number",
-        "description": "A standalone plan at $29 per month for each connected number, on the same account. CRM, automations, and website building are not included. Meta message charges are not included.",
+        "description": "A standalone plan at $29 per month for each connected number, on the same account. CRM and automations are not included. Meta message charges are not included.",
         "note": "Meta charges delivered messages separately, by category and recipient country. There is no free trial.",
         "button": "Open WhatsApp signup",
         "pricePeriod": "/month per number",
@@ -3208,7 +3206,7 @@
           "0": "$29 per month for each number, on the same subscription",
           "1": "Dashboard, API, inbox, templates, numbers, keys, and webhooks",
           "2": "Another number adds $29 to the same subscription, not a second subscription",
-          "3": "CRM, automations, campaigns, and website building are not included. Meta charges are not included"
+          "3": "CRM, automations, and campaigns are not included. Meta charges are not included"
         }
       }
     },

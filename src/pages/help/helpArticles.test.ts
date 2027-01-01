@@ -16,8 +16,9 @@ describe("help knowledge articles", () => {
     const ids = categories.flatMap((category) =>
       category.guides.map((guide) => `${category.id}/${guide.id}`)
     );
-    expect(ids).toHaveLength(56);
-    expect(new Set(ids).size).toBe(56);
+    expect(ids).toHaveLength(44);
+    expect(new Set(ids).size).toBe(44);
+    expect(ids.some((id) => id.startsWith("websites/"))).toBe(false);
     for (const id of ids) {
       for (const locale of HELP_LOCALES) {
         const copy = HELP_ARTICLES[id]?.[locale];
@@ -33,7 +34,7 @@ describe("help knowledge articles", () => {
     }
   });
 
-  it("keeps the five categories in order", () => {
+  it("keeps the visible categories in order", () => {
     expect(categories.map((category) => category.id)).toEqual([...PRODUCT_HELP_CATEGORY_ORDER]);
   });
 });

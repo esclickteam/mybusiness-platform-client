@@ -7,11 +7,11 @@ import {
 } from "./retiredBusinessModules";
 
 describe("retired business modules", () => {
-  it("hides collaborations, the business page editor, and the public profile", () => {
+  it("hides collaborations, the business page editor, the public profile, and website building", () => {
     expect(isRetiredBusinessNavKey("businessNav.collaborations")).toBe(true);
     expect(isRetiredBusinessNavKey("businessNav.editBusinessPage")).toBe(true);
     expect(isRetiredBusinessNavKey("businessNav.viewPublicProfile")).toBe(true);
-    expect(isRetiredBusinessNavKey("businessNav.buildWebsite")).toBe(false);
+    expect(isRetiredBusinessNavKey("businessNav.buildWebsite")).toBe(true);
     expect(isRetiredBusinessNavKey("businessNav.crmSystem")).toBe(false);
     expect(isRetiredBusinessNavKey("businessNav.bizuplyAdvisor")).toBe(true);
   });

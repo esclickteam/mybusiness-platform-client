@@ -8,7 +8,6 @@ import {
   ChevronLeft,
   HelpCircle,
   Mail,
-  Globe,
   Megaphone,
   MessageCircle,
   Search,
@@ -64,7 +63,6 @@ const CATEGORY_ICONS: Record<ProductHelpCategoryId, React.ElementType> = {
   automations: Workflow,
   whatsapp: MessageCircle,
   meta: Megaphone,
-  websites: Globe,
 };
 
 type QuickAction = {

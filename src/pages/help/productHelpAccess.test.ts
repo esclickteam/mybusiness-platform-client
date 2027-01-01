@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { visibleProductHelp } from "./productHelpAccess";
 
 describe("visibleProductHelp", () => {
-  it("shows the five modules in order for a full internal workspace", () => {
+  it("shows the four remaining modules in order for a full internal workspace", () => {
     const categories = visibleProductHelp(
       {
         enabledModules: null,
@@ -16,13 +16,12 @@ describe("visibleProductHelp", () => {
       "automations",
       "whatsapp",
       "meta",
-      "websites",
     ]);
     expect(categories.find((category) => category.id === "crm")?.guides).toHaveLength(10);
     expect(categories.find((category) => category.id === "automations")?.guides).toHaveLength(10);
     expect(categories.find((category) => category.id === "whatsapp")?.guides).toHaveLength(11);
     expect(categories.find((category) => category.id === "meta")?.guides).toHaveLength(13);
-    expect(categories.find((category) => category.id === "websites")?.guides).toHaveLength(12);
+    expect(categories.map((category) => String(category.id))).not.toContain("websites");
   });
 
   it("hides modules the plan does not include", () => {

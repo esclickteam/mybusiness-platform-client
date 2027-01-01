@@ -14,8 +14,8 @@ describe("pricing package locales", () => {
       const monthly = catalogs[locale].pricing.packages.monthly.features;
       const yearly = catalogs[locale].pricing.packages.yearly.features;
       expect(Object.keys(website)).toHaveLength(10);
-      expect(Object.keys(monthly)).toHaveLength(8);
-      expect(Object.keys(yearly)).toHaveLength(8);
+      expect(Object.keys(monthly)).toHaveLength(7);
+      expect(Object.keys(yearly)).toHaveLength(7);
       expect(monthly[5]).toBeTruthy();
       expect(yearly[5]).toBe(monthly[5]);
       expect(Object.keys(catalogs[locale].pricing.packages.crm_only.features)).toHaveLength(5);
@@ -32,6 +32,23 @@ describe("pricing package locales", () => {
     );
     expect(ar.pricing.packages.yearly.features[0]).toMatch(/[\u0600-\u06FF]/);
     expect(he.pricing.packages.website.features[0]).toMatch(/[\u0590-\u05FF]/);
+  });
+
+  it("does not mention website building on the visible package copy", () => {
+    const websiteCopy =
+      /בניית אתר|website building|creación de sitios|criação de sites|بناء المواقع|website builder/i;
+    for (const locale of Object.keys(catalogs) as Array<keyof typeof catalogs>) {
+      const pricing = catalogs[locale].pricing;
+      const visible = JSON.stringify({
+        seoDescription: pricing.seoDescription,
+        platformSubtitle: pricing.platformSubtitle,
+        monthly: pricing.packages.monthly,
+        yearly: pricing.packages.yearly,
+        crm_only: pricing.packages.crm_only,
+        whatsapp_api: pricing.packages.whatsapp_api,
+      });
+      expect(visible, locale).not.toMatch(websiteCopy);
+    }
   });
 
   it("keeps contact and addon copy market-agnostic via interpolation", () => {

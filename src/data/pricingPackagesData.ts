@@ -43,7 +43,6 @@ const BUSINESS_FEATURES_HE = [
   "אוטומציות ובוטים",
   "ניהול קמפיינים ב-Meta",
   "חיבור WhatsApp ותיבת הודעות כלולים בחבילה, בלי דמי Bizuply נוספים. זה אינו מנוי WhatsApp Business API העצמאי. חיובי ההודעות של Meta אינם כלולים",
-  "מערכת לבניית אתרים",
   "מרכז עזרה",
 ];
 
@@ -54,7 +53,6 @@ const BUSINESS_FEATURES_EN = [
   "Automations and bots",
   "Meta campaign management",
   "WhatsApp connection and inbox are included, with no extra Bizuply fee. This is not the standalone WhatsApp Business API plan. Meta message charges are not included",
-  "Website building",
   "Help center",
 ];
 
@@ -72,9 +70,9 @@ export const PRICING_PACKAGES: PricingPackage[] = [
     badgeHe: "גמיש",
     badgeEn: "Flexible",
     descriptionHe:
-      "המערכת העסקית של Bizuply: דשבורד, CRM, אוטומציות, בניית אתרים, וחיבור WhatsApp שכלול במחיר. מנוי WhatsApp Business API העצמאי מיועד למי שרוצה רק את מודולי ה-API.",
+      "המערכת העסקית של Bizuply: דשבורד, CRM, אוטומציות, וחיבור WhatsApp שכלול במחיר. מנוי WhatsApp Business API העצמאי מיועד למי שרוצה רק את מודולי ה-API.",
     descriptionEn:
-      "The Bizuply business system: dashboard, CRM, automations, website building, and a WhatsApp connection included in the price. The standalone WhatsApp Business API plan is for API modules only.",
+      "The Bizuply business system: dashboard, CRM, automations, and a WhatsApp connection included in the price. The standalone WhatsApp Business API plan is for API modules only.",
     noteHe: "חיוב חודשי מתחדש",
     noteEn: "Renewing monthly billing",
     buttonHe: "התחילו חודשי",
@@ -120,8 +118,8 @@ const EXTRA_PRICING_PACKAGES: PricingPackage[] = [
     nameEn: "CRM only",
     badgeHe: "לידים ולקוחות",
     badgeEn: "Leads and clients",
-    descriptionHe: "ניהול לידים ולקוחות. אוטומציות, WhatsApp, קמפיינים ובניית אתרים אינם כלולים.",
-    descriptionEn: "Lead and client management. Automations, WhatsApp, campaigns, and website building are not included.",
+    descriptionHe: "ניהול לידים ולקוחות. אוטומציות, WhatsApp וקמפיינים אינם כלולים.",
+    descriptionEn: "Lead and client management. Automations, WhatsApp, and campaigns are not included.",
     noteHe: "חיוב חודשי מתחדש",
     noteEn: "Renewing monthly billing",
     buttonHe: "בחירת CRM",
@@ -131,14 +129,14 @@ const EXTRA_PRICING_PACKAGES: PricingPackage[] = [
       "פרופילי לקוח, הערות והיסטוריית פעילות",
       "משימות המשך עם תאריך ושעה",
       "שדות מותאמים ברשומת הלקוח",
-      "אוטומציות, WhatsApp, קמפיינים ובניית אתרים אינם כלולים",
+      "אוטומציות, WhatsApp וקמפיינים אינם כלולים",
     ],
     featuresEn: [
       "Lead list and the six lead statuses",
       "Customer profiles, notes, and activity history",
       "Follow-up tasks with a date and time",
       "Custom fields on the customer record",
-      "Automations, WhatsApp, campaigns, and website building are not included",
+      "Automations, WhatsApp, and campaigns are not included",
     ],
   },
   {
@@ -153,8 +151,8 @@ const EXTRA_PRICING_PACKAGES: PricingPackage[] = [
     nameEn: "WhatsApp Business API",
     badgeHe: "לכל מספר",
     badgeEn: "Per number",
-    descriptionHe: "מנוי עצמאי של 29$ לחודש לכל מספר מחובר, על אותו חשבון. אינו כולל CRM, אוטומציות או בניית אתרים. חיובי ההודעות של Meta אינם כלולים.",
-    descriptionEn: "A standalone plan at $29 per month for each connected number, on the same account. CRM, automations, and website building are not included. Meta message charges are not included.",
+    descriptionHe: "מנוי עצמאי של 29$ לחודש לכל מספר מחובר, על אותו חשבון. אינו כולל CRM או אוטומציות. חיובי ההודעות של Meta אינם כלולים.",
+    descriptionEn: "A standalone plan at $29 per month for each connected number, on the same account. CRM and automations are not included. Meta message charges are not included.",
     noteHe: "Meta מחייבת הודעות שנמסרו בנפרד, לפי קטגוריה ומדינת הנמען. אין ניסיון חינם.",
     noteEn: "Meta charges delivered messages separately, by category and recipient country. There is no free trial.",
     buttonHe: "למנוי הוואטסאפ",
@@ -163,13 +161,13 @@ const EXTRA_PRICING_PACKAGES: PricingPackage[] = [
       "29$ לחודש לכל מספר, על אותו מנוי",
       "דשבורד, API, תיבת הודעות, תבניות, מספרים, מפתחות ו-Webhooks",
       "מספר נוסף מוסיף 29$ לאותו מנוי, בלי מנוי שני",
-      "CRM, אוטומציות, קמפיינים ובניית אתרים אינם כלולים. חיובי Meta אינם כלולים",
+      "CRM, אוטומציות וקמפיינים אינם כלולים. חיובי Meta אינם כלולים",
     ],
     featuresEn: [
       "$29 per month for each number, on the same subscription",
       "Dashboard, API, inbox, templates, numbers, keys, and webhooks",
       "Another number adds $29 to the same subscription, not a second subscription",
-      "CRM, automations, campaigns, and website building are not included. Meta charges are not included",
+      "CRM, automations, and campaigns are not included. Meta charges are not included",
     ],
   },
 ];

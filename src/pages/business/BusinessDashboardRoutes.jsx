@@ -538,12 +538,12 @@ const BusinessDashboardRoutes = () => {
           />
           <Route
             path="articles/website-building-guide"
-            element={<Navigate to="../help-center/websites" replace />}
+            element={<Navigate to="../help-center" replace />}
           />
 
           <Route path="faq/profile" element={<RetiredBusinessModule />} />
           <Route path="faq/dashboard" element={<Navigate to="../help-center" replace />} />
-          <Route path="faq/website-building" element={<Navigate to="../help-center/websites" replace />} />
+          <Route path="faq/website-building" element={<Navigate to="../help-center" replace />} />
           <Route path="faq/collaborations" element={<RetiredBusinessModule />} />
           <Route path="faq/crm" element={<Navigate to="../help-center/crm" replace />} />
           <Route path="faq/BizUply-advisor" element={<Navigate to="../help-center" replace />} />
