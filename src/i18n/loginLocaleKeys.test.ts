@@ -60,7 +60,7 @@ describe("auth locale coverage", () => {
     expect(keys.length).toBeGreaterThan(20);
     expect(keys).toContain("login.rememberShort");
     expect(keys).toContain("login.forgotTitle");
-    expect(keys).toContain("register.submit");
+    expect(keys).toContain("register.loginCta");
     expect(keys).toContain("login.continueGoogle");
     expect(keys).toContain("login.continueMicrosoft");
     expect(keys).toContain("login.or");

@@ -15468,7 +15468,7 @@
     "genericError": "Something went wrong. Please try again later.",
     "identity": {
       "title": "Continue to checkout",
-      "subtitlePaid": "Verify with Google, Microsoft, or email — then pay. Business details come after payment.",
+      "subtitlePaid": "Continue with Google or Microsoft — then pay. Business details come after payment.",
       "subtitleFree": "Create your Bizuply account",
       "checkoutNote": "Secure Dodo Payments checkout. No password before payment.",
       "continueEmail": "Continue with email",
