@@ -13,7 +13,6 @@ export const PRODUCT_HELP_CATEGORY_ORDER = [
   "automations",
   "whatsapp",
   "meta",
-  "websites",
 ] as const;
 
 export type ProductHelpCategoryId = (typeof PRODUCT_HELP_CATEGORY_ORDER)[number];
@@ -93,23 +92,6 @@ const CATALOG: ProductHelpCategory[] = [
       { id: "troubleshooting" },
     ],
   },
-  {
-    id: "websites",
-    guides: [
-      { id: "new-site" },
-      { id: "ai" },
-      { id: "template" },
-      { id: "editor" },
-      { id: "pages" },
-      { id: "brand" },
-      { id: "mobile" },
-      { id: "domain" },
-      { id: "publish" },
-      { id: "seo" },
-      { id: "forms" },
-      { id: "troubleshooting" },
-    ],
-  },
 ];
 
 export type HelpAccessUser = {
@@ -159,7 +141,6 @@ export function visibleProductHelp(
       explicit("whatsapp") ||
       hasWhatsAppApiProduct(user),
     meta: !evently && (pilot || Boolean(user?.isGuidedDemo) || explicit("meta-campaigns")),
-    websites: !evently && open("website"),
   };
 
   return CATALOG.filter((category) => allowed[category.id]).map((category) => ({

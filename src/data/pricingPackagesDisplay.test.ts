@@ -51,6 +51,18 @@ describe("pricing page cards", () => {
     expect(whatsapp?.noteEn).toContain("no free trial");
   });
 
+  it("does not mention website building on the visible package cards", () => {
+    const visible = JSON.stringify(
+      visiblePricingPagePackages().map((item) => ({
+        descriptionHe: item.descriptionHe,
+        descriptionEn: item.descriptionEn,
+        featuresHe: item.featuresHe,
+        featuresEn: item.featuresEn,
+      }))
+    );
+    expect(visible).not.toMatch(/בניית אתר|website building/i);
+  });
+
   it("uses the live catalog amounts when the site catalog loads", () => {
     const updated = applyLiveSalesCatalog(PRICING_PAGE_PACKAGES, {
       yearlySavings: 118,

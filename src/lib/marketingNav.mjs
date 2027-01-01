@@ -30,7 +30,7 @@ const LABEL = {
   platformCol: pack("The platform", "הפלטפורמה", "La plataforma", "A plataforma", "المنصة"),
   customersCol: pack("Customer management", "ניהול לקוחות", "Gestión de clientes", "Gestão de clientes", "إدارة العملاء"),
   marketingCol: pack("Marketing and communication", "שיווק ותקשורת", "Marketing y comunicación", "Marketing e comunicação", "التسويق والتواصل"),
-  buildCol: pack("Websites and automations", "אתרים ואוטומציות", "Sitios y automatización", "Sites e automação", "المواقع والأتمتة"),
+  buildCol: pack("Automations", "אוטומציות", "Automatización", "Automação", "الأتمتة"),
   supportCol: pack("Support", "תמיכה", "Soporte", "Suporte", "الدعم"),
   libraryCol: pack("Library", "הספרייה", "Biblioteca", "Biblioteca", "المكتبة"),
   toolsCol: pack("Tools", "כלים", "Herramientas", "Ferramentas", "أدوات"),
@@ -294,11 +294,11 @@ const ITEM = {
     icon: "guides",
     label: pack("Guides and articles", "מדריכים ומאמרים", "Guías y artículos", "Guias e artigos", "أدلة ومقالات"),
     blurb: pack(
-      "Guides for CRM, WhatsApp, sites, and campaigns.",
-      "מדריכים ל־CRM, ל־WhatsApp, לאתרים ולקמפיינים.",
-      "Guías de CRM, WhatsApp, sitios y campañas.",
-      "Guias de CRM, WhatsApp, sites e campanhas.",
-      "أدلة لـ CRM وواتساب والمواقع والحملات.",
+      "Guides for CRM, WhatsApp, and campaigns.",
+      "מדריכים ל־CRM, ל־WhatsApp ולקמפיינים.",
+      "Guías de CRM, WhatsApp y campañas.",
+      "Guias de CRM, WhatsApp e campanhas.",
+      "أدلة لـ CRM وواتساب والحملات.",
     ),
   },
   templates: {
@@ -396,7 +396,7 @@ export function marketingNav(locale) {
       columns: [
         column("customers", LABEL.customersCol, ["crm", "appointments"], language),
         column("marketing", LABEL.marketingCol, ["whatsapp", "campaigns"], language),
-        column("build", LABEL.buildCol, ["websites", "automation"], language),
+        column("build", LABEL.buildCol, ["automation"], language),
       ],
     },
     {

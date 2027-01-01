@@ -3070,7 +3070,7 @@
   },
   "pricing": {
     "seoTitle": "Paquetes de Servicio  Bizuply",
-    "seoDescription": "Planes de Bizuply: panel y analítica, CRM, automatizaciones y bots, WhatsApp, bandeja de mensajes, campañas en Meta, creación de sitios y centro de ayuda.",
+    "seoDescription": "Planes de Bizuply: panel y analítica, CRM, automatizaciones y bots, WhatsApp, bandeja de mensajes, campañas en Meta y centro de ayuda.",
     "badge": "Paquetes de servicios",
     "heroTitleTop": "Servicios que se mueven",
     "heroTitleHighlight": "su negocio hacia adelante.",
@@ -3116,7 +3116,7 @@
     "modalExamples": "Ejemplos",
     "platformBadge": "Paquetes de sistema",
     "platformTitle": "Paquetes de sistema",
-    "platformSubtitle": "Panel, CRM, automatizaciones, WhatsApp, campañas de Meta, creación de sitios y centro de ayuda.",
+    "platformSubtitle": "Panel, CRM, automatizaciones, WhatsApp, campañas de Meta y centro de ayuda.",
     "choosePurchase": "Elegir compra",
     "categories": {
       "all": "Todo",
@@ -3153,7 +3153,7 @@
       "monthly": {
         "name": "Bizuply Business mensual",
         "badge": "Flexible",
-        "description": "El sistema empresarial de Bizuply: panel, CRM, automatizaciones, creación de sitios y conexión de WhatsApp incluida en el precio. El plan independiente de WhatsApp Business API es solo para los módulos de API.",
+        "description": "El sistema empresarial de Bizuply: panel, CRM, automatizaciones y conexión de WhatsApp incluida en el precio. El plan independiente de WhatsApp Business API es solo para los módulos de API.",
         "note": "Facturación mensual renovable",
         "button": "Empezar mensual",
         "pricePeriod": "/mes",
@@ -3164,8 +3164,7 @@
           "3": "Automatizaciones y bots",
           "4": "Gestión de campañas en Meta",
           "5": "La conexión de WhatsApp y la bandeja están incluidas, sin cargo extra de Bizuply. No es el plan independiente de WhatsApp Business API. Los cargos de mensajes de Meta no están incluidos",
-          "6": "Creación de sitios",
-          "7": "Centro de ayuda"
+          "6": "Centro de ayuda"
         }
       },
       "yearly": {
@@ -3182,14 +3181,13 @@
           "3": "Automatizaciones y bots",
           "4": "Gestión de campañas en Meta",
           "5": "La conexión de WhatsApp y la bandeja están incluidas, sin cargo extra de Bizuply. No es el plan independiente de WhatsApp Business API. Los cargos de mensajes de Meta no están incluidos",
-          "6": "Creación de sitios",
-          "7": "Centro de ayuda"
+          "6": "Centro de ayuda"
         }
       },
       "crm_only": {
         "name": "Solo CRM",
         "badge": "Leads y clientes",
-        "description": "Gestión de leads y clientes. Automatizaciones, WhatsApp, campañas y creación de sitios no están incluidos.",
+        "description": "Gestión de leads y clientes. Automatizaciones, WhatsApp y campañas no están incluidos.",
         "note": "Cobro mensual renovable",
         "button": "Elegir CRM",
         "pricePeriod": "/mes",
@@ -3198,13 +3196,13 @@
           "1": "Perfiles, notas e historial de actividad",
           "2": "Tareas de seguimiento con fecha y hora",
           "3": "Campos personalizados en el expediente",
-          "4": "Automatizaciones, WhatsApp, campañas y creación de sitios no están incluidos"
+          "4": "Automatizaciones, WhatsApp y campañas no están incluidos"
         }
       },
       "whatsapp_api": {
         "name": "WhatsApp Business API",
         "badge": "Por número",
-        "description": "Plan independiente de 29 $ al mes por cada número conectado, en la misma cuenta. CRM, automatizaciones y sitios no están incluidos. Los cargos de mensajes de Meta no están incluidos.",
+        "description": "Plan independiente de 29 $ al mes por cada número conectado, en la misma cuenta. CRM y automatizaciones no están incluidos. Los cargos de mensajes de Meta no están incluidos.",
         "note": "Meta cobra los mensajes entregados por separado, según la categoría y el país del destinatario. No hay prueba gratuita.",
         "button": "Abrir el registro de WhatsApp",
         "pricePeriod": "/mes por número",
@@ -3213,7 +3211,7 @@
           "0": "29 $ al mes por cada número, en la misma suscripción",
           "1": "Panel, API, bandeja, plantillas, números, claves y webhooks",
           "2": "Otro número suma 29 $ a la misma suscripción, sin una segunda suscripción",
-          "3": "CRM, automatizaciones, campañas y sitios no están incluidos. Los cargos de Meta no están incluidos"
+          "3": "CRM, automatizaciones y campañas no están incluidos. Los cargos de Meta no están incluidos"
         }
       }
     },

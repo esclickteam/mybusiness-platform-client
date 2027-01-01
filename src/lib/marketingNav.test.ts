@@ -13,7 +13,6 @@ const LIVE = new Set([
   "/agents",
   "/whatsapp-api",
   "/meta-campaigns",
-  "/website-builder",
   "/saas",
   "/solutions/clinics",
   "/solutions/beauty",
@@ -69,6 +68,7 @@ describe("marketingNav", () => {
     expect(hrefs.some((href) => href.startsWith("/solutions/"))).toBe(false);
     expect(hrefs).not.toContain("/saas");
     expect(hrefs).not.toContain("/agents");
+    expect(hrefs).not.toContain("/website-builder");
     expect(hrefs.filter((href) => href === "/automations")).toHaveLength(1);
     expect(marketingNav("en").find((group) => group.id === "products").columns.map((column) => column.id)).toEqual([
       "customers",
@@ -80,7 +80,6 @@ describe("marketingNav", () => {
       "פגישות",
       "WhatsApp Business API",
       "שיווק וקמפיינים",
-      "בניית אתרים",
       "אוטומציה עסקית",
     ]);
     expect(marketingNav("en").find((group) => group.id === "support").columns[0].links.map((link) => link.to)).toEqual([

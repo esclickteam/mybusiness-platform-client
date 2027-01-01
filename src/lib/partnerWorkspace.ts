@@ -22,7 +22,6 @@ export const PARTNER_BUSINESS_TOOLS: PartnerBusinessTool[] = [
   { id: "whatsapp", path: "whatsapp/inbox", labelKey: "businessNav.whatsapp" },
   { id: "crm", path: "crm", labelKey: "businessNav.crmSystem" },
   { id: "automations", path: "automations", labelKey: "businessNav.automations" },
-  { id: "website", path: "website", labelKey: "businessNav.buildWebsite" },
   { id: "appointments", path: "crm/appointments", labelKey: "crm.nav.appointments" },
   { id: "reports", path: "crm/reports", labelKey: "crm.nav.reports" },
   { id: "dashboard", path: "dashboard", labelKey: "businessNav.dashboard" },
