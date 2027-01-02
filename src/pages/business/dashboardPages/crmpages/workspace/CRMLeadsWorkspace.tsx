@@ -1,6 +1,7 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
-import { crmWhatsAppPath, externalWhatsAppHref } from "../crmWhatsApp";
+import { canUseCrmWhatsApp, crmWhatsAppPath, externalWhatsAppHref } from "../crmWhatsApp";
+import { useAuth } from "../../../../../context/AuthContext";
 import {
   Archive,
   Columns3,
@@ -67,6 +68,8 @@ export default function CRMLeadsWorkspace({
   onConnectAds?: () => void;
 }) {
   const { t, i18n } = useTranslation();
+  const { user } = useAuth();
+  const canWhatsApp = canUseCrmWhatsApp(user);
   const locale = i18n.language || "he";
   const [searchParams, setSearchParams] = useSearchParams();
   const leadIdFromUrl = searchParams.get("leadId") || "";
@@ -841,6 +844,7 @@ export default function CRMLeadsWorkspace({
                       </p>
                       {lead.phone && businessId ? (
                         <p className="mt-1 flex gap-2">
+                          {canWhatsApp ? (
                           <Link
                             to={crmWhatsAppPath(businessId, { phone: lead.phone, leadId: lead._id })}
                             className="text-[10px] font-black text-[#2541F5]"
@@ -848,6 +852,7 @@ export default function CRMLeadsWorkspace({
                           >
                             {t("crm.common.whatsapp")}
                           </Link>
+                          ) : null}
                           <a
                             href={externalWhatsAppHref(lead.phone)}
                             target="_blank"
@@ -943,7 +948,7 @@ export default function CRMLeadsWorkspace({
                             <Phone className="h-3.5 w-3.5" />
                           </a>
                         ) : null}
-                        {lead.phone && businessId ? (
+                        {lead.phone && businessId && canWhatsApp ? (
                           <Link
                             to={crmWhatsAppPath(businessId, { phone: lead.phone, leadId: lead._id })}
                             aria-label={t("crm.common.whatsapp")}

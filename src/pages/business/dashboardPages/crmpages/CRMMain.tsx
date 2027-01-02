@@ -26,6 +26,7 @@ import {
 } from "./crmFeatureFlags";
 import { getWhatsAppAgentUnreadCount } from "../../../../api/whatsappApi";
 import { useWhatsAppInboxLive } from "./useWhatsAppInboxLive";
+import { canUseCrmWhatsApp } from "./crmWhatsApp";
 import "./crmUi.css";
 import "./crmDesign.css";
 
@@ -73,6 +74,7 @@ const crmTabs: CrmTab[] = [
     labelKey: "crm.nav.whatsapp",
     descriptionKey: "crm.nav.whatsappDesc",
     icon: MessageCircle,
+    requiresFeature: "whatsapp",
   },
   {
     path: "appointments",
@@ -129,16 +131,20 @@ export default function CRMMain() {
   const businessId = useDashboardBusinessId() || user?.businessId || null;
   const entitlements = user?.entitlements ?? null;
   const canAppointments = isFeatureAccessible(entitlements, "appointments");
+  const canWhatsApp = canUseCrmWhatsApp(user);
   const [whatsappUnread, setWhatsappUnread] = useState(0);
 
   const refreshWhatsAppUnread = useCallback(() => {
-    if (!businessId) return;
+    if (!businessId || !canWhatsApp) {
+      setWhatsappUnread(0);
+      return;
+    }
     void getWhatsAppAgentUnreadCount(businessId)
       .then(setWhatsappUnread)
       .catch(() => setWhatsappUnread(0));
-  }, [businessId]);
+  }, [businessId, canWhatsApp]);
 
-  useWhatsAppInboxLive(businessId, refreshWhatsAppUnread);
+  useWhatsAppInboxLive(canWhatsApp ? businessId : null, refreshWhatsAppUnread);
 
   useEffect(() => {
     refreshWhatsAppUnread();
@@ -154,9 +160,12 @@ export default function CRMMain() {
         if (tab.requiresFeature === "appointments" && !canAppointments) {
           return false;
         }
+        if (tab.requiresFeature === "whatsapp" && !canWhatsApp) {
+          return false;
+        }
         return true;
       }),
-    [canAppointments]
+    [canAppointments, canWhatsApp]
   );
 
   const currentTab = useMemo(() => {
@@ -184,8 +193,9 @@ export default function CRMMain() {
     const isHiddenTab = crmTabs.some(
       (tab) =>
         tab.path === currentTab &&
-        (tab.hidden ||
-          (tab.requiresFeature === "appointments" && !canAppointments))
+          (tab.hidden ||
+            (tab.requiresFeature === "appointments" && !canAppointments) ||
+            (tab.requiresFeature === "whatsapp" && !canWhatsApp))
     );
     const isUnknownTab =
       !isKnownVisibleTab && !allowedNonNavTabPaths.has(currentTab);
@@ -197,7 +207,7 @@ export default function CRMMain() {
       : cleanPath.replace(new RegExp(`/${currentTab}$`), "");
 
     navigate(`${basePath}/leads`, { replace: true });
-  }, [canAppointments, currentTab, isKnownVisibleTab, location.pathname, navigate]);
+  }, [canAppointments, canWhatsApp, currentTab, isKnownVisibleTab, location.pathname, navigate]);
 
   useEffect(() => {
     if (!businessId) return;

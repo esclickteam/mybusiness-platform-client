@@ -22,7 +22,8 @@ import {
 } from "lucide-react";
 import { Link } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
-import { crmWhatsAppPath, externalWhatsAppHref } from "./crmWhatsApp";
+import { canUseCrmWhatsApp, crmWhatsAppPath, externalWhatsAppHref } from "./crmWhatsApp";
+import { useAuth } from "../../../../context/AuthContext";
 import { useTranslation } from "react-i18next";
 import { isGuidedDemoActive } from "@/guidedDemo/sessionStore";
 import type { TFunction } from "i18next";
@@ -216,6 +217,8 @@ export default function CRMClientDossier({
   portalAccessPanel,
 }: CRMClientDossierProps) {
   const { t, i18n } = useTranslation();
+  const { user } = useAuth();
+  const canWhatsApp = canUseCrmWhatsApp(user);
   const dir = useLocaleDir();
   const locale = i18n.language?.startsWith("he") ? "he-IL" : i18n.language || "he-IL";
   const emDash = t("crm.common.emDash");
@@ -356,7 +359,7 @@ export default function CRMClientDossier({
               {statusLabel}
             </span>
 
-            {whatsappPhone && businessId && (
+            {whatsappPhone && businessId && canWhatsApp && (
               <Link
                 to={crmWhatsAppPath(businessId, {
                   phone: client.phone,
@@ -602,6 +605,7 @@ export default function CRMClientDossier({
                 businessId={businessId}
                 clientId={client._id}
                 leadId={client.leadId}
+                canWhatsApp={canWhatsApp}
               />
             )}
 
@@ -1213,6 +1217,7 @@ function CommunicationPanel({
   businessId,
   clientId,
   leadId,
+  canWhatsApp,
 }: {
   messages: unknown[];
   loading: boolean;
@@ -1223,6 +1228,7 @@ function CommunicationPanel({
   businessId?: string;
   clientId?: string;
   leadId?: string;
+  canWhatsApp: boolean;
 }) {
   const { t } = useTranslation();
 
@@ -1238,7 +1244,7 @@ function CommunicationPanel({
           </p>
         </div>
         <div className="flex gap-2">
-          {whatsappPhone && businessId && (
+          {whatsappPhone && businessId && canWhatsApp && (
             <Link
               to={crmWhatsAppPath(businessId, {
                 phone,
