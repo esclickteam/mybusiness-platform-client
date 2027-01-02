@@ -127,31 +127,25 @@ export function isDashboardPathAllowed(
   if (!segment) return true;
 
   // Help Center stays reachable for plan-limited business accounts.
-  // The Club landing stays reachable too, except on a WhatsApp-only package.
-  // Club content itself is gated by Club membership on the API.
-  if (segment === "global-club" && !isWhatsappOnlyPackage(enabledModules)) {
+  // Business CRM/automations accounts no longer open the club from this workspace.
+  // A website-only package can still open the club landing.
+  if (segment === "global-club") {
+    if (
+      isWhatsappOnlyPackage(enabledModules) ||
+      isModuleEnabled(enabledModules, "automations")
+    ) {
+      return false;
+    }
     return true;
   }
 
-  // AI Studio is part of the business package. A website plan can still open
-  // the screen so an admin test grant can load it; the server decides access.
-  // A business package without the website module can open AI Studio and the
-  // saved site editor, while the rest of the website product stays closed.
-  const businessPackage =
-    isModuleEnabled(enabledModules, "crm") ||
-    isModuleEnabled(enabledModules, "automations");
-  if (
-    segment === "ai-studio" &&
-    (isModuleEnabled(enabledModules, "website") || businessPackage)
-  ) {
+  // Website building stays closed unless the website module is enabled.
+  // A website plan or website add-on still opens AI Studio.
+  if (segment === "ai-studio" && isModuleEnabled(enabledModules, "website")) {
     return true;
   }
-  if (
-    segment === "website" &&
-    businessPackage &&
-    String(pathname || "").includes("/sites/")
-  ) {
-    return true;
+  if (segment === "saas" || segment === "saas-bridge") {
+    return isModuleEnabled(enabledModules, "saas");
   }
 
   return isModuleEnabled(enabledModules, moduleKey);

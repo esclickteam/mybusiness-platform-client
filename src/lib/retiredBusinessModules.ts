@@ -14,7 +14,7 @@ export function isRetiredBusinessNavKey(labelKey: string) {
 /** Direct URLs for collaborations, the business-page editor, and the public profile. */
 export function isRetiredBusinessPath(pathname: string) {
   const path = String(pathname || "").split("?")[0];
-  if (/^\/business\/[^/]+\/dashboard\/(?:collab|build|edit)(?:\/|$)/.test(path)) return true;
+  if (/^\/business\/[^/]+\/dashboard\/(?:collab|build|edit|BizUply)(?:\/|$)/.test(path)) return true;
   if (/^\/business\/[^/]+$/.test(path)) return true;
   if (/^\/business-profile\/[^/]+$/.test(path)) return true;
   if (/^\/business\/collaborations(?:\/|$)/.test(path)) return true;

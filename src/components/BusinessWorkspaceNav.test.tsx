@@ -574,6 +574,40 @@ describe("BusinessWorkspaceNav retired modules", () => {
     expect(screen.queryByText("businessNav.buildWebsite")).toBeNull();
   });
 
+  it("shows only the Business modules plus dashboard, billing, and help", async () => {
+    await renderNav({
+      user: {
+        businessId: OTHER_BUSINESS_ID,
+        role: "business",
+        subscriptionPlan: "monthly",
+        enabledModules: [
+          "dashboard",
+          "billing",
+          "crm",
+          "automations",
+          "whatsapp",
+          "meta-campaigns",
+        ],
+        automationsAccessible: true,
+      },
+      urlBusinessId: OTHER_BUSINESS_ID,
+    });
+
+    expect(navLink(OTHER_BUSINESS_ID, "dashboard")).not.toBeNull();
+    expect(navLink(OTHER_BUSINESS_ID, "crm")).not.toBeNull();
+    expect(navLink(OTHER_BUSINESS_ID, "automations")).not.toBeNull();
+    expect(whatsappLink(OTHER_BUSINESS_ID)).not.toBeNull();
+    expect(metaCampaignsLink(OTHER_BUSINESS_ID)).not.toBeNull();
+    expect(navLink(OTHER_BUSINESS_ID, "billing")).not.toBeNull();
+    expect(navLink(OTHER_BUSINESS_ID, "help-center")).not.toBeNull();
+    expect(navLink(OTHER_BUSINESS_ID, "website")).toBeNull();
+    expect(navLink(OTHER_BUSINESS_ID, "build")).toBeNull();
+    expect(navLink(OTHER_BUSINESS_ID, "collab")).toBeNull();
+    expect(navLink(OTHER_BUSINESS_ID, "global-club")).toBeNull();
+    expect(navLink(OTHER_BUSINESS_ID, "security")).toBeNull();
+    expect(screen.queryByText("businessNav.buildWebsite")).toBeNull();
+  });
+
   it("hides website building for a newly opened business", async () => {
     await renderNav({
       user: { businessId: FUTURE_BUSINESS_ID, role: "business" },

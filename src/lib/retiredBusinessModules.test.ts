@@ -22,6 +22,7 @@ describe("retired business modules", () => {
     expect(isRetiredBusinessPath("/business/abc/dashboard/edit")).toBe(true);
     expect(isRetiredBusinessPath("/business/abc")).toBe(true);
     expect(isRetiredBusinessPath("/business-profile/abc")).toBe(true);
+    expect(isRetiredBusinessPath("/business/abc/dashboard/BizUply")).toBe(true);
     expect(isRetiredBusinessPath("/business/abc/dashboard/website")).toBe(false);
     expect(isRetiredBusinessPath("/business/abc/dashboard/crm")).toBe(false);
     expect(isRetiredBusinessPath("/business/abc/dashboard/dashboard")).toBe(false);
