@@ -87,6 +87,7 @@ export function isPublicCustomerSiteHost(hostname?: string | null): boolean {
   if (isBizuplyTravelHost(host) || isBizuplyWhatsAppHost(host)) return false;
   // Private GEO / Global Partners owner hosts — never treat as a customer mini-site.
   if (isGeoIntelHost(host) || isGlobalPartnersHost(host)) return false;
+  if (host === "app.bizuply.com") return false;
 
   const publicDomain = getPublicSiteDomain(host);
   if (host === publicDomain) return false;

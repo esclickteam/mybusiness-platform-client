@@ -41,6 +41,7 @@ describe("publicSiteHost", () => {
     expect(isPublicCustomerSiteHost("demo.sites.bizuply.com")).toBe(true);
     expect(isPublicCustomerSiteHost("demo.sites-staging.bizuply.com")).toBe(true);
     expect(isPublicCustomerSiteHost("www.bizuply.com")).toBe(false);
+    expect(isPublicCustomerSiteHost("app.bizuply.com")).toBe(false);
     expect(isPublicCustomerSiteHost("travel.bizuply.com")).toBe(false);
     expect(isPublicCustomerSiteHost("www.travel.bizuply.com")).toBe(false);
     expect(isPublicCustomerSiteHost("whatsapp.bizuply.com")).toBe(false);
