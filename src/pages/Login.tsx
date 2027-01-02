@@ -149,7 +149,9 @@ function BusinessLogin() {
     () => new URLSearchParams(location.search),
     [location.search]
   );
-  const checkoutSuccess = searchParams.get("checkout") === "success";
+  const checkoutReturnPending =
+    searchParams.get("checkout") === "success" ||
+    searchParams.get("checkout") === "whatsapp_api";
   const oauthSuccess = searchParams.get("oauth") === "success";
   const linkRequired = searchParams.get("oauth") === "link_required";
   const oauthProvider = searchParams.get("provider");
@@ -537,12 +539,12 @@ function BusinessLogin() {
           noValidate
           className="auth-login auth-stagger space-y-4"
         >
-          {checkoutSuccess ? (
+          {checkoutReturnPending ? (
             <p
-              className="rounded-2xl border border-emerald-100 bg-emerald-50 px-4 py-3 text-sm font-bold leading-6 text-emerald-800"
+              className="rounded-2xl border border-amber-100 bg-amber-50 px-4 py-3 text-sm font-bold leading-6 text-amber-900"
               role="status"
             >
-              {t("login.checkoutSuccess")}
+              {t("checkoutReturn.unknown")}
             </p>
           ) : null}
           {oauthSuccess || socialBusy === "oauth" ? (

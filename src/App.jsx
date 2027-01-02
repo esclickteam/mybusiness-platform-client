@@ -183,6 +183,7 @@ const BusinessesList = lazy(() => import("./pages/BusinessesList"));
 const QuickJobsBoard = lazy(() => import("./pages/QuickJobsBoard"));
 const QuickJobForm = lazy(() => import("./pages/QuickJobForm"));
 const Login = lazy(() => import("./pages/Login"));
+const CheckoutReturn = lazy(() => import("./pages/CheckoutReturn"));
 const HelpKnowledgePreview = import.meta.env.MODE === "development"
   ? lazy(() => import("./pages/help/HelpKnowledgePreview"))
   : null;
@@ -1333,6 +1334,7 @@ export default function App() {
                         {isGeoProductionHost ? (
                           <>
                             <Route path="/login" element={<Login />} />
+                            <Route path="/checkout/return" element={<CheckoutReturn />} />
                             <Route
                               path="/"
                               element={
@@ -1358,6 +1360,7 @@ export default function App() {
                         ) : isPartnersProductionHost ? (
                           <>
                             <Route path="/login" element={<Login />} />
+                            <Route path="/checkout/return" element={<CheckoutReturn />} />
                             <Route
                               path="/"
                               element={
@@ -1549,6 +1552,7 @@ export default function App() {
                         <Route path="/quick-jobs/new" element={<QuickJobForm />} />
 
                         <Route path="/login" element={<Login />} />
+                        <Route path="/checkout/return" element={<CheckoutReturn />} />
                         {HelpKnowledgePreview ? (
                           <Route path="/dev/help-knowledge/:categoryId?/:guideId?" element={<HelpKnowledgePreview />} />
                         ) : null}
