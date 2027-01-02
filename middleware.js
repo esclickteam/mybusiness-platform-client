@@ -68,6 +68,7 @@ const STAGING_PUBLIC_API =
 const MARKETING_HOSTS = new Set([
   "bizuply.com",
   "www.bizuply.com",
+  "app.bizuply.com",
   "localhost",
 ]);
 
