@@ -80,19 +80,25 @@ describe("Bizuply identity-first register", () => {
     expect(screen.queryByRole("button", { name: "register.identity.sendCode" })).not.toBeInTheDocument();
     expect(screen.getByRole("link", { name: "register.loginCta" })).toHaveAttribute("href", "/login?plan=monthly");
     expect(screen.getByRole("button", { name: "login.continueMicrosoft" })).toBeInTheDocument();
-    fireEvent.click(screen.getByRole("checkbox", { name: "register.termsConsent" }));
+    expect(screen.queryByRole("checkbox")).not.toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "footer.terms" })).toHaveAttribute("href", "/terms");
+    expect(screen.getByRole("link", { name: "footer.privacy" })).toHaveAttribute("href", "/privacy");
+    const email = screen.getByPlaceholderText("name@company.com");
+    const pay = screen.getByRole("button", { name: "register.continueToPayment" });
+    const or = screen.getByText("login.or");
+    expect(email.compareDocumentPosition(pay) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(pay.compareDocumentPosition(or) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(or.compareDocumentPosition(google) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
     fireEvent.click(google);
     await waitFor(() =>
       expect(assign).toHaveBeenCalledWith(
         expect.stringMatching(
-          /\/auth\/oauth\/google\/start\?.*intent=signup.*product=bizuply.*plan=monthly.*ref=aff1.*consentKey=.*clientOrigin=/
+          /\/auth\/oauth\/google\/start\?.*intent=signup.*product=bizuply.*plan=monthly.*ref=aff1.*clientOrigin=/
         )
       )
     );
-    expect(apiPost).toHaveBeenCalledWith(
-      "/privacy/consent",
-      expect.objectContaining({ source: "register", termsAccepted: true, marketingOptIn: false })
-    );
+    expect(assign.mock.calls[0][0]).not.toMatch(/consentKey=/);
+    expect(apiPost).not.toHaveBeenCalledWith("/privacy/consent", expect.anything());
   });
 
   it("records a sales-lead registration open without treating it as a purchase", async () => {
@@ -236,7 +242,6 @@ describe("Bizuply identity-first register", () => {
       </MemoryRouter>
     );
     expect(await screen.findByRole("button", { name: "login.continueGoogle" })).toBeInTheDocument();
-    fireEvent.click(screen.getByRole("checkbox", { name: "register.termsConsent" }));
     fireEvent.change(screen.getByPlaceholderText("name@company.com"), { target: { value: "new@bizuply.test" } });
     fireEvent.change(screen.getByLabelText("register.password"), { target: { value: "secret1" } });
     fireEvent.click(screen.getByRole("button", { name: "register.submit" }));
@@ -265,7 +270,6 @@ describe("Bizuply identity-first register", () => {
       </MemoryRouter>
     );
     expect(await screen.findByRole("button", { name: "register.continueToPayment" })).toBeInTheDocument();
-    fireEvent.click(screen.getByRole("checkbox", { name: "register.termsConsent" }));
     fireEvent.change(screen.getByPlaceholderText("name@company.com"), { target: { value: "buyer@bizuply.test" } });
     fireEvent.change(screen.getByLabelText("register.password"), { target: { value: "secret1" } });
     fireEvent.click(screen.getByRole("button", { name: "register.continueToPayment" }));
@@ -277,11 +281,7 @@ describe("Bizuply identity-first register", () => {
     );
   });
 
-  it("does not start signup when the consent record is not stored", async () => {
-    apiPost.mockImplementation((url: string) => {
-      if (url === "/privacy/consent") return Promise.reject(new Error("consent_not_stored"));
-      return Promise.resolve({ data: { success: true } });
-    });
+  it("starts Google signup for the selected plan without a consent checkbox", async () => {
     render(
       <MemoryRouter initialEntries={["/register?plan=yearly"]}>
         <Routes>
@@ -290,33 +290,31 @@ describe("Bizuply identity-first register", () => {
       </MemoryRouter>
     );
     const google = await screen.findByRole("button", { name: "login.continueGoogle" });
-    fireEvent.click(screen.getByRole("checkbox", { name: "register.termsConsent" }));
-    fireEvent.click(google);
-    expect(await screen.findByRole("alert")).toHaveTextContent("register.consentSaveFailed");
-    expect(assign).not.toHaveBeenCalled();
-  });
-
-  it("continues registration when the previous server has no consent route", async () => {
-    apiPost.mockImplementation((url: string) => {
-      if (url === "/privacy/consent") return Promise.reject({ response: { status: 404 } });
-      return Promise.resolve({ data: { success: true } });
-    });
-    render(
-      <MemoryRouter initialEntries={["/register?plan=yearly"]}>
-        <Routes>
-          <Route path="/register" element={<Register />} />
-        </Routes>
-      </MemoryRouter>
-    );
-    const google = await screen.findByRole("button", { name: "login.continueGoogle" });
-    fireEvent.click(screen.getByRole("checkbox", { name: "register.termsConsent" }));
+    expect(screen.queryByRole("checkbox")).not.toBeInTheDocument();
     fireEvent.click(google);
     await waitFor(() =>
       expect(assign).toHaveBeenCalledWith(
         expect.stringMatching(/\/auth\/oauth\/google\/start\?.*intent=signup.*plan=yearly/)
       )
     );
-    expect(screen.queryByText("register.consentSaveFailed")).not.toBeInTheDocument();
+    expect(apiPost).not.toHaveBeenCalledWith("/privacy/consent", expect.anything());
+  });
+
+  it("starts Microsoft signup with the selected WhatsApp plan", async () => {
+    render(
+      <MemoryRouter initialEntries={["/register?plan=whatsapp_api"]}>
+        <Routes>
+          <Route path="/register" element={<Register />} />
+        </Routes>
+      </MemoryRouter>
+    );
+    const microsoft = await screen.findByRole("button", { name: "login.continueMicrosoft" });
+    fireEvent.click(microsoft);
+    await waitFor(() =>
+      expect(assign).toHaveBeenCalledWith(
+        expect.stringMatching(/\/auth\/oauth\/microsoft\/start\?.*intent=signup.*plan=whatsapp_api/)
+      )
+    );
   });
 
   it("shows oauth errors from a cancelled provider return", async () => {

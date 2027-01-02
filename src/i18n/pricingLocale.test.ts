@@ -64,12 +64,15 @@ describe("pricing package locales", () => {
     for (const locale of Object.keys(catalogs) as Array<keyof typeof catalogs>) {
       const catalog = catalogs[locale] as {
         billingNotice: { subscription: string };
-        register: { identity: { checkoutNote: string }; stripeCheckoutNote?: string };
+        register: { identity: { checkoutNote: string; subtitlePaid: string }; stripeCheckoutNote?: string };
       };
       expect(catalog.billingNotice.subscription).toContain("Dodo Payments");
       expect(catalog.billingNotice.subscription).not.toContain("Lemon");
       expect(catalog.register.identity.checkoutNote).toContain("Dodo Payments");
       expect(catalog.register.identity.checkoutNote).not.toContain("Lemon");
+      expect(catalog.register.identity.subtitlePaid).toMatch(/email|correo|e-mail|אימייל|بريد/);
+      expect((catalog as { footer: { terms: string; privacy: string } }).footer.terms).toBeTruthy();
+      expect((catalog as { footer: { terms: string; privacy: string } }).footer.privacy).toBeTruthy();
       if (catalog.register.stripeCheckoutNote) {
         expect(catalog.register.stripeCheckoutNote).toContain("Dodo Payments");
         expect(catalog.register.stripeCheckoutNote).not.toContain("Lemon");
