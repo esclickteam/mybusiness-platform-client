@@ -1,23 +1,25 @@
 import React from "react";
-import { Link, useLocation } from "react-router-dom";
+import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
+import { useAuth } from "../context/AuthContext";
 import { getTextDirection } from "../i18n/localeUtils";
 import "../pages/accountDesign.css";
 
 /**
- * Shown instead of a blocked module for plan-limited accounts
- * (e.g. "website only" buyers trying to open CRM / automations / AI).
+ * Shown instead of a blocked module for plan-limited accounts.
  */
 export default function UpgradeRequired({ businessId, variant = "default" }) {
   const { t, i18n } = useTranslation();
+  const { user } = useAuth();
   const pageDir = getTextDirection(i18n.language);
-  const location = useLocation();
-  const onWebsiteHub = String(location.pathname || "").includes("/dashboard/website");
-  const backTo = businessId
-    ? onWebsiteHub
-      ? `/business/${businessId}/dashboard/dashboard`
-      : `/business/${businessId}/dashboard/website`
-    : "/";
+  const plan = String(user?.subscriptionPlan || "");
+  const planText =
+    plan === "crm_only" || plan === "crm_only_monthly"
+      ? t("billing.upgrade.crmText")
+      : plan === "whatsapp_api"
+        ? t("billing.upgrade.whatsappText")
+        : t("billing.upgrade.text");
+  const backTo = businessId ? `/business/${businessId}/dashboard/dashboard` : "/";
 
   return (
     <div dir={pageDir} className="acct-upgrade">
@@ -33,7 +35,7 @@ export default function UpgradeRequired({ businessId, variant = "default" }) {
         <p>
           {variant === "website"
             ? t("billing.upgrade.websiteText")
-            : t("billing.upgrade.text")}
+            : planText}
         </p>
         <div className="acct-upgrade-actions">
           <Link className="acct-upgrade-primary" to="/pricing">
@@ -41,9 +43,7 @@ export default function UpgradeRequired({ businessId, variant = "default" }) {
           </Link>
           {businessId ? (
             <Link className="acct-upgrade-secondary" to={backTo}>
-              {onWebsiteHub
-                ? t("billing.upgrade.backToDashboard")
-                : t("billing.upgrade.backToWebsite")}
+              {t("billing.upgrade.backToDashboard")}
             </Link>
           ) : null}
         </div>

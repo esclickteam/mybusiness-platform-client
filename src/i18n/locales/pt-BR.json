@@ -7213,7 +7213,9 @@
     },
     "upgrade": {
       "title": "Este módulo não está incluído no seu plano",
-      "text": "O seu plano atual inclui apenas o site e o domínio.\nPara CRM, leads, marcações, colaborações, automações e IA — atualize para o plano Business.",
+      "text": "Este módulo não está incluído no plano atual.\nAtualize para o plano Business para abri-lo.",
+      "crmText": "O plano Somente CRM inclui leads e clientes.\nAutomações, WhatsApp e campanhas não estão incluídos. Você pode atualizar para o plano Business.",
+      "whatsappText": "O plano WhatsApp API inclui o espaço do WhatsApp.\nCRM, automações e campanhas não estão incluídos.",
       "upgradeCta": "Atualizar para o plano Business",
       "backToWebsite": "Voltar à gestão do site",
       "backToDashboard": "Voltar ao painel",

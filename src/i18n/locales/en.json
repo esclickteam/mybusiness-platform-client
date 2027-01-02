@@ -7197,7 +7197,9 @@
     },
     "upgrade": {
       "title": "This module is not included in your plan",
-      "text": "Your current plan includes website and domain management only.\nTo get CRM, leads, appointments, collaborations, automations, and business AI — upgrade to the business plan.",
+      "text": "This module is not included in the current plan.\nUpgrade to the business plan to open it.",
+      "crmText": "The CRM-only plan includes leads and clients.\nAutomations, WhatsApp, and campaigns are not included. You can upgrade to the business plan.",
+      "whatsappText": "The WhatsApp API plan includes the WhatsApp workspace.\nCRM, automations, and campaigns are not included.",
       "upgradeCta": "Upgrade to the business plan",
       "backToWebsite": "Back to website management",
       "backToDashboard": "Back to the dashboard",
