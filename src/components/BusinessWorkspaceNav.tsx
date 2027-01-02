@@ -286,16 +286,6 @@ export function useWorkspaceDestinations(tProp?: TFunction) {
     isModuleEnabled(enabledModules, "BizUply") ||
     isModuleEnabled(enabledModules, "build") ||
     isModuleEnabled(enabledModules, "website");
-  // Website Builder upsell: business-plan users without the website module.
-  const showWebsiteUpsell =
-    Boolean(enabledModules) &&
-    hasFullBusinessSurface &&
-    (isModuleEnabled(enabledModules, "automations") ||
-      isModuleEnabled(enabledModules, "collab") ||
-      isModuleEnabled(enabledModules, "BizUply") ||
-      isModuleEnabled(enabledModules, "build")) &&
-    !isModuleEnabled(enabledModules, "website");
-
   const basePath = businessId ? `/business/${businessId}` : "/business";
 
   // The signed-in business wins over the URL so a tenant cannot reveal the entry
@@ -557,7 +547,6 @@ export function useWorkspaceDestinations(tProp?: TFunction) {
     ) {
       return false;
     }
-    if (item.moduleKey === "website" && showWebsiteUpsell && !user?.isGuidedDemo) return true;
     if (
       user?.isShowcaseDemo &&
       (item.moduleKey === "whatsapp" || item.moduleKey === "meta-campaigns")

@@ -553,7 +553,7 @@ const BusinessDashboardRoutes = () => {
 
           <Route path="cart" element={<CartPage />} />
           <Route path="upgrade" element={<Upgrade />} />
-          <Route path="BizUply" element={<BizUplyAdvisor />} />
+          <Route path="BizUply" element={<RetiredBusinessModule />} />
           <Route path="goals" element={<GoalsPage />} />
           <Route path="messages" element={<BusinessChatPage />} />
           <Route
