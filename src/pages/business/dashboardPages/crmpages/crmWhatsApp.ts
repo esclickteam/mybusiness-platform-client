@@ -37,6 +37,26 @@ export function whatsappHubConnectionPath(businessId: string) {
   return `/business/${businessId}/dashboard/whatsapp/connection`;
 }
 
+const CRM_WHATSAPP_PLANS = new Set(["monthly", "yearly", "earlybird", "trial", "whatsapp_api"]);
+
+/** CRM WhatsApp inbox is part of WhatsApp access, not the CRM-only plan. */
+export function canUseCrmWhatsApp(user: {
+  subscriptionPlan?: string | null;
+  enabledModules?: string[] | null;
+  entitlements?: Record<string, { enabled?: boolean; includedInPlan?: boolean; status?: string; comingSoon?: boolean; requiresAddOn?: boolean } | undefined> | null;
+} | null | undefined) {
+  const modules = Array.isArray(user?.enabledModules) ? user.enabledModules : null;
+  if (modules && modules.length) return modules.includes("whatsapp");
+  const plan = String(user?.subscriptionPlan || "").trim();
+  if (CRM_WHATSAPP_PLANS.has(plan)) return true;
+  const entry = user?.entitlements?.whatsapp;
+  if (!entry || typeof entry !== "object") return false;
+  if (entry.enabled) return true;
+  const status = String(entry.status || "").toLowerCase();
+  if (["canceled", "cancelled", "expired", "suspended", "revoked"].includes(status)) return false;
+  return Boolean(entry.includedInPlan && !entry.comingSoon && !entry.requiresAddOn);
+}
+
 export function matchInboxConversation<
   T extends { phone?: string; leadId?: string | null; crmClientId?: string | null },
 >(rows: T[], open: CrmWhatsAppOpen) {
