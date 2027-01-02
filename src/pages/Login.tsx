@@ -23,7 +23,8 @@ import {
 import { messageForLoginFailure } from "../utils/loginFailureMessage";
 import { legacyWhatsAppApiLoginRedirect } from "../utils/whatsappApiPortal";
 import API from "../api";
-import { clearRefreshDead, refreshAccessTokenOnce } from "../utils/tokenRefresh";
+import { clearRefreshDead, peekCompletedRefresh, refreshSessionOnce } from "../utils/tokenRefresh";
+import BizuplyLoader from "../components/ui/BizuplyLoader";
 import SocialAuthButtons from "../components/auth/SocialAuthButtons";
 import {
   DEFAULT_BIZUPLY_AUTH_PROVIDERS,
@@ -109,6 +110,9 @@ function BusinessLogin() {
   const [linkEmailMasked, setLinkEmailMasked] = useState<string>("");
   const [linkProvider, setLinkProvider] = useState<string>("");
   const [linkHasPassword, setLinkHasPassword] = useState<boolean>(true);
+  const [linkEmailSent, setLinkEmailSent] = useState<boolean>(false);
+  const [linkEmailSending, setLinkEmailSending] = useState<boolean>(false);
+  const [oauthFailed, setOauthFailed] = useState<boolean>(false);
   useEffect(() => {
     DashboardPage.preload().finally(() => {
       setDashPreloadDone(true);
@@ -148,7 +152,10 @@ function BusinessLogin() {
   const checkoutReturnPending =
     searchParams.get("checkout") === "success" ||
     searchParams.get("checkout") === "whatsapp_api";
-  const oauthSuccess = searchParams.get("oauth") === "success";
+  const oauthSuccess =
+    searchParams.get("oauth") === "success" ||
+    (typeof window !== "undefined" &&
+      new URLSearchParams(window.location.search).get("oauth") === "success");
   const linkRequired = searchParams.get("oauth") === "link_required";
   const oauthProvider = searchParams.get("provider");
   const checkoutEmail = searchParams.get("email") || "";
@@ -190,10 +197,26 @@ function BusinessLogin() {
 
   const finishOauthSession = async () => {
     clearRefreshDead();
-    const accessToken = await refreshAccessTokenOnce();
-    const { data } = await API.get("/auth/me", {
-      headers: { Authorization: `Bearer ${accessToken}` },
-    });
+    const session = peekCompletedRefresh() || (await refreshSessionOnce());
+    const accessToken = session.accessToken;
+    if (!accessToken) {
+      throw new Error("NO_REFRESH_TOKEN");
+    }
+    const refreshedUser = session.user as LoginUser | null;
+    const profileReady =
+      Boolean(refreshedUser?.role) &&
+      (String(refreshedUser?.role || "").toLowerCase() !== "business" ||
+        Boolean(
+          refreshedUser?.entitlements &&
+            typeof refreshedUser.entitlements === "object"
+        ));
+    const data = profileReady
+      ? refreshedUser
+      : (
+          await API.get("/auth/me", {
+            headers: { Authorization: `Bearer ${accessToken}` },
+          })
+        ).data;
     loginWithToken(data, accessToken, { skipRedirect: true });
     const loggedInUser = data as LoginUser;
     const role = String(loggedInUser?.role || "").toLowerCase();
@@ -230,14 +253,15 @@ function BusinessLogin() {
     if (!oauthSuccess) return;
     let cancelled = false;
     setSocialBusy("oauth");
+    setOauthFailed(false);
     (async () => {
       try {
         await finishOauthSession();
       } catch {
         if (!cancelled) {
           setSocialBusy(null);
+          setOauthFailed(true);
           setLoginError(t("login.oauth.errors.session"));
-          navigate("/login", { replace: true });
         }
       }
     })();
@@ -432,6 +456,21 @@ function BusinessLogin() {
   const providerLabel =
     linkProvider === "microsoft" ? t("login.providerMicrosoft") : t("login.providerGoogle");
 
+  const sendLinkEmail = async () => {
+    setLoginError("");
+    setLinkEmailSending(true);
+    try {
+      await API.post("/auth/oauth/link-email/send", {});
+      setLinkEmailSent(true);
+    } catch (err) {
+      const apiErr = err as { response?: { data?: { code?: string } } };
+      const code = apiErr.response?.data?.code || "otp_send_failed";
+      setLoginError(oauthErrorMessage(code, linkProvider, t) || t(`login.oauth.errors.${code}`));
+    } finally {
+      setLinkEmailSending(false);
+    }
+  };
+
   const handleLinkSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     setLoginError("");
@@ -439,7 +478,7 @@ function BusinessLogin() {
     setSocialBusy("link");
     try {
       if (!linkHasPassword) {
-        setLoginError(t("login.oauth.linkNoPassword", { provider: providerLabel }));
+        setLoginError(t("login.oauth.linkEmailHint", { email: linkEmailMasked || linkEmail }));
         setSocialBusy(null);
         return;
       }
@@ -476,6 +515,50 @@ function BusinessLogin() {
 
   // Keep the form mounted while submitting so API errors stay visible.
   // Skeleton is only for the initial dashboard-chunk preload.
+  // A successful return from Google or Microsoft must never paint the login form.
+  if (oauthSuccess && !oauthFailed) {
+    return <BizuplyLoader fullScreen label={t("login.oauth.completing")} />;
+  }
+
+  if (oauthFailed) {
+    return (
+      <AuthShell centered withSiteHeader={false}>
+        <AuthCard
+          productLogo={!geoHost}
+          title={t("login.welcomeTitle")}
+          subtitle={t("login.welcomeLead")}
+        >
+          <p className="rounded-2xl border border-rose-100 bg-rose-50 px-4 py-3 text-sm font-bold leading-6 text-rose-800" role="alert">
+            {loginError || t("login.oauth.errors.session")}
+          </p>
+          <button
+            type="button"
+            className="mt-4 inline-flex h-12 w-full items-center justify-center rounded-2xl bg-violet-700 px-4 text-sm font-black text-white"
+            onClick={() => {
+              setOauthFailed(false);
+              setLoginError("");
+              setSocialBusy("oauth");
+              void finishOauthSession().catch(() => {
+                setSocialBusy(null);
+                setOauthFailed(true);
+                setLoginError(t("login.oauth.errors.session"));
+              });
+            }}
+          >
+            {t("login.oauth.retry")}
+          </button>
+          <button
+            type="button"
+            className="mt-3 inline-flex h-12 w-full items-center justify-center rounded-2xl border border-slate-200 px-4 text-sm font-black text-slate-700"
+            onClick={() => navigate("/login", { replace: true })}
+          >
+            {t("login.oauth.backToLogin")}
+          </button>
+        </AuthCard>
+      </AuthShell>
+    );
+  }
+
   if (!dashPreloadDone) {
     return <LoginFormSkeleton />;
   }
@@ -520,13 +603,31 @@ function BusinessLogin() {
               >
                 {t("login.oauth.linkFound", { provider: providerLabel })}
               </p>
+              <div className="space-y-3 text-start">
+                <p className="text-sm font-semibold leading-6 text-slate-600">
+                  {t("login.oauth.linkSubtitle", {
+                    provider: providerLabel,
+                    email: linkEmailMasked || linkEmail || t("login.emailLabel"),
+                  })}
+                </p>
+                <button
+                  type="button"
+                  onClick={() => void sendLinkEmail()}
+                  disabled={linkEmailSending || socialBusy !== null}
+                  className="inline-flex h-12 w-full items-center justify-center rounded-2xl bg-violet-700 px-4 text-sm font-black text-white disabled:opacity-70"
+                >
+                  {linkEmailSending ? t("login.oauth.linkEmailSending") : t("login.oauth.linkEmailSend")}
+                </button>
+                {linkEmailSent ? (
+                  <p className="text-sm font-semibold leading-6 text-slate-600" role="status">
+                    {t("login.oauth.linkEmailSent", { email: linkEmailMasked || linkEmail })}
+                  </p>
+                ) : null}
+              </div>
               {linkHasPassword ? (
                 <div className="text-start">
                   <p className="mb-3 text-sm font-semibold leading-6 text-slate-600">
-                    {t("login.oauth.linkSubtitle", {
-                      provider: providerLabel,
-                      email: linkEmailMasked || linkEmail || t("login.emailLabel"),
-                    })}
+                    {t("login.oauth.linkOrPassword")}
                   </p>
                   <label
                     htmlFor="password"
@@ -571,17 +672,9 @@ function BusinessLogin() {
                   </p>
                 </div>
               ) : (
-                <div className="space-y-3 text-start">
-                  <p className="text-sm font-semibold leading-6 text-slate-600">
-                    {t("login.oauth.linkNoPassword", { provider: providerLabel })}
-                  </p>
-                  <Link
-                    to="/forgot-password"
-                    className="inline-flex h-11 w-full items-center justify-center rounded-2xl border border-slate-200 bg-white text-sm font-bold text-slate-800 transition hover:border-violet-200 hover:bg-slate-50"
-                  >
-                    {t("login.forgotPassword")}
-                  </Link>
-                </div>
+                <p className="text-sm font-semibold leading-6 text-slate-600">
+                  {t("login.oauth.linkNoPassword", { provider: providerLabel })}
+                </p>
               )}
             </>
           ) : (

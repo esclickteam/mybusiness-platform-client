@@ -13,6 +13,7 @@ const BASE_URL = resolveApiBaseUrl({
 const REFRESH_DEAD_KEY = "bizuply:refreshDead";
 
 let ongoingRefresh = null;
+let lastRefreshUser = null;
 let authHeaderSetter = null;
 /** Bumped to discard in-flight refresh results after session invalidation. */
 let refreshGeneration = 0;
@@ -180,6 +181,14 @@ export function shouldAttemptRefresh() {
   if (typeof window !== "undefined" && isBillingReturnSearch(window.location.search)) {
     return true;
   }
+  // Google or Microsoft just set the refresh cookie. Restore the session before
+  // the login form can paint again.
+  if (
+    typeof window !== "undefined" &&
+    new URLSearchParams(window.location.search).get("oauth") === "success"
+  ) {
+    return true;
+  }
   return false;
 }
 
@@ -227,7 +236,8 @@ export async function refreshAccessTokenOnce() {
         }
 
         applyAccessToken(accessToken);
-        return accessToken;
+        lastRefreshUser = res.data?.user || null;
+        return { accessToken, user: lastRefreshUser };
       })
       .catch((err) => {
         if (generation !== refreshGeneration) {
@@ -278,7 +288,22 @@ export async function refreshAccessTokenOnce() {
       });
   }
 
-  return ongoingRefresh;
+  const result = await ongoingRefresh;
+  return result?.accessToken || null;
+}
+
+/** Same single-flight refresh, including the server profile returned with the token. */
+export async function refreshSessionOnce() {
+  const accessToken = await refreshAccessTokenOnce();
+  return { accessToken, user: lastRefreshUser };
+}
+
+/** Profile from the refresh that already finished on this page, if the access token is still the one it issued. */
+export function peekCompletedRefresh() {
+  const accessToken =
+    typeof localStorage !== "undefined" ? localStorage.getItem("token") : null;
+  if (!accessToken || !lastRefreshUser) return null;
+  return { accessToken, user: lastRefreshUser };
 }
 
 /**

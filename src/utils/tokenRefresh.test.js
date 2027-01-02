@@ -88,6 +88,11 @@ describe("billing return refresh gate", () => {
     expect(shouldAttemptRefresh()).toBe(false);
   });
 
+  it("restores the session on a successful Google or Microsoft return", () => {
+    window.history.replaceState({}, "", "/login?oauth=success");
+    expect(shouldAttemptRefresh()).toBe(true);
+  });
+
   it("refreshes when a session hint survives without a local access token", () => {
     document.cookie = "bizuply_session=1; Path=/";
     expect(shouldAttemptRefresh()).toBe(true);

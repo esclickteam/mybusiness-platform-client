@@ -9,6 +9,8 @@ async function openSocket(...args) {
 import {
   getValidAccessToken,
   refreshAccessTokenOnce,
+  refreshSessionOnce,
+  peekCompletedRefresh,
   isAccessTokenExpired,
   isHardRefreshFailure,
   isTransientRefreshFailure,
@@ -977,6 +979,31 @@ export function AuthProvider({ children }) {
 
       try {
         const isImpersonating = Boolean(localStorage.getItem("impersonatedBy"));
+        const oauthReturn =
+          typeof window !== "undefined" &&
+          new URLSearchParams(window.location.search).get("oauth") === "success";
+
+        // Login finishes the destination, including a selected package checkout.
+        // Stay on the signing-in screen until that handoff runs.
+        if (oauthReturn && !isImpersonating) {
+          const session = peekCompletedRefresh() || (await refreshSessionOnce());
+          const profile = session?.user;
+          const businessProfileReady =
+            profile?.role &&
+            (String(profile.role).toLowerCase() !== "business" ||
+              (profile.entitlements && typeof profile.entitlements === "object"));
+          if (businessProfileReady) {
+            const normalized = applyManagedSessionToUser(normalizeUser(profile));
+            if (!cancelled) {
+              setUser(normalized);
+              localStorage.setItem("businessDetails", JSON.stringify(normalized));
+              syncLanguageOnLogin(normalized);
+            }
+          } else {
+            await refreshUser();
+          }
+          return;
+        }
 
         const freshUser = await refreshUser();
 
@@ -1434,7 +1461,15 @@ export function AuthProvider({ children }) {
       // Guests: fall through and paint home immediately.
       if (shouldAttemptRefresh()) return null;
     } else if (!onHomePreview) {
-      return <BizuplyLoader fullScreen label={i18n.t("common.loading")} />;
+      const oauthReturn =
+        typeof window !== "undefined" &&
+        new URLSearchParams(window.location.search).get("oauth") === "success";
+      return (
+        <BizuplyLoader
+          fullScreen
+          label={oauthReturn ? i18n.t("login.oauth.completing") : i18n.t("common.loading")}
+        />
+      );
     }
   }
 
