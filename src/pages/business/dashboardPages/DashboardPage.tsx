@@ -1782,7 +1782,12 @@ export default function DashboardPage() {
   }
 
   if (overviewLoading && !overviewData && !stats) {
-    return <BizuplyLoader fullScreen label={tx("dashboard.appointmentOverview.loading", "Loading...")} />;
+    return (
+      <BizuplyLoader
+        fullScreen
+        label={tx("dashboard.states.loading", "Loading business dashboard...")}
+      />
+    );
   }
 
   if (error && !overviewData && !stats) {

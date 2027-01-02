@@ -36,8 +36,9 @@ vi.mock("../context/NotificationsContext", () => ({
 vi.mock("../hooks/usePartnerHostBranding", () => ({
   usePartnerHostBranding: () => ({ whiteLabelEnabled: false }),
 }));
+let dashboardPreload = () => Promise.resolve();
 vi.mock("../utils/lazyWithPreload", () => ({
-  lazyWithPreload: () => ({ preload: () => Promise.resolve() }),
+  lazyWithPreload: () => ({ preload: () => dashboardPreload() }),
 }));
 vi.mock("../utils/tokenRefresh", () => ({
   refreshAccessTokenOnce: () => refreshAccessTokenOnce(),
@@ -67,6 +68,7 @@ function renderAt(url: string) {
 }
 
 beforeEach(() => {
+  dashboardPreload = () => Promise.resolve();
   resetBizuplyAuthProvidersForTests();
   apiGet.mockImplementation(async (url: string) => {
     if (url === "/auth/oauth/providers") return { data: { providers: ["google", "microsoft"] } };
@@ -172,6 +174,19 @@ describe("Bizuply social login", () => {
     await waitFor(() => expect(loginWithToken).toHaveBeenCalled());
     expect(refreshAccessTokenOnce).toHaveBeenCalled();
     expect(apiGet).toHaveBeenCalledWith("/auth/me", expect.any(Object));
+  });
+
+  it("shows the signing-in state before the dashboard chunk finishes loading", async () => {
+    let finishPreload: (() => void) | undefined;
+    dashboardPreload = () =>
+      new Promise<void>((resolve) => {
+        finishPreload = resolve;
+      });
+    refreshAccessTokenOnce.mockImplementation(() => new Promise(() => undefined));
+    renderAt("/login?oauth=success");
+    expect(await screen.findByRole("status")).toHaveTextContent("login.oauth.completing");
+    finishPreload?.();
+    dashboardPreload = () => Promise.resolve();
   });
 
   it("offers a one-time email link and the Bizuply password before linking an existing account", async () => {

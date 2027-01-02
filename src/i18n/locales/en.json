@@ -3013,7 +3013,7 @@
     "providerGoogle": "Google",
     "providerMicrosoft": "Microsoft",
     "oauth": {
-      "completing": "Signing you in…",
+      "completing": "Signing you in and preparing the dashboard…",
       "linkSubmit": "Verify and continue",
       "linking": "Connecting…",
       "linkSubtitle": "To connect {{provider}} to {{email}}, confirm once that this account is yours. Send a secure link to that email, or enter your Bizuply password. After this, {{provider}} sign-in is direct.",

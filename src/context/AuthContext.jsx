@@ -1434,7 +1434,15 @@ export function AuthProvider({ children }) {
       // Guests: fall through and paint home immediately.
       if (shouldAttemptRefresh()) return null;
     } else if (!onHomePreview) {
-      return <BizuplyLoader fullScreen label={i18n.t("common.loading")} />;
+      const oauthReturn =
+        typeof window !== "undefined" &&
+        new URLSearchParams(window.location.search).get("oauth") === "success";
+      return (
+        <BizuplyLoader
+          fullScreen
+          label={oauthReturn ? i18n.t("login.oauth.completing") : i18n.t("common.loading")}
+        />
+      );
     }
   }
 

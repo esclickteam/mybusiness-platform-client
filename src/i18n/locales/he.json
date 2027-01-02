@@ -2672,7 +2672,7 @@
       "more": "+{{count}} נוספים"
     },
     "states": {
-      "loading": "טוען דשבורד עסקי...",
+      "loading": "ההתחברות הצליחה. טוענים את נתוני העסק…",
       "refreshingUser": "מרענן נתוני משתמש...",
       "accessDeniedTitle": "אין הרשאה",
       "accessDeniedMessage": "אין לך הרשאה להיכנס לדשבורד העסק הזה.",
@@ -3013,7 +3013,7 @@
     "providerGoogle": "Google",
     "providerMicrosoft": "Microsoft",
     "oauth": {
-      "completing": "מתחברים…",
+      "completing": "מתחברים לחשבון ומכינים את הדשבורד…",
       "linkSubmit": "אימות והמשך",
       "linking": "מחברים…",
       "linkSubtitle": "כדי לחבר את {{provider}} לחשבון {{email}}, אשרו פעם אחת שזה אתם. אפשר לשלוח קישור מאובטח למייל, או להזין את סיסמת Bizuply. אחרי החיבור, הכניסה הבאה עם {{provider}} תהיה ישירה.",

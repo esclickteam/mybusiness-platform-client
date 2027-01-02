@@ -493,7 +493,8 @@ function BusinessLogin() {
 
   // Keep the form mounted while submitting so API errors stay visible.
   // Skeleton is only for the initial dashboard-chunk preload.
-  if (!dashPreloadDone) {
+  // A return from Google or Microsoft must show the signing-in state immediately.
+  if (!dashPreloadDone && !oauthSuccess) {
     return <LoginFormSkeleton />;
   }
 

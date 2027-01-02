@@ -2993,7 +2993,7 @@
     "providerGoogle": "Google",
     "providerMicrosoft": "Microsoft",
     "oauth": {
-      "completing": "جارٍ تسجيل الدخول…",
+      "completing": "جارٍ تسجيل الدخول وتجهيز لوحة التحكم…",
       "linkSubmit": "تحقق والمتابعة",
       "linking": "جارٍ الربط…",
       "linkSubtitle": "لربط {{provider}} بالحساب {{email}}، أكّد مرة واحدة أن الحساب لك. أرسل رابطًا آمنًا إلى هذا البريد، أو أدخل كلمة مرور Bizuply. بعد ذلك يكون الدخول عبر {{provider}} مباشرًا.",
