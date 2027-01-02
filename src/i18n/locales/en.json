@@ -1,4 +1,17 @@
 {
+  "checkoutReturn": {
+    "title": "We are verifying the payment and preparing your account",
+    "checking": "We are verifying the payment and preparing your account",
+    "waiting": "Confirmation is taking longer than usual. We are still checking with the payment server. You do not need to pay again.",
+    "failed": "The payment was not approved. The account and permissions were not opened. You can contact support.",
+    "timeout": "Payment confirmation did not arrive in a reasonable time. The account and permissions were not opened. Contact support and we will check the payment.",
+    "unknown": "This return cannot be verified from the page address alone. If you paid, contact support.",
+    "problemTitle": "The payment could not be confirmed",
+    "loginTitle": "The payment is confirmed. Sign in to continue",
+    "loginBody": "The account and permissions are ready. Sign in to continue to the package destination.",
+    "loginAction": "Sign in",
+    "support": "Contact support"
+  },
   "common": {
     "login": "Login",
     "logout": "Logout",
