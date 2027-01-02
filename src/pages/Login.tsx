@@ -152,7 +152,10 @@ function BusinessLogin() {
   const checkoutReturnPending =
     searchParams.get("checkout") === "success" ||
     searchParams.get("checkout") === "whatsapp_api";
-  const oauthSuccess = searchParams.get("oauth") === "success";
+  const oauthSuccess =
+    searchParams.get("oauth") === "success" ||
+    (typeof window !== "undefined" &&
+      new URLSearchParams(window.location.search).get("oauth") === "success");
   const linkRequired = searchParams.get("oauth") === "link_required";
   const oauthProvider = searchParams.get("provider");
   const checkoutEmail = searchParams.get("email") || "";
@@ -523,7 +526,7 @@ function BusinessLogin() {
         <AuthCard
           productLogo={!geoHost}
           title={t("login.welcomeTitle")}
-          subtitle={t("login.oauth.errors.session")}
+          subtitle={t("login.welcomeLead")}
         >
           <p className="rounded-2xl border border-rose-100 bg-rose-50 px-4 py-3 text-sm font-bold leading-6 text-rose-800" role="alert">
             {loginError || t("login.oauth.errors.session")}

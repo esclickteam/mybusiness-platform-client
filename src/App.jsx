@@ -1047,6 +1047,15 @@ export default function App() {
   const isGuidedDemoRoute = location.pathname.startsWith("/demo/");
   // The WhatsApp API product login is a standalone page with its own branding.
   const isWhatsAppApiLogin = location.pathname === WHATSAPP_API_LOGIN_PATH;
+  const oauthReturn =
+    new URLSearchParams(location.search).get("oauth") === "success" ||
+    (typeof window !== "undefined" &&
+      new URLSearchParams(window.location.search).get("oauth") === "success");
+  const loginRouteFallback = oauthReturn ? (
+    <BizuplyLoader fullScreen label={i18n.t("login.oauth.completing")} />
+  ) : (
+    <LoginFormSkeleton />
+  );
   // AuthShell pages own their chrome (incl. language switcher) — hide public Header/Footer.
   const isAuthShellRoute =
     location.pathname === "/login" ||
@@ -1199,7 +1208,7 @@ export default function App() {
     // layout shift when this app-level auth check resolves and the real
     // page mounts. Every other route keeps the original full-screen loader.
     return location.pathname === "/login" ? (
-      <LoginFormSkeleton />
+      loginRouteFallback
     ) : (
       <LoginSkeleton />
     );
@@ -1207,7 +1216,7 @@ export default function App() {
 
   if (looksLikePartnerHost && !partnerHostReady) {
     return location.pathname === "/login" ? (
-      <LoginFormSkeleton />
+      loginRouteFallback
     ) : (
       <LoginSkeleton />
     );
@@ -1299,7 +1308,7 @@ export default function App() {
                       isWhatsAppApiLogin ? (
                         <div className="min-h-screen bg-[#05070d]" />
                       ) : location.pathname === "/login" ? (
-                        <LoginFormSkeleton />
+                        loginRouteFallback
                       ) : isWorkspaceRoute ? (
                         <PageLoader />
                       ) : null

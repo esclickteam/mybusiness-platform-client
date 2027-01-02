@@ -38,7 +38,11 @@ export default function SoftLocaleRouter({ children }: SoftLocaleRouterProps) {
         hideRootForSoftLocale();
       }
       if (push && window.location.pathname !== clean) {
-        window.history.pushState(window.history.state, "", clean);
+        window.history.pushState(
+          window.history.state,
+          "",
+          `${clean}${window.location.search}${window.location.hash}`,
+        );
       }
       const nextBase = marketingLocaleBasename(clean);
       setBasename(nextBase);
