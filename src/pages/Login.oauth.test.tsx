@@ -86,7 +86,7 @@ beforeEach(() => {
           email: "owner@bizuply.test",
           emailMasked: "o***@bizuply.test",
           provider: "google",
-          methods: ["otp", "password"],
+          methods: ["password"],
           hasPassword: true,
           otpCooldownSeconds: 0,
         },
@@ -174,62 +174,72 @@ describe("Bizuply social login", () => {
     expect(apiGet).toHaveBeenCalledWith("/auth/me", expect.any(Object));
   });
 
-  it("asks for password or email code before linking an existing account", async () => {
-    apiPost.mockResolvedValue({ data: { success: true, oauth: "success", cooldownSeconds: 60 } });
+  it("asks for the Bizuply password before linking an existing account", async () => {
+    apiPost.mockResolvedValue({ data: { success: true, oauth: "success" } });
     refreshAccessTokenOnce.mockResolvedValue("access-1");
     renderAt("/login?oauth=link_required&provider=google");
     expect(await screen.findByText(/login.oauth.linkFound/)).toBeInTheDocument();
     expect(screen.queryByRole("button", { name: "login.continueGoogle" })).not.toBeInTheDocument();
-    expect(screen.getByRole("tab", { name: "login.oauth.methodOtp" })).toBeInTheDocument();
-    expect(screen.getByRole("tab", { name: "login.oauth.methodPassword" })).toBeInTheDocument();
+    expect(screen.queryByRole("tab", { name: "login.oauth.methodOtp" })).not.toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "login.oauth.otpSend" })).not.toBeInTheDocument();
+    expect(screen.getByLabelText("login.passwordLabel")).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "login.forgotPassword" })).toHaveAttribute("href", "/forgot-password");
 
-    fireEvent.click(screen.getByRole("button", { name: "login.oauth.otpSend" }));
-    await waitFor(() => expect(apiPost).toHaveBeenCalledWith("/auth/oauth/link-otp/send", {}));
-
-    fireEvent.change(screen.getByLabelText("login.oauth.otpLabel"), { target: { value: "424242" } });
-    fireEvent.click(screen.getByRole("button", { name: "login.oauth.linkSubmit" }));
-    await waitFor(() => expect(apiPost).toHaveBeenCalledWith("/auth/oauth/link", { code: "424242" }));
-    await waitFor(() => expect(loginWithToken).toHaveBeenCalled());
-  });
-
-  it("can link with the existing Bizuply password instead of OTP", async () => {
-    apiPost.mockResolvedValue({ data: { success: true, oauth: "success" } });
-    refreshAccessTokenOnce.mockResolvedValue("access-1");
-    renderAt("/login?oauth=link_required&provider=google");
-    await screen.findByText(/login.oauth.linkFound/);
-    fireEvent.click(screen.getByRole("tab", { name: "login.oauth.methodPassword" }));
     fireEvent.change(screen.getByLabelText("login.passwordLabel"), { target: { value: "Password#123" } });
     fireEvent.click(screen.getByRole("button", { name: "login.oauth.linkSubmit" }));
     await waitFor(() => expect(apiPost).toHaveBeenCalledWith("/auth/oauth/link", { password: "Password#123" }));
     await waitFor(() => expect(loginWithToken).toHaveBeenCalled());
   });
 
-  it("shows OTP vs session vs missing-cookie errors distinctly after link", async () => {
+  it("offers password recovery when the existing account has no password", async () => {
+    apiGet.mockImplementation(async (url: string) => {
+      if (url === "/auth/oauth/providers") return { data: { providers: ["google", "microsoft"] } };
+      if (url === "/auth/oauth/link-preview") {
+        return {
+          data: {
+            email: "nopass@bizuply.test",
+            emailMasked: "n***@bizuply.test",
+            provider: "google",
+            methods: [],
+            hasPassword: false,
+          },
+        };
+      }
+      throw new Error(`unexpected GET ${url}`);
+    });
+    renderAt("/login?oauth=link_required&provider=google");
+    expect(await screen.findByText(/login.oauth.linkNoPassword/)).toBeInTheDocument();
+    expect(screen.queryByLabelText("login.passwordLabel")).not.toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "login.oauth.otpSend" })).not.toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "login.forgotPassword" })).toHaveAttribute("href", "/forgot-password");
+  });
+
+  it("shows password vs session vs missing-cookie errors distinctly after link", async () => {
     apiPost.mockRejectedValueOnce({
-      response: { status: 401, data: { code: "otp_invalid" } },
+      response: { status: 401, data: { code: "incorrect_password" } },
     });
     renderAt("/login?oauth=link_required&provider=google");
     await screen.findByText(/login.oauth.linkFound/);
-    fireEvent.change(screen.getByLabelText("login.oauth.otpLabel"), { target: { value: "111111" } });
+    fireEvent.change(screen.getByLabelText("login.passwordLabel"), { target: { value: "wrong" } });
     fireEvent.click(screen.getByRole("button", { name: "login.oauth.linkSubmit" }));
-    expect((await screen.findByRole("alert")).textContent).toContain("login.oauth.errors.otp_invalid");
+    expect((await screen.findByRole("alert")).textContent).toContain("login.oauth.errors.incorrect_password");
 
     apiPost.mockRejectedValueOnce({
       response: { status: 400, data: { code: "state_invalid" } },
     });
-    fireEvent.change(screen.getByLabelText("login.oauth.otpLabel"), { target: { value: "222222" } });
+    fireEvent.change(screen.getByLabelText("login.passwordLabel"), { target: { value: "Password#123" } });
     fireEvent.click(screen.getByRole("button", { name: "login.oauth.linkSubmit" }));
     expect((await screen.findByRole("alert")).textContent).toContain("login.oauth.errors.state_invalid");
 
     apiPost.mockRejectedValueOnce({
       response: { status: 503, data: { code: "link_session", linked: true } },
     });
-    fireEvent.change(screen.getByLabelText("login.oauth.otpLabel"), { target: { value: "333333" } });
+    fireEvent.change(screen.getByLabelText("login.passwordLabel"), { target: { value: "Password#123" } });
     fireEvent.click(screen.getByRole("button", { name: "login.oauth.linkSubmit" }));
     expect((await screen.findByRole("alert")).textContent).toContain("login.oauth.errors.link_session");
   });
 
-  it("links Microsoft with OTP and finishes the dashboard session", async () => {
+  it("links Microsoft with the Bizuply password and finishes the dashboard session", async () => {
     apiGet.mockImplementation(async (url: string) => {
       if (url === "/auth/oauth/providers") return { data: { providers: ["google", "microsoft"] } };
       if (url === "/auth/me") {
@@ -248,7 +258,7 @@ describe("Bizuply social login", () => {
             email: "ms@bizuply.test",
             emailMasked: "m***@bizuply.test",
             provider: "microsoft",
-            methods: ["otp", "password"],
+            methods: ["password"],
             hasPassword: true,
             otpCooldownSeconds: 0,
           },
@@ -256,15 +266,13 @@ describe("Bizuply social login", () => {
       }
       throw new Error(`unexpected GET ${url}`);
     });
-    apiPost.mockResolvedValue({ data: { success: true, oauth: "success", cooldownSeconds: 60 } });
+    apiPost.mockResolvedValue({ data: { success: true, oauth: "success" } });
     refreshAccessTokenOnce.mockResolvedValue("access-ms");
     renderAt("/login?oauth=link_required&provider=microsoft");
     await screen.findByText(/login.oauth.linkFound/);
-    fireEvent.click(screen.getByRole("button", { name: "login.oauth.otpSend" }));
-    await waitFor(() => expect(apiPost).toHaveBeenCalledWith("/auth/oauth/link-otp/send", {}));
-    fireEvent.change(screen.getByLabelText("login.oauth.otpLabel"), { target: { value: "654321" } });
+    fireEvent.change(screen.getByLabelText("login.passwordLabel"), { target: { value: "Password#123" } });
     fireEvent.click(screen.getByRole("button", { name: "login.oauth.linkSubmit" }));
-    await waitFor(() => expect(apiPost).toHaveBeenCalledWith("/auth/oauth/link", { code: "654321" }));
+    await waitFor(() => expect(apiPost).toHaveBeenCalledWith("/auth/oauth/link", { password: "Password#123" }));
     await waitFor(() => expect(loginWithToken).toHaveBeenCalled());
   });
 });

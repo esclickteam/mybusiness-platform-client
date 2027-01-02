@@ -104,15 +104,11 @@ function BusinessLogin() {
   const [showPassword, setShowPassword] = useState<boolean>(false);
   const [rememberMe, setRememberMe] = useState<boolean>(true);
   const [socialProviders, setSocialProviders] = useState<SocialProvider[]>(DEFAULT_BIZUPLY_AUTH_PROVIDERS);
-  const [socialBusy, setSocialBusy] = useState<SocialProvider | "oauth" | "link" | "otp" | null>(null);
+  const [socialBusy, setSocialBusy] = useState<SocialProvider | "oauth" | "link" | null>(null);
   const [linkEmail, setLinkEmail] = useState<string>("");
   const [linkEmailMasked, setLinkEmailMasked] = useState<string>("");
   const [linkProvider, setLinkProvider] = useState<string>("");
   const [linkHasPassword, setLinkHasPassword] = useState<boolean>(true);
-  const [linkMethod, setLinkMethod] = useState<"otp" | "password">("otp");
-  const [linkOtp, setLinkOtp] = useState<string>("");
-  const [otpSent, setOtpSent] = useState<boolean>(false);
-  const [otpCooldown, setOtpCooldown] = useState<number>(0);
   useEffect(() => {
     DashboardPage.preload().finally(() => {
       setDashPreloadDone(true);
@@ -263,10 +259,6 @@ function BusinessLogin() {
         setLinkProvider(String(data?.provider || oauthProvider || ""));
         const hasPassword = data?.hasPassword !== false;
         setLinkHasPassword(hasPassword);
-        const methods = Array.isArray(data?.methods) ? data.methods : [];
-        const preferOtp = methods.includes("otp") || !hasPassword;
-        setLinkMethod(preferOtp ? "otp" : "password");
-        setOtpCooldown(Number(data?.otpCooldownSeconds || 0) || 0);
       } catch {
         if (!alive) return;
         setLoginError(t("login.oauth.errors.state_invalid"));
@@ -276,14 +268,6 @@ function BusinessLogin() {
       alive = false;
     };
   }, [linkRequired, oauthProvider, t]);
-
-  useEffect(() => {
-    if (otpCooldown <= 0) return;
-    const id = window.setInterval(() => {
-      setOtpCooldown((prev) => (prev > 0 ? prev - 1 : 0));
-    }, 1000);
-    return () => window.clearInterval(id);
-  }, [otpCooldown]);
 
   useEffect(() => {
     const remembered = localStorage.getItem("bizuply_remember_email");
@@ -448,51 +432,24 @@ function BusinessLogin() {
   const providerLabel =
     linkProvider === "microsoft" ? t("login.providerMicrosoft") : t("login.providerGoogle");
 
-  const handleSendLinkOtp = async () => {
-    setLoginError("");
-    setSocialBusy("otp");
-    try {
-      const { data } = await API.post("/auth/oauth/link-otp/send", {});
-      setOtpSent(true);
-      setOtpCooldown(Number(data?.cooldownSeconds || 60) || 60);
-      if (data?.emailMasked) setLinkEmailMasked(String(data.emailMasked));
-    } catch (err) {
-      const apiErr = err as {
-        response?: { data?: { code?: string; cooldownSeconds?: number } };
-      };
-      const code = apiErr.response?.data?.code || "otp_send_failed";
-      if (code === "otp_cooldown") {
-        setOtpCooldown(Number(apiErr.response?.data?.cooldownSeconds || 60) || 60);
-      }
-      setLoginError(oauthErrorMessage(code, linkProvider, t) || t("login.oauth.errors.otp_send_failed"));
-    } finally {
-      setSocialBusy(null);
-    }
-  };
-
   const handleLinkSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     setLoginError("");
     const formData = new FormData(e.currentTarget);
     setSocialBusy("link");
     try {
-      if (linkMethod === "otp") {
-        const code = String(formData.get("otp") || linkOtp || "").replace(/\D/g, "");
-        if (code.length !== 6) {
-          setLoginError(t("login.oauth.errors.otp_invalid"));
-          setSocialBusy(null);
-          return;
-        }
-        await API.post("/auth/oauth/link", { code });
-      } else {
-        const passwordValue = String(formData.get("password") || form.password || "");
-        if (!passwordValue) {
-          setLoginError(t("login.oauth.errors.incorrect_password"));
-          setSocialBusy(null);
-          return;
-        }
-        await API.post("/auth/oauth/link", { password: passwordValue });
+      if (!linkHasPassword) {
+        setLoginError(t("login.oauth.linkNoPassword", { provider: providerLabel }));
+        setSocialBusy(null);
+        return;
       }
+      const passwordValue = String(formData.get("password") || form.password || "");
+      if (!passwordValue) {
+        setLoginError(t("login.oauth.errors.incorrect_password"));
+        setSocialBusy(null);
+        return;
+      }
+      await API.post("/auth/oauth/link", { password: passwordValue });
       await finishOauthSession();
     } catch (err) {
       const apiErr = err as {
@@ -508,7 +465,7 @@ function BusinessLogin() {
         (status === 404 || status === 400 ? "state_invalid" : null) ||
         (linked ? "link_session" : null);
       if (!mapped) {
-        mapped = linkMethod === "otp" ? "otp_invalid" : "incorrect_password";
+        mapped = "incorrect_password";
       }
       setLoginError(
         oauthErrorMessage(mapped, linkProvider, t) || t(`login.oauth.errors.${mapped}`)
@@ -564,95 +521,13 @@ function BusinessLogin() {
                 {t("login.oauth.linkFound", { provider: providerLabel })}
               </p>
               {linkHasPassword ? (
-                <div
-                  className="grid grid-cols-2 gap-2 rounded-2xl bg-slate-100 p-1"
-                  role="tablist"
-                  aria-label={t("login.oauth.verifyMethods")}
-                >
-                  <button
-                    type="button"
-                    role="tab"
-                    aria-selected={linkMethod === "otp"}
-                    onClick={() => {
-                      setLinkMethod("otp");
-                      setLoginError("");
-                    }}
-                    className={`h-10 rounded-xl text-sm font-bold transition ${
-                      linkMethod === "otp"
-                        ? "bg-white text-slate-900 shadow-sm"
-                        : "text-slate-500 hover:text-slate-800"
-                    }`}
-                  >
-                    {t("login.oauth.methodOtp")}
-                  </button>
-                  <button
-                    type="button"
-                    role="tab"
-                    aria-selected={linkMethod === "password"}
-                    onClick={() => {
-                      setLinkMethod("password");
-                      setLoginError("");
-                    }}
-                    className={`h-10 rounded-xl text-sm font-bold transition ${
-                      linkMethod === "password"
-                        ? "bg-white text-slate-900 shadow-sm"
-                        : "text-slate-500 hover:text-slate-800"
-                    }`}
-                  >
-                    {t("login.oauth.methodPassword")}
-                  </button>
-                </div>
-              ) : null}
-
-              {linkMethod === "otp" ? (
-                <div className="space-y-3 text-start">
-                  <p className="text-sm font-semibold leading-6 text-slate-600">
-                    {t("login.oauth.otpHint", {
+                <div className="text-start">
+                  <p className="mb-3 text-sm font-semibold leading-6 text-slate-600">
+                    {t("login.oauth.linkSubtitle", {
+                      provider: providerLabel,
                       email: linkEmailMasked || linkEmail || t("login.emailLabel"),
                     })}
                   </p>
-                  <button
-                    type="button"
-                    onClick={() => void handleSendLinkOtp()}
-                    disabled={socialBusy !== null || otpCooldown > 0}
-                    className="inline-flex h-11 w-full items-center justify-center rounded-2xl border border-slate-200 bg-white text-sm font-bold text-slate-800 transition hover:border-violet-200 hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-70"
-                  >
-                    {socialBusy === "otp"
-                      ? t("login.oauth.otpSending")
-                      : otpCooldown > 0
-                        ? t("login.oauth.otpResendIn", { seconds: String(otpCooldown) })
-                        : otpSent
-                          ? t("login.oauth.otpResend")
-                          : t("login.oauth.otpSend")}
-                  </button>
-                  <div>
-                    <label
-                      htmlFor="otp"
-                      className="mb-2 block text-sm font-bold text-slate-700"
-                    >
-                      {t("login.oauth.otpLabel")}
-                    </label>
-                    <input
-                      type="text"
-                      inputMode="numeric"
-                      autoComplete="one-time-code"
-                      id="otp"
-                      name="otp"
-                      value={linkOtp}
-                      onChange={(e) =>
-                        setLinkOtp(e.target.value.replace(/\D/g, "").slice(0, 6))
-                      }
-                      disabled={loading || socialBusy === "link"}
-                      required={linkMethod === "otp"}
-                      maxLength={6}
-                      placeholder="••••••"
-                      dir="ltr"
-                      className="h-12 w-full rounded-2xl border border-slate-200 bg-white px-4 text-center text-lg font-bold tracking-[0.35em] text-slate-900 outline-none transition placeholder:tracking-[0.35em] placeholder:text-slate-400 focus:border-violet-300 focus:ring-4 focus:ring-violet-100 disabled:opacity-70"
-                    />
-                  </div>
-                </div>
-              ) : (
-                <div className="text-start">
                   <label
                     htmlFor="password"
                     className="mb-2 block text-sm font-bold text-slate-700"
@@ -668,7 +543,7 @@ function BusinessLogin() {
                       value={form.password}
                       onChange={handleChange}
                       disabled={loading || socialBusy === "link"}
-                      required={linkMethod === "password"}
+                      required
                       autoComplete="current-password"
                       placeholder="••••••••"
                       dir="ltr"
@@ -691,6 +566,21 @@ function BusinessLogin() {
                       {t("login.forgotPassword")}
                     </Link>
                   </div>
+                  <p className="pt-2 text-sm font-semibold leading-6 text-slate-500">
+                    {t("login.oauth.linkSetPassword")}
+                  </p>
+                </div>
+              ) : (
+                <div className="space-y-3 text-start">
+                  <p className="text-sm font-semibold leading-6 text-slate-600">
+                    {t("login.oauth.linkNoPassword", { provider: providerLabel })}
+                  </p>
+                  <Link
+                    to="/forgot-password"
+                    className="inline-flex h-11 w-full items-center justify-center rounded-2xl border border-slate-200 bg-white text-sm font-bold text-slate-800 transition hover:border-violet-200 hover:bg-slate-50"
+                  >
+                    {t("login.forgotPassword")}
+                  </Link>
                 </div>
               )}
             </>
@@ -778,6 +668,7 @@ function BusinessLogin() {
             </p>
           ) : null}
 
+          {linkRequired && !linkHasPassword ? null : (
           <button
             type="submit"
             disabled={loading || socialBusy !== null}
@@ -798,6 +689,7 @@ function BusinessLogin() {
               <ArrowRight size={16} aria-hidden="true" className="auth-login__arrow" />
             ) : null}
           </button>
+          )}
 
           {linkRequired ? (
             <p className="pt-2 text-center text-sm font-semibold text-slate-600">
