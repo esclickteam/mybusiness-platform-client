@@ -115,6 +115,18 @@ export function canSeeRestrictedNav(businessId: unknown): boolean {
   return RESTRICTED_NAV_ALLOWED_BUSINESS_IDS.has(normalized);
 }
 
+const BUSINESS_CHANNEL_PLANS = new Set(["monthly", "yearly", "earlybird", "trial"]);
+
+/** Paid Business plans include WhatsApp and Meta Campaigns. CRM-only does not. */
+export function planIncludesChannel(
+  user: { subscriptionPlan?: string | null } | null | undefined,
+  moduleKey: "whatsapp" | "meta-campaigns"
+): boolean {
+  const plan = String(user?.subscriptionPlan || "").trim();
+  if (BUSINESS_CHANNEL_PLANS.has(plan)) return true;
+  return moduleKey === "whatsapp" && plan === "whatsapp_api";
+}
+
 /** Separate product. Bizuply full access does not reveal it. */
 export function canSeeSecurityScanner(user: { securityScannerAccess?: boolean } | null | undefined): boolean {
   return user?.securityScannerAccess === true;
@@ -294,6 +306,8 @@ export function useWorkspaceDestinations(tProp?: TFunction) {
       Boolean(user?.isShowcaseDemo) ||
       Boolean(user?.internalBizuplyWorkspace)) &&
     !Boolean(user?.isGuidedDemo);
+  const planChannel = (moduleKey: "whatsapp" | "meta-campaigns") =>
+    !Boolean(user?.isGuidedDemo) && planIncludesChannel(user, moduleKey);
   // A limited package that explicitly includes WhatsApp (or campaigns) must
   // see that entry even when the business is outside the pilot allowlist.
   const explicitlyEnabled = (moduleKey: string) =>
@@ -344,6 +358,7 @@ export function useWorkspaceDestinations(tProp?: TFunction) {
       icon: MessageCircle,
       moduleKey:
         showRestrictedNav ||
+        planChannel("whatsapp") ||
         user?.isGuidedDemo ||
         explicitlyEnabled("whatsapp") ||
         hasWhatsAppApiProduct(user)
@@ -358,6 +373,7 @@ export function useWorkspaceDestinations(tProp?: TFunction) {
       icon: Megaphone,
       moduleKey:
         showRestrictedNav ||
+        planChannel("meta-campaigns") ||
         user?.isGuidedDemo ||
         explicitlyEnabled("meta-campaigns")
           ? "meta-campaigns"
@@ -502,7 +518,7 @@ export function useWorkspaceDestinations(tProp?: TFunction) {
         .map((p: { key?: string } | string) =>
           p && typeof p === "object" ? String(p.key || "") : String(p || "")
         )
-        .filter(Boolean)
+        .filter((key) => key && key !== "website")
     : [];
   const showProductSwitcher = !isWhatsAppApiPortalUser(user) && activeProducts.length > 1;
 

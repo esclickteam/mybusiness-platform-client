@@ -106,6 +106,57 @@ describe("BusinessWorkspaceNav restricted nav allowlist", () => {
     expect(metaCampaignsLink(OTHER_BUSINESS_ID)).toBeNull();
   });
 
+  it("shows WhatsApp and Meta Campaigns for a paid Business plan", async () => {
+    await renderNav({
+      user: {
+        businessId: OTHER_BUSINESS_ID,
+        role: "business",
+        subscriptionPlan: "monthly",
+      },
+      urlBusinessId: OTHER_BUSINESS_ID,
+    });
+
+    expect(whatsappLink(OTHER_BUSINESS_ID)).not.toBeNull();
+    expect(metaCampaignsLink(OTHER_BUSINESS_ID)).not.toBeNull();
+  });
+
+  it("hides WhatsApp and Meta Campaigns for CRM only", async () => {
+    await renderNav({
+      user: {
+        businessId: OTHER_BUSINESS_ID,
+        role: "business",
+        subscriptionPlan: "crm_only",
+        enabledModules: ["dashboard", "crm", "billing"],
+      },
+      urlBusinessId: OTHER_BUSINESS_ID,
+    });
+
+    expect(whatsappLink(OTHER_BUSINESS_ID)).toBeNull();
+    expect(metaCampaignsLink(OTHER_BUSINESS_ID)).toBeNull();
+    expect(navLink(OTHER_BUSINESS_ID, "crm")).not.toBeNull();
+  });
+
+  it("shows WhatsApp and hides Meta Campaigns for the WhatsApp API plan", async () => {
+    await renderNav({
+      user: {
+        businessId: OTHER_BUSINESS_ID,
+        role: "business",
+        subscriptionPlan: "whatsapp_api",
+        enabledModules: ["dashboard", "whatsapp", "billing"],
+        activeProducts: [{ key: "whatsapp_api" }],
+      },
+      urlBusinessId: OTHER_BUSINESS_ID,
+    });
+
+    expect(
+      document.querySelector(
+        `a[href="/business/${OTHER_BUSINESS_ID}/dashboard/whatsapp/overview"]`
+      )
+    ).not.toBeNull();
+    expect(metaCampaignsLink(OTHER_BUSINESS_ID)).toBeNull();
+    expect(navLink(OTHER_BUSINESS_ID, "crm")).toBeNull();
+  });
+
   it("hides both entries by default for a newly created business", async () => {
     await renderNav({
       user: { businessId: FUTURE_BUSINESS_ID, role: "business" },

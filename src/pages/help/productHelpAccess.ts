@@ -1,4 +1,4 @@
-import { canSeeRestrictedNav } from "../../components/BusinessWorkspaceNav";
+import { canSeeRestrictedNav, planIncludesChannel } from "../../components/BusinessWorkspaceNav";
 import { EVENTLY_WHATSAPP_MODULES, isEvently360WhatsappWorkspace } from "../../lib/evently360Workspace";
 import { isFeatureAccessible } from "../../utils/entitlementAccess";
 import {
@@ -102,6 +102,7 @@ export type HelpAccessUser = {
   isShowcaseDemo?: boolean;
   internalBizuplyWorkspace?: boolean;
   businessId?: string | null;
+  subscriptionPlan?: string | null;
   accountKind?: string | null;
   activeProducts?: Array<{ key?: string } | string> | null;
   whatsappOnlyWorkspace?: boolean;
@@ -110,6 +111,7 @@ export type HelpAccessUser = {
 function whatsappAndMetaUnlocked(user: HelpAccessUser, businessId?: string | null) {
   return (
     (canSeeRestrictedNav(user?.businessId || businessId) ||
+      planIncludesChannel(user, "whatsapp") ||
       Boolean(user?.isShowcaseDemo) ||
       Boolean(user?.internalBizuplyWorkspace)) &&
     !user?.isGuidedDemo
@@ -140,7 +142,15 @@ export function visibleProductHelp(
       Boolean(user?.isGuidedDemo) ||
       explicit("whatsapp") ||
       hasWhatsAppApiProduct(user),
-    meta: !evently && (pilot || Boolean(user?.isGuidedDemo) || explicit("meta-campaigns")),
+    meta:
+      !evently &&
+      ((canSeeRestrictedNav(user?.businessId || businessId) ||
+        planIncludesChannel(user, "meta-campaigns") ||
+        Boolean(user?.isShowcaseDemo) ||
+        Boolean(user?.internalBizuplyWorkspace)) &&
+        !user?.isGuidedDemo ||
+        Boolean(user?.isGuidedDemo) ||
+        explicit("meta-campaigns")),
   };
 
   return CATALOG.filter((category) => allowed[category.id]).map((category) => ({

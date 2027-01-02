@@ -30,7 +30,7 @@ import { isEvently360WhatsappWorkspace } from "@/lib/evently360Workspace";
 import { hasWhatsAppApiProduct } from "@/utils/whatsappApiPortal";
 import { isGuidedDemoActive } from "@/guidedDemo/sessionStore";
 import { DEMO_DASHBOARD_OVERLAY, getDemoActivityTimeline } from "@/guidedDemo/demoOverlayData";
-import { canSeeRestrictedNav } from "@/components/BusinessWorkspaceNav";
+import { canSeeRestrictedNav, planIncludesChannel } from "@/components/BusinessWorkspaceNav";
 
 import type {
   DashboardFilters,
@@ -108,6 +108,7 @@ function navModuleVisible(
     enabledModules.includes(moduleKey);
   const allowed =
     canSeeRestrictedNav(user?.businessId || businessId) ||
+    planIncludesChannel(user, moduleKey) ||
     Boolean(user?.isGuidedDemo) ||
     explicit ||
     (moduleKey === "whatsapp" && hasWhatsAppApiProduct(user));
