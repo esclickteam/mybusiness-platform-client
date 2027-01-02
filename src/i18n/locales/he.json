@@ -3014,6 +3014,8 @@
     "providerMicrosoft": "Microsoft",
     "oauth": {
       "completing": "מתחברים לחשבון ומכינים את הדשבורד…",
+      "retry": "נסו שוב",
+      "backToLogin": "חזרה להתחברות",
       "linkSubmit": "אימות והמשך",
       "linking": "מחברים…",
       "linkSubtitle": "כדי לחבר את {{provider}} לחשבון {{email}}, אשרו פעם אחת שזה אתם. אפשר לשלוח קישור מאובטח למייל, או להזין את סיסמת Bizuply. אחרי החיבור, הכניסה הבאה עם {{provider}} תהיה ישירה.",

@@ -2994,6 +2994,8 @@
     "providerMicrosoft": "Microsoft",
     "oauth": {
       "completing": "Iniciando sesión y preparando el panel…",
+      "retry": "Intentar de nuevo",
+      "backToLogin": "Volver al inicio de sesión",
       "linkSubmit": "Verificar y continuar",
       "linking": "Conectando…",
       "linkSubtitle": "Para conectar {{provider}} con {{email}}, confirma una vez que la cuenta es tuya. Envía un enlace seguro a ese correo o introduce tu contraseña de Bizuply. Después, el acceso con {{provider}} es directo.",

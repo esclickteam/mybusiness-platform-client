@@ -8,6 +8,8 @@ const apiPost = vi.fn();
 const login = vi.fn();
 const loginWithToken = vi.fn();
 const refreshAccessTokenOnce = vi.fn();
+const refreshSessionOnce = vi.fn();
+const peekCompletedRefresh = vi.fn(() => null);
 const assign = vi.fn();
 
 vi.mock("react-i18next", () => ({
@@ -42,6 +44,8 @@ vi.mock("../utils/lazyWithPreload", () => ({
 }));
 vi.mock("../utils/tokenRefresh", () => ({
   refreshAccessTokenOnce: () => refreshAccessTokenOnce(),
+  refreshSessionOnce: () => refreshSessionOnce(),
+  peekCompletedRefresh: () => peekCompletedRefresh(),
   clearRefreshDead: vi.fn(),
 }));
 vi.mock("../components/auth/AuthShell", () => ({
@@ -169,10 +173,30 @@ describe("Bizuply social login", () => {
   });
 
   it("exchanges the refresh cookie after oauth=success", async () => {
-    refreshAccessTokenOnce.mockResolvedValue("access-1");
+    refreshSessionOnce.mockResolvedValue({
+      accessToken: "access-1",
+      user: {
+        role: "business",
+        businessId: "b1",
+        hasAccess: true,
+        subscriptionPlan: "monthly",
+        entitlements: { crm: true },
+      },
+    });
     renderAt("/login?oauth=success");
     await waitFor(() => expect(loginWithToken).toHaveBeenCalled());
-    expect(refreshAccessTokenOnce).toHaveBeenCalled();
+    expect(refreshSessionOnce).toHaveBeenCalled();
+    expect(apiGet).not.toHaveBeenCalledWith("/auth/me", expect.any(Object));
+    expect(screen.queryByLabelText("login.emailLabel")).not.toBeInTheDocument();
+  });
+
+  it("loads /auth/me when the refresh profile is missing business permissions", async () => {
+    refreshSessionOnce.mockResolvedValue({
+      accessToken: "access-1",
+      user: { role: "business", businessId: "b1" },
+    });
+    renderAt("/login?oauth=success");
+    await waitFor(() => expect(loginWithToken).toHaveBeenCalled());
     expect(apiGet).toHaveBeenCalledWith("/auth/me", expect.any(Object));
   });
 
@@ -182,16 +206,26 @@ describe("Bizuply social login", () => {
       new Promise<void>((resolve) => {
         finishPreload = resolve;
       });
-    refreshAccessTokenOnce.mockImplementation(() => new Promise(() => undefined));
+    refreshSessionOnce.mockImplementation(() => new Promise(() => undefined));
     renderAt("/login?oauth=success");
     expect(await screen.findByRole("status")).toHaveTextContent("login.oauth.completing");
+    expect(screen.queryByLabelText("login.emailLabel")).not.toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "login.continueGoogle" })).not.toBeInTheDocument();
     finishPreload?.();
     dashboardPreload = () => Promise.resolve();
   });
 
+  it("shows a retry action when the social session cannot be completed", async () => {
+    refreshSessionOnce.mockRejectedValue(new Error("NO_REFRESH_TOKEN"));
+    renderAt("/login?oauth=success");
+    expect(await screen.findByRole("alert")).toHaveTextContent("login.oauth.errors.session");
+    expect(screen.getByRole("button", { name: "login.oauth.retry" })).toBeInTheDocument();
+    expect(screen.queryByLabelText("login.emailLabel")).not.toBeInTheDocument();
+  });
+
   it("offers a one-time email link and the Bizuply password before linking an existing account", async () => {
     apiPost.mockResolvedValue({ data: { success: true, oauth: "success" } });
-    refreshAccessTokenOnce.mockResolvedValue("access-1");
+    refreshSessionOnce.mockResolvedValue({ accessToken: "access-1", user: null });
     renderAt("/login?oauth=link_required&provider=google");
     expect(await screen.findByText(/login.oauth.linkFound/)).toBeInTheDocument();
     expect(screen.queryByRole("button", { name: "login.continueGoogle" })).not.toBeInTheDocument();
@@ -288,7 +322,7 @@ describe("Bizuply social login", () => {
       throw new Error(`unexpected GET ${url}`);
     });
     apiPost.mockResolvedValue({ data: { success: true, oauth: "success" } });
-    refreshAccessTokenOnce.mockResolvedValue("access-ms");
+    refreshSessionOnce.mockResolvedValue({ accessToken: "access-ms", user: null });
     renderAt("/login?oauth=link_required&provider=microsoft");
     await screen.findByText(/login.oauth.linkFound/);
     fireEvent.change(screen.getByLabelText("login.passwordLabel"), { target: { value: "Password#123" } });
