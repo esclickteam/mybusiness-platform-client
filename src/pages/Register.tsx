@@ -266,8 +266,19 @@ export default function Register() {
                 {t("register.identity.checkoutNote")}
               </p>
               <SubscriptionTermsNotice plan={selectedPlan} billingCountry={billingMarket.billingCountry} />
+              <p className="mt-2 text-xs font-semibold leading-5 text-slate-600">
+                <Link className="underline" to="/terms">{t("footer.terms")}</Link>
+                {" · "}
+                <Link className="underline" to="/privacy">{t("footer.privacy")}</Link>
+              </p>
             </div>
-          ) : null}
+          ) : (
+            <p className="text-center text-xs font-semibold leading-5 text-slate-600">
+              <Link className="underline" to="/terms">{t("footer.terms")}</Link>
+              {" · "}
+              <Link className="underline" to="/privacy">{t("footer.privacy")}</Link>
+            </p>
+          )}
 
           {checkoutCancelled ? (
             <p
@@ -331,12 +342,6 @@ export default function Register() {
               {error || oauthQueryError}
             </p>
           ) : null}
-
-          <p className="text-center text-xs font-semibold leading-5 text-slate-600">
-            <Link className="underline" to="/terms">{t("footer.terms")}</Link>
-            {" · "}
-            <Link className="underline" to="/privacy">{t("footer.privacy")}</Link>
-          </p>
 
           <p className="pt-1 text-center text-sm font-semibold text-slate-600">
             {t("register.haveAccount")}{" "}

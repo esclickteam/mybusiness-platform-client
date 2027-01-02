@@ -89,6 +89,9 @@ describe("Bizuply identity-first register", () => {
     expect(email.compareDocumentPosition(pay) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
     expect(pay.compareDocumentPosition(or) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
     expect(or.compareDocumentPosition(google) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    const microsoft = screen.getByRole("button", { name: "login.continueMicrosoft" });
+    const login = screen.getByRole("link", { name: "register.loginCta" });
+    expect(microsoft.compareDocumentPosition(login) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
     fireEvent.click(google);
     await waitFor(() =>
       expect(assign).toHaveBeenCalledWith(
