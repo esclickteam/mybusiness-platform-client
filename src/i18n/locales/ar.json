@@ -15531,7 +15531,7 @@
     "genericError": "حدث خطأ. يُرجى المحاولة لاحقًا.",
     "identity": {
       "title": "المتابعة إلى الدفع",
-      "subtitlePaid": "تابع عبر Google أو Microsoft أو البريد وكلمة المرور — ثم ادفع. تُستكمل بيانات النشاط بعد الدفع.",
+      "subtitlePaid": "أدخل بريدًا إلكترونيًا وكلمة مرور، أو تابع عبر Google أو Microsoft — ثم ادفع. تُستكمل بيانات النشاط بعد الدفع.",
       "subtitleFree": "أنشئ حساب Bizuply",
       "checkoutNote": "دفع آمن عبر Dodo Payments.",
       "continueEmail": "المتابعة بالبريد الإلكتروني",

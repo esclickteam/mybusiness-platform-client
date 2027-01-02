@@ -15483,7 +15483,7 @@
     "genericError": "אירעה שגיאה. נסו שוב מאוחר יותר.",
     "identity": {
       "title": "המשיכו לתשלום",
-      "subtitlePaid": "המשיכו עם Google, Microsoft או אימייל וסיסמה — ואז שלמו. פרטי העסק יושלמו אחרי התשלום.",
+      "subtitlePaid": "הזינו אימייל וסיסמה, או המשיכו עם Google או Microsoft — ואז שלמו. פרטי העסק יושלמו אחרי התשלום.",
       "subtitleFree": "צרו חשבון Bizuply",
       "checkoutNote": "תשלום מאובטח ב־Dodo Payments.",
       "continueEmail": "המשיכו עם אימייל",

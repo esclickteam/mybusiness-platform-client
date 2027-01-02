@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useState } from "react";
 import { Link, useNavigate, useParams, useSearchParams } from "react-router-dom";
 
 import API from "../api";
@@ -6,7 +6,6 @@ import { useTranslation } from "react-i18next";
 import AuthShell, { AuthCard } from "../components/auth/AuthShell";
 import { useBillingMarket } from "../billing/useBillingMarket";
 import SubscriptionTermsNotice from "../components/billing/SubscriptionTermsNotice";
-import { createConsentKey, storePrivacyConsent } from "../lib/privacyConsentClient";
 import { getManualLanguageChoice } from "../i18n/localeUtils";
 import { loadPendingPurchaseIntent } from "../utils/pendingPurchaseIntent";
 import { visiblePricingPagePackages } from "../data/pricingPackagesData";
@@ -106,9 +105,6 @@ export default function Register() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [loading, setLoading] = useState(false);
-  const [termsAccepted, setTermsAccepted] = useState(false);
-  const [marketingOptIn, setMarketingOptIn] = useState(false);
-  const consentKeyRef = useRef(createConsentKey());
 
   const oauthQueryError = oauthErrorMessage(
     searchParams.get("oauth_error"),
@@ -184,23 +180,6 @@ export default function Register() {
 
   const language = getManualLanguageChoice() || i18n.language;
 
-  const requireTerms = () => {
-    if (termsAccepted) return true;
-    setError(t("register.termsRequired"));
-    return false;
-  };
-
-  const saveRegisterConsent = (emailAddress: string) =>
-    storePrivacyConsent({
-      consentKey: consentKeyRef.current,
-      source: "register",
-      email: emailAddress,
-      termsAccepted: true,
-      marketingOptIn,
-      locale: language,
-      plan: selectedPlan || "",
-    });
-
   const startPasswordSignup = async (e: React.FormEvent) => {
     e.preventDefault();
     setError("");
@@ -213,17 +192,9 @@ export default function Register() {
       setError(t("register.identity.passwordTooShort"));
       return;
     }
-    if (!requireTerms()) return;
     setSocialBusy("email");
     setLoading(true);
     try {
-      let saved: Awaited<ReturnType<typeof saveRegisterConsent>>;
-      try {
-        saved = await saveRegisterConsent(clean);
-      } catch {
-        setError(t("register.consentSaveFailed"));
-        return;
-      }
       const { data } = await API.post<{ url?: string; created?: boolean }>("/auth/signup/email/password", {
         email: clean,
         password,
@@ -232,7 +203,6 @@ export default function Register() {
         language,
         billingCountry: billingMarket.billingCountry,
         clientOrigin: typeof window !== "undefined" ? window.location.origin : undefined,
-        ...(saved.status === "stored" ? { consentKey: consentKeyRef.current } : {}),
       });
       if (selectedPlan) {
         if (!data?.url) {
@@ -247,8 +217,7 @@ export default function Register() {
     } catch (err) {
       const apiErr = err as { response?: { data?: { code?: string } } };
       const code = apiErr.response?.data?.code;
-      if (code === "consent_required") setError(t("register.consentSaveFailed"));
-      else if (code === "email_registered" || code === "EMAIL_ALREADY_REGISTERED") {
+      if (code === "email_registered" || code === "EMAIL_ALREADY_REGISTERED") {
         setError(t("register.emailExists"));
       } else if (code === "password_too_short" || code === "PASSWORD_TOO_SHORT") {
         setError(t("register.identity.passwordTooShort"));
@@ -259,18 +228,9 @@ export default function Register() {
     }
   };
 
-  const handleSocialStart = async (provider: SocialProvider) => {
+  const handleSocialStart = (provider: SocialProvider) => {
     setError("");
-    if (!requireTerms()) return;
     setSocialBusy(provider);
-    let saved: Awaited<ReturnType<typeof saveRegisterConsent>>;
-    try {
-      saved = await saveRegisterConsent("");
-    } catch {
-      setError(t("register.consentSaveFailed"));
-      setSocialBusy(null);
-      return;
-    }
     startBizuplySocialAuth(provider, {
       intent: "signup",
       language,
@@ -278,7 +238,6 @@ export default function Register() {
       websiteAddon: includeWebsiteAddon,
       referralCode: referralCode || undefined,
       purchaseIntent: pendingPurchaseSignup,
-      consentKey: saved.status === "stored" ? consentKeyRef.current : undefined,
     });
   };
 
@@ -307,8 +266,19 @@ export default function Register() {
                 {t("register.identity.checkoutNote")}
               </p>
               <SubscriptionTermsNotice plan={selectedPlan} billingCountry={billingMarket.billingCountry} />
+              <p className="mt-2 text-xs font-semibold leading-5 text-slate-600">
+                <Link className="underline" to="/terms">{t("footer.terms")}</Link>
+                {" · "}
+                <Link className="underline" to="/privacy">{t("footer.privacy")}</Link>
+              </p>
             </div>
-          ) : null}
+          ) : (
+            <p className="text-center text-xs font-semibold leading-5 text-slate-600">
+              <Link className="underline" to="/terms">{t("footer.terms")}</Link>
+              {" · "}
+              <Link className="underline" to="/privacy">{t("footer.privacy")}</Link>
+            </p>
+          )}
 
           {checkoutCancelled ? (
             <p
@@ -318,40 +288,6 @@ export default function Register() {
               {t("register.checkoutCancelled")}
             </p>
           ) : null}
-
-          <div className="space-y-3 text-start">
-            <label className="flex items-start gap-3 text-sm font-semibold leading-6 text-slate-700">
-              <input
-                type="checkbox"
-                className="mt-1"
-                checked={termsAccepted}
-                onChange={(event) => setTermsAccepted(event.target.checked)}
-              />
-              <span>{t("register.termsConsent")}</span>
-            </label>
-            <label className="flex items-start gap-3 text-sm font-semibold leading-6 text-slate-700">
-              <input
-                type="checkbox"
-                className="mt-1"
-                checked={marketingOptIn}
-                onChange={(event) => setMarketingOptIn(event.target.checked)}
-              />
-              <span>{t("register.marketingConsent")}</span>
-            </label>
-          </div>
-
-          <SocialAuthButtons
-            providers={socialProviders}
-            labels={{
-              google: t("login.continueGoogle"),
-              microsoft: t("login.continueMicrosoft"),
-            }}
-            orLabel={t("login.or")}
-            redirectingLabel={t("login.redirecting")}
-            busy={socialBusy}
-            onStart={handleSocialStart}
-            divider="below"
-          />
 
           <form onSubmit={startPasswordSignup} className="space-y-3 text-start">
             <label className="block text-sm font-bold text-slate-700">
@@ -384,6 +320,19 @@ export default function Register() {
               {selectedPlan ? t("register.continueToPayment") : t("register.submit")}
             </button>
           </form>
+
+          <SocialAuthButtons
+            providers={socialProviders}
+            labels={{
+              google: t("login.continueGoogle"),
+              microsoft: t("login.continueMicrosoft"),
+            }}
+            orLabel={t("login.or")}
+            redirectingLabel={t("login.redirecting")}
+            busy={socialBusy}
+            onStart={handleSocialStart}
+            divider="above"
+          />
 
           {error || oauthQueryError ? (
             <p
