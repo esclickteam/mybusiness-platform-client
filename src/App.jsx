@@ -183,6 +183,7 @@ const BusinessesList = lazy(() => import("./pages/BusinessesList"));
 const QuickJobsBoard = lazy(() => import("./pages/QuickJobsBoard"));
 const QuickJobForm = lazy(() => import("./pages/QuickJobForm"));
 const Login = lazy(() => import("./pages/Login"));
+const OAuthLinkConfirm = lazy(() => import("./pages/OAuthLinkConfirm"));
 const CheckoutReturn = lazy(() => import("./pages/CheckoutReturn"));
 const HelpKnowledgePreview = import.meta.env.MODE === "development"
   ? lazy(() => import("./pages/help/HelpKnowledgePreview"))
@@ -1334,6 +1335,7 @@ export default function App() {
                         {isGeoProductionHost ? (
                           <>
                             <Route path="/login" element={<Login />} />
+                            <Route path="/login/oauth-link" element={<OAuthLinkConfirm />} />
                             <Route path="/checkout/return" element={<CheckoutReturn />} />
                             <Route
                               path="/"
@@ -1360,6 +1362,7 @@ export default function App() {
                         ) : isPartnersProductionHost ? (
                           <>
                             <Route path="/login" element={<Login />} />
+                            <Route path="/login/oauth-link" element={<OAuthLinkConfirm />} />
                             <Route path="/checkout/return" element={<CheckoutReturn />} />
                             <Route
                               path="/"
@@ -1657,6 +1660,7 @@ export default function App() {
                           element={<ForgotPassword />}
                         />
                         <Route path="/reset-password" element={<ResetPassword />} />
+                        <Route path="/login/oauth-link" element={<OAuthLinkConfirm />} />
                         <Route
                           path="/change-password"
                           element={

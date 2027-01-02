@@ -109,6 +109,8 @@ function BusinessLogin() {
   const [linkEmailMasked, setLinkEmailMasked] = useState<string>("");
   const [linkProvider, setLinkProvider] = useState<string>("");
   const [linkHasPassword, setLinkHasPassword] = useState<boolean>(true);
+  const [linkEmailSent, setLinkEmailSent] = useState<boolean>(false);
+  const [linkEmailSending, setLinkEmailSending] = useState<boolean>(false);
   useEffect(() => {
     DashboardPage.preload().finally(() => {
       setDashPreloadDone(true);
@@ -432,6 +434,21 @@ function BusinessLogin() {
   const providerLabel =
     linkProvider === "microsoft" ? t("login.providerMicrosoft") : t("login.providerGoogle");
 
+  const sendLinkEmail = async () => {
+    setLoginError("");
+    setLinkEmailSending(true);
+    try {
+      await API.post("/auth/oauth/link-email/send", {});
+      setLinkEmailSent(true);
+    } catch (err) {
+      const apiErr = err as { response?: { data?: { code?: string } } };
+      const code = apiErr.response?.data?.code || "otp_send_failed";
+      setLoginError(oauthErrorMessage(code, linkProvider, t) || t(`login.oauth.errors.${code}`));
+    } finally {
+      setLinkEmailSending(false);
+    }
+  };
+
   const handleLinkSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     setLoginError("");
@@ -439,7 +456,7 @@ function BusinessLogin() {
     setSocialBusy("link");
     try {
       if (!linkHasPassword) {
-        setLoginError(t("login.oauth.linkNoPassword", { provider: providerLabel }));
+        setLoginError(t("login.oauth.linkEmailHint", { email: linkEmailMasked || linkEmail }));
         setSocialBusy(null);
         return;
       }
@@ -520,13 +537,31 @@ function BusinessLogin() {
               >
                 {t("login.oauth.linkFound", { provider: providerLabel })}
               </p>
+              <div className="space-y-3 text-start">
+                <p className="text-sm font-semibold leading-6 text-slate-600">
+                  {t("login.oauth.linkSubtitle", {
+                    provider: providerLabel,
+                    email: linkEmailMasked || linkEmail || t("login.emailLabel"),
+                  })}
+                </p>
+                <button
+                  type="button"
+                  onClick={() => void sendLinkEmail()}
+                  disabled={linkEmailSending || socialBusy !== null}
+                  className="inline-flex h-12 w-full items-center justify-center rounded-2xl bg-violet-700 px-4 text-sm font-black text-white disabled:opacity-70"
+                >
+                  {linkEmailSending ? t("login.oauth.linkEmailSending") : t("login.oauth.linkEmailSend")}
+                </button>
+                {linkEmailSent ? (
+                  <p className="text-sm font-semibold leading-6 text-slate-600" role="status">
+                    {t("login.oauth.linkEmailSent", { email: linkEmailMasked || linkEmail })}
+                  </p>
+                ) : null}
+              </div>
               {linkHasPassword ? (
                 <div className="text-start">
                   <p className="mb-3 text-sm font-semibold leading-6 text-slate-600">
-                    {t("login.oauth.linkSubtitle", {
-                      provider: providerLabel,
-                      email: linkEmailMasked || linkEmail || t("login.emailLabel"),
-                    })}
+                    {t("login.oauth.linkOrPassword")}
                   </p>
                   <label
                     htmlFor="password"
@@ -571,17 +606,9 @@ function BusinessLogin() {
                   </p>
                 </div>
               ) : (
-                <div className="space-y-3 text-start">
-                  <p className="text-sm font-semibold leading-6 text-slate-600">
-                    {t("login.oauth.linkNoPassword", { provider: providerLabel })}
-                  </p>
-                  <Link
-                    to="/forgot-password"
-                    className="inline-flex h-11 w-full items-center justify-center rounded-2xl border border-slate-200 bg-white text-sm font-bold text-slate-800 transition hover:border-violet-200 hover:bg-slate-50"
-                  >
-                    {t("login.forgotPassword")}
-                  </Link>
-                </div>
+                <p className="text-sm font-semibold leading-6 text-slate-600">
+                  {t("login.oauth.linkNoPassword", { provider: providerLabel })}
+                </p>
               )}
             </>
           ) : (

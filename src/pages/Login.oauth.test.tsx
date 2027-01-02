@@ -174,7 +174,7 @@ describe("Bizuply social login", () => {
     expect(apiGet).toHaveBeenCalledWith("/auth/me", expect.any(Object));
   });
 
-  it("asks for the Bizuply password before linking an existing account", async () => {
+  it("offers a one-time email link and the Bizuply password before linking an existing account", async () => {
     apiPost.mockResolvedValue({ data: { success: true, oauth: "success" } });
     refreshAccessTokenOnce.mockResolvedValue("access-1");
     renderAt("/login?oauth=link_required&provider=google");
@@ -182,8 +182,14 @@ describe("Bizuply social login", () => {
     expect(screen.queryByRole("button", { name: "login.continueGoogle" })).not.toBeInTheDocument();
     expect(screen.queryByRole("tab", { name: "login.oauth.methodOtp" })).not.toBeInTheDocument();
     expect(screen.queryByRole("button", { name: "login.oauth.otpSend" })).not.toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "login.oauth.linkEmailSend" })).toBeInTheDocument();
     expect(screen.getByLabelText("login.passwordLabel")).toBeInTheDocument();
     expect(screen.getByRole("link", { name: "login.forgotPassword" })).toHaveAttribute("href", "/forgot-password");
+
+    apiPost.mockResolvedValueOnce({ data: { success: true, sent: true } });
+    fireEvent.click(screen.getByRole("button", { name: "login.oauth.linkEmailSend" }));
+    await waitFor(() => expect(apiPost).toHaveBeenCalledWith("/auth/oauth/link-email/send", {}));
+    expect(await screen.findByText(/login.oauth.linkEmailSent/)).toBeInTheDocument();
 
     fireEvent.change(screen.getByLabelText("login.passwordLabel"), { target: { value: "Password#123" } });
     fireEvent.click(screen.getByRole("button", { name: "login.oauth.linkSubmit" }));
@@ -191,7 +197,7 @@ describe("Bizuply social login", () => {
     await waitFor(() => expect(loginWithToken).toHaveBeenCalled());
   });
 
-  it("offers password recovery when the existing account has no password", async () => {
+  it("offers the email link when the existing account has no password", async () => {
     apiGet.mockImplementation(async (url: string) => {
       if (url === "/auth/oauth/providers") return { data: { providers: ["google", "microsoft"] } };
       if (url === "/auth/oauth/link-preview") {
@@ -200,7 +206,7 @@ describe("Bizuply social login", () => {
             email: "nopass@bizuply.test",
             emailMasked: "n***@bizuply.test",
             provider: "google",
-            methods: [],
+            methods: ["email_link"],
             hasPassword: false,
           },
         };
@@ -209,9 +215,9 @@ describe("Bizuply social login", () => {
     });
     renderAt("/login?oauth=link_required&provider=google");
     expect(await screen.findByText(/login.oauth.linkNoPassword/)).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "login.oauth.linkEmailSend" })).toBeInTheDocument();
     expect(screen.queryByLabelText("login.passwordLabel")).not.toBeInTheDocument();
     expect(screen.queryByRole("button", { name: "login.oauth.otpSend" })).not.toBeInTheDocument();
-    expect(screen.getByRole("link", { name: "login.forgotPassword" })).toHaveAttribute("href", "/forgot-password");
   });
 
   it("shows password vs session vs missing-cookie errors distinctly after link", async () => {
