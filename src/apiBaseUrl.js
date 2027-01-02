@@ -64,12 +64,17 @@ export function resolveApiBaseUrl({
     ) {
       return PRODUCTION_API;
     }
+    // The dedicated staging host proxies /api to Railway. Same-origin calls
+    // keep the refresh cookie on this host, so the session survives token expiry.
+    if (host === "mybusiness-platform-client-staging.vercel.app") {
+      return "/api";
+    }
     return RAILWAY_STAGING_API;
   }
   // Cloudflare Staging tunnels are served with a same-origin /api proxy to Railway Staging.
   if (isStagingTunnelHost(hostname)) return "/api";
   if (host === "mybusiness-platform-client-staging.vercel.app") {
-    return RAILWAY_STAGING_API;
+    return "/api";
   }
   // Explicit Staging API baked into the build wins over Production defaults.
   if (/server-staging-15bb\.up\.railway\.app/i.test(trimmed)) {

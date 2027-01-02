@@ -42,7 +42,8 @@ export function resolveDashboardSurfaces(input: {
   const feature = (key: string) => isFeatureAccessible(input.entitlements, key);
   const moduleOn = (key: string) => isModuleEnabled(input.enabledModules, key);
   const leads = moduleOn("crm") && (feature("crm") || feature("leads"));
-  const website = moduleOn("website") && feature("websiteBuilder");
+  // Website building stays in stored data, and it is no longer an entry in the business UI.
+  const website = false;
 
   return {
     leads,

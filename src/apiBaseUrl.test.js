@@ -49,7 +49,7 @@ describe("resolveApiBaseUrl", () => {
     ).toBe(RAILWAY_STAGING_API);
   });
 
-  it("keeps the dedicated staging host on Railway even if the opt-in is set", () => {
+  it("keeps the dedicated staging host on its own /api proxy even if the opt-in is set", () => {
     expect(
       resolveApiBaseUrl({
         envApiUrl: "https://api.bizuply.com/api",
@@ -57,7 +57,7 @@ describe("resolveApiBaseUrl", () => {
         hostname: "mybusiness-platform-client-staging.vercel.app",
         allowProductionOnThisPreview: true,
       })
-    ).toBe(RAILWAY_STAGING_API);
+    ).toBe("/api");
   });
 
   it("does not let the preview opt-in move production or local hosts", () => {
@@ -79,14 +79,14 @@ describe("resolveApiBaseUrl", () => {
     ).toBe("/api");
   });
 
-  it("forces the dedicated staging client host to Railway Staging", () => {
+  it("keeps the dedicated staging client host on its same-origin /api proxy", () => {
     expect(
       resolveApiBaseUrl({
         envApiUrl: "https://api.bizuply.com/api",
         mode: "production",
         hostname: "mybusiness-platform-client-staging.vercel.app",
       })
-    ).toBe(RAILWAY_STAGING_API);
+    ).toBe("/api");
   });
 
   it("uses same-origin /api on Cloudflare Staging tunnels (proxied to Railway Staging)", () => {

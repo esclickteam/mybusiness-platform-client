@@ -78,6 +78,23 @@ describe("resolveDashboardSurfaces", () => {
     expect(surfaces.appointments).toBe(true);
     expect(surfaces.automations).toBe(true);
     expect(surfaces.whatsapp).toBe(false);
+    expect(surfaces.website).toBe(false);
+  });
+
+  it("hides the website builder entry even when the plan still stores that entitlement", () => {
+    const surfaces = resolveDashboardSurfaces({
+      enabledModules: null,
+      entitlements: {
+        websiteBuilder: { enabled: true, includedInPlan: true },
+        crm: { enabled: true, includedInPlan: true },
+        leads: { enabled: true, includedInPlan: true },
+      },
+      whatsappInNav: true,
+      metaInNav: true,
+    });
+
+    expect(surfaces.website).toBe(false);
+    expect(surfaces.leads).toBe(true);
   });
 
   it("shows only WhatsApp on the Evently workspace dashboard", () => {
