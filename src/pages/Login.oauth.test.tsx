@@ -221,6 +221,11 @@ describe("Bizuply social login", () => {
     expect(await screen.findByRole("alert")).toHaveTextContent("login.oauth.errors.session");
     expect(screen.getByRole("button", { name: "login.oauth.retry" })).toBeInTheDocument();
     expect(screen.queryByLabelText("login.emailLabel")).not.toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole("button", { name: "login.oauth.backToLogin" }));
+    expect(await screen.findByLabelText("login.emailLabel")).toBeInTheDocument();
+    expect(screen.getByLabelText("login.passwordLabel")).toBeInTheDocument();
+    expect(screen.queryByRole("alert")).not.toBeInTheDocument();
   });
 
   it("offers a one-time email link and the Bizuply password before linking an existing account", async () => {
