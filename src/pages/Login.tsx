@@ -550,7 +550,12 @@ function BusinessLogin() {
           <button
             type="button"
             className="mt-3 inline-flex h-12 w-full items-center justify-center rounded-2xl border border-slate-200 px-4 text-sm font-black text-slate-700"
-            onClick={() => navigate("/login", { replace: true })}
+            onClick={() => {
+              setOauthFailed(false);
+              setLoginError("");
+              setSocialBusy(null);
+              navigate("/login", { replace: true });
+            }}
           >
             {t("login.oauth.backToLogin")}
           </button>
