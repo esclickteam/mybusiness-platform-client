@@ -12,7 +12,8 @@ import {
 } from "lucide-react";
 import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
-import { crmWhatsAppPath, externalWhatsAppHref } from "../crmWhatsApp";
+import { canUseCrmWhatsApp, crmWhatsAppPath, externalWhatsAppHref } from "../crmWhatsApp";
+import { useAuth } from "../../../../../context/AuthContext";
 import { getTextDirection } from "../../../../../i18n/localeUtils";
 import API from "@api";
 import { getApiErrorMessage } from "../../../../../utils/apiErrorMessage";
@@ -99,6 +100,8 @@ export default function CRMLeadCard({
   onChanged: () => void;
 }) {
   const { t, i18n } = useTranslation();
+  const { user } = useAuth();
+  const canWhatsApp = canUseCrmWhatsApp(user);
   const locale = i18n.language || "he";
   const [lead, setLead] = useState<WorkspaceLead | null>(null);
   const [tab, setTab] = useState<TabKey>("overview");
@@ -399,7 +402,7 @@ export default function CRMLeadCard({
                 <Phone className="h-3.5 w-3.5" /> {t("crm.common.call")}
               </a>
             )}
-            {lead.phone && businessId ? (
+            {lead.phone && businessId && canWhatsApp ? (
               <Link
                 className="quick-btn"
                 to={crmWhatsAppPath(businessId, { phone: lead.phone, leadId: lead._id })}

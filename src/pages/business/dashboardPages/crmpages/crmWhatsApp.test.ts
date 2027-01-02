@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
+  canUseCrmWhatsApp,
   crmWhatsAppPath,
   externalWhatsAppHref,
   matchInboxConversation,
@@ -32,5 +33,23 @@ describe("crm WhatsApp helpers", () => {
     expect(whatsappHubConnectionPath("biz1")).toBe(
       "/business/biz1/dashboard/whatsapp/connection"
     );
+  });
+
+  it("hides CRM WhatsApp for the CRM-only plan", () => {
+    expect(
+      canUseCrmWhatsApp({
+        subscriptionPlan: "crm_only",
+        enabledModules: ["dashboard", "billing", "crm"],
+      })
+    ).toBe(false);
+  });
+
+  it("keeps CRM WhatsApp for a paid Business plan", () => {
+    expect(
+      canUseCrmWhatsApp({
+        subscriptionPlan: "monthly",
+        enabledModules: ["dashboard", "billing", "crm", "whatsapp"],
+      })
+    ).toBe(true);
   });
 });

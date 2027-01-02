@@ -15,6 +15,15 @@ vi.mock("@api", () => ({
   },
 }));
 
+vi.mock("../../../../../context/AuthContext", () => ({
+  useAuth: () => ({
+    user: {
+      subscriptionPlan: "monthly",
+      enabledModules: ["dashboard", "billing", "crm", "whatsapp"],
+    },
+  }),
+}));
+
 vi.mock("react-i18next", async (importOriginal) => {
   const actual = await importOriginal<typeof import("react-i18next")>();
   return {
